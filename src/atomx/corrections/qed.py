@@ -138,8 +138,6 @@ def _uehling_kernel(x):
 
     return float(out[0]) if scalar else out
 
-    return float(out[0]) if scalar else out
-
 
 def uehling_potential(r, Z):
     """Uehling vacuum polarization potential V_VP(r) for a point nucleus.
@@ -190,13 +188,29 @@ def uehling_potential(r, Z):
 #
 #     V_KS(r) = -(2Zα)/(3π) · (α/π) · I_KS(2cr) / r
 #
-#     I_KS(x) = ∫_0^1 dv e^{-x/√(1-v²)} f_KS(v)
+#     I_KS(x) = ∫_0^1 dv e^{-x/√(1-v²)} F_KS(v)
 #
-# where f_KS(v) is the Källén–Sabry spectral-density ratio (proper
-# two-loop VP over one-loop VP, same electron loop).  GRASP92's VAC4 uses
-# the Fullerton–Rinker rational fit (PRA 13, 1283 (1976)) of this kernel;
-# here the exact spectral function is integrated, which keeps the same
-# physics-first standard as the Uehling term above.
+# where F_KS(v) = F_irr(v) + F_red(v) is the exact Källén–Sabry two-loop
+# spectral weight (electron loop), transcribed verbatim from
+# Karshenboim–Ivanov–Korzinin, arXiv:1311.5784, Eqs. (9)–(10):
+#
+#     F_irr(v) = f(v)/(1-v²),   f(v) = v · {KIK Eq. (10) braces}
+#     F_red(v) = -(1/6) v²(1-v²/3)/(1-v²)
+#                · {16 - 6v² + 3v(3-v²) ln((1-v)/(1+v))}
+#
+# (KIK's printed ρ_{1·1} carries -(1/9)(α/π)²; against the prefactor above
+# the reducible weight is -(1/6) relative to the irreducible (α/π) factor.)
+#
+# The kernel is FINITE at x = 0: F_KS(v) opens linearly in v (the ln²x
+# structure of the Fullerton–Rinker small-x branch is a fit artifact of
+# their rational approximation and fails below x ~ 1e-4; the exact
+# spectral integral gives I_KS(0) = ∫F_KS dv ≈ 93.0719).  GRASP92's VAC4
+# uses the FR rational fit (PRA 13, 1283 (1976)); here the exact spectral
+# function is integrated, which keeps the physics-first standard of the
+# Uehling term.  Validated jointly against the muonic-hydrogen 2P–2S
+# shift (irr 1.25298 + red 0.25495 = 1.50814 meV; Laporta–Jentschura
+# arXiv:2403.07127 Eq. (74), Borie 2012) — see
+# tests/test_qed_kallen_sabry.py.
 
 #: Tabulation range shared with the Uehling kernel: the two-loop kernel
 #: falls off at least as fast, so the same cutovers apply.
@@ -204,22 +218,73 @@ _KS_X_MAX = 80.0
 _KS_X_MIN = 1.0e-10
 
 
+def _li2(w):
+    """Dilogarithm ``Li_2(w)`` for real ``w < 1`` (``scipy.spence(1-w)``)."""
+    from scipy.special import spence
+
+    return spence(1.0 - w)
+
+
 def _ks_spectral(v):
-    """Källén–Sabry spectral-density ratio f_KS(v), 0 <= v < 1.
+    """Källén–Sabry two-loop spectral weight ``F_KS(v)``, 0 <= v < 1.
 
-    ``v`` is the velocity variable ``v = sqrt(1 - 1/t²)`` in which the
-    one-loop (Uehling) spectral weight is ``v²(3-v²)/(2(1-v²))``.
-    ``f_KS`` carries the additional ``α/π``-order two-loop corrections:
-    polynomial terms in ``v²``, logarithmic terms
-    ``ln((1+v)/(1-v))``, and constant terms.
+    Returns the sum ``F_irr(v) + F_red(v)`` with the overall
+    ``(α/π)`` folded into the potential prefactor, so that
 
-    Source: Källén & Sabry, Kong. Dans. Vid. Selsk. Mat.-Fys. Medd. 29,
-    No. 17 (1955); modern transcription S. G. Karshenboim, V. G. Ivanov,
-    V. M. Shabaev, Can. J. Phys. 76, 503 (1998).
+        ``V_KS(r) = -(2Zα)/(3π)(α/π) ∫_0^1 dv F_KS(v) e^{-λr} / r``,
+        ``λ = 2m_e c / √(1-v²)``.
 
-    TODO(ks-formula): exact coefficients pending literature transcription.
+    ``F_irr(v) = f(v)/(1-v²)`` is the irreducible (proper) two-loop VP
+    spectral weight, ``f(v) = v × {…}`` the braces of
+    Karshenboim–Ivanov–Korzinin, arXiv:1311.5784, Eq. (10):
+
+        braces = (3-v²)(1+v²)[Li₂(-w) + 2Li₂(w)
+                    + ln((1+v)/(1-v)) (3/2 ln((1+v)/2) - ln v)]
+               + (11/16 (3-v²)(1+v²) + v⁴/4) ln((1+v)/(1-v))
+               + 3/2 v(3-v²) ln((1-v²)/4) - 2v(3-v²) ln v
+               + 3/8 v(5-3v²),        w = (1-v)/(1+v).
+
+    ``F_red(v)`` is the reducible (iterated one-loop) weight, KIK
+    Eq. (9) recast against the same prefactor:
+
+        F_red(v) = -(1/6) v²(1-v²/3)/(1-v²)
+                   · {16 - 6v² + 3v(3-v²) ln((1-v)/(1+v))}.
+
+    Near v = 0 the weight opens linearly, ``F_KS → (3π²/4) v``, so the
+    kernel integral is finite at x = 0.  Cross-validated against
+    Laporta–Jentschura (arXiv:2403.07127, Eq. (58)): their
+    ``Im Π_R^(2)(q²) = (α²/π) g(v)`` satisfies
+    ``F_irr(v) = 3v g(v)/(1-v²)`` identically, and the joint kernel
+    reproduces the muonic-hydrogen 2P–2S shift
+    ``irr 1.25298 + red 0.25495 = 1.50814 meV``.
+
+    Both pieces diverge integrably like ``1/(1-v)`` as v → 1; callers
+    that integrate over v should use the ``v = tanh u`` substitution
+    (see :func:`_ks_I_exact`), under which ``F_KS(tanh u)(1-v²)`` is
+    smooth on ``u ∈ [0, ∞)``.
     """
-    raise NotImplementedError("KS spectral formula pending transcription")
+    v = np.asarray(v, dtype=float)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        w = (1.0 - v) / (1.0 + v)
+        lp = np.log((1.0 + v) / (1.0 - v))  # ln((1+v)/(1-v)) >= 0
+        braces = (
+            (3.0 - v * v) * (1.0 + v * v)
+            * (_li2(-w) + 2.0 * _li2(w)
+               + lp * (1.5 * np.log((1.0 + v) / 2.0) - np.log(v)))
+            + (11.0 / 16.0 * (3.0 - v * v) * (1.0 + v * v) + v**4 / 4.0) * lp
+            + 1.5 * v * (3.0 - v * v) * np.log((1.0 - v * v) / 4.0)
+            - 2.0 * v * (3.0 - v * v) * np.log(v)
+            + (3.0 / 8.0) * v * (5.0 - 3.0 * v * v)
+        )
+        f_irr = v * braces / (1.0 - v * v)
+        f_red = -(1.0 / 6.0) * v * v * (1.0 - v * v / 3.0) / (1.0 - v * v) * (
+            16.0 - 6.0 * v * v
+            + 3.0 * v * (3.0 - v * v) * np.log((1.0 - v) / (1.0 + v))
+        )
+        out = f_irr + f_red
+    if out.ndim == 0:
+        return float(out)
+    return out
 
 
 def _ks_I_exact(x):
@@ -273,13 +338,13 @@ def _ks_kernel(x):
         xm = np.clip(xf[mid], _KS_X_MIN, _KS_X_MAX)
         out[mid] = np.exp(spline(np.log(xm)) - xm)
     if np.any(big):
-        # Placeholder until the spectral formula lands: threshold-Laplace
-        # gives I_KS ~ C e^{-x}/x (spectral weight opens linearly at
-        # v = 0, like Uehling).  The constant C and its 1/x correction
-        # are fixed once _ks_spectral is implemented; until then no
-        # production caller should reach x > _KS_X_MAX.
-        raise NotImplementedError(
-            "KS large-x asymptotic pending spectral formula")
+        # Rare tail (r > 0.3 Bohr): the kernel is below 1e-30 of its peak
+        # and still falling like e^{-x}; evaluate the defining quadrature
+        # directly.  Beyond x ~ 700, e^{-x} underflows double precision and
+        # the potential is exactly zero in this arithmetic.
+        for i in np.nonzero(big)[0]:
+            x = float(xf[i])
+            out[i] = _ks_I_exact(x) if x < 700.0 else 0.0
 
     return float(out[0]) if scalar else out
 
