@@ -17,6 +17,10 @@ os.environ.setdefault("OPENBLAS_NUM_THREADS", "8")
 from atomx.embedding.charge_transfer_multiplet import dirac_fock_ion  # noqa: E402
 
 IONS = {"Ti4+": (22, 0), "Fe3+": (26, 5), "Ni2+": (28, 8), "Cu2+": (29, 9)}
+# NOTE: d10 ions (Cu+ for Cu2O / Cu metal) are NOT computable here -- the
+# core-excited branch assumes a 2p5 3d^(n+1) final state, which overflows the
+# d shell for n=10.  Cu L edges need a 2p5 3d10 + continuum-electron code path
+# (recorded gap, docs/FP_XAS_L23_zh.md 4.6).
 OUT = Path(__file__).resolve().parents[1] / "output" / "fp_xas" / "atomic_integrals.json"
 
 if __name__ == "__main__":
