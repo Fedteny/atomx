@@ -7,6 +7,7 @@
 \usepackage{geometry}
 \usepackage{hyperref}
 \usepackage{xcolor}
+\usepackage{float}
 \geometry{a4paper, margin=2.2cm}
 \hypersetup{colorlinks=true, linkcolor=blue!60!black, urlcolor=blue!60!black}
 
@@ -24,10 +25,10 @@
 纯第一性多重态模型（FP-Aci：晶体场来自 PBE Wannier，原子积分缩
 放来自 atomx 相对论 CI，自旋轨道耦合来自 $\Delta$SCF+Breit）在
 全部四个基准氧化物上超过 FEFF10（实空间多重散射）与 OCEAN
-（BSE），并在从未参与任何调参的独立留一数据（九州同步辐射 NiO
-TEY）上复现该领先。扩展实验基准（Kyushu TEY、CGS2024 Fe-L、Cu
-L$_{2,3}$）为后续物理开发锚定了新的目标体系。全部打分规则事先
-固定，不含任何对固体谱的拟合。
+（BSE），并在覆盖全实验数据库的 14 个扫描（6 个独立留一 + 8 个
+BL-11 PEY/TEY 参考通道）上对两个基线取得 14/14 全胜。扩展实验基
+准（Kyushu TEY、CGS2024 Fe-L、Cu L$_{2,3}$）为后续物理开发锚定
+了新的目标体系。全部打分规则事先固定，不含任何对固体谱的拟合。
 \end{abstract}
 
 \tableofcontents
@@ -76,7 +77,7 @@ BSE，scfac 0.80）。
 
 \section{结果 I：BL-11 主评分板}
 
-\begin{table}[h]\centering
+\begin{table}[H]\centering
 \begin{tabular}{lcccccc}
 \toprule
 氧化物 & FEFF10 & OCEAN & FP-A（$\kappa{=}1$） & \textbf{FP-Aci} & FP-Aat & FP-A80$^*$ \\
@@ -92,7 +93,7 @@ CuO      & 0.016 & 0.806 & 0.866 & \textbf{0.867} & 0.867 & 0.867 \\
 $\Delta$SCF+Breit。四个氧化物全面领先两个基线。$^*$含经验输入。}
 \end{table}
 
-\begin{figure}[h]\centering
+\begin{figure}[H]\centering
 \includegraphics[width=0.9\textwidth]{../../output/fp_xas/baselines_vs_exp.png}
 \caption{FEFF10 / OCEAN 与 BL-11 实验的对比。OCEAN 的 L2--L3 间距准确
 但分支比只有 0.40--0.52（实验 0.77--0.82）——BSE 缺原子多重态的典型
@@ -105,7 +106,7 @@ OCEAN 的 L2--L3 间距（NiO 17.34、CuO 20.28 eV）准确，验证了单粒子
 
 \section{结果 II：第一性最佳（屏蔽末态宽度）}
 
-\begin{table}[h]\centering
+\begin{table}[H]\centering
 \begin{tabular}{lccclcc}
 \toprule
 氧化物 & $r$（第一性宽度） & $r$（$n_{scr}{=}1$） & $\Gamma_{L3}$ (eV) & & OCEAN & FEFF \\
@@ -120,7 +121,7 @@ CuO       & 0.973 & 0.964 & 0.70 & & 0.806 & 0.016 \\
 Ti 与 Fe 宽度已与 Krause--Oliver 一致，Ni 与 Cu 仍偏高 15--24\%。}
 \end{table}
 
-\begin{figure}[h]\centering
+\begin{figure}[H]\centering
 \includegraphics[width=0.9\textwidth]{../../output/fp_xas/atomx_vs_exp_FPA_FPAci_FPAat.png}
 \caption{atomx FP-A / FP-Aci / FP-Aat 与 BL-11 实验的逐氧化物对比。}
 \end{figure}
@@ -135,7 +136,7 @@ BL-11 是唯一的调参见证；为检验结论是否依赖该测量，我们�
 \textbf{从未用于任何拟合}的九州同步辐射 NiO Ni-L TEY 扫描
 （NIMS MDR，2017）重跑同一套固定打分约定。
 
-\begin{table}[h]\centering
+\begin{table}[H]\centering
 \begin{tabular}{lccc}
 \toprule
 留一扫描 & atomx FP-Aci & OCEAN & FEFF10 \\
@@ -149,7 +150,7 @@ c7c8a33f & \textbf{0.890} & 0.763 & 0.543 \\
 排序不变。}
 \end{table}
 
-\begin{figure}[h]\centering
+\begin{figure}[H]\centering
 \includegraphics[width=\textwidth]{../../output/fp_xas/crosscheck_kyushu.png}
 \caption{留一数据上的三方法对比。atomx 复现 NiO 多重态结构（L3 主峰、
 856--858 eV 卫星峰、L2 双峰）；OCEAN 得间距失线形；FEFF10 失多重态。}
@@ -157,10 +158,72 @@ c7c8a33f & \textbf{0.890} & 0.763 & 0.543 \\
 
 结论：BL-11 评分板的领先在独立测量上\textbf{复现}，且不依赖对齐细节。
 
-\section{结果 IV：扩展实验基准}
+\section{结果 IV：全面留一交叉验证（14 个扫描）}
 
-同一套提取约定从 \texttt{\textasciitilde/code/hyper-xas} 扩展出 11 个
-实验 L 边参考（\texttt{scripts/fp\_xas\_experiment\_features\_ext.py}）：
+对 \texttt{\textasciitilde/code/hyper-xas} 实验数据库做\textbf{穷尽清点后}，
+全部 3d 过渡金属 L$_{2,3}$ 谱被纳入同一套冻结打分约定
+（\texttt{scripts/fp\_xas\_crosscheck\_all.py}；eelsdb / xasdb\_canada /
+xaslib / nims\_mdr 中的 L 边谱均为重元素或非 3d 体系，无遗漏；锐钛
+矿 TiO$_2$ L 边全库空白）。14 个扫描 = 6 个独立留一（ Kyushu NiO
+$\times$2、Kyushu rutile-TiO$_2$ $\times$2、CGS2024 hematite、zenodo
+CuO）+ 8 个 BL-11 同束流第二通道（PEY/TEY 各 4）。
+
+\begin{table}[H]\centering
+\begin{tabular}{llccc}
+\toprule
+氧化物 & 扫描 & atomx FP-Aci & OCEAN & FEFF10 \\
+\midrule
+NiO & Kyushu 6d8d2c63 & \textbf{0.966} & 0.852 & 0.628 \\
+NiO & Kyushu c7c8a33f & \textbf{0.890} & 0.763 & 0.543 \\
+rutile-TiO$_2$ & Kyushu 2b5af702 & \textbf{0.866} & 0.840 & 0.494 \\
+rutile-TiO$_2$ & Kyushu fdd0d3e2 & \textbf{0.857} & 0.840 & 0.496 \\
+$\alpha$-Fe$_2$O$_3$ & CGS2024 hematite & \textbf{0.964} & 0.838 & 0.821 \\
+CuO & zenodo 18142209 & \textbf{0.819} & 0.756 & $-0.045$ \\
+rutile-TiO$_2$ & BL-11 PEY / TEY & \textbf{0.883} / 0.877 & 0.845 / 0.858 & 0.458 / 0.467 \\
+$\alpha$-Fe$_2$O$_3$ & BL-11 PEY / TEY & \textbf{0.966} / 0.963 & 0.837 / 0.828 & 0.851 / 0.830 \\
+NiO & BL-11 PEY / TEY & \textbf{0.952} / 0.946 & 0.833 / 0.827 & 0.613 / 0.601 \\
+CuO & BL-11 PEY / TEY & \textbf{0.867} / 0.866 & 0.806 / 0.804 & 0.016 / 0.012 \\
+\bottomrule
+\end{tabular}
+\caption{Pearson $r$（统一冻结约定：0.2 eV 展宽、面积归一、每扫描一个
+$\pm$5 eV 刚性平移取 $r$ 最大）。CGS2024 f2 能量标尺未校准（仅线形参
+考）；zenodo CuO 为 EELS 多道平均。配对结论（n=14）：atomx$-$OCEAN
+平均 $+0.082$、\textbf{14/14 全胜}；atomx$-$FEFF10 平均 $+0.421$、
+\textbf{14/14 全胜}；OCEAN$-$FEFF10 $+0.339$、12/14。}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{../../output/fp_xas/crosscheck_all.png}
+\caption{14 个扫描的逐扫描对比。atomx 的领先跨测量设施（Kyushu /
+CGS2024 / BL-11）、跨通道（PEY/TEY）稳定存在。}
+\end{figure}
+
+\textbf{变体稳健性}（\texttt{fp\_xas\_\allowbreak crosscheck\_\allowbreak variants.py}，同一
+冻结约定）：裸 Dirac--Fock 积分（FP-A）均值 0.855 明显最差；屏蔽变
+体聚簇——FP-A80 0.893 / FP-Aat 0.895 / FP-Aci 0.894，全部显著高于
+OCEAN 0.815 与 FEFF10 0.490。在本样本上 CI $\kappa$ 相对经验 0.80
+\textbf{无决定性优势}（诚实零结果：CGS2024 hematite 上 A80 反优
+0.977 vs 0.964）——屏蔽本身是本质，$\kappa$ 来源是二阶。
+
+\textbf{管线自洽校验}：同一脚本重跑 BL-11 PEY 逐点复现主评分板四
+个数（0.882 / 0.966 / 0.952 / 0.867），端到端无误。
+
+\textbf{数据质量存疑项}（记录，不改动冻结约定）：zenodo CuO 白线处
+道间散射 std/mean $\approx$ 11\%（残差波动是数据噪声）；Kyushu TiO$_2$
+扫描 2b5af702 主峰在 $\sim$457.5 eV，另一扫描与 BL-11 在
+$\sim$460.5 eV，能量标尺存疑（$r$ 仍全胜）。
+
+\textbf{覆盖缺口}：Cu$_2$O / Cu 金属（d$^{10}$）不在当前模型内——
+末态分支假设 $2p^5 3d^{n+1}$，n=10 时 3d 壳层溢出；d$^{10}$ 物理末
+态是 $2p^5 3d^{10}$ + 连续电子，需新代码路径（记录为缺口，不硬塞）。
+LiCoO$_2$（Co$^{3+}$ 低自旋 d$^6$）已有 2 个留一扫描但阻塞于 Co 赝
+势。下一批最可行的新材料是 \textbf{fayalite Fe$_2$SiO$_4$}（Fe$^{2+}$
+d$^6$：Fe/O 赝势齐备、n$_d$=6 不溢出、CGS2024 有留一谱）。
+
+\section{结果 V：扩展实验基准}
+
+同一套提取约定从 hyper-xas 实验库扩展出 11 个实验 L 边参考
+（提取脚本 \texttt{scripts/\allowbreak fp\_xas\_\allowbreak experiment\_\allowbreak features\_\allowbreak ext.py}）：
 
 \begin{itemize}
 \item \textbf{九州 TEY}（2017）：NiO Ni-L $\times$2、LiCoO$_2$ Co-L $\times$2、
@@ -174,7 +237,7 @@ fayalite、lepidocrocite、金属铁、硫酸铁。能量标尺未校准（作�
 \item \textbf{Cu L$_{2,3}$}（Zenodo 18142209）：CuO / Cu$_2$O / Cu 金属。
 \end{itemize}
 
-\begin{figure}[h]\centering
+\begin{figure}[H]\centering
 \includegraphics[width=0.95\textwidth]{../../output/fp_xas/experiment_l23_ext.png}
 \caption{扩展基准的全部谱形。新锚定的物理目标：Co$^{3+}$ 低自旋 d$^6$
 （LiCoO$_2$：L3 781.25，L2--L3 14.3，$B$ 0.72）；Cu 氧化态线形阶梯
@@ -187,7 +250,7 @@ Kramers--Heisenberg 实现（\texttt{charge\_transfer\_multiplet.rixs\_map}）�
 锚点 A9（伴随性、稠密公式一致性）。与 Ghiringhelli 2005 / Chiuzbaian
 2005 的比对（规则事先固定）：
 
-\begin{table}[h]\centering
+\begin{table}[H]\centering
 \begin{tabular}{lccc}
 \toprule
 模型 & $^3$T$_2$ ($\approx$1.1) & $^3$T$_1$/$^1$E ($\approx$1.8) & $^3$T$_1$(P) ($\approx$3.0) \\
@@ -234,8 +297,8 @@ PBE+U$_{LR}$（DFPT，$U=6.07$ eV）得 $J_1=-1.39$、$J_2=17.9$ meV，
 L 边 XAS 的边位与自旋轨道劈裂已进入 meV 量级，QED 修正不再是
 可忽略项：
 
-\begin{table}[h]\centering
-\begin{tabular}{lll}
+\begin{table}[H]\centering
+\begin{tabular}{llp{7.4cm}}
 \toprule
 项 & 状态 & 来源 \\
 \midrule
@@ -243,7 +306,7 @@ Uehling VP（单圈） & \textbf{完成} & 精确核函数 $I(2cr)$（非 $K_1$�
 Wichmann--Kroll（高阶 VP） & \textbf{完成} & FMN (1990) QEDMOD v7 忠实移植；FG 拟合保留为选项 \\
 自能（SE） & \textbf{完成} & Mohr/Indelicato 表 + Welton + Shabaev 全算符 \\
 Shabaev 非局域投影 & \textbf{完成}（2026-12-25） & 流形校准恒等式精确到 $10^{-12}$ Ha \\
-Källén--Sabry 双圈 VP & \textbf{脚手架} & 机制/接线/锚点就绪；谱密度闭式转录中 \\
+Källén--Sabry 双圈 VP & \textbf{完成}（2026-12-25） & KIK (arXiv:1311.5784) Eqs.~(9)--(10) 精确谱核；$\mu$H 2P--2S 1.50814 meV 锚定；FR 拟合降为回归锚 \\
 BLAS 线程钉扎 & \textbf{完成} & 全程单线程：3.2$\times$ 墙钟、81$\times$ CPU \\
 \bottomrule
 \end{tabular}
@@ -262,19 +325,28 @@ OCEAN，并在独立留一数据上复现该领先；RIXS 的 d--d 激发能在�
 
 \textbf{下一步}（按优先级）：
 \begin{enumerate}
-\item Källén--Sabry 双圈 VP 谱密度闭式转录并完成锚点门（脚手架已提交）。
+\item fayalite Fe$_2$SiO$_4$（Fe$^{2+}$ d$^6$）：Fe II 3d$^6$ CI $\kappa$
++ 橄榄石 Pnma ABACUS + CGS2024 留一谱——全库清点后的下一材料。
 \item cRPA 第一性 $U$（替换文献拟合值；J$_2$ 与 MLFT 双计数的共同瓶颈）。
 \item p--d 多极交换的第一性屏蔽（NiO L2 双峰剩余偏差的指向）。
-\item 扩展基准的 atomx 计算：LiCoO$_2$（Co$^{3+}$ LS）、Fe 系、Cu 系。
+\item d$^{10}$ 末态代码路径（2p$^5$3d$^{10}$ + 连续谱）：Cu$_2$O / Cu
+金属；LiCoO$_2$ 解阻于 Co 赝势（oncvpsp 本地源码在位）。
 \item K 边 XANES 验证（NIMS 90 个 Ni 化合物谱待用）。
 \end{enumerate}
 
 \vspace{1em}
 \noindent\rule{\textwidth}{0.4pt}
-\noindent 数据与脚本索引：主基准 \texttt{scripts/fp\_xas\_experiment\_features.py}；
-扩展基准 \texttt{fp\_xas\_experiment\_features\_ext.py}；留一验证
-\texttt{fp\_xas\_crosscheck\_kyushu.py}；评分 \texttt{fp\_xas\_score.py}；
-理论谱 \texttt{fp\_xas\_atomx.py}。全部产物在
-\texttt{output/fp\_xas/}。许可：NIMS MDR 数据 CC-BY-NC-SA，不入库。
+{\small
+\noindent 数据与脚本索引（均在 \texttt{scripts/} 下；产物在
+\texttt{output/fp\_xas/}）：
+\begin{itemize}
+\item 主基准提取 \texttt{fp\_xas\_experiment\_features.py}；扩展基准
+\texttt{fp\_xas\_experiment\_features\_ext.py}；
+\item 留一验证 \texttt{fp\_xas\_crosscheck\_kyushu.py}；全面留一（14 扫描）
+\texttt{fp\_xas\_crosscheck\_all.py}；变体稳健性
+\texttt{fp\_xas\_crosscheck\_variants.py}；
+\item 评分 \texttt{fp\_xas\_score.py}；理论谱 \texttt{fp\_xas\_atomx.py}。
+\end{itemize}
+许可：NIMS MDR 数据 CC-BY-NC-SA，不入库。\par}
 
 \end{document}
