@@ -61,8 +61,38 @@ def test_wk_coeff_shape_and_spot_values():
     assert "wk.f" in meta["source_path"]
 
 
+def test_mohr_se_shape_and_spot_values():
+    d = db.load_mohr_se()
+    z_grid, table = d["Z_GRID"], d["TABLE"]
+    sd_z, sd_table, bethe = d["SD_Z_GRID"], d["SD_TABLE"], d["BETHE_LOG"]
+    assert len(z_grid) == 112 and z_grid[0] == 1 and z_grid[-1] == 120
+    assert z_grid[-2:] == (115, 120)
+    assert set(table) == {(1, -1), (2, -1), (2, 1), (2, -2)}
+    assert all(len(tab) == 112 for tab in table.values())
+    # Spot anchors parsed from FAC coulomb.c literals (independent re-read):
+    # TABLE = round(_qed_se0 + _qed_se1, 5) on the _qed_za grid.
+    assert table[(1, -1)][1] == 10.31679
+    assert table[(1, -1)][92] == 1.47251
+    assert table[(2, 1)][1] == -0.1264
+    assert table[(2, -2)][120] == 0.38002
+    assert len(sd_z) == 14 and sd_z[0] == 1 and sd_z[-1] == 120
+    assert len(sd_table) == 19 and all(len(r) == 14 for r in sd_table)
+    assert sd_table[0][0] == 10.3168
+    assert sd_table[18][13] == pytest.approx(0.08867)
+    assert len(bethe) == 36
+    assert bethe[0] == pytest.approx(2.9841285)
+    assert bethe[35] == pytest.approx(-0.0001539)
+    meta = db.dataset_meta("mohr_se")
+    assert meta["n_entries"] == 876
+    assert "coulomb.c" in meta["source_path"]
+
+
 def test_shim_modules_reexport_names():
-    from atomx.data import fse_tables, wk_coeffs
+    from atomx.data import fse_tables, mohr_se, wk_coeffs
     assert pytest.approx(fse_tables.ACL) == 137.0359895
     assert isinstance(fse_tables.FSE_PNT, dict)
     assert len(wk_coeffs.P) == 36
+    assert mohr_se.Z_GRID[0] == 1
+    assert mohr_se.TABLE[(1, -1)][1] == 10.31679
+    assert len(mohr_se.SD_TABLE) == 19
+    assert mohr_se.klamaq_f(6, -1) != 0.0

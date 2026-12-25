@@ -34,7 +34,10 @@ QEDMOD = Path("/data/code/qedmod/qedmod_v7/f/potgen")
 sys.path.insert(0, str(REPO / "scripts_tmp"))
 
 from gen_fse_tables import parse_fse_tables  # noqa: E402
+from gen_mohr_se import parse_mohr_se  # noqa: E402
 from gen_wk_coeffs import ASSIGN_RE, parse_fortran_real  # noqa: E402
+
+FAC_COULOMB = Path("/data/code/fac/faclib/coulomb.c")
 
 SCHEMA_VERSION = 1
 
@@ -63,6 +66,14 @@ CREATE TABLE IF NOT EXISTS wk_coeff (
     k INTEGER NOT NULL,
     value REAL NOT NULL,
     PRIMARY KEY (name, i, j, k)
+);
+CREATE TABLE IF NOT EXISTS mohr_se (
+    dataset TEXT NOT NULL,
+    k1 INTEGER NOT NULL,
+    k2 INTEGER NOT NULL,
+    k3 INTEGER NOT NULL,
+    value REAL NOT NULL,
+    PRIMARY KEY (dataset, k1, k2, k3)
 );
 """
 
@@ -136,7 +147,43 @@ def source_wk():
     }
 
 
-SOURCES = (source_fse, source_wk)
+def source_mohr_se():
+    """Mohr/Indelicato F(Zα) + SD + Bethe-log tables from FAC coulomb.c.
+
+    Key semantics (``k1, k2, k3``): ``z_grid``: (i, 0, 0) -> Z;
+    ``sd_z_grid``: (j, 0, 0) -> Z; ``table``: (n, kappa, Z) -> F;
+    ``sd_table``: (row, col, 0) -> F; ``bethe_log``: (i, 0, 0) -> ln k0.
+    """
+    d = parse_mohr_se(FAC_COULOMB)
+    rows = [("z_grid", i, 0, 0, float(z))
+            for i, z in enumerate(d["Z_GRID"])]
+    rows += [("sd_z_grid", j, 0, 0, float(z))
+             for j, z in enumerate(d["SD_Z_GRID"])]
+    rows += [("table", nk[0], nk[1], z, v)
+             for nk, tab in sorted(d["TABLE"].items())
+             for z, v in sorted(tab.items())]
+    rows += [("sd_table", i, j, 0, v)
+             for i, row in enumerate(d["SD_TABLE"])
+             for j, v in enumerate(row)]
+    rows += [("bethe_log", i, 0, 0, v)
+             for i, v in enumerate(d["BETHE_LOG"])]
+    return {
+        "dataset": "mohr_se",
+        "provenance": (
+            "Mohr/Indelicato hydrogenic self-energy F(Zα) (PRA 26, 2338 "
+            "(1982); PRA 46, 4421 (1992); Theor. Chim. Acta 80, 207 "
+            "(1991)) and Klarsfeld-Maquet Bethe logarithms, transcribed "
+            "from FAC 1.1.x faclib/coulomb.c static arrays "
+            "(_qed_za/_qed_se0/_qed_se1/_zd/_sd/_bethe); TABLE rows are "
+            "round(se0 + se1, 5), the historical five-decimal transcription"
+        ),
+        "source_path": str(FAC_COULOMB),
+        "n_entries": len(rows),
+        "mohr_rows": rows,
+    }
+
+
+SOURCES = (source_fse, source_wk, source_mohr_se)
 
 
 def build() -> None:
@@ -157,6 +204,10 @@ def build() -> None:
                 con.executemany(
                     "INSERT INTO wk_coeff (name, i, j, k, value)"
                     " VALUES (?,?,?,?,?)", data["wk_rows"])
+            if "mohr_rows" in data:
+                con.executemany(
+                    "INSERT INTO mohr_se (dataset, k1, k2, k3, value)"
+                    " VALUES (?,?,?,?,?)", data["mohr_rows"])
             con.execute(
                 "INSERT INTO meta (key, provenance, source_path, source_hash,"
                 " generated_at, n_entries) VALUES (?,?,?,?,?,?)",
@@ -223,6 +274,43 @@ def check() -> int:
         failures += 1
     else:
         print(f"OK   wk_coeff: {len(data['wk_rows'])} entries identical")
+
+    data = source_mohr_se()
+    got = db.load_mohr_se()
+    exp = {
+        "Z_GRID": None, "TABLE": None, "SD_Z_GRID": None,
+        "SD_TABLE": None, "BETHE_LOG": None,
+    }
+    z_grid: dict[int, float] = {}
+    sd_z_grid: dict[int, float] = {}
+    table: dict[tuple[int, int], dict[int, float]] = {}
+    sd: dict[tuple[int, int], float] = {}
+    bethe: dict[int, float] = {}
+    for ds, k1, k2, k3, v in data["mohr_rows"]:
+        if ds == "z_grid":
+            z_grid[k1] = v
+        elif ds == "sd_z_grid":
+            sd_z_grid[k1] = v
+        elif ds == "table":
+            table.setdefault((k1, k2), {})[k3] = v
+        elif ds == "sd_table":
+            sd[(k1, k2)] = v
+        else:
+            bethe[k1] = v
+    exp["Z_GRID"] = tuple(int(z_grid[i]) for i in sorted(z_grid))
+    exp["TABLE"] = table
+    exp["SD_Z_GRID"] = tuple(int(sd_z_grid[j]) for j in sorted(sd_z_grid))
+    n_sd = max(i for i, _ in sd) + 1
+    m_sd = max(j for _, j in sd) + 1
+    exp["SD_TABLE"] = tuple(tuple(sd[(i, j)] for j in range(m_sd))
+                            for i in range(n_sd))
+    exp["BETHE_LOG"] = tuple(bethe[i] for i in sorted(bethe))
+    if got != exp:
+        bad = [k for k in exp if got[k] != exp[k]]
+        print(f"FAIL mohr_se mismatch in {bad}")
+        failures += 1
+    else:
+        print(f"OK   mohr_se: {data['n_entries']} entries identical")
     print("check:", "FAILED" if failures else "all datasets identical")
     return failures
 

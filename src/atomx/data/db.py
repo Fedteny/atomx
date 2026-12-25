@@ -85,6 +85,47 @@ def load_wk_coeffs() -> dict:
     return {"P": p, "Q": q, "F": f, "A": a, "S": s}
 
 
+@lru_cache(maxsize=1)
+def load_mohr_se() -> dict:
+    """Mohr/Indelicato self-energy dataset as the previous
+    ``data/mohr_se.py`` layout: ``Z_GRID``/``SD_Z_GRID`` tuples,
+    ``TABLE`` keyed ``(n, kappa) -> {Z: value}``, ``SD_TABLE`` tuple of
+    row tuples (``SD_ROWS`` order), ``BETHE_LOG`` tuple.
+    """
+    with connect() as con:
+        rows = con.execute(
+            "SELECT dataset, k1, k2, k3, value FROM mohr_se"
+        ).fetchall()
+    z_grid: dict[int, float] = {}
+    sd_z_grid: dict[int, float] = {}
+    table: dict[tuple[int, int], dict[int, float]] = {}
+    sd: dict[tuple[int, int], float] = {}
+    bethe: dict[int, float] = {}
+    for r in rows:
+        ds, k1, k2, k3, val = (r["dataset"], r["k1"], r["k2"], r["k3"],
+                               r["value"])
+        if ds == "z_grid":
+            z_grid[k1] = val
+        elif ds == "sd_z_grid":
+            sd_z_grid[k1] = val
+        elif ds == "table":
+            table.setdefault((k1, k2), {})[k3] = val
+        elif ds == "sd_table":
+            sd[(k1, k2)] = val
+        else:
+            bethe[k1] = val
+    n_sd = max(i for i, _ in sd) + 1
+    m_sd = max(j for _, j in sd) + 1
+    return {
+        "Z_GRID": tuple(int(z_grid[i]) for i in sorted(z_grid)),
+        "TABLE": table,
+        "SD_Z_GRID": tuple(int(sd_z_grid[j]) for j in sorted(sd_z_grid)),
+        "SD_TABLE": tuple(tuple(sd[(i, j)] for j in range(m_sd))
+                          for i in range(n_sd)),
+        "BETHE_LOG": tuple(bethe[i] for i in sorted(bethe)),
+    }
+
+
 @lru_cache(maxsize=None)
 def dataset_meta(dataset: str) -> dict:
     """Provenance row for a dataset (source path, sha256, counts, time)."""

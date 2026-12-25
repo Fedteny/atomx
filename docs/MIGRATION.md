@@ -5,6 +5,21 @@ is `atomx.__version__` (`src/atomx/__init__.py`); see `CHANGELOG.md` for the
 per-version summary.
 ## Unreleased
 
+### Mohr/Indelicato self-energy tables moved into the database (2026-12-25)
+
+`data/mohr_se.py` (the FAC/Indelicato–Mohr hydrogenic self-energy
+``F(Zα)`` K/L-shell grid, the ``n <= 5`` SD table and the Klarsfeld–Maquet
+Bethe logarithms) is now a lazy shim over the SQLite data layer, same as
+``fse_tables``/``wk_coeffs`` — importers are unchanged and the values are
+bit-identical (750 entries verified: ``TABLE = round(se0+se1, 5)`` from
+FAC 1.1.x ``faclib/coulomb.c`` ``_qed_se0/_qed_se1``, ``_sd``/``_bethe``
+at full parsed precision).  ``SD_ROWS``, ``CITATION`` and ``klamaq_f``
+stay in code (structural identity / logic, not data).  Regenerate or
+verify with::
+
+    python scripts_tmp/build_data_db.py           # rebuild
+    python scripts_tmp/build_data_db.py --check   # DB vs sources
+
 ### SCF solves now pin BLAS to one thread (2026-12-25)
 
 `DFSolver.solve()` runs the whole SCF loop (and the post-SCF correction

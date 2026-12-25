@@ -36,23 +36,35 @@ QEDMOD v7 wk.f       ──┼──► scripts_tmp/build_data_db.py ──► a
   fse 1918 条 + wk 271 条 identical）。
 * DB 随包发布（hatchling 整个 `src/atomx` 目录入 wheel）。
 
-## 已迁移（Stage 1，2026-12-25）
+## 已迁移
+
+**Stage 1（2026-12-25）**
 
 | 数据集 | 表 | 条目 | 来源 |
 |---|---|---|---|
 | FSE_PNT / FSE_FNS | `fse` | 1313 + 605 | QEDMOD v7 `fse_dat.f` |
 | FMN WK 系数 (P/Q/F/A/S) | `wk_coeff` | 271 | QEDMOD v7 `wk.f` |
 
-门：`tests/test_data_db.py`（结构 + 独立重读的锚点值 + 怪癖保留
-[f(13..15,1) 覆盖语义] + provenance）；`build_data_db.py --check`
-全量比对。
+**Stage 2（2026-12-25）**
+
+| 数据集 | 表 | 条目 | 来源 |
+|---|---|---|---|
+| Mohr/Indelicato F(Zα) + SD + Bethe-log | `mohr_se` | 876 | FAC 1.1.x `faclib/coulomb.c` |
+
+`mohr_se` 键语义（`k1, k2, k3`）：`z_grid`(i,0,0)→Z；
+`sd_z_grid`(j,0,0)→Z；`table`(n,kappa,Z)→F；`sd_table`(行,列,0)→F；
+`bethe_log`(i,0,0)→ln k0。历史转录规则逐位还原：K/L 壳
+`TABLE = round(_qed_se0 + _qed_se1, 5)`（源 5 位小数打印），
+`_sd`/`_bethe` 全精度直取。解析器 `scripts_tmp/gen_mohr_se.py`。
+
+门：`tests/test_data_db.py`（结构 + FAC 源独立重读的锚点值 +
+provenance）；`build_data_db.py --check` 全量比对（750 条位一致）。
 
 ## 待迁移（按依赖热度排序）
 
 | 模块 | 内容 | 来源（生成器需复现的原始出处） | 消费者 |
 |---|---|---|---|
-| `data/mohr_se.py` | Mohr/Indelicato F(Zα) + SD 表（~16K） | FAC 1.1.x `coulomb.c` 静态数组（已程序化转录，需把生成器从归档还原） | `qedmod/mohr.py`, `qedmod/indelicato.py` |
-| `data/nist_bethe_log.py` | NIST TN 1467 Bethe log（n≤200, 20100 条，356K） | `scripts/import_complete_bethe_log.py` + pdftotext（PDF sha256 已记录） | `corrections/radiative_mass.py`, `qedmod/mohr.py` |
+| `data/nist_bethe_log.py` | NIST TN 1467 Bethe log（n≤200, 20100 条，356K） | `scripts/import_complete_bethe_log.py` + pdftotext（PDF sha256 已记录） | `corrections/radiative_mass.py`, `qedmod/mohr.py` (klamaq_f) |
 | `data/nuclear_structure.py` | 每同位素 Zemach 半径/极化率 | CODATA 2022 + 文献值 | hyperfine 链 |
 | `data/hyperfine_presets.py` | 超精细阶梯预设 | Karshenboim 综述 + CODATA | `methods/scf_observables.py` |
 | `data/flambaum_ginges.py` | FG 拟合系数（7 个标量/小元组） | FG PRA 72 052115 (2005) | `qedmod/flambaum_ginges.py` |
