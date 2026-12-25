@@ -5,6 +5,28 @@ is `atomx.__version__` (`src/atomx/__init__.py`); see `CHANGELOG.md` for the
 per-version summary.
 ## Unreleased
 
+### SCF solves now pin BLAS to one thread (2026-12-25)
+
+`DFSolver.solve()` runs the whole SCF loop (and the post-SCF correction
+stack) with BLAS pinned to a single thread, and `_eigh_finite` carries the
+same pin for standalone `solve_dirac` callers.  On this machine's OpenBLAS
+build, the pool's ~31 worker threads busy-spin for the rest of the process
+lifetime after any threaded GEMM, so one threaded call poisoned every
+subsequent single-threaded stage: the Ni [Ar]3d8 ns=120 benchmark burned
+8.1 s wall / 203 s CPU before, vs 2.5 s wall / 2.5 s CPU after (3.2× wall,
+81× CPU, bit-identical converged `3d5/2` energy; paired alternating
+measurement, `scripts_tmp/bench_ni_solve.py` / `bench_eigh_clean.py`).
+Paired per-process LAPACK benchmarks at n = 234–1500 show single-thread
+`gvd` is ≤ threaded wall at every size — the 2026-09 "1.7× faster at four
+threads" note no longer reproduces and was corrected in the `solve_dirac`
+docstring.
+
+Numerics are unchanged (same LAPACK routines, same inputs; threading was
+never a documented accuracy knob), but runs launched in threaded-BLAS
+environments will now report much lower CPU consumption.  There is no
+opt-out flag: at every matrix size atomx produces, threading is measured to
+be pure overhead.
+
 ### Tabulated reference data moved into a SQLite database (2026-12-25)
 
 `src/atomx/data/atomx.db` is now the single source of truth for tabulated

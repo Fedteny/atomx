@@ -26,6 +26,7 @@ from dataclasses import dataclass, field
 
 import numpy as np
 from scipy import linalg
+from threadpoolctl import ThreadpoolController
 
 from atomx.constants import C_SQ, C
 from atomx.numerics.bspline.integrals import (
@@ -34,6 +35,13 @@ from atomx.numerics.bspline.integrals import (
     nuclear_matrix,
     overlap_matrix,
 )
+
+#: Cached BLAS thread controller for the hot LAPACK call sites.  A fresh
+#: ``threadpool_limits(...)`` context re-scans the loaded libraries on every
+#: construction (measured 60 µs quiet, ~4 ms under box load with tens of
+#: thousands of ``stat`` calls); a module-level controller pays that once
+#: and its ``.limit()`` context costs ~2 µs.
+_BLAS_CONTROLLER = ThreadpoolController()
 
 #: Lower edge of the negative-energy continuum, ``-m_e c²``.
 #:
@@ -304,19 +312,32 @@ def _eigh_finite(H_red, S_red, max_retries=2):
     The finiteness scan is O(ms) on the eigenvalues only — negligible
     next to the O(ms^3) factorisation (the full-matrix input scan is
     what ``check_finite=False`` avoids, and stays off).
+
+    BLAS is pinned to one thread for the whole retry loop.  Paired
+    per-process measurement (2026-12-25, scripts_tmp/bench_eigh_clean.py,
+    alternating arms): OpenBLAS gvd threading never pays at the 220–1500
+    dim sizes atomx produces — single-thread wall is ≤ threaded at every
+    size (2× faster at 550–800) while threaded burns 27–63× the process
+    CPU in pool spin (e.g. 550: 24 ms/24 ms CPU vs 50 ms/1525 ms CPU).
+    The CPU waste both inflates box load (feeding back into other runs'
+    wall time) and was the likely trigger of the HYP-1590 NaN tripwire
+    under oversubscription.  Uses the module-level cached controller —
+    the context costs ~2 µs, negligible next to the factorisation.
     """
     last_w = None
-    for _attempt in range(max_retries + 1):
-        # driver="gvd" (divide-and-conquer) on the advice of measurement
-        # (critical review F2, 2026-09-27): at the 220–550-dim sizes atomx
-        # produces it is tied with "gv" single-threaded and up to 1.7x faster
-        # multi-threaded (549x549: 47 ms vs 80 ms at 4 threads), with
-        # bit-identical eigenvalues (max |w_gvd - w_gv| = 0.0 on the real
-        # Ne ns=113 matrices).  Subset drivers stay rejected, see solve_dirac.
-        w, v = linalg.eigh(H_red, S_red, driver="gvd", check_finite=False)
-        if np.all(np.isfinite(w)):
-            return w, v
-        last_w = w
+    with _BLAS_CONTROLLER.limit(limits=1):
+        for _attempt in range(max_retries + 1):
+            # driver="gvd" (divide-and-conquer) on the advice of measurement
+            # (critical review F2, 2026-09-27): bit-identical eigenvalues to
+            # "gv" on the real Ne ns=113 matrices, and at atomx sizes the
+            # single-thread gvd is the fastest measured option (the earlier
+            # claim that threading wins at 549x549 does not reproduce on the
+            # current OpenBLAS build, see the 2026-12-25 numbers above).
+            # Subset drivers stay rejected, see solve_dirac.
+            w, v = linalg.eigh(H_red, S_red, driver="gvd", check_finite=False)
+            if np.all(np.isfinite(w)):
+                return w, v
+            last_w = w
     raise linalg.LinAlgError(
         "solve_dirac: eigh returned non-finite eigenvalues "
         f"({int(np.isnan(last_w).sum())} NaN of {last_w.size}) on "
@@ -506,9 +527,12 @@ def solve_dirac(H, S, ns, kappa, n_remove_boundary=1, nsp=None, nsq=None,
     structurally unusable here: callers take the *whole* physical branch
     above the Dirac-sea edge as the positive-energy projector, not the
     lowest k roots.)  Within full-spectrum drivers, ``gvd``
-    (divide-and-conquer) is used on measured grounds — tied with ``gv``
-    at one thread, up to 1.7× faster at four, bit-identical eigenvalues
-    (critical review F2, 2026-09-27).
+    (divide-and-conquer) is used on measured grounds — bit-identical
+    eigenvalues to ``gv`` (critical review F2, 2026-09-27) and, per the
+    2026-12-25 paired benchmark, single-thread ``gvd`` is the fastest
+    option at every atomx size (the 2026-09 "1.7× faster at four threads"
+    claim does not reproduce on the current OpenBLAS build; see
+    ``_eigh_finite``).
     """
     if nsp is None:
         nsp = ns

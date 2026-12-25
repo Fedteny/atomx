@@ -1830,8 +1830,29 @@ class DFSolver:
                     maximum = max(maximum, abs(angle))
         return maximum
 
-    def solve(self, max_iter=100, tol=1e-6, damping=None,
-              mode="batch", damping_release_residual=1e-2, orbital_tolerance=None):
+    def solve(self, *args, **kwargs):
+        """Run the SCF iteration with BLAS pinned to one thread.
+
+        Every dense linear-algebra call in the SCF loop (eigh, QR
+        canonicalisation, Cholesky orthonormalisation, refinement solves)
+        operates on ≤ ~1000-dim matrices, and paired measurement
+        (2026-12-25, scripts_tmp/bench_ni_solve.py, Ni [Ar]3d8 ns=120)
+        shows OpenBLAS threading is pure loss at these sizes: a single
+        threaded GEMM starts the pool's 31 busy-spinning worker threads,
+        which then burn CPU for the rest of the process lifetime
+        (measured 8.1 s wall / 203 s CPU threaded vs 2.6 s wall /
+        2.6 s CPU pinned — 3.1× wall, 77× CPU, bit-identical
+        ``3d5/2`` energy).  The pin is scoped to this solve and restored
+        on return.  See also ``_eigh_finite``, which carries its own pin
+        for standalone ``solve_dirac`` callers.
+        """
+        from atomx.numerics.bspline.dirac_assembly import _BLAS_CONTROLLER
+
+        with _BLAS_CONTROLLER.limit(limits=1):
+            return self._solve_scf(*args, **kwargs)
+
+    def _solve_scf(self, max_iter=100, tol=1e-6, damping=None,
+                   mode="batch", damping_release_residual=1e-2, orbital_tolerance=None):
         """Run the SCF iteration.
 
         Parameters
