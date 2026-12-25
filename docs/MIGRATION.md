@@ -5,6 +5,37 @@ is `atomx.__version__` (`src/atomx/__init__.py`); see `CHANGELOG.md` for the
 per-version summary.
 ## Unreleased
 
+### FG constants, isotope properties, nuclear moments moved into the database (2026-12-25)
+
+Stage 3 of the SQLite data-layer migration: all remaining hard-coded
+literature-transcription tables now live in ``atomx.data.atomx.db``.
+
+* ``data/flambaum_ginges.py`` (FG PRA 72, 052115 (2005) fit constants)
+  is a shim; the 10 scalar values are in the ``scalars`` table.
+* ``data/nuclear_structure.py`` and ``data/hyperfine_presets.py`` are
+  shims over the ``isotope_props`` table (``nuclear_structure`` and
+  ``hyperfine_preset`` groups).  ``methods/scf_observables.py`` is
+  unchanged.
+* ``potentials/nuclear.py`` loads the light-element ``nuclear_rrms_fm`` /
+  ``nuclear_mass`` defaults (DBSR_HF ``atoms_par``, Angeli & Marinova
+  2013) from ``isotope_props`` via a lazy ``_nuclear_tables()`` helper.
+* ``properties/hyperfine/nuclear_moments.py`` builds ``NUCLEAR_MOMENTS``
+  and ``_DEFAULT_A`` from the ``nuclear_moment`` / ``default_isotope_A``
+  groups (Stone IAEA INDC(NDS)-0658 (2014), -0794 (2019) + NIST ASD).
+  ``NuclearMoment`` gains nothing and loses nothing; importers and all
+  accessor functions (``nuclear_moment``, ``default_isotope``,
+  ``g_factor``) are unchanged in signature and values.
+
+Provenance: these datasets have no machine-readable external source —
+the builder (``scripts_tmp/build_data_db.py``) carries the transcription
+and the DB is authoritative (``source_hash`` recorded as
+``self-transcribed``).  Verified by ``--check`` round-trip (203 isotope
+rows + 10 scalars identical) and the ``tests/test_data_db.py`` anchors.
+Importers are unaffected: module attributes materialise lazily through
+the same PEP 562 shims as stages 1–2.  One pitfall repeated from stage
+2a: PEP 562 ``__getattr__`` fires on module-attribute access only, so
+the accessor functions call ``db.load_isotope_props()`` explicitly.
+
 ### NIST Bethe logarithms moved into the database (2026-12-25)
 
 ``data/nist_bethe_log.py`` (20,100 hydrogenic ``ln k0(n, l)`` values,

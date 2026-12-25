@@ -69,19 +69,46 @@ PDF 不入 git（>500KB pre-commit 门），缓存于 `scripts_tmp/sources/`
 门：`tests/test_data_db.py`（结构 + FAC 源独立重读的锚点值 +
 provenance）；`build_data_db.py --check` 全量比对（750 条位一致）。
 
-## 待迁移（按依赖热度排序）
+**Stage 3（2026-12-25）**
 
-| 模块 | 内容 | 来源（生成器需复现的原始出处） | 消费者 |
+| 数据集 | 表 | 条目 | 来源 |
 |---|---|---|---|
-| `data/nuclear_structure.py` | 每同位素 Zemach 半径/极化率 | CODATA 2022 + 文献值 | hyperfine 链 |
-| `data/hyperfine_presets.py` | 超精细阶梯预设 | Karshenboim 综述 + CODATA | `methods/scf_observables.py` |
-| `data/flambaum_ginges.py` | FG 拟合系数（7 个标量/小元组） | FG PRA 72 052115 (2005) | `qedmod/flambaum_ginges.py` |
-| 散落的核参数 | `potentials/nuclear.py`、`plasma/rates.py`、`properties/hyperfine/*` 内嵌表 | 逐个登记 | — |
+| FG 拟合常数（7 名字） | `scalars` | 10 | FG PRA 72 052115 (2005) 文献转录 |
+| 同位素属性（5 组） | `isotope_props` | 203 | 见下 |
+
+`scalars`：`name PRIMARY KEY, value`——FG 低/高频拟合系数、WK 领头
+系数等 10 个标量。无机器可读外部来源，生成器本身即转录记录，
+provenance 记 "self-transcribed"，DB 为权威。
+
+`isotope_props`：`group_name, isotope, prop, value REAL, value_text TEXT`。
+数值 prop 存 `value`，文本 prop（`nuclear_moment ... name`）存
+`value_text`，装载器按非空选择返回 float 或 str。组：
+
+* `nuclear_structure`（18）：H/D/He-3 的 Zemach 半径与极化率；
+* `hyperfine_preset`（12）：H/D/He-3 超精细阶梯预设
+  （Karshenboim Phys. Rep. 422 (2005) rung 分解 + 经验调谐，语义见
+  shim docstring）；
+* `nuclear_rrms_fm` / `nuclear_mass`（10+10）：DBSR_HF `atoms_par`
+  轻元素默认（Angeli & Marinova 2013 半径，Z≤10）；
+* `nuclear_moment`（24×6=144）：Stone IAEA INDC(NDS)-0658 (2014) &
+  -0794 (2019) + NIST ASD 的 I/μ/Q/质量/半径/名称；
+* `default_isotope_A`（21）：每元素默认同位素（I≠0 最常见）。
+
+Stage 3 全部 shim 化：`flambaum_ginges`（7 个名字 + TABLE dict）、
+`nuclear_structure`、`hyperfine_presets`、`potentials/nuclear.py`
+（`_nuclear_tables()` 惰性加载 rrms/mass）、
+`properties/hyperfine/nuclear_moments.py`（`NUCLEAR_MOMENTS`/
+`_DEFAULT_A` 经 PEP 562，访问函数显式 `db.load_isotope_props()`——
+函数全局名查找不触发 `__getattr__`，与 `mohr_se.klamaq_f` 同坑）。
+
+## 待迁移（按依赖热度排序）
 
 迁移每一张表时：写源解析器（或还原旧生成器）→ `build_data_db.py`
 加 source → 原模块改 shim → 逐位比对 → `--check` 扩覆盖 → 门测试。
-Stage 2 建议先做 `mohr_se` + `nist_bethe_log`（最大、最老、消费者
-最广）；FG 标量与核结构参数优先级最低（体量小、语义是"定义性常数"）。
+
+`plasma/rates.py`、`properties/hyperfine/` 其余内嵌小表、以及任何
+新引入的表格化参考数据——按同一模式登记进 builder。CODATA 基本
+常数与约定系数（`ACL` 等）显式不做：它们是定义，不是数据表。
 
 ## 显式不做
 

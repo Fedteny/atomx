@@ -141,6 +141,34 @@ def load_nist_bethe_log() -> dict:
     return {n: tuple(vals[l] for l in sorted(vals)) for n, vals in d.items()}
 
 
+@lru_cache(maxsize=1)
+def load_scalars() -> dict:
+    """Named scalar constants: ``name -> float`` (stage-3 fit constants)."""
+    with connect() as con:
+        rows = con.execute("SELECT name, value FROM scalars").fetchall()
+    return {r["name"]: r["value"] for r in rows}
+
+
+@lru_cache(maxsize=1)
+def load_isotope_props() -> dict:
+    """Per-isotope property tables:
+    ``group -> isotope -> prop -> value``.  Text-valued props (e.g.
+    ``nuclear_moment ... name``) come back as ``str``; numeric ones as
+    ``float``.
+    """
+    with connect() as con:
+        rows = con.execute(
+            "SELECT group_name, isotope, prop, value, value_text"
+            " FROM isotope_props"
+        ).fetchall()
+    d: dict = {}
+    for r in rows:
+        val = r["value_text"] if r["value_text"] is not None else r["value"]
+        d.setdefault(r["group_name"], {}).setdefault(
+            r["isotope"], {})[r["prop"]] = val
+    return d
+
+
 @lru_cache(maxsize=None)
 def dataset_meta(dataset: str) -> dict:
     """Provenance row for a dataset (source path, sha256, counts, time)."""

@@ -14,29 +14,34 @@ import numpy as np
 from atomx.constants import BOHR_RADIUS_FM
 
 # ── Tabulated RMS charge radii (Angeli & Marinova, 2013) ────────────
-# Values from DBSR_HF atoms_par module (fm). Empirical formula used for Z>10.
+# Values from DBSR_HF atoms_par module (fm). Empirical formula used for
+# Z>10.  The tables live in the SQLite data layer (``isotope_props``
+# dataset, groups ``nuclear_rrms_fm`` / ``nuclear_mass``); this module
+# keeps the lookup logic.  Literature transcription — the DB is
+# authoritative (see docs/DATA_LAYER.md).
 
-_RRMS_TABLE_FM = {
-    1: 0.8783,    # H
-    2: 1.6755,    # He
-    3: 2.5890,    # Li
-    4: 2.5190,    # Be
-    5: 2.4277,    # B
-    6: 2.4702,    # C
-    7: 2.5582,    # N
-    8: 2.6991,    # O
-    9: 2.8976,    # F
-    10: 3.0055,   # Ne
-}
+_NUCLEAR_TABLES = None
 
-# Default mass numbers (DBSR_HF atoms_par)
-_MASS_TABLE = {
-    1: 1, 2: 4, 3: 7, 4: 9, 5: 11, 6: 12, 7: 14, 8: 16, 9: 19, 10: 20,
-}
+
+def _nuclear_tables():
+    """(rrms_fm, mass_number) dicts, materialised from the DB once."""
+    global _NUCLEAR_TABLES
+    if _NUCLEAR_TABLES is None:
+        from atomx.data import db
+
+        groups = db.load_isotope_props()
+        _NUCLEAR_TABLES = (
+            {int(z): props["value"]
+             for z, props in groups["nuclear_rrms_fm"].items()},
+            {int(z): int(props["value"])
+             for z, props in groups["nuclear_mass"].items()},
+        )
+    return _NUCLEAR_TABLES
 
 
 def _get_rrms_fm(Z, A=None):
     """RMS charge radius in fm, using tabulated values for light elements."""
+    _RRMS_TABLE_FM, _MASS_TABLE = _nuclear_tables()
     if Z in _RRMS_TABLE_FM:
         return _RRMS_TABLE_FM[Z]
     if A is None:
@@ -49,6 +54,7 @@ def _get_mass(Z, A=None):
     """Mass number, using tabulated values for light elements."""
     if A is not None:
         return A
+    _, _MASS_TABLE = _nuclear_tables()
     return _MASS_TABLE.get(Z, int(round(2.5 * max(Z, 1))))
 
 
@@ -73,10 +79,11 @@ def nuclear_profile(Z, nuclear="fermi", A=None):
         mass_number = _get_mass(Z, A)
         reference = _get_rrms_fm(Z, mass_number)
     effective = max(2.0, reference) if nuclear == "fermi" else reference
+    _rrms_table_fm, _ = _nuclear_tables()
     profile = dict(model=nuclear, radius_mass_number=mass_number,
                    requested_mass_number=A, rms_radius_fm=effective,
                    reference_rms_radius_fm=reference,
-                   radius_source=("element_reference" if nuclear == "fermi" and Z in _RRMS_TABLE_FM
+                   radius_source=("element_reference" if nuclear == "fermi" and Z in _rrms_table_fm
                                   else "empirical_0.836_A_cuberoot_plus_0.570_fm"),
                    radius_clamped=effective != reference)
     if nuclear == "fermi":
@@ -311,4 +318,3 @@ def _make_uniform_potential(Z, A=None):
         return -Z / r
 
     return V_func
-

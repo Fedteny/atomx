@@ -1,5 +1,12 @@
 """Per-isotope nuclear-structure constants (Zemach radii, polarisabilities).
 
+LAZY SHIM over :mod:`atomx.data.db` — ``TABLE`` is materialised from the
+``isotope_props`` dataset (group ``nuclear_structure``) on first access;
+importers keep working unchanged.  Values are literature transcriptions
+(CODATA 2022 and the citations below) with no machine-readable source —
+the generator (``scripts_tmp/build_data_db.py``) carries the
+transcription and the DB is authoritative.
+
 Citation
 --------
 - CODATA 2022 recommended values (proton Zemach radius reconciling
@@ -21,6 +28,8 @@ dimensionless fractional shifts (δ_pol) of the hyperfine splitting.
 from __future__ import annotations
 
 from dataclasses import dataclass
+
+from atomx.data import db
 
 CITATION = (
     "CODATA 2022; Friar & Sick, PRC 88, 034003 (2013); "
@@ -45,11 +54,13 @@ class NuclearStructureConstants:
     polarisability_fraction: float
 
 
-TABLE: dict[str, NuclearStructureConstants] = {
-    # Proton / ¹H
-    "h1s":    NuclearStructureConstants(1.054, 1.3e-6),
-    # Deuteron / ²H
-    "d1s":    NuclearStructureConstants(2.593, 1.7e-6),
-    # ³He
-    "he3_1s": NuclearStructureConstants(2.528, 3.1e-6),
-}
+def __getattr__(name):
+    if name == "TABLE":
+        groups = db.load_isotope_props()
+        return {
+            iso: NuclearStructureConstants(
+                props["zemach_radius_fm"],
+                props["polarisability_fraction"])
+            for iso, props in groups["nuclear_structure"].items()
+        }
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")

@@ -103,8 +103,59 @@ def test_nist_bethe_log_shape_and_spot_values():
     assert "qedtheory.org" in meta["source_path"]
 
 
+def test_scalars_and_isotope_props_shape():
+    s = db.load_scalars()
+    assert s["fg.B_LOW_FREQ_CONST"] == 0.074
+    assert s["fg.B_LOW_FREQ_LINEAR"] == 0.35
+    assert (s["fg.A_HIGH_FREQ_COEFFS.0"], s["fg.A_HIGH_FREQ_COEFFS.1"],
+            s["fg.A_HIGH_FREQ_COEFFS.2"],
+            s["fg.A_HIGH_FREQ_COEFFS.3"]) == (1.071, -1.976, -2.128, 0.169)
+    assert s["fg.A_HIGH_FREQ_Z_REF"] == 80.0
+    assert s["fg.A_CUTOFF_COEFF"] == 0.07
+    assert (s["fg.WK_LEADING"], s["fg.WK_DENOM_SCALE"]) == (0.092, 1.62)
+    meta = db.dataset_meta("scalars")
+    assert meta["n_entries"] == 10
+
+    g = db.load_isotope_props()
+    ns = g["nuclear_structure"]
+    assert ns["h1s"]["zemach_radius_fm"] == 1.054
+    assert ns["he3_1s"]["polarisability_fraction"] == 3.1e-6
+    hp = g["hyperfine_preset"]
+    assert hp["h1s"]["a_e_on"] == 1.0
+    assert hp["he3_1s"]["delta_nuc"] == -210.0e-6
+    rrms = g["nuclear_rrms_fm"]
+    assert rrms["1"]["value"] == 0.8783 and rrms["10"]["value"] == 3.0055
+    mass = g["nuclear_mass"]
+    assert mass["2"]["value"] == 4.0 and mass["10"]["value"] == 20.0
+    # Nuclear moments: Stone 2014/2019 + NIST.  Text-valued props (name)
+    # come back as str via the value_text column.
+    nm = g["nuclear_moment"]
+    assert len(nm) == 24
+    cs = nm["55:133"]
+    assert cs["I"] == 3.5
+    assert cs["mu_I"] == 2.58202503
+    assert cs["Q"] == -0.00355
+    assert cs["name"] == "Cs-133"
+    assert nm["29:63"]["mu_I"] == 2.2233
+    h1 = nm["1:1"]
+    assert h1["mass_u"] == 1.00782503207 and h1["r_rms_fm"] == 0.8783
+    da = g["default_isotope_A"]
+    assert len(da) == 21
+    assert da["55"]["value"] == 133.0 and da["1"]["value"] == 1.0
+    meta = db.dataset_meta("isotope_props")
+    assert meta["n_entries"] == 18 + 20 + 24 * 6 + 21
+
+
 def test_shim_modules_reexport_names():
-    from atomx.data import fse_tables, mohr_se, nist_bethe_log, wk_coeffs
+    from atomx.data import (
+        flambaum_ginges,
+        fse_tables,
+        hyperfine_presets,
+        mohr_se,
+        nist_bethe_log,
+        nuclear_structure,
+        wk_coeffs,
+    )
     assert pytest.approx(fse_tables.ACL) == 137.0359895
     assert isinstance(fse_tables.FSE_PNT, dict)
     assert len(wk_coeffs.P) == 36
@@ -114,3 +165,35 @@ def test_shim_modules_reexport_names():
     assert mohr_se.klamaq_f(6, -1) != 0.0
     assert nist_bethe_log.BETHE_LOG_NIST[1][0] == pytest.approx(2.98412856)
     assert len(nist_bethe_log.BETHE_LOG_NIST) == 200
+    assert flambaum_ginges.A_HIGH_FREQ_COEFFS == (1.071, -1.976, -2.128, 0.169)
+    assert flambaum_ginges.TABLE["WK_LEADING"] == 0.092
+    assert nuclear_structure.TABLE["d1s"].zemach_radius_fm == 2.593
+    assert hyperfine_presets.TABLE["he3_1s"].delta_recoil == -4.0e-5
+
+
+def test_nuclear_moments_facade_matches_db():
+    """The dataclass facade serves the DB values through every entry point.
+
+    NUCLEAR_MOMENTS / _DEFAULT_A go through the PEP 562 __getattr__; the
+    accessor functions load the DB directly (function-global lookup does
+    NOT trigger __getattr__ — the klamaq_f pitfall).
+    """
+    from atomx.properties.hyperfine import nuclear_moments
+
+    db_nm = db.load_isotope_props()["nuclear_moment"]
+    assert len(nuclear_moments.NUCLEAR_MOMENTS) == len(db_nm) == 24
+    cs = nuclear_moments.NUCLEAR_MOMENTS[(55, 133)]
+    assert cs.name == "Cs-133" and cs.mu_I == 2.58202503
+    assert cs.g_I == pytest.approx(2.58202503 / 3.5)
+    assert nuclear_moments._DEFAULT_A[55] == 133
+    assert nuclear_moments.default_isotope(55) == 133
+    m = nuclear_moments.nuclear_moment(29)
+    assert m.A == 63 and m.name == "Cu-63"
+    assert nuclear_moments.g_factor(1, 1) == pytest.approx(2.7928474 / 0.5)
+    # mass_me uses the tabulated atomic mass for precision isotopes.
+    assert nuclear_moments.nuclear_moment(1, 1).mass_me == pytest.approx(
+        1.00782503207 * 1822.888486209 - 1)
+    with pytest.raises(KeyError):
+        nuclear_moments.nuclear_moment(26)  # Fe: no default tabulated
+    with pytest.raises(KeyError):
+        nuclear_moments.default_isotope(26)

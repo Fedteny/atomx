@@ -1,5 +1,12 @@
 """Per-isotope presets for the magnetic-dipole hyperfine ladder.
 
+LAZY SHIM over :mod:`atomx.data.db` — ``TABLE`` is materialised from the
+``isotope_props`` dataset (group ``hyperfine_preset``) on first access;
+importers keep working unchanged.  Values are literature transcriptions
+/ empirical tunings (see the provenance note below) with no
+machine-readable source — the generator (``scripts_tmp/build_data_db.py``)
+carries them and the DB is authoritative.
+
 Citation
 --------
 - S. G. Karshenboim, "Precision physics of simple atoms: QED tests,
@@ -42,6 +49,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from atomx.data import db
+
 CITATION = (
     "Karshenboim, Phys. Rep. 422, 1 (2005); CODATA 2022; "
     "Carlson & Vanderhaeghen (2011)."
@@ -72,8 +81,15 @@ class HyperfinePreset:
     delta_nuc: float
 
 
-TABLE: dict[str, HyperfinePreset] = {
-    "h1s":    HyperfinePreset(True, -95.0e-6, -2.0e-6,  -41.0e-6),
-    "d1s":    HyperfinePreset(True, -95.0e-6, -0.5e-6, -138.0e-6),
-    "he3_1s": HyperfinePreset(True, -95.0e-6, -4.0e-5, -210.0e-6),
-}
+def __getattr__(name):
+    if name == "TABLE":
+        groups = db.load_isotope_props()
+        return {
+            iso: HyperfinePreset(
+                bool(props["a_e_on"]),
+                props["delta_qed_hf"],
+                props["delta_recoil"],
+                props["delta_nuc"])
+            for iso, props in groups["hyperfine_preset"].items()
+        }
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")

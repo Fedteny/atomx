@@ -5,6 +5,11 @@ Values taken from:
     moments", IAEA INDC(NDS)-0658 (2014) and IAEA INDC(NDS)-0794 (2019).
     NIST Compilation of Atomic Spectra Database.
 
+The authoritative copy of the table lives in ``atomx.data.atomx.db``
+(``isotope_props`` group ``nuclear_moment`` / ``default_isotope_A``),
+written by ``scripts_tmp/build_data_db.py``; this module is the typed
+dataclass facade.  See ``docs/DATA_LAYER.md``.
+
 Conventions
 -----------
 * Nuclear spin ``I`` is a rational number (integer or half-integer).
@@ -88,67 +93,51 @@ class NuclearMoment:
 
 
 # ---------------------------------------------------------------------------
-# Representative isotope table
+# DB-backed tables
 # ---------------------------------------------------------------------------
-# Key: (Z, A).  Values drawn from Stone 2014/2019 and NIST.
 
-NUCLEAR_MOMENTS: Dict[Tuple[int, int], NuclearMoment] = {
-    # (Z, A): NuclearMoment
-    # Precision isotopes (with atomic mass) for isotope-shift work
-    (1, 1):   NuclearMoment(Z=1,  A=1,   I=0.5, mu_I=+2.7928474,  Q=0.0,
-                            mass_u=1.00782503207, r_rms_fm=0.8783, name="H-1"),
-    (1, 2):   NuclearMoment(Z=1,  A=2,   I=1.0, mu_I=+0.857438,   Q=+0.0028,
-                            mass_u=2.01410177812, r_rms_fm=2.1421, name="H-2 (D)"),
-    (2, 3):   NuclearMoment(Z=2,  A=3,   I=0.5, mu_I=-2.127625,   Q=0.0,
-                            mass_u=3.01602932197, r_rms_fm=1.9661, name="He-3"),
-    (3, 6):   NuclearMoment(Z=3,  A=6,   I=1.0, mu_I=+0.822047,   Q=-0.000806, name="Li-6"),
-    (3, 7):   NuclearMoment(Z=3,  A=7,   I=1.5, mu_I=+3.256427,   Q=-0.0406,name="Li-7"),
-    (4, 9):   NuclearMoment(Z=4,  A=9,   I=1.5, mu_I=-1.17749,    Q=+0.0529,name="Be-9"),
-    (5, 11):  NuclearMoment(Z=5,  A=11,  I=1.5, mu_I=+2.688649,   Q=+0.0407,name="B-11"),
-    (6, 13):  NuclearMoment(Z=6,  A=13,  I=0.5, mu_I=+0.702412,   Q=0.0,    name="C-13"),
-    (7, 14):  NuclearMoment(Z=7,  A=14,  I=1.0, mu_I=+0.4037610,  Q=+0.0200,name="N-14"),
-    (8, 17):  NuclearMoment(Z=8,  A=17,  I=2.5, mu_I=-1.89380,    Q=-0.0255,name="O-17"),
-    (9, 19):  NuclearMoment(Z=9,  A=19,  I=0.5, mu_I=+2.628868,   Q=0.0,    name="F-19"),
-    (11, 23): NuclearMoment(Z=11, A=23,  I=1.5, mu_I=+2.217656,   Q=+0.1006,name="Na-23"),
-    (13, 27): NuclearMoment(Z=13, A=27,  I=2.5, mu_I=+3.641507,   Q=+0.1466,name="Al-27"),
-    (15, 31): NuclearMoment(Z=15, A=31,  I=0.5, mu_I=+1.13160,    Q=0.0,    name="P-31"),
-    (19, 39): NuclearMoment(Z=19, A=39,  I=1.5, mu_I=+0.3914662,  Q=+0.0585,name="K-39"),
-    # M9 (review 2026-09-19): ⁶³Cu was +1.8e-3 high vs Stone 2019
-    # (μ = +2.2233(3) μ_N).
-    (29, 63): NuclearMoment(Z=29, A=63,  I=1.5, mu_I=+2.2233,     Q=-0.220, name="Cu-63"),
-    (37, 85): NuclearMoment(Z=37, A=85,  I=2.5, mu_I=+1.3533515,  Q=+0.2766,name="Rb-85"),
-    (37, 87): NuclearMoment(Z=37, A=87,  I=1.5, mu_I=+2.7512932,  Q=+0.1335,name="Rb-87"),
-    (47, 107):NuclearMoment(Z=47, A=107, I=0.5, mu_I=-0.11368,    Q=0.0,    name="Ag-107"),
-    # M9 (review 2026-09-19): ¹³³Cs was +3.1e-4 high vs Stone 2019
-    # (μ = +2.58202503(70) μ_N; the previous value matches neither
-    # CODATA 2018 nor 2022).
-    (55, 133):NuclearMoment(Z=55, A=133, I=3.5, mu_I=+2.58202503, Q=-0.00355,name="Cs-133"),
-    (79, 197):NuclearMoment(Z=79, A=197, I=1.5, mu_I=+0.148158,   Q=+0.547, name="Au-197"),
-    (80, 199):NuclearMoment(Z=80, A=199, I=0.5, mu_I=+0.5058855,  Q=0.0,    name="Hg-199"),
-    (81, 205):NuclearMoment(Z=81, A=205, I=0.5, mu_I=+1.638214,   Q=0.0,    name="Tl-205"),
-    (82, 207):NuclearMoment(Z=82, A=207, I=0.5, mu_I=+0.592583,   Q=0.0,    name="Pb-207"),
-}
+def _load_nuclear_moments() -> Dict[Tuple[int, int], NuclearMoment]:
+    """Materialise the isotope table from the DB (isotope_props)."""
+    from atomx.data import db
+
+    moments = db.load_isotope_props()["nuclear_moment"]
+    table: Dict[Tuple[int, int], NuclearMoment] = {}
+    for key, props in moments.items():
+        Z, A = (int(p) for p in key.split(":"))
+        table[(Z, A)] = NuclearMoment(
+            Z=Z, A=A,
+            I=float(props["I"]),
+            mu_I=float(props["mu_I"]),
+            Q=float(props["Q"]),
+            name=str(props["name"]),
+            mass_u=float(props["mass_u"]),
+            r_rms_fm=float(props["r_rms_fm"]),
+        )
+    return table
+
+
+def _load_default_a() -> Dict[int, int]:
+    """Materialise the default-isotope map from the DB (isotope_props)."""
+    from atomx.data import db
+
+    rows = db.load_isotope_props()["default_isotope_A"]
+    return {int(z): int(props["value"]) for z, props in rows.items()}
 
 
 # ---------------------------------------------------------------------------
 # Default-isotope convenience map (most abundant stable isotope per element)
 # ---------------------------------------------------------------------------
 
-_DEFAULT_A: Dict[int, int] = {
-    1: 1, 2: 3, 3: 7, 4: 9, 5: 11, 6: 13, 7: 14, 8: 17, 9: 19,
-    11: 23, 13: 27, 15: 31, 19: 39, 29: 63, 37: 87, 47: 107,
-    55: 133, 79: 197, 80: 199, 81: 205, 82: 207,
-}
-
 
 def default_isotope(Z: int) -> int:
     """Return the default mass number A for element Z (most common with I≠0)."""
-    if Z not in _DEFAULT_A:
+    table = _load_default_a()
+    if Z not in table:
         raise KeyError(
             f"No default isotope tabulated for Z={Z}. "
-            f"Known: {sorted(_DEFAULT_A.keys())}"
+            f"Known: {sorted(table.keys())}"
         )
-    return _DEFAULT_A[Z]
+    return table[Z]
 
 
 def nuclear_moment(Z: int, A: int | None = None) -> NuclearMoment:
@@ -159,14 +148,36 @@ def nuclear_moment(Z: int, A: int | None = None) -> NuclearMoment:
     if A is None:
         A = default_isotope(Z)
     key = (Z, A)
-    if key not in NUCLEAR_MOMENTS:
+    table = _load_nuclear_moments()
+    if key not in table:
         raise KeyError(
             f"No tabulated moments for (Z={Z}, A={A}). "
-            f"Available: {sorted(NUCLEAR_MOMENTS.keys())}"
+            f"Available: {sorted(table.keys())}"
         )
-    return NUCLEAR_MOMENTS[key]
+    return table[key]
 
 
 def g_factor(Z: int, A: int | None = None) -> float:
     """Nuclear g-factor g_I = μ_I/I for isotope (Z, A)."""
     return nuclear_moment(Z, A).g_I
+
+
+def __getattr__(name: str):
+    """PEP 562 module-level lazy materialisation.
+
+    ``NUCLEAR_MOMENTS`` and ``_DEFAULT_A`` are served from the DB on first
+    access so importers keep their historical module attributes.  Note
+    PEP 562 fires only on module-attribute access, NOT on function-global
+    name lookup — accessor functions above call the ``_load_*`` helpers
+    explicitly (the same pitfall as ``qedmod.mohr_se.klamaq_f``).
+    """
+    if name == "NUCLEAR_MOMENTS":
+        table = _load_nuclear_moments()
+        globals()["NUCLEAR_MOMENTS"] = table
+        return table
+    if name == "_DEFAULT_A":
+        table = _load_default_a()
+        globals()["_DEFAULT_A"] = table
+        return table
+    raise AttributeError(
+        f"module {__name__!r} has no attribute {name!r}")

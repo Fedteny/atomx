@@ -82,6 +82,18 @@ CREATE TABLE IF NOT EXISTS nist_bethe_log (
     value REAL NOT NULL,
     PRIMARY KEY (n, l)
 );
+CREATE TABLE IF NOT EXISTS scalars (
+    name TEXT PRIMARY KEY,
+    value REAL NOT NULL
+);
+CREATE TABLE IF NOT EXISTS isotope_props (
+    group_name TEXT NOT NULL,
+    isotope TEXT NOT NULL,
+    prop TEXT NOT NULL,
+    value REAL,
+    value_text TEXT,
+    PRIMARY KEY (group_name, isotope, prop)
+);
 """
 
 
@@ -217,7 +229,145 @@ def source_nist_bethe_log():
     }
 
 
-SOURCES = (source_fse, source_wk, source_mohr_se, source_nist_bethe_log)
+def source_scalars():
+    """Named scalar fit constants (stage 3).
+
+    These have no machine-readable external source: they are literature
+    transcriptions (FG PRA 72, 052115 (2005)) that lived as module-level
+    constants in ``atomx.data.flambaum_ginges``.  This generator IS the
+    transcription record; ``--check`` verifies the DB round-trip.
+    """
+    rows = [
+        ("fg.B_LOW_FREQ_CONST", 0.074),       # FG eq. 9, B0
+        ("fg.B_LOW_FREQ_LINEAR", 0.35),       # FG eq. 9, B1
+        ("fg.A_HIGH_FREQ_COEFFS.0", 1.071),   # a0
+        ("fg.A_HIGH_FREQ_COEFFS.1", -1.976),  # a2
+        ("fg.A_HIGH_FREQ_COEFFS.2", -2.128),  # a3
+        ("fg.A_HIGH_FREQ_COEFFS.3", 0.169),   # a4
+        ("fg.A_HIGH_FREQ_Z_REF", 80.0),
+        ("fg.A_CUTOFF_COEFF", 0.07),
+        ("fg.WK_LEADING", 0.092),
+        ("fg.WK_DENOM_SCALE", 1.62),
+    ]
+    return {
+        "dataset": "scalars",
+        "provenance": (
+            "Flambaum & Ginges radiative-potential fit constants (Phys. "
+            "Rev. A 72, 052115 (2005), arXiv:physics/0507067) transcribed "
+            "from the paper; no machine-readable source — the generator "
+            "carries the transcription and the DB is authoritative"
+        ),
+        "n_entries": len(rows),
+        "scalar_rows": rows,
+    }
+
+
+def source_isotope_props():
+    """Per-isotope small tables and light-element nuclear defaults (stage 3).
+
+    ``nuclear_structure`` (Zemach radii / polarisabilities, CODATA 2022
+    and cited literature), ``hyperfine_preset`` (empirically tuned rung
+    fractions — see the shim docstring), and the DBSR_HF ``atoms_par``
+    light-element ``nuclear_rrms_fm`` / ``nuclear_mass`` defaults
+    (Angeli & Marinova 2013 radii for Z <= 10).  Literature transcriptions;
+    this generator carries them, the DB is authoritative.
+    """
+    iso = [
+        # (group, isotope, prop, value)
+        ("nuclear_structure", "h1s", "zemach_radius_fm", 1.054),
+        ("nuclear_structure", "h1s", "polarisability_fraction", 1.3e-6),
+        ("nuclear_structure", "d1s", "zemach_radius_fm", 2.593),
+        ("nuclear_structure", "d1s", "polarisability_fraction", 1.7e-6),
+        ("nuclear_structure", "he3_1s", "zemach_radius_fm", 2.528),
+        ("nuclear_structure", "he3_1s", "polarisability_fraction", 3.1e-6),
+        ("hyperfine_preset", "h1s", "a_e_on", 1.0),
+        ("hyperfine_preset", "h1s", "delta_qed_hf", -95.0e-6),
+        ("hyperfine_preset", "h1s", "delta_recoil", -2.0e-6),
+        ("hyperfine_preset", "h1s", "delta_nuc", -41.0e-6),
+        ("hyperfine_preset", "d1s", "a_e_on", 1.0),
+        ("hyperfine_preset", "d1s", "delta_qed_hf", -95.0e-6),
+        ("hyperfine_preset", "d1s", "delta_recoil", -0.5e-6),
+        ("hyperfine_preset", "d1s", "delta_nuc", -138.0e-6),
+        ("hyperfine_preset", "he3_1s", "a_e_on", 1.0),
+        ("hyperfine_preset", "he3_1s", "delta_qed_hf", -95.0e-6),
+        ("hyperfine_preset", "he3_1s", "delta_recoil", -4.0e-5),
+        ("hyperfine_preset", "he3_1s", "delta_nuc", -210.0e-6),
+    ]
+    rrms = {1: 0.8783, 2: 1.6755, 3: 2.5890, 4: 2.5190, 5: 2.4277,
+            6: 2.4702, 7: 2.5582, 8: 2.6991, 9: 2.8976, 10: 3.0055}
+    mass = {1: 1, 2: 4, 3: 7, 4: 9, 5: 11, 6: 12, 7: 14, 8: 16, 9: 19,
+            10: 20}
+    iso += [("nuclear_rrms_fm", str(z), "value", v) for z, v in rrms.items()]
+    iso += [("nuclear_mass", str(z), "value", float(a))
+            for z, a in mass.items()]
+
+    # Nuclear moments (Stone 2014/2019 + NIST): I, mu_I, Q, mass_u,
+    # r_rms_fm numeric; the label goes to the value_text column.
+    # (Z, A, I, mu_I, Q, name, mass_u, r_rms_fm)
+    moments = [
+        (1, 1, 0.5, +2.7928474, 0.0, "H-1", 1.00782503207, 0.8783),
+        (1, 2, 1.0, +0.857438, +0.0028, "H-2 (D)", 2.01410177812, 2.1421),
+        (2, 3, 0.5, -2.127625, 0.0, "He-3", 3.01602932197, 1.9661),
+        (3, 6, 1.0, +0.822047, -0.000806, "Li-6", 0.0, 0.0),
+        (3, 7, 1.5, +3.256427, -0.0406, "Li-7", 0.0, 0.0),
+        (4, 9, 1.5, -1.17749, +0.0529, "Be-9", 0.0, 0.0),
+        (5, 11, 1.5, +2.688649, +0.0407, "B-11", 0.0, 0.0),
+        (6, 13, 0.5, +0.702412, 0.0, "C-13", 0.0, 0.0),
+        (7, 14, 1.0, +0.4037610, +0.0200, "N-14", 0.0, 0.0),
+        (8, 17, 2.5, -1.89380, -0.0255, "O-17", 0.0, 0.0),
+        (9, 19, 0.5, +2.628868, 0.0, "F-19", 0.0, 0.0),
+        (11, 23, 1.5, +2.217656, +0.1006, "Na-23", 0.0, 0.0),
+        (13, 27, 2.5, +3.641507, +0.1466, "Al-27", 0.0, 0.0),
+        (15, 31, 0.5, +1.13160, 0.0, "P-31", 0.0, 0.0),
+        (19, 39, 1.5, +0.3914662, +0.0585, "K-39", 0.0, 0.0),
+        # M9 (review 2026-09-19): ⁶³Cu fixed to Stone 2019 (+2.2233(3) μ_N).
+        (29, 63, 1.5, +2.2233, -0.220, "Cu-63", 0.0, 0.0),
+        (37, 85, 2.5, +1.3533515, +0.2766, "Rb-85", 0.0, 0.0),
+        (37, 87, 1.5, +2.7512932, +0.1335, "Rb-87", 0.0, 0.0),
+        (47, 107, 0.5, -0.11368, 0.0, "Ag-107", 0.0, 0.0),
+        # M9 (review 2026-09-19): ¹³³Cs fixed to Stone 2019 (+2.58202503(70)).
+        (55, 133, 3.5, +2.58202503, -0.00355, "Cs-133", 0.0, 0.0),
+        (79, 197, 1.5, +0.148158, +0.547, "Au-197", 0.0, 0.0),
+        (80, 199, 0.5, +0.5058855, 0.0, "Hg-199", 0.0, 0.0),
+        (81, 205, 0.5, +1.638214, 0.0, "Tl-205", 0.0, 0.0),
+        (82, 207, 0.5, +0.592583, 0.0, "Pb-207", 0.0, 0.0),
+    ]
+    for Z, A, I, mu, Q, name, mass_u, r_rms in moments:
+        key = f"{Z}:{A}"
+        iso += [
+            ("nuclear_moment", key, "I", float(I)),
+            ("nuclear_moment", key, "mu_I", float(mu)),
+            ("nuclear_moment", key, "Q", float(Q)),
+            ("nuclear_moment", key, "mass_u", float(mass_u)),
+            ("nuclear_moment", key, "r_rms_fm", float(r_rms)),
+            ("nuclear_moment", key, "name", name),
+        ]
+    # Default isotopes (most abundant with I != 0).
+    default_a = {1: 1, 2: 3, 3: 7, 4: 9, 5: 11, 6: 13, 7: 14, 8: 17, 9: 19,
+                 11: 23, 13: 27, 15: 31, 19: 39, 29: 63, 37: 87, 47: 107,
+                 55: 133, 79: 197, 80: 199, 81: 205, 82: 207}
+    iso += [("default_isotope_A", str(z), "value", float(a))
+            for z, a in default_a.items()]
+    return {
+        "dataset": "isotope_props",
+        "provenance": (
+            "nuclear_structure: CODATA 2022 + Friar & Sick PRC 88, 034003 "
+            "(2013) + Carlson et al. PRL 107, 020401 (2011); "
+            "hyperfine_preset: Karshenboim Phys. Rep. 422, 1 (2005) rung "
+            "decomposition, empirically tuned per shim docstring; "
+            "nuclear_rrms_fm/nuclear_mass: DBSR_HF atoms_par (Angeli & "
+            "Marinova 2013 radii, Z<=10); nuclear_moment/default_isotope_A: "
+            "Stone IAEA INDC(NDS)-0658 (2014) & -0794 (2019) + NIST ASD. "
+            "Literature transcriptions; generator carries them, DB "
+            "authoritative"
+        ),
+        "n_entries": len(iso),
+        "isotope_rows": iso,
+    }
+
+
+SOURCES = (source_fse, source_wk, source_mohr_se, source_nist_bethe_log,
+           source_scalars, source_isotope_props)
 
 
 def build() -> None:
@@ -229,7 +379,10 @@ def build() -> None:
         con.executescript(SCHEMA)
         for src in SOURCES:
             data = src()
-            h = data.get("source_hash") or sha256(Path(data["source_path"]))
+            if data.get("source_path"):
+                h = data.get("source_hash") or sha256(Path(data["source_path"]))
+            else:
+                h = data.get("source_hash", "self-transcribed")
             if "fse_rows" in data:
                 con.executemany(
                     "INSERT INTO fse (dataset, z, kappa, n1, n2, value)"
@@ -246,11 +399,24 @@ def build() -> None:
                 con.executemany(
                     "INSERT INTO nist_bethe_log (n, l, value)"
                     " VALUES (?,?,?)", data["nist_rows"])
+            if "scalar_rows" in data:
+                con.executemany(
+                    "INSERT INTO scalars (name, value) VALUES (?,?)",
+                    data["scalar_rows"])
+            if "isotope_rows" in data:
+                con.executemany(
+                    "INSERT INTO isotope_props (group_name, isotope, prop,"
+                    " value, value_text) VALUES (?,?,?,?,?)",
+                    [(g, iso, prop,
+                      v if isinstance(v, float) else None,
+                      v if isinstance(v, str) else None)
+                     for g, iso, prop, v in data["isotope_rows"]])
             con.execute(
                 "INSERT INTO meta (key, provenance, source_path, source_hash,"
                 " generated_at, n_entries) VALUES (?,?,?,?,?,?)",
-                (data["dataset"], data["provenance"], data["source_path"],
-                 h, datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                (data["dataset"], data["provenance"],
+                 data.get("source_path"), h,
+                 datetime.datetime.now(datetime.timezone.utc).isoformat(),
                  data["n_entries"]))
             print(f"{data['dataset']}: {data['n_entries']} entries "
                   f"(sha256 {h[:12]}...)")
@@ -358,6 +524,28 @@ def check() -> int:
         failures += 1
     else:
         print(f"OK   nist_bethe_log: {data['n_entries']} entries identical")
+
+    data = source_scalars()
+    got = db.load_scalars()
+    exp = dict(data["scalar_rows"])
+    if got != exp:
+        bad = {k for k in exp if got.get(k) != exp[k]}
+        print(f"FAIL scalars mismatch: {sorted(bad)}")
+        failures += 1
+    else:
+        print(f"OK   scalars: {data['n_entries']} entries identical")
+
+    data = source_isotope_props()
+    got = db.load_isotope_props()
+    exp: dict = {}
+    for g, iso, prop, v in data["isotope_rows"]:
+        exp.setdefault(g, {}).setdefault(iso, {})[prop] = v
+    if got != exp:
+        bad = sorted(k for k in exp if got.get(k) != exp[k])
+        print(f"FAIL isotope_props mismatch in {bad}")
+        failures += 1
+    else:
+        print(f"OK   isotope_props: {data['n_entries']} entries identical")
     print("check:", "FAILED" if failures else "all datasets identical")
     return failures
 
