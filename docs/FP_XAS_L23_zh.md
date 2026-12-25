@@ -806,28 +806,45 @@ OCEAN 的 L2–L3 间距准确（NiO 17.34、CuO 20.28 eV），但分支比只�
 - Fe2O3 L3 前的 708.2 eV 预峰强度不足；
 - CuO 的分支比偏低。
 
-## 4.5 全面留一交叉验证（2026-12-25，跨全库独立测量）
+## 4.6 全面留一交叉验证（2026-12-25，跨全库独立测量）
 
 `scripts/fp_xas_crosscheck_all.py` 把留一对象从 2 个 NiO 扫描扩到
 hyper-xas 数据库中四个基准化合物的全部独立测量。约定与 BL-11 完全冻结一致
 （0.2 eV Gaussian、逐 (方法, 扫描) 一个 ±5 eV 刚性平移取 Pearson r 最大、
 2:1 arctan 台阶后面积归一；实验谱先过 extract/normalise_l23 再评分）。
 
-首批 6 个独立扫描（`output/fp_xas/crosscheck_all.json`、`.png`）：
+**完整结果（2026-12-25 全库清点，14 个扫描；`output/fp_xas/crosscheck_all.json`、
+`.png`；数据库清单见 `scripts_tmp/hyperxas_l_edge_inventory.md`）：**
 
-| 化合物 | 扫描 | atomx FP-Aci | OCEAN | FEFF10 |
-|---|---|---|---|---|
-| NiO | Kyushu 6d8d2c63 | 0.966 | 0.852 | 0.628 |
-| NiO | Kyushu c7c8a33f | 0.890 | 0.763 | 0.543 |
-| rutile-TiO2 | Kyushu 2b5af702 | 0.866 | 0.840 | 0.494 |
-| rutile-TiO2 | Kyushu fdd0d3e2 | 0.857 | 0.840 | 0.496 |
-| a-Fe2O3 | CGS2024 hematite f2* | 0.964 | 0.838 | 0.821 |
-| CuO | zenodo 18142209 XAS | 0.819 | 0.756 | −0.045 |
+| 化合物 | 扫描 | 独立留一 | atomx FP-Aci | OCEAN | FEFF10 |
+|---|---|---|---|---|---|
+| NiO | Kyushu 6d8d2c63 | ✓ | 0.966 | 0.852 | 0.628 |
+| NiO | Kyushu c7c8a33f | ✓ | 0.890 | 0.763 | 0.543 |
+| rutile-TiO2 | Kyushu 2b5af702 | ✓ | 0.866 | 0.840 | 0.494 |
+| rutile-TiO2 | Kyushu fdd0d3e2 | ✓ | 0.857 | 0.840 | 0.496 |
+| a-Fe2O3 | CGS2024 hematite f2* | ✓ | 0.964 | 0.838 | 0.821 |
+| CuO | zenodo 18142209 XAS* | ✓ | 0.819 | 0.756 | −0.045 |
+| rutile-TiO2 | BL-11 PEY | 参见证 | 0.882 | 0.845 | 0.458 |
+| rutile-TiO2 | BL-11 TEY | 同束流第二通道 | 0.876 | 0.858 | 0.467 |
+| a-Fe2O3 | BL-11 PEY | 参见证 | 0.966 | 0.837 | 0.851 |
+| a-Fe2O3 | BL-11 TEY | 同束流第二通道 | 0.963 | 0.828 | 0.830 |
+| NiO | BL-11 PEY | 参见证 | 0.952 | 0.833 | 0.613 |
+| NiO | BL-11 TEY | 同束流第二通道 | 0.946 | 0.827 | 0.601 |
+| CuO | BL-11 PEY | 参见证 | 0.867 | 0.806 | 0.016 |
+| CuO | BL-11 TEY | 同束流第二通道 | 0.866 | 0.804 | 0.012 |
 
-*CGS2024 f2 能量标尺未校准；刚性平移吸收该误差，仅作线形参考。
+\*CGS2024 f2 能量标尺未校准（刚性平移吸收，仅线形参考）；zenodo CuO 为
+EELS 多道平均（白线道间噪声 ~11%）。
 
-配对结论（n=6）：atomx−OCEAN 平均 **+0.079，6/6 全胜**；atomx−FEFF10
-平均 **+0.404，6/6 全胜**；OCEAN−FEFF10 +0.325，6/6。
+管线自洽校验：crosscheck_all 跑 BL-11 PEY 复现评分板全部四个数
+（0.882/0.966/0.952/0.867），端到端无误。
+
+全库清点结论（2026-12-25）：hyper-xas 中 3d TM L2,3 谱**已全部纳入**——
+eelsdb/xasdb_canada/xaslib/nims_mdr 的 L 边谱均为重元素或非 3d，无遗漏；
+锐钛矿 TiO2 L 边全库空白。LiCoO2 Co-L ×2 已定位但无理论（阻塞项见下）。
+
+配对结论（n=14）：atomx−OCEAN 平均 **+0.082，14/14 全胜**；atomx−FEFF10
+平均 **+0.421，14/14 全胜**；OCEAN−FEFF10 +0.339，12/14。
 
 变体稳健性（`scripts/fp_xas_crosscheck_variants.py`，同一冻结约定）：
 裸 DF（FP-A）均值 0.855 明显最差；屏蔽变体聚簇——FP-A80 0.893 /
