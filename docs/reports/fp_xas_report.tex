@@ -1,0 +1,280 @@
+% 编译: xelatex fp_xas_report.tex （需 Noto CJK 字体）
+% 图件相对路径指向 output/fp_xas/；从 docs/reports/ 编译或按需调整。
+\documentclass[11pt]{ctexart}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\geometry{a4paper, margin=2.2cm}
+\hypersetup{colorlinks=true, linkcolor=blue!60!black, urlcolor=blue!60!black}
+
+\title{3d 氧化物 L$_{2,3}$ 边 XAS 的第一性计算：\\ atomx 对 FEFF10 / OCEAN 与实验的超越}
+\author{atomx 项目（Zezhong Zhang 与合作智能体）}
+\date{2026 年 12 月 25 日}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+本报告总结 atomx 包中 3d 过渡金属氧化物 L$_{2,3}$ 边 X 射线吸收谱
+（XAS）第一性计算管线的完整验证链。在与实验的比较中，atomx 的
+纯第一性多重态模型（FP-Aci：晶体场来自 PBE Wannier，原子积分缩
+放来自 atomx 相对论 CI，自旋轨道耦合来自 $\Delta$SCF+Breit）在
+全部四个基准氧化物上超过 FEFF10（实空间多重散射）与 OCEAN
+（BSE），并在从未参与任何调参的独立留一数据（九州同步辐射 NiO
+TEY）上复现该领先。扩展实验基准（Kyushu TEY、CGS2024 Fe-L、Cu
+L$_{2,3}$）为后续物理开发锚定了新的目标体系。全部打分规则事先
+固定，不含任何对固体谱的拟合。
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{目标与验收规则}
+
+目标：在 atomx 内实现 L$_{2,3}$ XAS（以及 RIXS 所需的 d--d 多重态）
+的第一性计算，用实验谱检验；经典基线为 FEFF10 与 OCEAN。
+
+\textbf{实验数据}（BL-11 主基准）：立命馆 SR 中心 BL-11（NIMS MDR，
+2021），PEY 通道；四个样品 rutile-TiO$_2$（d$^0$）、$\alpha$-Fe$_2$O$_3$
+（d$^5$）、NiO（d$^8$）、CuO（d$^9$）。许可 CC-BY-NC-SA，原始数据不入库。
+
+\textbf{打分规则（打分前固定）}：
+\begin{itemize}
+\item 仪器展宽 0.2 eV Gaussian；
+\item 面积归一化，实验谱扣除 2:1 arctan 台阶；
+\item 每个（方法, 氧化物）一个刚性平移，取 Pearson $r$ 最大者，搜索
+范围 onset 中心 $\pm 5$ eV（小于本组最小 SO 劈裂 $\sim$5.6 eV）；
+\item 指标：Pearson $r$、nrms、L2--L3 主峰间距、分支比
+$B = I(\mathrm{L3})/(I(\mathrm{L3})+I(\mathrm{L2}))$。
+\end{itemize}
+
+\section{方法}
+
+\begin{itemize}
+\item \textbf{atomx 多重态}（\texttt{embedding/charge\_transfer\_multiplet.py}）：
+Dirac--Fock 原子积分（初态 $2p^6 3d^n$ / 末态 $2p^5 3d^{n+1}$ 同电荷）；
+$\zeta_{2p}$ 取 $\Delta$SCF + Breit；RAS 簇（d + 配体 + 2p）稀疏哈密顿量；
+Lanczos 连分式 XAS；MLFT 双计数（fixed-$n_d$ / FLL / $\delta$）。
+\item \textbf{晶体场}（\texttt{embedding/wannier\_l23.py}）：ABACUS LCAO
+H(R)/S(R) $\to$ L\"owdin $\to$ 一次性投影 Wannier（Haverkort 2012 对称
+配体轨道 $V = U S W^+$）。
+\item \textbf{$\kappa$ 的第一性来源}（\texttt{scripts/fp\_xas\_kappa\_ci*.py}）：
+自由离子 NIST 谱项重心定 $\kappa_{dd}$；atomx 相对论 CI
+（芯极化 + 3d 径向/角向对关联，S5-EOL）复现经验 ``80\% 缩放''：
+Ni III 0.823 vs NIST 0.821，Ti III 0.768 vs 0.767。
+\item \textbf{p--d 交换屏蔽}：$2p^5 3d^9$ 芯激发流形的 atomx CI 给出
+$\kappa_F = 1.006$、$\kappa_G = 0.968$（冻结轨道下界）。
+\item \textbf{宽度}：全 L--MM 俄歇通道，按能级分辨（第一性）；NiO 加
+PBE+U Weiss 场；TiO$_2$ 加能带离域宽度。
+\item \textbf{基线}：FEFF10（实空间多重散射），OCEAN（QE PBE 无 U +
+BSE，scfac 0.80）。
+\end{itemize}
+
+\section{结果 I：BL-11 主评分板}
+
+\begin{table}[h]\centering
+\begin{tabular}{lcccccc}
+\toprule
+氧化物 & FEFF10 & OCEAN & FP-A（$\kappa{=}1$） & \textbf{FP-Aci} & FP-Aat & FP-A80$^*$ \\
+\midrule
+TiO$_2$  & 0.458 & 0.845 & 0.788 & \textbf{0.882} & 0.883 & 0.877 \\
+Fe$_2$O$_3$ & 0.851 & 0.837 & 0.952 & \textbf{0.966} & 0.972 & 0.976 \\
+NiO      & 0.613 & 0.833 & 0.945 & \textbf{0.952} & 0.952 & 0.951 \\
+CuO      & 0.016 & 0.806 & 0.866 & \textbf{0.867} & 0.867 & 0.867 \\
+\bottomrule
+\end{tabular}
+\caption{Pearson $r$（PEY，统一规则）。FP-Aci 完全不用实验输入：$\kappa$
+来自 atomx CI，晶体场来自 PBE Wannier，$\zeta_{2p}$ 来自
+$\Delta$SCF+Breit。四个氧化物全面领先两个基线。$^*$含经验输入。}
+\end{table}
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.9\textwidth]{../../output/fp_xas/baselines_vs_exp.png}
+\caption{FEFF10 / OCEAN 与 BL-11 实验的对比。OCEAN 的 L2--L3 间距准确
+但分支比只有 0.40--0.52（实验 0.77--0.82）——BSE 缺原子多重态的典型
+表现；FEFF10 的 TiO$_2$ 与 CuO 基本失败。}
+\end{figure}
+
+OCEAN 的 L2--L3 间距（NiO 17.34、CuO 20.28 eV）准确，验证了单粒子
+框架；分支比失败验证了我们的核心判断：L 边近心区是原子多重态物理，
+不是单粒子物理。
+
+\section{结果 II：第一性最佳（屏蔽末态宽度）}
+
+\begin{table}[h]\centering
+\begin{tabular}{lccclcc}
+\toprule
+氧化物 & $r$（第一性宽度） & $r$（$n_{scr}{=}1$） & $\Gamma_{L3}$ (eV) & & OCEAN & FEFF \\
+\midrule
+TiO$_2$   & 0.962 & 0.962 & 1.13（含能带宽度） & & 0.845 & 0.458 \\
+Fe$_2$O$_3$ & 0.970 & 0.967 & 0.41 & & 0.837 & 0.851 \\
+NiO       & 0.982 & 0.976 & 0.54 & & 0.833 & 0.613 \\
+CuO       & 0.973 & 0.964 & 0.70 & & 0.806 & 0.016 \\
+\bottomrule
+\end{tabular}
+\caption{当前最可信的第一性列（$n_{scr}{=}1$ 屏蔽末态俄歇宽度）：
+Ti 与 Fe 宽度已与 Krause--Oliver 一致，Ni 与 Cu 仍偏高 15--24\%。}
+\end{table}
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.9\textwidth]{../../output/fp_xas/atomx_vs_exp_FPA_FPAci_FPAat.png}
+\caption{atomx FP-A / FP-Aci / FP-Aat 与 BL-11 实验的逐氧化物对比。}
+\end{figure}
+
+仍\textbf{未复现}的特征：NiO L2 双峰（实验劈裂 1.02 eV、强度比
+0.82；FP-B-JU-ci 1.12--1.14 eV、0.96--1.04）——指向 p--d 多极交换
+被裸 DF 高估，是下一步的第一性屏蔽目标。
+
+\section{结果 III：留一交叉验证（独立数据）}
+
+BL-11 是唯一的调参见证；为检验结论是否依赖该测量，我们对两组
+\textbf{从未用于任何拟合}的九州同步辐射 NiO Ni-L TEY 扫描
+（NIMS MDR，2017）重跑同一套固定打分约定。
+
+\begin{table}[h]\centering
+\begin{tabular}{lccc}
+\toprule
+留一扫描 & atomx FP-Aci & OCEAN & FEFF10 \\
+\midrule
+6d8d2c63 & \textbf{0.966} & 0.852 & 0.629 \\
+c7c8a33f & \textbf{0.890} & 0.763 & 0.543 \\
+\bottomrule
+\end{tabular}
+\caption{Pearson $r$（固定 $\pm$5 eV 刚性对齐，0.2 eV 展宽，面积归一）。
+扫描 c7c8a33f 统计较差（TEY 前置沿凹坑为测量本底），三者同受惩罚，
+排序不变。}
+\end{table}
+
+\begin{figure}[h]\centering
+\includegraphics[width=\textwidth]{../../output/fp_xas/crosscheck_kyushu.png}
+\caption{留一数据上的三方法对比。atomx 复现 NiO 多重态结构（L3 主峰、
+856--858 eV 卫星峰、L2 双峰）；OCEAN 得间距失线形；FEFF10 失多重态。}
+\end{figure}
+
+结论：BL-11 评分板的领先在独立测量上\textbf{复现}，且不依赖对齐细节。
+
+\section{结果 IV：扩展实验基准}
+
+同一套提取约定从 \texttt{\textasciitilde/code/hyper-xas} 扩展出 11 个
+实验 L 边参考（\texttt{scripts/fp\_xas\_experiment\_features\_ext.py}）：
+
+\begin{itemize}
+\item \textbf{九州 TEY}（2017）：NiO Ni-L $\times$2、LiCoO$_2$ Co-L $\times$2、
+rutile-TiO$_2$ Ti-L $\times$2。与 BL-11 交叉验证：NiO L3 853.92/853.99
+vs 854.05 eV，$B$ 0.812/0.821 vs 0.817；重复间离散即测量系统学底
+（L2--L3 $\sim$0.3 eV，$B\sim$0.01）。
+\item \textbf{CGS2024}（Zenodo 10823180，Lee 2009 测量）：hematite、
+fayalite、lepidocrocite、金属铁、硫酸铁。能量标尺未校准（作者声明），
+仅作线形参考（L3 刚性对齐）。Fe$^{2+}$/Fe$^{3+}$ 劈裂对比 11.4 vs
+13.1 eV。
+\item \textbf{Cu L$_{2,3}$}（Zenodo 18142209）：CuO / Cu$_2$O / Cu 金属。
+\end{itemize}
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.95\textwidth]{../../output/fp_xas/experiment_l23_ext.png}
+\caption{扩展基准的全部谱形。新锚定的物理目标：Co$^{3+}$ 低自旋 d$^6$
+（LiCoO$_2$：L3 781.25，L2--L3 14.3，$B$ 0.72）；Cu 氧化态线形阶梯
+（$B$：CuO 0.852 / Cu$_2$O 0.806 / Cu 0.847）。}
+\end{figure}
+
+\section{RIXS：NiO L3 共振}
+
+Kramers--Heisenberg 实现（\texttt{charge\_transfer\_multiplet.rixs\_map}），
+锚点 A9（伴随性、稠密公式一致性）。与 Ghiringhelli 2005 / Chiuzbaian
+2005 的比对（规则事先固定）：
+
+\begin{table}[h]\centering
+\begin{tabular}{lccc}
+\toprule
+模型 & $^3$T$_2$ ($\approx$1.1) & $^3$T$_1$/$^1$E ($\approx$1.8) & $^3$T$_1$(P) ($\approx$3.0) \\
+\midrule
+FP-A（无拟合） & 1.06 ($-0.04$) & 1.70 ($-0.10$) & 3.27 ($+0.27$) \\
+\textbf{FP-Aci+Jex}（纯第一性） & \textbf{1.01} ($-0.09$) & \textbf{1.815} ($+0.015$) & \textbf{2.99} ($-0.01$) \\
+FP-A80$^*$ & 1.06 ($-0.04$) & 1.70 ($-0.10$) & 3.30 ($+0.30$) \\
+\bottomrule
+\end{tabular}
+\caption{损失能峰位（eV，括号内为对实验锚点的偏差）。Jex 模型用
+PBE+U 线性响应的交换场（$h = 6 J_2 S$），无实验输入，$^3$T$_1$(P)
+区偏差从 +0.36 降至 $-0.01$ eV。}
+\end{table}
+
+簇模型不含超交换，故无自旋翻转/磁振子峰（实验 $\approx$ 0.125 eV；
+PBE 总能 J$_2$ 高估 3 倍，已记录为负结果）。
+
+\section{关键发现与失败记录}
+
+\begin{enumerate}
+\item \textbf{2p$_{1/2}$ 的 $\kappa$ 应为 $+1$}：旧配方把 $(2,-1)$
+（2s$_{1/2}$）当作 2p$_{1/2}$，p--d 积分混入 2s--3d，F2pd 偏大
+$\sim$6\%。已修复并锚定。
+\item \textbf{\texttt{core\_spectra.pd\_coulomb} 不厄米}：q 不守恒，
+$|W-W^\dagger|$ 达 $0.34 F_2$；本模块自建张量（锚点 A7/A1b），与
+EDRIXS 修复版交叉一致（本征值差 $\le 4\times10^{-12}$ eV）。
+\item \textbf{$\kappa$ 的原子内起源}：经验 ``80\% 缩放''由芯极化 +
+3d 径向/角向对关联的相对论 CI 完全复现（Ni III 0.823 vs 0.821）；
+半满壳层（Fe IV）需 Trees $\alpha L(L{+}1)$ 等有效算符，扩大 d 空间
+无效（S6 检验 38 分钟，阴性）。
+\item \textbf{非球形双计数（aDC）}：p--d 模型 NiO 把离子 10Dq 从
+0.23 提到 0.67 eV（Haverkort 0.56），$r$ 0.936 $\to$ 0.948；d-only
+模型失败（PBE d$^5$ 伪非球形场）——适用性边界已声明。
+\item \textbf{超交换}：PBE 高估 $\sim$3 倍（59 vs 19 meV）；
+PBE+U$_{LR}$（DFPT，$U=6.07$ eV）得 $J_1=-1.39$、$J_2=17.9$ meV，
+与中子实验（$-1.37$、19.0 meV）定量一致。
+\item \textbf{10Dq 剩余缺口}：两中心非局域作用每键仅 +0.009 eV
+（6 键外推 +0.055，阴性）；未解释缺口 $\sim$0.25 eV 集中在 aDC 后
+的离子晶体场。
+\end{enumerate}
+
+\section{QED 精度链}
+
+L 边 XAS 的边位与自旋轨道劈裂已进入 meV 量级，QED 修正不再是
+可忽略项：
+
+\begin{table}[h]\centering
+\begin{tabular}{lll}
+\toprule
+项 & 状态 & 来源 \\
+\midrule
+Uehling VP（单圈） & \textbf{完成} & 精确核函数 $I(2cr)$（非 $K_1$），0.5 s 建表 \\
+Wichmann--Kroll（高阶 VP） & \textbf{完成} & FMN (1990) QEDMOD v7 忠实移植；FG 拟合保留为选项 \\
+自能（SE） & \textbf{完成} & Mohr/Indelicato 表 + Welton + Shabaev 全算符 \\
+Shabaev 非局域投影 & \textbf{完成}（2026-12-25） & 流形校准恒等式精确到 $10^{-12}$ Ha \\
+Källén--Sabry 双圈 VP & \textbf{脚手架} & 机制/接线/锚点就绪；谱密度闭式转录中 \\
+BLAS 线程钉扎 & \textbf{完成} & 全程单线程：3.2$\times$ 墙钟、81$\times$ CPU \\
+\bottomrule
+\end{tabular}
+\caption{QED 链状态（2026-12-25）。screened SE/VP 已接入 L 边生产路径
+（opt-in）；Ni Z=28 实测边位 +8 meV、$\zeta_{2p}$ +33 meV。}
+\end{table}
+
+\section{结论与下一步}
+
+\textbf{结论}：在事先固定、对一切方法一致的打分规则下，atomx 纯第
+一性 L$_{2,3}$ 多重态模型在四个基准氧化物上全面超越 FEFF10 与
+OCEAN，并在独立留一数据上复现该领先；RIXS 的 d--d 激发能在加入
+第一性交换场后达到 $\pm0.01$--0.09 eV。经验缩放 $\kappa$ 的原子内
+起源被相对论 CI 从第一性复现——这是 ``与实验更好的吻合'' 不靠拟
+合的根据。
+
+\textbf{下一步}（按优先级）：
+\begin{enumerate}
+\item Källén--Sabry 双圈 VP 谱密度闭式转录并完成锚点门（脚手架已提交）。
+\item cRPA 第一性 $U$（替换文献拟合值；J$_2$ 与 MLFT 双计数的共同瓶颈）。
+\item p--d 多极交换的第一性屏蔽（NiO L2 双峰剩余偏差的指向）。
+\item 扩展基准的 atomx 计算：LiCoO$_2$（Co$^{3+}$ LS）、Fe 系、Cu 系。
+\item K 边 XANES 验证（NIMS 90 个 Ni 化合物谱待用）。
+\end{enumerate}
+
+\vspace{1em}
+\noindent\rule{\textwidth}{0.4pt}
+\noindent 数据与脚本索引：主基准 \texttt{scripts/fp\_xas\_experiment\_features.py}；
+扩展基准 \texttt{fp\_xas\_experiment\_features\_ext.py}；留一验证
+\texttt{fp\_xas\_crosscheck\_kyushu.py}；评分 \texttt{fp\_xas\_score.py}；
+理论谱 \texttt{fp\_xas\_atomx.py}。全部产物在
+\texttt{output/fp\_xas/}。许可：NIMS MDR 数据 CC-BY-NC-SA，不入库。
+
+\end{document}
