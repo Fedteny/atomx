@@ -806,6 +806,45 @@ OCEAN 的 L2–L3 间距准确（NiO 17.34、CuO 20.28 eV），但分支比只�
 - Fe2O3 L3 前的 708.2 eV 预峰强度不足；
 - CuO 的分支比偏低。
 
+## 4.5 全面留一交叉验证（2026-12-25，跨全库独立测量）
+
+`scripts/fp_xas_crosscheck_all.py` 把留一对象从 2 个 NiO 扫描扩到
+hyper-xas 数据库中四个基准化合物的全部独立测量。约定与 BL-11 完全冻结一致
+（0.2 eV Gaussian、逐 (方法, 扫描) 一个 ±5 eV 刚性平移取 Pearson r 最大、
+2:1 arctan 台阶后面积归一；实验谱先过 extract/normalise_l23 再评分）。
+
+首批 6 个独立扫描（`output/fp_xas/crosscheck_all.json`、`.png`）：
+
+| 化合物 | 扫描 | atomx FP-Aci | OCEAN | FEFF10 |
+|---|---|---|---|---|
+| NiO | Kyushu 6d8d2c63 | 0.966 | 0.852 | 0.628 |
+| NiO | Kyushu c7c8a33f | 0.890 | 0.763 | 0.543 |
+| rutile-TiO2 | Kyushu 2b5af702 | 0.866 | 0.840 | 0.494 |
+| rutile-TiO2 | Kyushu fdd0d3e2 | 0.857 | 0.840 | 0.496 |
+| a-Fe2O3 | CGS2024 hematite f2* | 0.964 | 0.838 | 0.821 |
+| CuO | zenodo 18142209 XAS | 0.819 | 0.756 | −0.045 |
+
+*CGS2024 f2 能量标尺未校准；刚性平移吸收该误差，仅作线形参考。
+
+配对结论（n=6）：atomx−OCEAN 平均 **+0.079，6/6 全胜**；atomx−FEFF10
+平均 **+0.404，6/6 全胜**；OCEAN−FEFF10 +0.325，6/6。
+
+变体稳健性（`scripts/fp_xas_crosscheck_variants.py`，同一冻结约定）：
+裸 DF（FP-A）均值 0.855 明显最差；屏蔽变体聚簇——FP-A80 0.893 /
+FP-Aat 0.895 / FP-Aci 0.894。**在本样本上 CI κ 相对经验 0.80 无决定性优势**
+（诚实零结果：CGS2024 hematite 上 A80 反优 0.977 vs 0.964）。全部显著高于
+OCEAN 0.815 与 FEFF10 0.490。
+
+数据质量存疑项（不改打分约定，仅记录）：
+- zenodo 18142209 CuO 为 EELS 多道平均，白线处道间散射 std/mean≈11%，
+  归一化残差 ±0.05 是数据噪声；
+- Kyushu TiO2 扫描 2b5af702 主峰在 ~457.5 eV，另一扫描与 BL-11 在
+  ~460.5 eV，能量标尺存疑（r 仍全胜）。
+
+阻塞中的扩展：LiCoO2（Co³⁺ d⁶ LS）已有 2 个 Kyushu TEY 留一扫描，但
+ABACUS 需要 Co 赝势+数值轨道（本地 PP_ORB 无 Co），DFT 阶段暂不能启动；
+结构（R-3m，a=2.816 Å，c=14.08 Å）已确认。
+
 
 ### 4.1 当前最佳第一性模型（2026-12-21 汇总，`output/fp_xas/scoreboard_final.json`）
 
