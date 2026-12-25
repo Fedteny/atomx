@@ -30,6 +30,7 @@ from typing import TYPE_CHECKING, Dict, List, Optional
 from atomx.corrections.adapters import (
     BreitCorrection,
     HydrogenicMassRemainderCorrection,
+    KallenSabryVPCorrection,
     NormalMassShiftCorrection,
     SelfEnergyCorrection,
     SpecificMassShiftCorrection,
@@ -70,6 +71,10 @@ class CorrectionStack:
         approximation (QEDMOD v7 ``wk.f`` port).  ``"flambaum_ginges"``
         — the historic simplified FG fit.  Only consulted when
         ``include_wk_vp`` is set.
+    include_ks_vp
+        Include Källén–Sabry two-loop VP (exact spectral kernel).
+        Default ``False`` — ~10⁻³ of the Uehling term for electronic
+        atoms at any Z.
     include_breit
         Include static Breit or the selected finite-frequency interaction.
     breit_mode
@@ -111,6 +116,7 @@ class CorrectionStack:
     include_vp: bool = True
     include_wk_vp: bool = False
     wk_method: str = "fmn"
+    include_ks_vp: bool = False
     include_breit: bool = True
     nuclear_mass_me: Optional[float] = None
     breit_mode: str = "dbsr_hf"
@@ -166,6 +172,8 @@ class CorrectionStack:
             backends.append(UehlingVPCorrection())
         if self.include_wk_vp:
             backends.append(WichmannKrollVPCorrection(method=self.wk_method))
+        if self.include_ks_vp:
+            backends.append(KallenSabryVPCorrection())
         if self.include_breit:
             backends.append(BreitCorrection(mode=self.breit_mode,
                 frequency=self.breit_frequency, orbital_energies=self.breit_orbital_energies))

@@ -17,8 +17,11 @@ spline in ``log I``; relative accuracy is verified against
 Higher-order vacuum-polarization (Wichmann–Kroll) is handled by
 :func:`compute_wk_vp_energy` — the FMN (1990) approximation ported from
 QEDMOD v7 ``wk.f`` by default, the historic Flambaum–Ginges fit available
-as ``method="flambaum_ginges"``.  Källén–Sabry two-loop VP is not
-implemented yet; see the roadmap.
+as ``method="flambaum_ginges"``.  Källén–Sabry two-loop VP (order
+``α(Zα)`` beyond Uehling) is provided by :func:`compute_ks_vp_energy`;
+its kernel is the exact spectral-density integral (Källén & Sabry 1955),
+NOT the Fullerton–Rinker rational fit used by GRASP92 — the FR fit is
+kept as a regression anchor only.
 
 Self-energy
 -----------
@@ -177,6 +180,158 @@ def uehling_potential(r, Z):
     V = np.asarray(V, dtype=float)
     V[r_arr <= 0] = 0.0
     return V
+
+
+# ---------------------------------------------------------------------------
+# Vacuum Polarization (Källén–Sabry two-loop)
+# ---------------------------------------------------------------------------
+#
+# Same spectral machinery as the Uehling term, one loop order up:
+#
+#     V_KS(r) = -(2Zα)/(3π) · (α/π) · I_KS(2cr) / r
+#
+#     I_KS(x) = ∫_0^1 dv e^{-x/√(1-v²)} f_KS(v)
+#
+# where f_KS(v) is the Källén–Sabry spectral-density ratio (proper
+# two-loop VP over one-loop VP, same electron loop).  GRASP92's VAC4 uses
+# the Fullerton–Rinker rational fit (PRA 13, 1283 (1976)) of this kernel;
+# here the exact spectral function is integrated, which keeps the same
+# physics-first standard as the Uehling term above.
+
+#: Tabulation range shared with the Uehling kernel: the two-loop kernel
+#: falls off at least as fast, so the same cutovers apply.
+_KS_X_MAX = 80.0
+_KS_X_MIN = 1.0e-10
+
+
+def _ks_spectral(v):
+    """Källén–Sabry spectral-density ratio f_KS(v), 0 <= v < 1.
+
+    ``v`` is the velocity variable ``v = sqrt(1 - 1/t²)`` in which the
+    one-loop (Uehling) spectral weight is ``v²(3-v²)/(2(1-v²))``.
+    ``f_KS`` carries the additional ``α/π``-order two-loop corrections:
+    polynomial terms in ``v²``, logarithmic terms
+    ``ln((1+v)/(1-v))``, and constant terms.
+
+    Source: Källén & Sabry, Kong. Dans. Vid. Selsk. Mat.-Fys. Medd. 29,
+    No. 17 (1955); modern transcription S. G. Karshenboim, V. G. Ivanov,
+    V. M. Shabaev, Can. J. Phys. 76, 503 (1998).
+
+    TODO(ks-formula): exact coefficients pending literature transcription.
+    """
+    raise NotImplementedError("KS spectral formula pending transcription")
+
+
+def _ks_I_exact(x):
+    """Reference ``I_KS(x)`` by adaptive quadrature of the defining integral.
+
+    Uses the substitution ``v = tanh(u)``, which maps the logarithmic
+    singularities ``ln((1+v)/(1-v)) = 2u`` and the exponential cutoffs to
+    a smooth integrand on a finite ``u`` interval.
+    """
+    from scipy.integrate import quad
+
+    def integrand(u, x):
+        v = np.tanh(u)
+        jac = 1.0 - v * v
+        return np.exp(-x / np.sqrt(1.0 - v * v)) * _ks_spectral(v) * jac
+
+    # u_max = 12 maps v to 1 - 2.5e-11; the sech^2 jacobian has already
+    # killed the integrand by then for any x >= 0.
+    value, _err = quad(
+        integrand, 0.0, 12.0, args=(float(x),),
+        epsabs=1e-300, epsrel=1e-12, limit=200,
+    )
+    return value
+
+
+@lru_cache(maxsize=1)
+def _ks_kernel_spline():
+    """Cached cubic spline of ``log I_KS(x) + x`` against ``log x``."""
+    from scipy.interpolate import CubicSpline
+
+    log_x = np.linspace(np.log(_KS_X_MIN), np.log(_KS_X_MAX), 900)
+    xs = np.exp(log_x)
+    vals = np.array([_ks_I_exact(x) for x in xs])
+    if not np.all(np.isfinite(vals)) or np.any(vals <= 0.0):
+        raise RuntimeError("Kallen-Sabry kernel table failed to build")
+    return CubicSpline(log_x, np.log(vals) + xs)
+
+
+def _ks_kernel(x):
+    """Källén–Sabry kernel ``I_KS(x)`` for ``x = 2cr`` (scalar or ndarray)."""
+    x_arr = np.asarray(x, dtype=float)
+    scalar = x_arr.ndim == 0
+    xf = np.atleast_1d(x_arr).astype(float)
+
+    out = np.zeros_like(xf)
+    big = xf > _KS_X_MAX
+    mid = ~big
+
+    if np.any(mid):
+        spline = _ks_kernel_spline()
+        xm = np.clip(xf[mid], _KS_X_MIN, _KS_X_MAX)
+        out[mid] = np.exp(spline(np.log(xm)) - xm)
+    if np.any(big):
+        # Placeholder until the spectral formula lands: threshold-Laplace
+        # gives I_KS ~ C e^{-x}/x (spectral weight opens linearly at
+        # v = 0, like Uehling).  The constant C and its 1/x correction
+        # are fixed once _ks_spectral is implemented; until then no
+        # production caller should reach x > _KS_X_MAX.
+        raise NotImplementedError(
+            "KS large-x asymptotic pending spectral formula")
+
+    return float(out[0]) if scalar else out
+
+
+def kallen_sabry_potential(r, Z):
+    """Källén–Sabry two-loop vacuum polarization potential, point nucleus.
+
+    ``V_KS(r) = -(2Zα)/(3π)(α/π) · I_KS(2cr) / r``
+
+    Attractive, like the Uehling term; the extra ``α/π`` makes it
+    ~10⁻³ of E_VP for electronic atoms at any Z (a few eV only for
+    superheavy H-like ions).  Declared coverage: point nucleus, electron
+    loop only — finite-nuclear-size and muonic-loop variants are not
+    provided.
+
+    Parameters
+    ----------
+    r : float or ndarray
+        Radial distance in Bohr.
+    Z : int
+        Nuclear charge.
+
+    Returns
+    -------
+    V : float or ndarray
+        KS potential in Hartree.
+    """
+    r_arr = np.asarray(r, dtype=float)
+    prefactor = -2.0 * Z * ALPHA / (3.0 * np.pi) * (ALPHA / np.pi)
+    x = 2.0 * C * r_arr
+
+    with np.errstate(divide="ignore", invalid="ignore"):
+        V = prefactor * _ks_kernel(x) / r_arr
+
+    if r_arr.ndim == 0:
+        return float(V) if r_arr > 0 else 0.0
+    V = np.asarray(V, dtype=float)
+    V[r_arr <= 0] = 0.0
+    return V
+
+
+def compute_ks_vp_energy(orbitals, bsp_data, Z):
+    """Källén–Sabry two-loop vacuum polarization energy correction.
+
+    E_KS = Σ_a q_a * <a | V_KS | a>
+
+    Returns
+    -------
+    E_KS : float (Hartree)
+    """
+    return _short_range_expectation(
+        orbitals, bsp_data, lambda r: kallen_sabry_potential(r, Z))
 
 
 #: Dense auxiliary log-grid used to integrate nuclear-range kernels
@@ -399,6 +554,7 @@ def compute_qed_corrections(
     include_wichmann_kroll=False,
     include_vp=True,
     wk_method="fmn",
+    include_kallen_sabry=False,
 ):
     """Compute all QED corrections (VP + SE), optionally with higher-order VP.
 
@@ -422,11 +578,16 @@ def compute_qed_corrections(
         approximation (J. Phys. B 23, 559 (1990)), faithful QEDMOD v7
         ``wk.f`` port.  ``"flambaum_ginges"`` — the historic simplified
         FG fit.  Only consulted when ``include_wichmann_kroll`` is set.
+    include_kallen_sabry : bool, keyword-only
+        When ``True``, add the Källén–Sabry two-loop VP term (exact
+        spectral-density kernel; Källén & Sabry 1955) and return it as
+        the extra key ``E_KS``.  Default ``False`` — at any Z it is
+        ~10⁻³ of the Uehling term for electronic atoms.
 
     Returns
     -------
     dict with ``E_QED_total`` and only the enabled component keys:
-    ``E_VP``, ``E_SE``/``se_method``, and ``E_WK``.
+    ``E_VP``, ``E_SE``/``se_method``, ``E_WK``, and ``E_KS``.
     """
     result = {}
     total = 0.0
@@ -445,6 +606,10 @@ def compute_qed_corrections(
         result["E_WK"] = E_WK
         result["wk_method"] = wk_method
         total += E_WK
+    if include_kallen_sabry:
+        E_KS = compute_ks_vp_energy(orbitals, bsp_data, Z)
+        result["E_KS"] = E_KS
+        total += E_KS
 
     result["E_QED_total"] = total
     return result

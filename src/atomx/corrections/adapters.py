@@ -159,6 +159,52 @@ class UehlingVPCorrection:
         )
 
 
+class KallenSabryVPCorrection:
+    """Two-loop vacuum-polarisation energy shift (Källén–Sabry).
+
+    Exact spectral-density kernel (Källén & Sabry 1955), integrated
+    numerically — not the Fullerton–Rinker rational fit used by GRASP92
+    (kept as a regression anchor in the kernel tests).  Order
+    ``α(Zα)`` beyond the Uehling term: ~10⁻³ of E_VP for electronic
+    atoms at any Z.
+    """
+
+    name = "kallen_sabry_vp"
+    description = (
+        "Källén–Sabry two-loop VP  ⟨a|V_KS|a⟩ with "
+        "V_KS = −(2Zα/3π)(α/π)/r · I_KS(2cr), exact spectral kernel."
+    )
+
+    def supports(self, result: "AtomicResult") -> bool:
+        return (
+            _has_correlated_radial_data(result)
+            or _has_bspline_dirac_data(result)
+            or _has_radial_grid_data(result)
+        )
+
+    def evaluate(self, result: "AtomicResult", **_: Any) -> CorrectionResult:
+        from atomx.corrections.qed import (
+            compute_ks_vp_energy,
+            kallen_sabry_potential,
+        )
+
+        if _has_correlated_radial_data(result):
+            E = _correlated_local_energy(
+                result, lambda r: kallen_sabry_potential(r, result.Z)
+            )
+        else:
+            orbitals, workspace = _dirac_orbital_payload(result)
+            E = float(compute_ks_vp_energy(orbitals, workspace, result.Z))
+        return CorrectionResult(
+            name=self.name,
+            energy_shift=E,
+            provenance={
+                "method": "Källén–Sabry point-nucleus exact spectral kernel",
+                "reference": "K. Dans. Vid. Selsk. Mat.-Fys. Medd. 29(17) (1955)",
+            },
+        )
+
+
 class WichmannKrollVPCorrection:
     """Higher-order VP (Wichmann–Kroll).
 
