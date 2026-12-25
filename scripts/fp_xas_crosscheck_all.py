@@ -84,6 +84,26 @@ EXPERIMENTS: list[dict] = [
 ]
 
 
+def _bl11_experiments() -> list[dict]:
+    """BL-11 reference-beamtime channels (inventory 2026-12-25: .dat scans carry
+    PEY/TEY/PFY).  PEY is the scoreboard's tuning witness -- a pipeline-consistency
+    check, NOT a hold-out; TEY is a second channel of the same beamtime."""
+    from atomx.reference_data.soft_xray_l_edge import find_bl11_l_edges
+
+    scans = find_bl11_l_edges(ROOT_NIMS)
+    exps = []
+    for name in ("rutile-TiO2", "a-Fe2O3", "NiO", "CuO"):
+        s = scans[name]
+        for ch in ("PEY", "TEY"):
+            exps.append({"compound": name, "label": f"BL-11 {ch}", "kind": ch,
+                         "source": "BL-11 reference beamtime (not hold-out)",
+                         "loader": lambda s=s, ch=ch: (s.energy_eV, s.yields[ch])})
+    return exps
+
+
+EXPERIMENTS.extend(_bl11_experiments())
+
+
 def main() -> dict:
     results: list[dict] = []
     for exp in EXPERIMENTS:
