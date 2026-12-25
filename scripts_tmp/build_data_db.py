@@ -35,6 +35,7 @@ sys.path.insert(0, str(REPO / "scripts_tmp"))
 
 from gen_fse_tables import parse_fse_tables  # noqa: E402
 from gen_mohr_se import parse_mohr_se  # noqa: E402
+from gen_nist_bethe_log import PDF_SHA256, PDF_URL, parse_nist_bethe_log  # noqa: E402
 from gen_wk_coeffs import ASSIGN_RE, parse_fortran_real  # noqa: E402
 
 FAC_COULOMB = Path("/data/code/fac/faclib/coulomb.c")
@@ -74,6 +75,12 @@ CREATE TABLE IF NOT EXISTS mohr_se (
     k3 INTEGER NOT NULL,
     value REAL NOT NULL,
     PRIMARY KEY (dataset, k1, k2, k3)
+);
+CREATE TABLE IF NOT EXISTS nist_bethe_log (
+    n INTEGER NOT NULL,
+    l INTEGER NOT NULL,
+    value REAL NOT NULL,
+    PRIMARY KEY (n, l)
 );
 """
 
@@ -183,7 +190,34 @@ def source_mohr_se():
     }
 
 
-SOURCES = (source_fse, source_wk, source_mohr_se)
+def source_nist_bethe_log():
+    """Hydrogenic Bethe logarithms (n <= 200) from the NIST TN 1467 PDF.
+
+    The PDF is downloaded on demand by the parser into a local cache and
+    verified against the recorded sha256; it is not committed (pre-commit
+    large-file gate), so ``source_path`` is the publication URL.
+    """
+    d = parse_nist_bethe_log()
+    rows = [(n, l, v) for n, vals in sorted(d.items())
+            for l, v in enumerate(vals)]
+    return {
+        "dataset": "nist_bethe_log",
+        "provenance": (
+            "Jentschura & Mohr, Bethe Logarithms for Rydberg States: "
+            "Numerical Values for n <= 200 (NIST Technical Note 1467, "
+            "2005); pdftotext -layout parse of the published PDF; "
+            "historical importer semantics: float of the reconstructed "
+            "scientific string (mantissa x 10**exp in float differs in "
+            "7457 of 20100 entries and is NOT used)"
+        ),
+        "source_path": PDF_URL,
+        "source_hash": PDF_SHA256,
+        "n_entries": len(rows),
+        "nist_rows": rows,
+    }
+
+
+SOURCES = (source_fse, source_wk, source_mohr_se, source_nist_bethe_log)
 
 
 def build() -> None:
@@ -195,7 +229,7 @@ def build() -> None:
         con.executescript(SCHEMA)
         for src in SOURCES:
             data = src()
-            h = sha256(Path(data["source_path"]))
+            h = data.get("source_hash") or sha256(Path(data["source_path"]))
             if "fse_rows" in data:
                 con.executemany(
                     "INSERT INTO fse (dataset, z, kappa, n1, n2, value)"
@@ -208,6 +242,10 @@ def build() -> None:
                 con.executemany(
                     "INSERT INTO mohr_se (dataset, k1, k2, k3, value)"
                     " VALUES (?,?,?,?,?)", data["mohr_rows"])
+            if "nist_rows" in data:
+                con.executemany(
+                    "INSERT INTO nist_bethe_log (n, l, value)"
+                    " VALUES (?,?,?)", data["nist_rows"])
             con.execute(
                 "INSERT INTO meta (key, provenance, source_path, source_hash,"
                 " generated_at, n_entries) VALUES (?,?,?,?,?,?)",
@@ -311,8 +349,24 @@ def check() -> int:
         failures += 1
     else:
         print(f"OK   mohr_se: {data['n_entries']} entries identical")
+
+    data = source_nist_bethe_log()
+    got = db.load_nist_bethe_log()
+    exp = {n: tuple(v) for n, v in parse_rows_nist(data["nist_rows"])}
+    if got != exp:
+        print("FAIL nist_bethe_log mismatch")
+        failures += 1
+    else:
+        print(f"OK   nist_bethe_log: {data['n_entries']} entries identical")
     print("check:", "FAILED" if failures else "all datasets identical")
     return failures
+
+
+def parse_rows_nist(rows):
+    d: dict[int, dict[int, float]] = {}
+    for n, l, v in rows:
+        d.setdefault(n, {})[l] = v
+    return [(n, tuple(d[n][l] for l in sorted(d[n]))) for n in sorted(d)]
 
 
 if __name__ == "__main__":

@@ -5,6 +5,20 @@ is `atomx.__version__` (`src/atomx/__init__.py`); see `CHANGELOG.md` for the
 per-version summary.
 ## Unreleased
 
+### NIST Bethe logarithms moved into the database (2026-12-25)
+
+``data/nist_bethe_log.py`` (20,100 hydrogenic ``ln k0(n, l)`` values,
+``n <= 200``, Jentschura & Mohr NIST TN 1467) is now a lazy shim over the
+SQLite data layer.  Values bit-identical: the historical importer
+reconstructed the scientific string ``±0.De±E`` and parsed it with
+``float`` — multiplying ``float(mantissa) * 10**exp`` instead differs in
+7,457 of 20,100 entries by 1 ulp and was explicitly rejected.  The source
+PDF is not committed (pre-commit large-file gate); the builder downloads
+it, verifies the recorded sha256 (``88bc1448…``), and parses with
+``pdftotext -layout``.  Point ``ATOMX_NIST_PDF`` at a local copy for
+offline rebuilds.  Importers unchanged
+(``BETHE_LOG_NIST`` materialises on first access).
+
 ### Mohr/Indelicato self-energy tables moved into the database (2026-12-25)
 
 `data/mohr_se.py` (the FAC/Indelicato–Mohr hydrogenic self-energy

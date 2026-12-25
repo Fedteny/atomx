@@ -126,6 +126,21 @@ def load_mohr_se() -> dict:
     }
 
 
+@lru_cache(maxsize=1)
+def load_nist_bethe_log() -> dict:
+    """Hydrogenic Bethe logarithms as the previous
+    ``data/nist_bethe_log.py`` layout: ``n -> tuple over l = 0..n-1``.
+    """
+    with connect() as con:
+        rows = con.execute(
+            "SELECT n, l, value FROM nist_bethe_log ORDER BY n, l"
+        ).fetchall()
+    d: dict[int, dict[int, float]] = {}
+    for r in rows:
+        d.setdefault(r["n"], {})[r["l"]] = r["value"]
+    return {n: tuple(vals[l] for l in sorted(vals)) for n, vals in d.items()}
+
+
 @lru_cache(maxsize=None)
 def dataset_meta(dataset: str) -> dict:
     """Provenance row for a dataset (source path, sha256, counts, time)."""

@@ -107,3 +107,4 @@ docs/**/*.tar
 docs/**/*.tar.gz
 docs/**/*.tar.xz
 docs/**/*.zip
+scripts_tmp/sources/

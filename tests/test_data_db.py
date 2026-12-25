@@ -87,8 +87,24 @@ def test_mohr_se_shape_and_spot_values():
     assert "coulomb.c" in meta["source_path"]
 
 
+def test_nist_bethe_log_shape_and_spot_values():
+    t = db.load_nist_bethe_log()
+    assert len(t) == 200 and min(t) == 1 and max(t) == 200
+    assert sum(len(v) for v in t.values()) == 20100
+    assert all(len(t[n]) == n for n in t)
+    # Spot anchors re-read from the published PDF (scientific-string parse).
+    assert t[1][0] == pytest.approx(2.98412856)
+    assert t[2][1] == pytest.approx(-0.0300167086)
+    assert t[10][9] == pytest.approx(-7.37249786e-05)
+    assert t[200][199] == pytest.approx(-7.19832864e-09)
+    meta = db.dataset_meta("nist_bethe_log")
+    assert meta["n_entries"] == 20100
+    assert meta["source_hash"].startswith("88bc1448")
+    assert "qedtheory.org" in meta["source_path"]
+
+
 def test_shim_modules_reexport_names():
-    from atomx.data import fse_tables, mohr_se, wk_coeffs
+    from atomx.data import fse_tables, mohr_se, nist_bethe_log, wk_coeffs
     assert pytest.approx(fse_tables.ACL) == 137.0359895
     assert isinstance(fse_tables.FSE_PNT, dict)
     assert len(wk_coeffs.P) == 36
@@ -96,3 +112,5 @@ def test_shim_modules_reexport_names():
     assert mohr_se.TABLE[(1, -1)][1] == 10.31679
     assert len(mohr_se.SD_TABLE) == 19
     assert mohr_se.klamaq_f(6, -1) != 0.0
+    assert nist_bethe_log.BETHE_LOG_NIST[1][0] == pytest.approx(2.98412856)
+    assert len(nist_bethe_log.BETHE_LOG_NIST) == 200

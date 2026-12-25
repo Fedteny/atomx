@@ -50,12 +50,21 @@ QEDMOD v7 wk.f       ──┼──► scripts_tmp/build_data_db.py ──► a
 | 数据集 | 表 | 条目 | 来源 |
 |---|---|---|---|
 | Mohr/Indelicato F(Zα) + SD + Bethe-log | `mohr_se` | 876 | FAC 1.1.x `faclib/coulomb.c` |
+| NIST TN 1467 Bethe logarithms (n≤200) | `nist_bethe_log` | 20100 | Jentschura & Mohr PDF（URL + sha256 88bc1448…，生成器下载并校验） |
 
 `mohr_se` 键语义（`k1, k2, k3`）：`z_grid`(i,0,0)→Z；
 `sd_z_grid`(j,0,0)→Z；`table`(n,kappa,Z)→F；`sd_table`(行,列,0)→F；
 `bethe_log`(i,0,0)→ln k0。历史转录规则逐位还原：K/L 壳
 `TABLE = round(_qed_se0 + _qed_se1, 5)`（源 5 位小数打印），
 `_sd`/`_bethe` 全精度直取。解析器 `scripts_tmp/gen_mohr_se.py`。
+
+`nist_bethe_log` 列：`n, l, value`（20100 = Σn, n=1..200）。
+历史导入规则逐位还原：重建科学计数字符串 `float("±0.De±E")`——
+mantissa×10**exp 的浮点乘法在 7457/20100 处差 1 ulp，已排除。
+PDF 不入 git（>500KB pre-commit 门），缓存于 `scripts_tmp/sources/`
+（已 gitignore），生成器下载后校验 sha256；离线可用
+`ATOMX_NIST_PDF=<path>` 指向本地副本。解析器
+`scripts_tmp/gen_nist_bethe_log.py`。
 
 门：`tests/test_data_db.py`（结构 + FAC 源独立重读的锚点值 +
 provenance）；`build_data_db.py --check` 全量比对（750 条位一致）。
@@ -64,7 +73,6 @@ provenance）；`build_data_db.py --check` 全量比对（750 条位一致）。
 
 | 模块 | 内容 | 来源（生成器需复现的原始出处） | 消费者 |
 |---|---|---|---|
-| `data/nist_bethe_log.py` | NIST TN 1467 Bethe log（n≤200, 20100 条，356K） | `scripts/import_complete_bethe_log.py` + pdftotext（PDF sha256 已记录） | `corrections/radiative_mass.py`, `qedmod/mohr.py` (klamaq_f) |
 | `data/nuclear_structure.py` | 每同位素 Zemach 半径/极化率 | CODATA 2022 + 文献值 | hyperfine 链 |
 | `data/hyperfine_presets.py` | 超精细阶梯预设 | Karshenboim 综述 + CODATA | `methods/scf_observables.py` |
 | `data/flambaum_ginges.py` | FG 拟合系数（7 个标量/小元组） | FG PRA 72 052115 (2005) | `qedmod/flambaum_ginges.py` |
