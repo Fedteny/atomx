@@ -131,6 +131,26 @@ def main() -> dict:
         print(f"{a} - {b}: mean {da.mean():+.4f}  wins {wins}/{len(all_rows)}")
     (OUT / "crosscheck_all.json").write_text(json.dumps(
         {"results": clean, "summary": summary}, indent=1))
+
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    compounds = sorted({r["compound"] for r in results})
+    fig, axes = plt.subplots(len(compounds), 1, figsize=(9, 3.1 * len(compounds)))
+    styles = {"atomx_FP-Aci": dict(color="C3", lw=1.6), "OCEAN": dict(color="C1", lw=1.2),
+              "FEFF10": dict(color="C0", lw=1.1)}
+    for ax, c in zip(axes, compounds, strict=True):
+        for r in [x for x in results if x["compound"] == c]:
+            g, a, _ = r["atomx_FP-Aci"]["_curves"]
+            ax.plot(g, a, "k", lw=1.4, alpha=0.75, label=f"exp {r['label']}")
+            for m in methods:
+                g, _, b = r[m]["_curves"]
+                ax.plot(g, b, label=f"{m} r={r[m]['pearson_r']:.3f}", **styles[m])
+        ax.set_title(f"{c} — all independent hold-out scans")
+        ax.set_xlabel("photon energy (eV)")
+        ax.legend(fontsize=6.5, ncol=3)
+    fig.tight_layout()
+    fig.savefig(OUT / "crosscheck_all.png", dpi=110)
     return summary
 
 
