@@ -9,6 +9,21 @@
 - 四个样品：rutile-TiO2（d0）、α-Fe2O3（d5）、NiO（d8）、CuO（d9）。
 - 许可为 CC-BY-NC-SA，原始数据不入库。脚本从 `XAS_DB` 路径读取，本文只引用导出的特征数。
 
+**扩展基准集（2026-12-25，`scripts/fp_xas_experiment_features_ext.py`）**：
+同一套提取约定从 `~/code/hyper-xas` 再取 11 个实验 L 边参考：
+- 九州同步辐射光源中心 TEY（NIMS MDR，2017）：NiO Ni-L ×2、
+  LiCoO2 Co-L ×2、rutile-TiO2 Ti-L ×2。九州 NiO 与 BL-11 交叉验证：
+  L3 853.92/853.99 vs 854.05 eV，B 0.812/0.821 vs 0.817；
+  重复间离散即测量系统学底（L2–L3 ~0.3 eV，B ~0.01）。
+- Corrales et al. 2024（Zenodo 10823180，Fe-L f2，Lee et al. 2009 测量）：
+  hematite / fayalite / lepidocrocite / metallic iron / iron_sulfate。
+  能量标尺未校准（README 声明），仅作线形参考（L3 刚性平移对齐）。
+  Fe²⁺（fayalite）与 Fe³⁺（hematite）的 L2–L3 劈裂对比 11.4 vs 13.1 eV。
+- Cu L2,3 XAS（Zenodo 18142209）：CuO / Cu2O / Cu 金属（0.1 eV rebinned）。
+  CuO 与 BL-11 交叉验证：L3 931.55 vs 931.06 eV。
+新锚定的物理目标：Co³⁺ 低自旋 d6（LiCoO2：L3 781.25，L2–L3 14.3，
+B 0.72）、Cu 氧化态线形阶梯（CuO 0.852 / Cu2O 0.806 / Cu 0.847）。
+
 **打分规则（打分前固定，不针对单个方法调整）**：
 - 仪器展宽：0.2 eV Gaussian。
 - 归一化：面积归一化，实验谱扣除 2:1 arctan 台阶。
