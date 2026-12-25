@@ -5,6 +5,26 @@ is `atomx.__version__` (`src/atomx/__init__.py`); see `CHANGELOG.md` for the
 per-version summary.
 ## Unreleased
 
+### Tabulated reference data moved into a SQLite database (2026-12-25)
+
+`src/atomx/data/atomx.db` is now the single source of truth for tabulated
+physical data; the previous generated modules `data/fse_tables.py` and
+`data/wk_coeffs.py` became lazy shims (PEP 562 module ``__getattr__``)
+that materialise their names from the DB on first access.  Importers are
+unchanged — ``from atomx.data.fse_tables import FSE_PNT`` works as before
+and the values are bit-identical (verified entry-by-entry at migration).
+The DB ships with the package; regenerate or verify with::
+
+    python scripts_tmp/build_data_db.py           # rebuild (needs the QEDMOD v7 checkout)
+    python scripts_tmp/build_data_db.py --check   # DB vs sources
+
+Provenance (source path, sha256, entry counts) is recorded per dataset in
+the DB ``meta`` table.  Runtime access is read-only and per-process cached;
+hot paths never query the DB per call.  See [docs/DATA_LAYER.md](DATA_LAYER.md)
+for the architecture and the staged plan for the remaining tables
+(mohr_se, nist_bethe_log, nuclear_structure, hyperfine_presets,
+flambaum_ginges).
+
 ### Wichmann–Kroll VP now uses the FMN (1990) approximation by default (2026-12-25)
 
 `WichmannKrollVPCorrection` / `compute_wk_vp_energy` /

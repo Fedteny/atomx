@@ -37,9 +37,10 @@ PAT = {
 }
 
 
-def main():
+def parse_fse_tables(src=SRC):
+    """Parse the FSE/FSEfns assignments → ``(pnt, fns)`` dicts."""
     tables = {name: {} for name in PAT}
-    with open(SRC) as fh:
+    with open(src) as fh:
         for line in fh:
             for name, pat in PAT.items():
                 m = pat.match(line)
@@ -51,6 +52,12 @@ def main():
                         raise RuntimeError(f"duplicate {name} entry {key}")
                     tables[name][key] = val
                     break
+    return tables["FSE_PNT"], tables["FSE_FNS"]
+
+
+def main():
+    pnt, fns = parse_fse_tables()
+    tables = {"FSE_PNT": pnt, "FSE_FNS": fns}
 
     for name, tab in tables.items():
         zs = sorted({k[0] for k in tab})
