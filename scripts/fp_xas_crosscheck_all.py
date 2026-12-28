@@ -49,6 +49,7 @@ ATOMX_L3_REF = {"rutile-TiO2": 460.0, "a-Fe2O3": 709.5, "NiO": 854.0, "CuO": 931
                 "fayalite": 707.5,    # Fe2+ L3 ~708 eV (uncalibrated CGS2024; corr-max absorbs)
                 "lepidocrocite": 709.5, "iron_sulfate": 709.5,   # Fe3+ family
                 "metallic_iron": 707.0,
+                "LiCoO2": 779.0,   # Co3+ L3 ~779 eV (Kyushu TEY; corr-max absorbs)
                 "Cu2O": 932.5, "Cu metal": 932.7}
 #: atomx model per compound (default FP-Aci).  metallic_iron: no CI kappa for Fe+ 3d7 and the
 #: itinerant d-projection is singular -- the free-ion FP-A80 curve is reported instead (caveat).

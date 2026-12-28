@@ -40,6 +40,10 @@ KAPPA_CI = json.loads((OUT / "kappa_ci_ions.json").read_text())
 CASES = {
     "lepidocrocite": dict(run="/data/runs/abacus_l23/lepidocrocite", tm="Fe", ion="Fe3+", n_d=5,
                           kappa=float(KAPPA_CI["Fe IV"]["kappa_eff"]), model="FP-Aci"),
+    "iron_sulfate": dict(run="/data/runs/abacus_l23/iron_sulfate", tm="Fe", ion="Fe3+", n_d=5,
+                         kappa=float(KAPPA_CI["Fe IV"]["kappa_eff"]), model="FP-Aci"),
+    "LiCoO2": dict(run="/data/runs/abacus_l23/LiCoO2", tm="Co", ion="Co3+", n_d=6,
+                   kappa=float(KAPPA_CI["Co IV"]["kappa_eff"]), model="FP-Aci"),
     "metallic_iron": dict(run="/data/runs/abacus_l23/metallic_iron", tm="Fe", ion="Fe1+", n_d=7,
                           kappa=0.8, model="FP-A80", free_ion=True),
     # free_ion: itinerant metal -- the d-only Wannier projection is singular (min_singular 0,
@@ -114,6 +118,7 @@ def build(case: str):
     else:
         wm = projected_wannier(c["run"], tm=c["tm"], with_oxygen=True)
         reps = site_reps(wm, c["tm"])
+        hs = {}
         print(f"{case}: {c['model']} kappa={c['kappa']:.4f} ion={c['ion']} n_d={c['n_d']} "
               f"sites={reps} min_singular={wm.min_singular:.4f}", flush=True)
     ini, fin = F.ion_integrals(c["ion"])

@@ -32,6 +32,9 @@ FILES = {
     "Si": ("Si_ONCV_PBE-1.0.upf", "Si_gga_8au_100Ry_2s2p1d.orb", 28.0855),
     "H": ("H_ONCV_PBE-1.0.upf", "H_gga_8au_100Ry_2s1p.orb", 1.008),
     "O": ("O_ONCV_PBE-1.0.upf", "O_gga_7au_100Ry_2s2p1d.orb", 15.999),
+    "Co": ("Co_ONCV_PBE-1.2.upf", "Co_gga_9au_60Ry_4s2p2d1f.orb", 58.933),
+    "Li": ("Li_ONCV_PBE-1.2.upf", "Li_gga_8au_100Ry_2s1p.orb", 6.94),
+    "S": ("S_ONCV_PBE-1.0.upf", "S_gga_8au_100Ry_2s2p1d.orb", 32.06),
 }
 BOHR_PER_ANG = 1.0 / 0.529177210903
 KMESH = {"rutile-TiO2": (6, 6, 9), "a-Fe2O3": (6, 6, 6), "CuO": (7, 7, 7)}
@@ -63,7 +66,8 @@ def input_text(name: str, nbands: int) -> str:
 
 
 def valence(e: str) -> int:
-    return {"Ti": 12, "Fe": 16, "Cu": 19, "Ni": 18, "Si": 4, "H": 1, "O": 6}[e]
+    return {"Ti": 12, "Fe": 16, "Cu": 19, "Ni": 18, "Si": 4, "H": 1, "O": 6,
+            "Co": 17, "Li": 3, "S": 6}[e]
 
 
 def main():

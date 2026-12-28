@@ -27,7 +27,7 @@ LEV = ROOT / "output" / "nist_spectra" / "raw" / "levels"
 OUT = ROOT / "output" / "fp_xas" / "kappa_ci_ions.json"
 CM_EV = 1 / 8065.543937
 IONS = {"Ti III": (22, 2, "asd.022002"), "Fe IV": (26, 5, "asd.026003"), "Fe II": (26, 6, "asd.026002"),
-        "Ni III": (28, 8, "asd.028002")}
+        "Ni III": (28, 8, "asd.028002"), "Co IV": (27, 6, "asd.027003")}
 
 
 def nist_levels(fname, n):
