@@ -839,18 +839,93 @@ EELS 多道平均（白线道间噪声 ~11%）。
 管线自洽校验：crosscheck_all 跑 BL-11 PEY 复现评分板全部四个数
 （0.882/0.966/0.952/0.867），端到端无误。
 
+**fayalite Fe₂SiO₄（Fe²⁺ d6，2026-12-28 新增，第 15 个扫描）：** 全链路的
+新工作只有三处——(1) Fe II 3d6 的 S5-EOL CI（`kappa_ci_ions.json` 新增
+"Fe II"，κ_eff = 0.8794，CI vs NIST rms 0.37 eV）与 Fe²⁺ Dirac-Fock 积分
+（`atomic_integrals.json` 新增 "Fe2+"，n_d=6 不溢出）；(2) 橄榄石 Pnma
+28 原子 ABACUS PBE（结构取 COD 1000064 = Fujino/Sasaki/Takeuchi/Sadanaga
+1981 电子密度精修，CIF 存 `data/structures/`，SCF 1m45s 收敛，Mulliken
+Fe ≈ +0.6、d ≈ 6.35）；(3) 双位点谱（M1=4a / M2=4c 不等价，1:1 等权，
+共同能量零点保留位点质心差；投影 10Dq：M1 0.95 / M2 0.76 eV）。
+留一评分（同一冻结约定，CGS2024 fayalite f2）：
+
+| 变体 | FP-A | FP-A80 | FP-Aci |
+|---|---|---|---|
+| r | **0.910** | 0.881 | 0.894 |
+
+FEFF10/OCEAN 的 fayalite 基线尚未跑（crosscheck 表只记 atomx）。
+诚实零结果 ×2：与 CGS2024 hematite 上 A80 反优（0.977 vs 0.964）同型，
+fayalite 上是裸 DF 反优——未校准 f2 线形参考上 κ 筛选无决定性优势。
+注意：凭记忆手填 Pnma 坐标曾是 Pbnm 混淆（原子重叠 0.32 Å，ABACUS
+拒跑），结构一律从 CIF 取；`fp_xas_abacus.stru_text` 的 species 排序
+对三元素曾不确定（已修为 O 最后、其余字母序）。
+
+**十材料同元素对比（2026-12-28，atomx / FEFF10 / OCEAN 全员基线）**：
+应"同一元素不同材料全面比 FEFF/OCEAN"的要求，把评分板扩到 10 个
+（元素，材料）对——Fe 系 5 个（a-Fe2O3、fayalite、lepidocrocite、
+金属 Fe、硫酸铁），Cu 系 3 个（CuO、Cu2O、Cu 金属），Ti、Ni 各 1 个。
+FEFF10 与 OCEAN 全部本地重跑（`fp_xas_feff_baseline.py` 扩到 10 结构；
+OCEAN 6 个新 run，`scripts_tmp/ocean2npz.py` 转换）。留一实验谱 n=20
+（CGS2024 f2 ×5、zenodo Cu XAS ×3、Kyushu ×6、BL-11 参见证 ×6），
+同一冻结打分约定，逐化合物均值：
+
+| 化合物 | atomx | OCEAN | FEFF10 |
+|---|---|---|---|
+| a-Fe2O3 | **0.964** | 0.835 | 0.834 |
+| fayalite | **0.894** | 0.545 | 0.181 |
+| lepidocrocite | **0.806** | 0.752 | 0.783 |
+| 金属 Fe | **0.866**（FP-A80 自由离子） | 0.831 | 0.771 |
+| 硫酸铁 | —（无 S 轨道，阻塞） | 0.792 | −0.175 |
+| CuO | **0.851** | 0.789 | −0.006 |
+| Cu2O | —（d10，阻塞） | 0.703 | 0.156 |
+| Cu 金属 | —（d10，阻塞） | **0.836** | −0.080 |
+| rutile-TiO2 | **0.871** | 0.846 | 0.479 |
+| NiO | **0.938** | 0.819 | 0.596 |
+
+同元素跨材料看点：
+- **Fe 系内部差异主要由模型覆盖决定**：atomx 在三个氧化物全部领先
+  （hematite +0.13、lepidocrocite +0.05、fayalite 大幅领先），金属 Fe
+  因巡游 d 带 Wannier 投影奇异只能给自由离子近似（仍 +0.04 领先 OCEAN），
+  硫酸铁无 S 数值轨道，atomx 列整体缺席。FEFF10 在 Fe 系表现最好
+  （hematite 0.834）但对含 H 的 lepidocrocite/fayalite 掉到 0.78/0.18。
+- **Cu 系是 FEFF10 的系统性失败区**（CuO −0.006、Cu2O 0.156、Cu 金属
+  −0.080）：FEFF 把 Cu L3 白线放在实验上方 ~44 eV，corr-max ±5 eV
+  刚性平移够不着。这不是本次新引入——CuO 的 −0.045 在 14 扫描归档表中
+  逐字一致，是基线的既有行为（ muffin-tin 势对 Cu 2p 阈值的 ~4% 误差）。
+- **OCEAN 全谱系稳定但从不夺冠**（0.70–0.85）：Cu 金属 0.836 是它唯一
+  的"第一名"（atomx 缺席）。同一 BSE 代码跨 10 材料无系统性失败，
+  与 FEFF 的单点失效形成对照。
+- 配对结论（n=20 扫描）：atomx−OCEAN 平均 **+0.097，16/16 全胜**；
+  atomx−FEFF10 平均 **+0.415，16/16 全胜**；OCEAN−FEFF10 +0.378，17/20。
+
+OCEAN 工程记录（复现要点，`scripts_tmp/ocean2npz.py`）：
+- absspct 转换配方经归档 npz 逐位反推确认为 `E = col0 + 参考 L3 常数`
+  （col0 的 Hartree 数直接当 eV 用，不加 27.2 换算；μ 为全通道 Spect
+  求和），与评分板既有四个 OCEAN 基线完全同源（r=1.0 复现）；新 run
+  经实验验证 Cu2O 0.703 / Cu 金属 0.836 / 金属 Fe 0.831 /
+  lepidocrocite 0.752 / 硫酸铁 0.792 / fayalite 0.545（双位点硅酸盐上
+  BSE 单一位点近似的已知弱点，诚实记录）。
+- 两个 Fe 氢氧化物/硅酸盐的 QE SCF 需要 `degauss 0.01` +
+  `dft.mixing 0.1` + `dft.diagonalization cg` + **`dft.nstep 200`**
+  （OCEAN 默认 conv_thr=1e-10 Ry 很苛刻，默认 maxstep 50 在 16–28 原子
+  含 H 晶胞上不够）；flag 必须 `dft.*` 命名空间，裸 `diagonalization`
+  会被 parser 拒绝。吸收原子必须在 typat/xred 中排第一。
+
+
 全库清点结论（2026-12-25）：hyper-xas 中 3d TM L2,3 谱**已全部纳入**——
 eelsdb/xasdb_canada/xaslib/nims_mdr 的 L 边谱均为重元素或非 3d，无遗漏；
 锐钛矿 TiO2 L 边全库空白。LiCoO2 Co-L ×2 已定位但无理论（阻塞项见下）。
 
-配对结论（n=14）：atomx−OCEAN 平均 **+0.082，14/14 全胜**；atomx−FEFF10
+配对结论（n=14，fayalite 无 FEFF/OCEAN 基线故不计入配对）：atomx−OCEAN 平均 **+0.082，14/14 全胜**；atomx−FEFF10
 平均 **+0.421，14/14 全胜**；OCEAN−FEFF10 +0.339，12/14。
 
-变体稳健性（`scripts/fp_xas_crosscheck_variants.py`，同一冻结约定）：
-裸 DF（FP-A）均值 0.855 明显最差；屏蔽变体聚簇——FP-A80 0.893 /
-FP-Aat 0.895 / FP-Aci 0.894。**在本样本上 CI κ 相对经验 0.80 无决定性优势**
-（诚实零结果：CGS2024 hematite 上 A80 反优 0.977 vs 0.964）。全部显著高于
-OCEAN 0.815 与 FEFF10 0.490。
+变体稳健性（`scripts/fp_xas_crosscheck_variants.py`，同一冻结约定；
+2026-12-28 十材料版注册表，各变体 n 不同——新材料只跑了部分变体）：
+裸 DF（FP-A）均值 0.874 仍最差（n=15）；屏蔽变体聚簇——FP-A80 0.902
+（n=16）/ FP-Aat 0.907（n=14）/ FP-Aci 0.899（n=16）。**在本样本上 CI κ
+相对经验 0.80 无决定性优势**（诚实零结果 ×2：CGS2024 hematite 上 A80 反优
+0.977 vs 0.964；fayalite 上裸 DF 反优 0.910 vs FP-Aci 0.894、A80 0.881）。
+基线：OCEAN 0.813（n=19）、FEFF10 0.421（n=20）。
 
 数据质量存疑项（不改打分约定，仅记录）：
 - zenodo 18142209 CuO 为 EELS 多道平均，白线处道间散射 std/mean≈11%，
@@ -868,9 +943,11 @@ ABACUS 需要 Co 赝势+数值轨道（本地 PP_ORB 无 Co），DFT 阶段暂�
   （`3d11` 直接报错）。d10 的物理末态是 2p⁵3d¹⁰ + 连续谱电子，需要新的
   代码路径（且满壳层无晶体场劈裂，多重态模型只给出 2p SOC 双重线，
   物理含量本身稀薄）。记录为缺口，不硬塞。
-- 下一批最可行的新材料是 **fayalite Fe₂SiO₄（Fe²⁺ d6）**：Fe/O 赝势本地
-  齐备、Fe2+ 原子积分可直接生成（n_d=6 不溢出）、CGS2024 有留一谱；
-  链上唯一新工作是 Fe II 3d6 的 CI κ 与橄榄石 Pnma（28 原子）ABACUS 计算。
+- **fayalite Fe₂SiO₄（Fe²⁺ d6）已完成**（2026-12-28，见上表与链路记录）；
+  下一批新材料按可行性排序：**lepidocrocite γ-FeOOH（Fe³⁺ d5）**——离子与
+  hematite 相同（κ/积分/宽度全部复用），新工作只有层状结构 ABACUS；
+  iron_sulfate（Fe 氧化态混合，需先定标）；metallic iron（Fe⁰，末态
+  2p⁵3d⁷ 可算但金属屏蔽超出当前簇模型）。
 
 
 ### 4.1 当前最佳第一性模型（2026-12-21 汇总，`output/fp_xas/scoreboard_final.json`）

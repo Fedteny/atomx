@@ -108,7 +108,7 @@ def projected_wannier(run_dir, *, tm: str, with_oxygen: bool, kgrid=(6, 6, 6), n
         n_occ_bands = _n_occupied(out, layout)
     G = natural_trials(Hl, layout, tm_atoms, 2, n_occ_bands)
     labels = [(a, tm, "d", m) for a in tm_atoms for m in range(5)]
-    if with_oxygen:
+    if with_oxygen and o_atoms:
         G = np.hstack([natural_trials(Hl, layout, o_atoms, 1, n_occ_bands), G])
         labels = [(a, "O", "p", m) for a in o_atoms for m in range(3)] + labels
     nw = G.shape[1]

@@ -45,20 +45,37 @@ ROOT_ZENODO = Path.home() / "code/hyper-xas/xas-database/zenodo"
 
 #: Theory absolute-energy anchors (tabulated L3 maxima; the +-5 eV corr-max
 #: search absorbs the residual; the onset guess does not rely on these).
-ATOMX_L3_REF = {"rutile-TiO2": 460.0, "a-Fe2O3": 709.5, "NiO": 854.0, "CuO": 931.5}
+ATOMX_L3_REF = {"rutile-TiO2": 460.0, "a-Fe2O3": 709.5, "NiO": 854.0, "CuO": 931.5,
+                "fayalite": 707.5,    # Fe2+ L3 ~708 eV (uncalibrated CGS2024; corr-max absorbs)
+                "lepidocrocite": 709.5, "iron_sulfate": 709.5,   # Fe3+ family
+                "metallic_iron": 707.0,
+                "Cu2O": 932.5, "Cu metal": 932.7}
+#: atomx model per compound (default FP-Aci).  metallic_iron: no CI kappa for Fe+ 3d7 and the
+#: itinerant d-projection is singular -- the free-ion FP-A80 curve is reported instead (caveat).
+ATOMX_MODEL = {"metallic_iron": "FP-A80"}
 OCEAN_FILE = {"rutile-TiO2": "ocean_rutile.npz", "a-Fe2O3": "ocean_a-Fe2O3.npz",
-              "NiO": "ocean_NiO.npz", "CuO": "ocean_CuO.npz"}
+              "NiO": "ocean_NiO.npz", "CuO": "ocean_CuO.npz",
+              "fayalite": "ocean_fayalite.npz", "lepidocrocite": "ocean_lepidocrocite.npz",
+              "metallic_iron": "ocean_metallic_iron.npz", "iron_sulfate": "ocean_iron_sulfate.npz",
+              "Cu2O": "ocean_Cu2O.npz", "Cu metal": "ocean_Cu_metal.npz"}
 
 
 def theory_curves(name: str) -> dict[str, tuple[np.ndarray, np.ndarray]]:
-    """{method: (E_eV, mu)} for the three contenders for one compound."""
-    z = np.load(OUT / f"atomx_FP-Aci_{name}.npz")
-    atomx = (z["omega"] + ATOMX_L3_REF[name], z["mu"])
+    """{method: (E_eV, mu)} for the available contenders for one compound."""
+    out = {}
+    model = ATOMX_MODEL.get(name, "FP-Aci")
+    zf = OUT / f"atomx_{model}_{name}.npz"
+    if zf.exists():
+        z = np.load(zf)
+        out[f"atomx_{model}"] = (z["omega"] + ATOMX_L3_REF[name], z["mu"])
     f = np.load(OUT / "feff" / "feff_l23.npz")
-    feff = (f[f"{name}_E"], f[f"{name}_mu"])
-    o = np.load(OUT / OCEAN_FILE[name])
-    ocean = (o["E"], o["mu"])
-    return {"atomx_FP-Aci": atomx, "FEFF10": feff, "OCEAN": ocean}
+    if f"{name}_E" in f.files:
+        out["FEFF10"] = (f[f"{name}_E"], f[f"{name}_mu"])
+    ocn = OCEAN_FILE.get(name)
+    if ocn and (OUT / ocn).exists():
+        o = np.load(OUT / ocn)
+        out["OCEAN"] = (o["E"], o["mu"])
+    return out
 
 
 # ---------------------------------------------------------------------------
@@ -78,6 +95,19 @@ EXPERIMENTS: list[dict] = [
     # lineshape reference only -- admissible because of the rigid shift).
     {"compound": "a-Fe2O3", "label": "CGS2024 hematite", "source": "CGS2024 f2 (uncalib.)",
      "loader": lambda: read_cgs2024_f2("hematite"), "kind": "f2"},
+    {"compound": "fayalite", "label": "CGS2024 fayalite", "source": "CGS2024 f2 (uncalib.)",
+     "loader": lambda: read_cgs2024_f2("fayalite"), "kind": "f2"},
+    {"compound": "lepidocrocite", "label": "CGS2024 lepidocrocite", "source": "CGS2024 f2 (uncalib.)",
+     "loader": lambda: read_cgs2024_f2("lepidocrocite"), "kind": "f2"},
+    {"compound": "metallic_iron", "label": "CGS2024 metallic Fe", "source": "CGS2024 f2 (uncalib.)",
+     "loader": lambda: read_cgs2024_f2("metallic_iron"), "kind": "f2"},
+    {"compound": "iron_sulfate", "label": "CGS2024 iron sulfate", "source": "CGS2024 f2 (uncalib.)",
+     "loader": lambda: read_cgs2024_f2("iron_sulfate"), "kind": "f2"},
+    # Cu L2,3 XAS (Zenodo 18142209, same zip as CuO).
+    {"compound": "Cu2O", "label": "zenodo18142209 Cu2O", "source": "Zenodo 18142209 XAS",
+     "loader": lambda: read_cu_csv("Cu2O"), "kind": "XAS"},
+    {"compound": "Cu metal", "label": "zenodo18142209 Cu", "source": "Zenodo 18142209 XAS",
+     "loader": lambda: read_cu_csv("Cu metal"), "kind": "XAS"},
     # Cu L2,3 XAS (Zenodo 18142209, EELS-multichannel averages rebinned 0.1 eV).
     {"compound": "CuO", "label": "zenodo18142209 CuO", "source": "Zenodo 18142209 XAS",
      "loader": lambda: read_cu_csv("CuO"), "kind": "XAS"},
@@ -123,7 +153,8 @@ def main() -> dict:
         for method, (E_th, mu_th) in theory_curves(c).items():
             row[method] = score_against(E_x, mu_x, E_th, mu_th, w)
         results.append(row)
-        rs = "  ".join(f"{m} r={row[m]['pearson_r']:.3f}" for m in ("atomx_FP-Aci", "OCEAN", "FEFF10"))
+        rs = "  ".join(f"{m} r={row[m]['pearson_r']:.3f}" for m in row if m not in
+                       ("compound", "label", "source", "kind"))
         print(f"{c:<14s} {label:<24s} {rs}")
 
     OUT.mkdir(parents=True, exist_ok=True)
@@ -136,19 +167,22 @@ def main() -> dict:
     (OUT / "crosscheck_all.json").write_text(json.dumps(clean, indent=1))
 
     # Aggregate: per-compound means and paired wins across scans.
-    methods = ["atomx_FP-Aci", "OCEAN", "FEFF10"]
+    methods = sorted({m for r in results for m in r if isinstance(r[m], dict)})
     print("\n=== per-compound mean Pearson r ===")
     summary: dict[str, dict[str, float]] = {}
     for c in sorted({r["compound"] for r in results}):
         sub = [r for r in results if r["compound"] == c]
-        summary[c] = {m: float(np.mean([r[m]["pearson_r"] for r in sub])) for m in methods}
-        print(f"{c:<14s} " + "  ".join(f"{m}={summary[c][m]:.3f}" for m in methods))
+        summary[c] = {m: float(np.mean([r[m]["pearson_r"] for r in sub if m in r])) for m in methods
+                      if any(m in r for r in sub)}
+        print(f"{c:<14s} " + "  ".join(f"{m}={summary[c][m]:.3f}" for m in methods if m in summary[c]))
     all_rows = results
     print("\n=== paired comparison across all scans (n=%d) ===" % len(all_rows))
     for a, b in (("atomx_FP-Aci", "OCEAN"), ("atomx_FP-Aci", "FEFF10"), ("OCEAN", "FEFF10")):
-        da = np.array([r[a]["pearson_r"] - r[b]["pearson_r"] for r in all_rows])
+        da = np.array([r[a]["pearson_r"] - r[b]["pearson_r"] for r in all_rows if a in r and b in r])
+        if len(da) == 0:
+            continue
         wins = int((da > 0).sum())
-        print(f"{a} - {b}: mean {da.mean():+.4f}  wins {wins}/{len(all_rows)}")
+        print(f"{a} - {b}: mean {da.mean():+.4f}  wins {wins}/{len(da)}")
     (OUT / "crosscheck_all.json").write_text(json.dumps(
         {"results": clean, "summary": summary}, indent=1))
 
@@ -158,12 +192,18 @@ def main() -> dict:
     compounds = sorted({r["compound"] for r in results})
     fig, axes = plt.subplots(len(compounds), 1, figsize=(9, 3.1 * len(compounds)))
     styles = {"atomx_FP-Aci": dict(color="C3", lw=1.6), "OCEAN": dict(color="C1", lw=1.2),
-              "FEFF10": dict(color="C0", lw=1.1)}
+              "FEFF10": dict(color="C0", lw=1.1),
+              "atomx_FP-A80": dict(color="C3", lw=1.6)}
     for ax, c in zip(axes, compounds, strict=True):
         for r in [x for x in results if x["compound"] == c]:
-            g, a, _ = r["atomx_FP-Aci"]["_curves"]
+            amodel = next((m for m in methods if m.startswith("atomx_") and m in r), None)
+            if amodel is None:
+                continue
+            g, a, _ = r[amodel]["_curves"]
             ax.plot(g, a, "k", lw=1.4, alpha=0.75, label=f"exp {r['label']}")
             for m in methods:
+                if m not in r:
+                    continue
                 g, _, b = r[m]["_curves"]
                 ax.plot(g, b, label=f"{m} r={r[m]['pearson_r']:.3f}", **styles[m])
         ax.set_title(f"{c} — all independent hold-out scans")

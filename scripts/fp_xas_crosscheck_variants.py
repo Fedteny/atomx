@@ -53,11 +53,14 @@ def main() -> None:
                 row[v] = None
         base = theory_curves(c)
         for m in BASELINES:
-            row[m] = score_against(E_x, mu_x, *base[m], w)["pearson_r"]
+            if m not in base:
+                row[m] = None
+            else:
+                row[m] = score_against(E_x, mu_x, *base[m], w)["pearson_r"]
         rows.append(row)
-        have = [v for v in VARIANTS if row[v] is not None]
+        have = [v for v in VARIANTS if row[v] is not None] + [m for m in BASELINES if row[m] is not None]
         print(f"{c:<13s} {exp['label']:<22s} "
-              + "  ".join(f"{v}={row[v]:.3f}" for v in have + BASELINES))
+              + "  ".join(f"{v}={row[v]:.3f}" for v in have))
 
     print("\nmeans over scans:")
     for v in VARIANTS + BASELINES:

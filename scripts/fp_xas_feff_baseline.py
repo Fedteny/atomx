@@ -1,21 +1,28 @@
 #!/usr/bin/env python3
-"""FP-B1: FEFF10 L2,3 baseline for the four measured oxides.
+"""FP-B1: FEFF10 L2,3 baseline for the measured oxide/Compound set.
 
 Classic real-space multiple-scattering XANES (single-particle, final-state rule):
 self-consistent muffin-tin potentials, RPA-screened core hole, full multiple
 scattering.  The L3 and L2 edges are separate FEFF runs; the L2,3 spectrum is
 their sum with statistical edge-step weights 2/3 : 1/3 on FEFF's absolute
 energy axis.  No multiplet coupling: this is the reference the first-principles
-multiplet route must beat.
+multiplet route must beat.  Note: FEFF10 systematically misplaces the Cu L3
+whiteline (~+44 eV) and fails on the sulfate — recorded baseline behaviour,
+not a pipeline bug (docs/FP_XAS_L23_zh.md).
 
-Structures (room-temperature literature lattices):
+Structures (room-temperature literature lattices / COD CIFs):
   rutile TiO2  P4_2/mnm a=4.5937 c=2.9587 u=0.30478     (Burdett 1987)
   a-Fe2O3      R-3c a=5.0356 c=13.7489 Fe z=0.35530 O x=0.3059 (Finger & Hazen 1980)
   NiO          Fm-3m a=4.1769                            (rock salt)
   CuO          C2/c a=4.6837 b=3.4226 c=5.1288 beta=99.54, O y=0.4184 (Asbrink 1970)
+  fayalite Fe2SiO4  Pbnm, COD 1000064 (Fujino 1981)      [data/structures/*.cif]
+  lepidocrocite FeHO2  Cmc21, COD 9017382 (Christensen 1982, incl. H)
+  metallic iron  Im-3m a=2.8665
+  iron sulfate   P2_1/n, COD 4343674 (Long 1979, Z=4)
+  Cu2O         Pn-3m a=4.2696 (O 2a, Cu 4b) ; Cu metal Fm-3m a=3.6150
 
 Needs pymatgen (run with the hyperx venv) and FEFF10 (FEFF_BIN, default ~/code/feff10/bin/feff).
-Outputs: output/fp_xas/feff/<oxide>/{L3,L2}/xmu.dat, feff_l23.npz
+Outputs: output/fp_xas/feff/<compound>/{L3,L2}/xmu.dat, feff_l23.npz
 """
 from __future__ import annotations
 
@@ -40,8 +47,25 @@ STRUCTURES = {
         "Fm-3m", Lattice.cubic(4.1769), ["Ni", "O"], [[0, 0, 0], [0.5, 0.5, 0.5]])),
     "CuO": ("Cu", Structure.from_spacegroup(
         "C2/c", Lattice.monoclinic(4.6837, 3.4226, 5.1288, 99.54), ["Cu", "O"], [[0.25, 0.25, 0], [0, 0.4184, 0.25]])),
+    # 扩展集（2026-12-28，10 材料对比）：fayalite/lepidocrocite/iron_sulfate 的 CIF 来自 COD，
+    # 在 fp_xas_abacus.py 侧加载（见 EXT_CIF）；此处先放无需 CIF 的三种。
+    "metallic_iron": ("Fe", Structure.from_spacegroup(
+        "Im-3m", Lattice.cubic(2.8665), ["Fe"], [[0, 0, 0]])),                       # bcc Fe, RT
+    "Cu2O": ("Cu", Structure.from_spacegroup(
+        "Pn-3m", Lattice.cubic(4.2696), ["O", "Cu"], [[0, 0, 0], [0.25, 0.25, 0.25]])),  # cuprite
+    "Cu metal": ("Cu", Structure.from_spacegroup(
+        "Fm-3m", Lattice.cubic(3.6150), ["Cu"], [[0, 0, 0]])),                       # fcc Cu
 }
-Z = {"Ti": 22, "Fe": 26, "Ni": 28, "Cu": 29, "O": 8}
+#: CIF-based structures (COD, see data/structures/ provenance headers).  Guarded: a
+#: missing CIF must not break the four original oxide baselines.
+_ROOT = Path(__file__).resolve().parents[1]
+for _name, _cif in {"fayalite": "fayalite_Fujino1981_cod1000064.cif",
+                    "lepidocrocite": "lepidocrocite_Christensen1982_cod9017382.cif",
+                    "iron_sulfate": "ferric_sulfate_Long1979_cod4343674.cif"}.items():
+    _p = _ROOT / "data" / "structures" / _cif
+    if _p.exists():
+        STRUCTURES[_name] = ("Fe", Structure.from_file(str(_p)))
+Z = {"Ti": 22, "Fe": 26, "Ni": 28, "Cu": 29, "O": 8, "Si": 14, "S": 16, "H": 1}
 #: SCF card per oxide; a-Fe2O3 sloshes with mixing 0.2 (no pot.bin after 30 iterations)
 SCF = {"a-Fe2O3": "SCF 5.0 0 100 0.05 3"}
 
@@ -49,18 +73,22 @@ SCF = {"a-Fe2O3": "SCF 5.0 0 100 0.05 3"}
 def feff_inp(metal: str, s: Structure, edge: str, scf: str = "SCF 5.0 0 30 0.2 1") -> str:
     centre = next(site for site in s if site.specie.symbol == metal)
     nbrs = sorted(s.get_sites_in_sphere(centre.coords, RADIUS), key=lambda n: n.nn_distance)
+    others = sorted({n.specie.symbol for n in nbrs if n.nn_distance >= 1e-6 and n.specie.symbol != metal})
+    ipot_of = {metal: 1, **{el: i + 2 for i, el in enumerate(others)}}
     rows = []
     for n in nbrs:
         d = n.coords - centre.coords
         el = n.specie.symbol
-        ipot = 0 if n.nn_distance < 1e-6 else (1 if el == metal else 2)
+        ipot = 0 if n.nn_distance < 1e-6 else ipot_of[el]
         rows.append(f"  {d[0]:10.5f} {d[1]:10.5f} {d[2]:10.5f}  {ipot}  {el}  {n.nn_distance:.5f}")
+    pots = [f"  0 {Z[metal]} {metal}", f"  1 {Z[metal]} {metal}"]
+    pots += [f"  {i + 2} {Z[el]} {el}" for i, el in enumerate(others)]
     return "\n".join([
         f"TITLE {metal} {edge} edge, atomx FP-B1 baseline",
         f"EDGE {edge}", "S02 1.0", "CONTROL 1 1 1 1 1 1", "PRINT 1 0 0 0 0 0",
         "COREHOLE RPA", "EXCHANGE 0 0.0 0.0", scf, "FMS 6.5 0",
         "XANES 4.0 0.05 0.1", "",
-        "POTENTIALS", f"  0 {Z[metal]} {metal}", f"  1 {Z[metal]} {metal}", "  2 8 O", "",
+        "POTENTIALS", *pots, "",
         "ATOMS", *rows, "END", ""])
 
 

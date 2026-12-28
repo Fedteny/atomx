@@ -29,6 +29,8 @@ FILES = {
     "Fe": ("Fe_ONCV_PBE-1.0.upf", "Fe_gga_9au_100Ry_4s2p2d1f.orb", 55.845),
     "Cu": ("Cu_ONCV_PBE-1.0.upf", "Cu_gga_9au_100Ry_4s2p2d1f.orb", 63.546),
     "Ni": ("Ni_ONCV_PBE-1.0.upf", "Ni_gga_9au_100Ry_4s2p2d1f.orb", 58.693),
+    "Si": ("Si_ONCV_PBE-1.0.upf", "Si_gga_8au_100Ry_2s2p1d.orb", 28.0855),
+    "H": ("H_ONCV_PBE-1.0.upf", "H_gga_8au_100Ry_2s1p.orb", 1.008),
     "O": ("O_ONCV_PBE-1.0.upf", "O_gga_7au_100Ry_2s2p1d.orb", 15.999),
 }
 BOHR_PER_ANG = 1.0 / 0.529177210903
@@ -36,7 +38,9 @@ KMESH = {"rutile-TiO2": (6, 6, 9), "a-Fe2O3": (6, 6, 6), "CuO": (7, 7, 7)}
 
 
 def stru_text(s) -> str:
-    species = sorted({site.specie.symbol for site in s}, key=lambda e: e == "O")
+    # O last, others alphabetical. sorted(key=e == "O") is stable-only, leaving two
+    # non-O species in set-iteration order (bit us with Si/Fe in fayalite 2026-12-28).
+    species = sorted({site.specie.symbol for site in s}, key=lambda e: (e == "O", e))
     lines = ["ATOMIC_SPECIES"] + [f"{e} {FILES[e][2]} {FILES[e][0]}" for e in species]
     lines += ["", "NUMERICAL_ORBITAL"] + [FILES[e][1] for e in species]
     lines += ["", "LATTICE_CONSTANT", f"{BOHR_PER_ANG:.10f}", "", "LATTICE_VECTORS"]
@@ -59,7 +63,7 @@ def input_text(name: str, nbands: int) -> str:
 
 
 def valence(e: str) -> int:
-    return {"Ti": 12, "Fe": 16, "Cu": 19, "Ni": 18, "O": 6}[e]
+    return {"Ti": 12, "Fe": 16, "Cu": 19, "Ni": 18, "Si": 4, "H": 1, "O": 6}[e]
 
 
 def main():
