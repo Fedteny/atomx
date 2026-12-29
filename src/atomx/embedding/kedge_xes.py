@@ -229,23 +229,43 @@ def _p_soc(H, st, offset, zeta_p):
                 _embed_one_body(H, st, pi, pj, soc_p[i, j])
 
 
+def _sticks_from_sectors(st_i, H_i, st_f, H_f, t, temperature_K):
+    """Shared emission-stick assembly (Kalpha and Kbeta).
+
+    T = 0: sticks from the lowest ion state only.  temperature_K > 0:
+    Boltzmann-weighted sum over all ion eigenstates, i.e. the thermal
+    multiplet population of the core-ionized 3d^N shell (the np shell is
+    closed in the ion sector, so this is the only thermal degree of freedom).
+    Returns (photon_eV, amps) with one entry per (initial, final) pair.
+    """
+    E_i, V_i = np.linalg.eigh(H_i)
+    E_f, V_f = np.linalg.eigh(H_f)
+    D = _emission_matrix(st_i, st_f, t)
+    A = V_f.conj().T @ (D @ V_i)
+    amp = np.abs(A) ** 2
+    if temperature_K and temperature_K > 0.0:
+        kb_t = 8.617333262e-5 * temperature_K
+        w = np.exp(-(E_i - E_i[0]) / kb_t)
+        w /= w.sum()
+        photon = (E_i[None, :] - E_f[:, None]).ravel()
+        return photon, (amp * w[None, :]).ravel()
+    return E_i[0] - E_f, amp[:, 0]
+
+
 def kalpha_sticks(block: BlockParameters, PD: dict, n_d: int, *,
-                  U_sp: float, U_sd: float, eps_1s: float = 0.0, eps_2p: float = 0.0):
+                  U_sp: float, U_sd: float, eps_1s: float = 0.0, eps_2p: float = 0.0,
+                  temperature_K: float = 0.0):
     """Kalpha emission sticks: 1s^1 2p^6 3d^N -> 1s^2 2p^5 3d^N + photon.
 
-    Returns (photon_eV, amps): photon energy = E_ion - E_final (positive),
-    amps = |<f|D|i>|^2 for the lowest initial state (T = 0).  Sticks are
-    per initial state; callers thermal-average if needed (small sectors here).
+    Returns (photon_eV, amps): photon energy = E_ion - E_final (positive).
+    T = 0 (default): lowest initial state only.  temperature_K > 0: Boltzmann
+    average over the ion multiplet (see _sticks_from_sectors).
     """
     st_i, H_i = build_kx_sector(n_d, 1, 6, block=block, PD=PD,
                                 U_sp=U_sp, U_sd=U_sd, eps_1s=eps_1s, eps_2p=eps_2p)
     st_f, H_f = build_kx_sector(n_d, 2, 5, block=block, PD=PD,
                                 U_sp=U_sp, U_sd=U_sd, eps_1s=eps_1s, eps_2p=eps_2p)
-    E_i, V_i = np.linalg.eigh(H_i)
-    E_f, V_f = np.linalg.eigh(H_f)
-    D = _emission_matrix(st_i, st_f, emission_dipole())
-    A = V_f.conj().T @ (D @ V_i[:, 0])
-    return E_i[0] - E_f, np.abs(A) ** 2
+    return _sticks_from_sectors(st_i, H_i, st_f, H_f, emission_dipole(), temperature_K)
 
 
 def build_kb_sector(n_d: int, n_s: int, n_q: int, *, block: BlockParameters,
@@ -293,12 +313,14 @@ def build_kb_sector(n_d: int, n_s: int, n_q: int, *, block: BlockParameters,
 def kbeta_sticks(block: BlockParameters, PD3: dict, n_d: int, *,
                  U_s3p: float, U_sd: float = 0.0, zeta_3p: float = 0.0,
                  U_s2p: float = 0.0, U_2p3p: float = 0.0,
-                 eps_1s: float = 0.0, eps_2p: float = 0.0, eps_3p: float = 0.0):
+                 eps_1s: float = 0.0, eps_2p: float = 0.0, eps_3p: float = 0.0,
+                 temperature_K: float = 0.0):
     """Kbeta emission sticks: 1s^1 2p^6 3p^6 3d^N -> 1s^2 2p^6 3p^5 3d^N + photon.
 
-    Same convention as kalpha_sticks: (photon_eV, |<f|D|i>|^2) for the lowest
-    initial state.  The Kbeta' satellite structure comes from the 3p-3d
-    exchange/multiplet splitting in the 3p^5 3d^N final sector.
+    Same convention as kalpha_sticks: (photon_eV, |<f|D|i>|^2), with optional
+    Boltzmann averaging over the ion multiplet.  The Kbeta' satellite
+    structure comes from the 3p-3d exchange/multiplet splitting in the
+    3p^5 3d^N final sector.
     """
     st_i, H_i = build_kb_sector(n_d, 1, 6, block=block, PD3=PD3, zeta_3p=zeta_3p,
                                 U_s2p=U_s2p, U_s3p=U_s3p, U_2p3p=U_2p3p, U_sd=U_sd,
@@ -306,8 +328,5 @@ def kbeta_sticks(block: BlockParameters, PD3: dict, n_d: int, *,
     st_f, H_f = build_kb_sector(n_d, 2, 5, block=block, PD3=PD3, zeta_3p=zeta_3p,
                                 U_s2p=U_s2p, U_s3p=U_s3p, U_2p3p=U_2p3p, U_sd=U_sd,
                                 eps_1s=eps_1s, eps_2p=eps_2p, eps_3p=eps_3p)
-    E_i, V_i = np.linalg.eigh(H_i)
-    E_f, V_f = np.linalg.eigh(H_f)
-    D = _emission_matrix(st_i, st_f, emission_dipole(NP3))
-    A = V_f.conj().T @ (D @ V_i[:, 0])
-    return E_i[0] - E_f, np.abs(A) ** 2
+    return _sticks_from_sectors(st_i, H_i, st_f, H_f, emission_dipole(NP3),
+                                temperature_K)

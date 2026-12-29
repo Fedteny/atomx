@@ -200,3 +200,20 @@ def test_kbeta_satellites_caused_by_3p3d_exchange():
     assert w0[bright].max() - w0[bright].min() < 5.5     # doublet window only
     assert a0[w0 < w0.max() - 8.0].sum() == pytest.approx(0.0, abs=1e-12)
     assert a0.sum() == pytest.approx(1.0, rel=1e-8)
+
+
+def test_kbeta_thermal_multiplet_averaging():
+    """temperature_K > 0: Boltzmann population of the ion d^N multiplet.
+
+    Total strength is conserved (configuration-exact closure holds per
+    initial state and weights sum to 1), and the thermal spectrum differs
+    from T = 0 because excited ion terms emit at shifted photon energies.
+    """
+    blk = _block(zeta_p=0.0, zeta_d=0.08)
+    w0, a0 = kx.kbeta_sticks(blk, PD3, 2, U_s3p=15.0, zeta_3p=3.5)
+    wT, aT = kx.kbeta_sticks(blk, PD3, 2, U_s3p=15.0, zeta_3p=3.5,
+                             temperature_K=300.0)
+    assert aT.sum() == pytest.approx(1.0, rel=1e-8)
+    b0 = (a0 > 1e-10 * a0.max()).sum()
+    bT = (aT > 1e-10 * aT.max()).sum()
+    assert bT > b0
