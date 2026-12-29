@@ -80,3 +80,28 @@ def shake_convolve(omega_eV: np.ndarray, mu: np.ndarray, *, S: float,
     for n in n_kept:
         out += p[n] * np.interp(grid - n * omega_b_eV, grid, base, left=0.0, right=0.0)
     return np.interp(omega_eV, grid, out)
+
+
+def stick_comb_spectrum(omega_eV: np.ndarray, e_sticks: np.ndarray, a_sticks: np.ndarray,
+                        s_lines: np.ndarray, *, omega_b_eV: float,
+                        gamma_l3_eV: float, gamma_l2_eV: float, l3_l2_split_eV: float) -> np.ndarray:
+    """State-dependent shake-up: each stick carries its own Poisson comb.
+
+    I(E) = sum_a a_a sum_n P_n(S_a) L(E - e_a - n*omega_b; gamma_a) with
+    L a unit-area Lorentzian, gamma_l3 below l3_l2_split_eV and gamma_l2
+    above (same convention as l23_spectrum).
+    """
+    if omega_b_eV <= 0.0:
+        raise ValueError(f"omega_b must be > 0, got {omega_b_eV}")
+    spec = np.zeros_like(omega_eV, dtype=float)
+    for e0, a0, s0 in zip(e_sticks, a_sticks, s_lines, strict=True):
+        if a0 <= 0.0:
+            continue
+        gm = gamma_l3_eV if e0 < l3_l2_split_eV else gamma_l2_eV
+        p = sideband_weights(float(s0))
+        for n, wgt in enumerate(p):
+            if wgt < 1e-10:
+                break
+            e = e0 + n * omega_b_eV
+            spec += a0 * wgt * ((0.5 * gm) / math.pi) / ((omega_eV - e) ** 2 + (0.5 * gm) ** 2)
+    return spec
