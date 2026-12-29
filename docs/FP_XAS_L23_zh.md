@@ -967,6 +967,27 @@ atomx−FEFF10 17/17 全胜（+0.449）。大晶胞投影注意：68 原子 × �
 216 k 点逐个 eigh（~1300 维）单线程约 40 min。
 
 已排除/已解决的路径（保留证据）：
+- **分区残差定量（2026-12-29，scripts_tmp/residual_scan.py）**：冻结约定下
+  按物理分区分解 r——L3 白线区 atomx 0.864 是唯一不领先 OCEAN（0.876）
+  的区域；卫星区（L3+5 至 split−1）atomx +0.528 全场独正（OCEAN −0.41、
+  FEFF −0.38），是多重态模型的护城河；L2 区 0.830 领先。逐扫描弱点：
+  CuO r_sat −0.45/−0.25、iron_sulfate 0.60、lepidocrocite 0.70、Cu 系
+  branching −0.12~−0.18。工程要点：实验谱必须经 extract() 预处理
+  （fp_xas_experiment_features_ext），raw loader 的卫星区权重差一个量级。
+  结合 10Dq 扫描阴性（NiO 1.01→1.82 eV 掉分 0.952→0.909），标量晶体场
+  修正已排除为 L3 区残差的解——残差驱动的下一刀是态依赖屏蔽与连续谱。
+- **动态屏蔽 v1（plasmon-pole shake-up，2026-12-29，
+  src/atomx/embedding/dynamic_screening.py）**：Langreth ln-ε 和规则
+  S=½ln(ε0/ε∞)，突然近似下严格 Poisson 边带（面积和规则、Z=e^−S，
+  10 单测）。留一验证**阴性**（scripts_tmp/validate_shakeup.py）：文献
+  介电常数下 8 个 CI 化合物均值掉分 −0.15（−0.03~−0.19），Ω∈{3,6,9,12}
+  eV 与介电比率 {1.5,2,3} 网格无一救回（最佳单元 +0.009=噪声）。结论：
+  实验卫星权重不是对整个多重态包络的均匀位移振子梳；真实卫星需要
+  **态依赖耦合 S_α**（各 CI 线携带自己的 shake-up 权重，即 2p 空穴势
+  在 CI 本征基的对角矩阵元——积分已在哈密顿量中）。模块保留给 v2。
+  附带发现：LMCT 极的朴素第一性估计（O-2p on-site − TM-3d centroid）
+  ≈0 eV——裸 on-site 能级按构造对齐，Mott 隙在 U 与非局域杂化里，Ω 只能
+  取自 CT 激发 ΔSCF 或实验卫星间距。
 - **Cu2O / Cu 金属（d10）——已解锁（2026-12-29）**：原排除理由
   （`dirac_fock_ion` 末态分支假设 2p⁵3dⁿ⁺¹，n=10 溢出报错）经新模块
   `src/atomx/embedding/d10_spectra.py` 解决：d10 的物理末态 2p⁵3d¹⁰4s¹
