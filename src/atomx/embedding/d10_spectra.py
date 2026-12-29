@@ -108,13 +108,29 @@ def onsite_4s(run_dir, symbol: str = "Cu") -> float:
 
 def d10_l23_spectrum(a: D10Atomic, delta_4s_eV: float, omega_eV: np.ndarray, *,
                      gamma_l3_eV: float, gamma_l2_eV: float,
-                     step_weight: float = 0.0, step_width_eV: float = 1.0) -> np.ndarray:
-    """2p doublet (+ optional continuum step) on the omega grid relative to the L3 line."""
+                     step_weight: float = 0.0, step_width_eV: float = 1.0,
+                     fano_q: float | None = None) -> np.ndarray:
+    """2p doublet (+ optional continuum step) on the omega grid relative to the L3 line.
+
+    fano_q: asymmetry parameter of a Fano profile replacing each Lorentzian
+    (discrete 2p->4s exciton interfering with the 2p->epsilon s continuum).
+    q = None (or inf) recovers the Lorentzian; q ~ 1 gives strong asymmetry.
+    Unit-area form: f(eps) = (q+eps)^2 / (pi (1+q^2) (1+eps^2)),
+    eps = 2 (E - E0) / gamma.
+    """
     e_l3 = a.edge_eV + delta_4s_eV - a.zeta_h_eV / 2.0
     e_l2 = a.edge_eV + delta_4s_eV + a.zeta_h_eV
     spec = np.zeros_like(omega_eV)
+
+    def line(e_rel, wgt, gm):
+        if fano_q is None or math.isinf(fano_q):
+            return wgt * (0.5 * gm / math.pi) / ((omega_eV - e_rel) ** 2 + (0.5 * gm) ** 2)
+        eps = 2.0 * (omega_eV - e_rel) / gm
+        q = fano_q
+        return wgt * (q + eps) ** 2 / (math.pi * (1.0 + q * q) * gm * (1.0 + eps * eps))
+
     for e0, wgt, gm in ((e_l3, 2.0, gamma_l3_eV), (e_l2, 1.0, gamma_l2_eV)):
-        spec += wgt * (0.5 * gm / math.pi) / ((omega_eV - (e0 - e_l3)) ** 2 + (0.5 * gm) ** 2)
+        spec += line(e0 - e_l3, wgt, gm)   # relative grid: L3 line at omega = 0
     if step_weight > 0.0:
         spec += step_weight * (0.5 + np.arctan(omega_eV / step_width_eV) / math.pi)
     return spec
