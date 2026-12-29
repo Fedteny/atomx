@@ -582,26 +582,28 @@ def _one_body_matrix(E, V, states, op_terms):
 
     op_terms: list of (i, j, t). Returns dense (dim, dim) complex.
     """
+    from scipy import sparse
+
     idx = {s: n for n, s in enumerate(states)}
-    O = np.zeros((len(E), len(E)), complex)
-    cols = V.T  # columns are eigenstates in SO-sector basis
-    # apply O to each eigenstate column, then project
-    Opsi = np.zeros((len(states), len(E)), complex)
-    for col in range(len(E)):
-        for sn, s in enumerate(states):
-            c = cols[col, sn]
-            if abs(c) < 1e-12:
+    # O in the determinant basis: one pass over (state, term) pairs, then
+    # two BLAS matmuls.  The previous per-eigenstate Python loop was O(dim^2
+    # x n_terms); the sparse assembly is O(dim x n_terms) + nnz x dim.
+    rows, cols, vals = [], [], []
+    for sn, s in enumerate(states):
+        for i, j, t in op_terms:
+            s1, g1 = _apply_c(s, j)
+            if s1 is None:
                 continue
-            for i, j, t in op_terms:
-                s1, g1 = _apply_c(s, j)
-                if s1 is None:
-                    continue
-                s2, g2 = _apply_cdag(s1, i)
-                if s2 is None or s2 not in idx:
-                    continue  # outside core_window: separate H block, dropped
-                Opsi[idx[s2], col] += t * g1 * g2 * c
-    O = V.conj().T @ Opsi
-    return O
+            s2, g2 = _apply_cdag(s1, i)
+            if s2 is None or s2 not in idx:
+                continue  # outside core_window: separate H block, dropped
+            rows.append(idx[s2])
+            cols.append(sn)
+            vals.append(t * g1 * g2)
+    o_sd = sparse.csr_matrix(
+        (vals, (rows, cols)), shape=(len(states), len(states))
+    )
+    return V.conj().T @ (o_sd @ V)
 
 
 def ground_p6(E, V, states, ns=None):

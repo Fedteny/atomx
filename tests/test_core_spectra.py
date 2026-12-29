@@ -165,9 +165,10 @@ def test_C5_rixs_elastic_and_loss_positions():
     A_g = np.sum(np.abs(Ti[:, g]) ** 2 / denom)  # = sum_n <g|T+|n><n|T|g> / denom
     assert A[g] == pytest.approx(A_g, abs=1e-8)
     # loss positions are exact eigenvalue differences
-    for wi, ai in zip(w_loss, A, strict=True):
-        if abs(ai) > 1e-6 and wi > 1e-6:
-            assert np.min(np.abs(E - E[g] - wi)) < 1e-8
+    sel = (np.abs(A) > 1e-6) & (w_loss > 1e-6)
+    if sel.any():
+        gap = np.abs((E[None, :] - E[g]) - w_loss[sel][:, None]).min(axis=1)
+        assert np.all(gap < 1e-8)
 
 
 def test_E1_multipole_L1_is_dipole():
