@@ -402,7 +402,7 @@ RMSE 可达 0.5 eV。超快：SHARC 4.1 / Newton-X（CP2K 界面 2025）/ Hefei-
 |---|---|---|
 | XAS L2,3（P6 收口） | 2×2×2 k 点开芯孔收敛 → v3 打分 → v3b 赝→AE 重建 | 冻结 r ≥ 0.80（注册判据，< 0.75 升级表示） |
 | XES（L 边发射已实现；K 边 Kα/Kβ 需 1s 芯模块） | `xes_sticks_blocked`：脱阻 KH + sudden 闭壳极限（同一 DMFT 浴场，发射侧浴场卫星）→ K 边芯模块后进冻结集 | 3d TM Kβ 主线+卫星冻结集；卫星强度比指标 |
-| XMCD 误差传播 | ✅ 模型内 n_h/⟨T_z⟩（`tz_d_cubic`）+ 窗口扫描 + 解析传播 + FY 自吸收修正（`fy_correction`，exact slab 反演；残差一阶 ∝ μ_ch·\|∂ln att/∂μ_tot\| 已声明，浓磁厚样需逐通道迭代） | Fe/Co/Ni 求和规则矩 vs 实验磁矩 |
+| XMCD 误差传播 | ✅ 模型内 n_h/⟨T_z⟩（`tz_d_cubic`）+ 窗口扫描 + 解析传播 + FY 自吸收修正（`fy_correction`，exact slab 反演；残差一阶 ∝ μ_ch·\|∂ln att/∂μ_tot\| 已声明，浓磁厚样需逐通道迭代）；✅ 冻结参考矩已注册（`data/xmcd_reference_moments.json` + `reference_data/xmcd_moments.py`：Fe 2.10/0.09、Co 1.58/0.14、Ni 0.61/0.05 μB，n_h 3.39/2.49/1.45，Chen 1995 PRL / Stöhr 1999 溯源， spread 显式登记不静默平均） | Fe/Co/Ni 求和规则矩 vs 实验磁矩 |
 | 冻结 harness 泛化 | ✅ 谱系无关核心 `src/atomx/frozen_score.py` 已落地（Window + frozen_score + 指标注册表），与 kyushu harness 数值对齐门通过；XAS 适配层保留在原脚本不动 | 新谱系接入 < 1 天 |
 
 ### 第二梯队（1–3 个月，需要新建模块/数据集）

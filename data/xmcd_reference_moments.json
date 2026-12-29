@@ -1,0 +1,74 @@
+{
+  "description": "Frozen reference magnetic moments for the Fe/Co/Ni XMCD sum-rule evidence gate. Values are element-specific moments per atom derived from L2,3 XMCD sum rules on in-situ grown films; they anchor the comparison of atomx sum-rule outputs (m_orb, effective m_spin) against experiment.",
+  "units": {
+    "moments": "mu_B per atom",
+    "n_h": "3d hole count",
+    "C_MbeV": "proportionality constant C of the spin sum rule in Mb*eV"
+  },
+  "references": [
+    {
+      "id": "chen1995prl",
+      "citation": "C. T. Chen, Y. U. Idzerda, H.-J. Lin, N. V. Smith, G. Meigs, E. Chaban, G. H. Ho, E. Pellegrin, F. Sette, Phys. Rev. Lett. 75, 152 (1995)",
+      "doi": "10.1103/PhysRevLett.75.152",
+      "scope": "Fe and Co thin films, transmission XMCD; sum-rule moments agree with Einstein-de Haas gyromagnetic ratios within 3% (orbital-to-spin ratio) and 7% (individual moments)"
+    },
+    {
+      "id": "chen1990prb",
+      "citation": "C. T. Chen, F. Sette, Y. Ma, S. Modesti, Phys. Rev. B 42, 7262 (1990)",
+      "doi": "10.1103/PhysRevB.42.7262",
+      "scope": "Ni L2,3 XMCD"
+    },
+    {
+      "id": "stohr1999jmmm",
+      "citation": "J. Stohr, J. Magn. Magn. Mater. 200, 470 (1999)",
+      "scope": "review tabulating Chen et al. Fe/Co/Ni sum-rule moments; C = 21.5 Mb*eV"
+    }
+  ],
+  "systems": {
+    "Fe_bcc": {
+      "element": "Fe",
+      "structure": "bcc metal film",
+      "m_spin": 2.10,
+      "m_orb": 0.09,
+      "n_h": 3.4,
+      "value_spread": {
+        "m_spin": [1.98, 2.10],
+        "m_orb": [0.086, 0.09],
+        "note": "lower end: Chen 1995 PRL as quoted in secondary literature; upper end: Stohr 1999 review tabulation; difference is within the paper's stated 7% accuracy"
+      },
+      "sources": ["chen1995prl", "stohr1999jmmm"]
+    },
+    "Co_hcp": {
+      "element": "Co",
+      "structure": "hcp metal film",
+      "m_spin": 1.58,
+      "m_orb": 0.14,
+      "n_h": 2.5,
+      "value_spread": {
+        "m_spin": [1.55, 1.58],
+        "m_orb": [0.132, 0.14],
+        "note": "lower end: Chen 1995 PRL as quoted in secondary literature; upper end: Stohr 1999 review tabulation"
+      },
+      "sources": ["chen1995prl", "stohr1999jmmm"]
+    },
+    "Ni_fcc": {
+      "element": "Ni",
+      "structure": "fcc metal film",
+      "m_spin": 0.61,
+      "m_orb": 0.05,
+      "n_h": 1.4,
+      "value_spread": {
+        "m_spin": [0.58, 0.65],
+        "m_orb": [0.05, 0.065],
+        "note": "Stohr 1999 review tabulation; spread reflects film/thickness variation in the literature"
+      },
+      "sources": ["chen1990prb", "stohr1999jmmm"]
+    }
+  },
+  "n_h_band_values": {
+    "note": "3d hole counts from band-structure literature, the convention used in the sum-rule analyses above; registered separately because atomx computes n_h from its own ground-state d occupation and the comparison must state which convention it uses",
+    "Fe": 3.39,
+    "Co": 2.49,
+    "Ni": 1.45
+  }
+}
