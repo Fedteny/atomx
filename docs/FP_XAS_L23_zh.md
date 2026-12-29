@@ -988,6 +988,22 @@ atomx−FEFF10 17/17 全胜（+0.449）。大晶胞投影注意：68 原子 × �
   附带发现：LMCT 极的朴素第一性估计（O-2p on-site − TM-3d centroid）
   ≈0 eV——裸 on-site 能级按构造对齐，Mott 隙在 U 与非局域杂化里，Ω 只能
   取自 CT 激发 ΔSCF 或实验卫星间距。
+- **动态屏蔽 v2（态依赖耦合，2026-12-29，src/atomx/embedding/resolved_l23.py，
+  scripts_tmp/validate_shakeup_v2.py）**：本征分辨棍谱（全对角化，和规则
+  与 Lanczos 路径逐位一致；链验证 st0 复现注册 npz：hematite 0.963/0.964、
+  NiO 0.970/0.966、CuO 0.849/0.819），Hellmann-Feynman 取 2p 空穴势
+  对角元（简并流形按重叠配对），ln-ε 预算按 |o_a| 分配。**同样阴性**：
+  文献/网格全部单元掉分（最佳 NiO S=0.29 −0.013）。结论（v1+v2 合并）：
+  卫星权重不是主多重态的任何位移拷贝——它必须来自 d-only CI 空间之外
+  的组态（CT/配体空穴 shake-up 组态，即 with_ligands 末态 CI）。这把
+  roadmap 第 4 项（p–d 多极与动态屏蔽）重定向为：给卫星峰的家是
+  CT 组态 CI，不是 plasmon 边带。
+- **d¹⁰ 连续谱/Fano（2026-12-29，d10_l23_spectrum 增 fano_q +
+  scripts_tmp/validate_cu_continuum.py）**：arctan 阈台阶任意权重掉分
+  （Cu 金属 0.650→0.58），单 q Fano 不对称在两个化合物上灾难性
+  （Cu2O q=3 得 −0.095）。Cu 金属 0.650 的缺欠是金属中双重线的
+  本征多体展宽（e-h 对、类 Drude），单道 d10 模型不可表达——
+  作为诚实能力边界保留，最佳联合单元 = 基模型自身。
 - **Cu2O / Cu 金属（d10）——已解锁（2026-12-29）**：原排除理由
   （`dirac_fock_ion` 末态分支假设 2p⁵3dⁿ⁺¹，n=10 溢出报错）经新模块
   `src/atomx/embedding/d10_spectra.py` 解决：d10 的物理末态 2p⁵3d¹⁰4s¹
