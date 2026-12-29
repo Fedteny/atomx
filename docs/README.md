@@ -10,6 +10,7 @@ bind claims to their original source and inputs.
 - [Atomic states and optimization](ATOMIC_STATE_DESIGN.md): current selectors, common-orbital objectives, explicit basis tracking and remaining proposals.
 - [XFEL design and evidence](XFEL_GAP_ANALYSIS.md): rate/coherent workflows, model boundaries and dated measurements.
 - [XFEL core modalities, SOTA, challenges and agent path](XFEL_CORE_MODALITIES_SOTA_AND_AGENT_PATH.md): 核心模态 / SOTA 代码全景 / 前沿挑战分级 / agentic-science 工作流与实验一致化路线.
+- [Excited-state spectra SOTA and atomx surpassing path](EXCITED_STATE_SPECTRA_SOTA_AND_AGENT_PATH_zh.md): 激发态谱学权威代码全景（XAS/EELS/EXAFS/RIXS/XES/XMCD/XPS/价激发/超快）/ physics-first 空白 / 逐谱系超越设计与证据门路线图.
 - [Migration notes](MIGRATION.md): breaking imports, public API changes and saved-data compatibility.
 - [Verification](VERIFICATION.md): scientific claims, reference sources and test gates.
 - [Testing](TESTING.md): test organization and commands.
