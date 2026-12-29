@@ -1028,6 +1028,21 @@ atomx−FEFF10 17/17 全胜（+0.449）。大晶胞投影注意：68 原子 × �
   簇 CI 模型类内自由度已尽，NiO 残差需要簇外物理（非局域 d–d、
   多通道连续谱）或惯例层面的修改（branching 归一化审计）。
   产物：`/data/runs/abacus_l23/NiO_PBEU`、`output/fp_xas/atomx_FP-AciU_NiO.npz`。
+- **branching 归一化惯例审计（2026-12-29，scripts_tmp/branch_audit.py）**：
+  br_th−br_exp ≈ −0.05 的来源分解。**结论：主要是测量惯例链，不是 atomx 物理。**
+  证据链：(1) 三方法对照——atomx err −0.015~−0.17（12 条扫描均值 ≈ −0.06），
+  FEFF10 +0.16~−0.55、OCEAN +0.07~−0.46 散布大一个量级；atomx 已是最接近。
+  (2) 实验处理的 imposed 2:1 arctan 台阶与实测跃迁不符：不扣台阶时
+  br_exp(NiO) = 0.53~0.55——若原始跃迁真为 2:1，白线任意权重下 br_raw 不可能
+  低于 17.3/20.3 = 0.85（窗口积分估计）；实测 0.55 说明 TEY 饱和把原始跃迁压到
+  ~1:1，扣 2:1 台阶在 L2 窗留下负面积，clip-at-zero 将其删除后 br_exp 被抬高到
+  0.81（CuO BL-11 不 clip 时 br_exp = −14，clip 是承重墙）。split ±2 eV 对
+  NiO 无影响（裁剪后 split 处曲线为零），对 CuO 扫描 ±0.18（窗口惯例不稳）。
+  (3) 理论侧无惯例余量：原始棍谱内禀 branching 0.7647 vs 打分校窗 0.7630
+  （差 <0.002），即 atomx 值是纯 2p–3d 库仑混合物理（统计 2/3 → 0.765）。
+  处置：frozen scoring 的 branching 指标保留但降权为诊断量（它度量的是
+  "饱和+台阶+裁剪"链而非纯物理）；物理解释以 atomx 内禀 0.765 vs 文献
+  branching-ratio 物理为准。残差 ≤0.02~0.03 与已知 branching-ratio 物理一致。
 - **Cu2O / Cu 金属（d10）——已解锁（2026-12-29）**：原排除理由
   （`dirac_fock_ion` 末态分支假设 2p⁵3dⁿ⁺¹，n=10 溢出报错）经新模块
   `src/atomx/embedding/d10_spectra.py` 解决：d10 的物理末态 2p⁵3d¹⁰4s¹
