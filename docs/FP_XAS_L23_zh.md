@@ -1011,6 +1011,23 @@ atomx−FEFF10 17/17 全胜（+0.449）。大晶胞投影注意：68 原子 × �
   （Cu2O q=3 得 −0.095）。Cu 金属 0.650 的缺欠是金属中双重线的
   本征多体展宽（e-h 对、类 Drude），单道 d10 模型不可表达——
   作为诚实能力边界保留，最佳联合单元 = 基模型自身。
+- **cRPA/线性响应 U 基态重投影（roadmap 第 3 项，2026-12-29，
+  scripts_tmp/validate_crpau_nio.py）**：NiO PBE+U(U_LR=6.073 eV，QE hp.x
+  DFPT 值，AFM 输入取自 ~/data/dmft/nio_pm 克隆，ABACUS `dft_plus_u 1`/
+  `orbital_corr 2 -1`，mixing_beta 0.1 + mixing_dftu 1 阻尼后能量尾部
+  稳定到 <0.1 meV；DRHO 在 ~5×10⁻⁴ 平台振荡未达 scf_thr 1e-6，按能量
+  收敛判据采用）重投影 h_d → FP-Aci 谱。**阴性，四条 NiO 扫描一致**：
+  10Dq 从 PBE 的 1.013 eV 过冲到 1.935 eV（光学锚 1.13 eV——LR U 不是
+  对 PBE 晶场低估的修正而是 9 倍过冲），r_all 0.966→0.762 / 0.890→0.671 /
+  0.952→0.743 / 0.946→0.735，r_sat、r_L2 同步崩塌，branching 误差略增
+  （−0.049~−0.060 → −0.064~−0.076）。与 10Dq 标量扫描（1.01→1.82 eV
+  掉分 0.952→0.909）同向：谱分对 10Dq 的最优点就在 PBE 值附近，
+  "修正 PBE 低估"的物理图像不成立——PBE 的 0.12 eV 低估在
+  L2,3 冻结指标下本来就是局部最优。阴性证据链至此四轮正交
+  （plasmon shake-up v1、态依赖 v2、CT 组态、cRPA-U 基态）：
+  簇 CI 模型类内自由度已尽，NiO 残差需要簇外物理（非局域 d–d、
+  多通道连续谱）或惯例层面的修改（branching 归一化审计）。
+  产物：`/data/runs/abacus_l23/NiO_PBEU`、`output/fp_xas/atomx_FP-AciU_NiO.npz`。
 - **Cu2O / Cu 金属（d10）——已解锁（2026-12-29）**：原排除理由
   （`dirac_fock_ion` 末态分支假设 2p⁵3dⁿ⁺¹，n=10 溢出报错）经新模块
   `src/atomx/embedding/d10_spectra.py` 解决：d10 的物理末态 2p⁵3d¹⁰4s¹
@@ -1106,7 +1123,7 @@ TDDFT+U 给出 NiO 在强场下 U 降低（Tancogne-Dejean, Sentef, Rubio, PRL 1
 ## 7. 下一步
 
 1. ~~四个氧化物的 OCEAN 基线~~：已完成。
-2. 用 cRPA 第一性计算 U（替换文献拟合值）。这也是 J₂ 和 MLFT 双计数的共同瓶颈：半局域 DFT 的 Δ 偏小。
+2. 用 cRPA 第一性计算 U（替换文献拟合值）。这也是 J₂ 和 MLFT 双计数的共同瓶颈：半局域 DFT 的 Δ 偏小。（NiO 基态重投影交叉验证已完成，**阴性**：U_LR=6.073 eV 把 10Dq 从 1.01 过冲到 1.94 eV，远离光学锚 1.13 eV，四条扫描一致掉分——见第 3 节 cRPA-U 条目。FP-B Δ 链路的 cRPA U_dd/U_pd 仍待做。）
 3. 把 Breit + ΔSCF 推广到 F²pd/G¹pd 的屏蔽（κ 的第一性来源）。
 4. ~~RIXS~~：已完成（第 5 节）。下一步加入入射/出射偏振几何，以及 Ni–Ni 超交换（双中心簇），用于自旋翻转。
 5. ~~修复 `core_spectra.pd_coulomb`~~：已由 `f58a2457` 修复，与本模块的交叉检验见第 3 节第 2 点和锚点 A1b。
