@@ -1072,6 +1072,33 @@ atomx−FEFF10 17/17 全胜（+0.449）。大晶胞投影注意：68 原子 × �
   hematite 相同（κ/积分/宽度全部复用），新工作只有层状结构 ABACUS；
   iron_sulfate（Fe 氧化态混合，需先定标）；metallic iron（Fe⁰，末态
   2p⁵3d⁷ 可算但金属屏蔽超出当前簇模型）。
+- **K 边前置峰能力（roadmap 第 6 项的对称互补通道，2026-12-29，
+  src/atomx/embedding/kedge.py + tests/test_kedge.py 12 单测）**：
+  1s²3dⁿ → 1s¹3dⁿ⁺¹ 电四极（E2，C²_q）预边，与 L2,3 共用同一
+  BlockParameters d 侧输入（h_d、κ、F⁰/F²/F⁴_d、ζ_d），经
+  charge_transfer_multiplet.build_block 的 one_body 覆盖接口复用位形
+  积分与 dd 表构建（1s 芯位 = 比特 10..11，无芯 SOC）。**精确锚**
+  （单测至 1e-12/1e-14）：E2 张量逐项对 gaunt(2,m_d,2,0,0)（m_d=q
+  唯一）；求和规则 Σ_q|gaunt|²=1/自旋轨道（5·(1/√5)²）；闭包
+  Σ_q T_q†T_q 对全初始本征系平均 = (10−n)/5：d⁰=2.0、d⁸=0.4、d¹⁰=0.0；
+  apply_e2 对独立编码的显式 E2 矩阵元（自带费米子符号，不共享辅助函数）；
+  fast/reference 构建器一致；F0sd 单调项严格只移质心（固定占据块内为
+  常数，折入 d 对角）；Lanczos 谱积分 = stick sum rule。**跨边一致性**：
+  K 前置峰与 L2,3 棍谱图样在 K 窗内的 Pearson r = 0.455（fixture）——
+  报告量不作硬门：K 末态（1s¹3d⁹）无芯 SOC、无 p–d 多极，劈裂图样
+  本就该不同；全跨度网格关联无意义（L 棍谱跨 ~30 eV，K 仅 ~1 eV）。
+  **生产**：`output/fp_xas/atomx_Kpre_NiO.npz`（FP-Aci 输入，γ=1.5 eV
+  K 空穴寿命），stick 结构 99.9% 权重集中一条主线（质心），+0.9/+1.1 eV
+  处两条卫星线各仅 0.02–0.07%（d⁹ 单空穴 + E2 选择定则的自然结果）。
+  **实验对照（阴性/无法判定）**：NIMS 库 3 条 NiO Ni K-edge 扫描
+  （Si111/Si311，2011/2013）预处理后发现 E2 前置峰未被分辨——8320–8333 eV
+  为基线，8334 eV 起是偶极 1s→4p 边上升；按冻结惯例打分（线性背底
+  8305–8318、±5 eV 刚性移位最大化 Pearson）得 r=0.77–0.83，但最优移位
+  +4.6 eV 把理论单条宽峰贴到偶极边上升沿，**该 r 度量的是峰位对齐而非
+  E2 多重态验证**。要分辨 E2 前置峰需高分辨（meV 级）同步辐射数据或
+  RIXS/1s2p 反符合方案。**声明的缺口（非静默回退）**：无径向 E2 绝对强度
+  （需 ⟨3d|r²|1s⟩ 径向积分）、无偶极 1s→4p 通道与连续谱、无配体 RAS
+  （d-only v1）。runner：scripts/fp_xas_kedge.py。
 
 
 ### 4.1 当前最佳第一性模型（2026-12-21 汇总，`output/fp_xas/scoreboard_final.json`）

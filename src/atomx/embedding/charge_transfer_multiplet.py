@@ -544,20 +544,23 @@ def _dd_table(F0: float, F2: float, F4: float) -> dict:
     return interaction_table(coulomb_cubic({"F0": F0, "F2": F2, "F4": F4}))
 
 
-def build_block(states: list[int], par: BlockParameters, *, fast: bool = True) -> sp.csr_matrix:
+def build_block(states: list[int], par: BlockParameters, *, fast: bool = True,
+                one_body: np.ndarray | None = None) -> sp.csr_matrix:
     """Sparse cluster Hamiltonian on a RAS block (closed under H by construction).
-    fast=True: vectorised multi-word bitset builder (``build_block_fast``); identical matrix."""
+    fast=True: vectorised multi-word bitset builder (``build_block_fast``); identical matrix.
+    ``one_body``: optional precomputed one-body matrix (e.g. a K-edge 1s-core layout);
+    default is ``_one_body(par)`` (2p-core layout)."""
     if fast:
-        return build_block_fast(states, par)
-    return _build_block_reference(states, par)
+        return build_block_fast(states, par, one_body=one_body)
+    return _build_block_reference(states, par, one_body=one_body)
 
 
-def build_block_fast(states, par: BlockParameters) -> sp.csr_matrix:
+def build_block_fast(states, par: BlockParameters, *, one_body: np.ndarray | None = None) -> sp.csr_matrix:
     """Vectorised builder: every term acts on all determinants at once (atomx.embedding.bitset)."""
     from atomx.embedding import bitset as bs
 
     st_int = [int(x) for x in states]
-    h = _one_body(par)
+    h = _one_body(par) if one_body is None else one_body
     n_orb = h.shape[0]
     W = bs.n_words(max(max(x.bit_length() for x in st_int), n_orb))
     S = bs.to_words(st_int, W)
@@ -605,10 +608,11 @@ def build_block_fast(states, par: BlockParameters) -> sp.csr_matrix:
     return (H + H.getH()) * 0.5
 
 
-def _build_block_reference(states: list[int], par: BlockParameters) -> sp.csr_matrix:
+def _build_block_reference(states: list[int], par: BlockParameters, *,
+                           one_body: np.ndarray | None = None) -> sp.csr_matrix:
     """Reference (per-determinant Python loop) builder, kept for validation."""
     idx = {s: n for n, s in enumerate(states)}
-    h = _one_body(par)
+    h = _one_body(par) if one_body is None else one_body
     diag_h = np.real(np.diag(h))
     n_orb = h.shape[0]
     hops = [(i, j, h[i, j]) for i in range(n_orb) for j in range(n_orb) if i != j and abs(h[i, j]) > 1e-12]
