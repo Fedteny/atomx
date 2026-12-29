@@ -921,13 +921,75 @@ def xas_sticks_blocked(H, states, t_dip, ns=None, temperature=0.0,
     return np.concatenate(ws), np.concatenate(am), int(len(g))
 
 
-def rixs(E, V, states, t_dip, omega_in, q_in=0, q_out=0, gamma=0.3):
+def xes_sticks_blocked(H, states, t_dip, omega_in, ns=None, q_in=0, q_out=0,
+                       gamma=0.3, temperature=0.0, weight_min=1e-4,
+                       closure=False):
+    """Off-resonance KH limit = XES: the 3d -> 2p radiative decay spectrum.
+
+    With omega_in far above the L3/L2 resonances the Kramers-Heisenberg
+    denominator loses its state dependence and the emission spectrum becomes
+    the decay spectrum of the core-ionized cluster.  Final states are
+    p^6 d^N* (dd / CT / bath shake-up): multiplet + converged DMFT-bath
+    satellites on the EMISSION side, which no authority code carries.
+
+    closure=False: detuned KH with per-intermediate-state denominators
+    omega_in - (E_n - E_g) + i gamma (keeps the small dispersion of the
+    intermediate multiplet; needs gamma and the p^5 diagonalization).
+    closure=True:  strict sudden limit A_f = <f|T^+_qout T_qin|g> / omega_in.
+    Closure over the p^5 block is exact because T|g> has only p^5
+    components; the result is gamma-independent and needs no p^5 eigh.
+
+    Both modes are thermal over the p^6 ground block (same weights as
+    xas_sticks_blocked).  Returns (w_loss, amps, n_ground): loss energies
+    E_f - E_g and Boltzmann-weighted |A_f|^2 (one stick per (g, f)).
+    """
+    nso = NS if ns is None else ns
+    st = np.asarray(states, dtype=np.int64)
+    nc = _popcount(st >> nso)
+    i6 = np.nonzero(nc == 6)[0]
+    i5 = np.nonzero(nc == 5)[0]
+    E6, V6 = np.linalg.eigh(H[np.ix_(i6, i6)])
+    if temperature > 0:
+        w = np.exp(-(E6 - E6.min()) / (KB * temperature))
+    else:
+        w = (E6 - E6.min() < 1e-8).astype(float)
+    w /= w.sum()
+    g = np.nonzero(w > weight_min)[0]
+    S_in = _one_body_sparse(st[i6], st[i5],
+                            [(d, p, v) for (d, p, qq), v in t_dip.items() if qq == q_in])
+    S_out = _one_body_sparse(st[i6], st[i5],
+                             [(d, p, v) for (d, p, qq), v in t_dip.items() if qq == q_out])
+    Tf = S_out @ V6                    # rows p^5 SD, cols p^6 eigenstates
+    ws, am = [], []
+    if closure:
+        for gg in g:
+            Tg = S_in @ V6[:, gg]      # <n_sd|T|g> in p^5 SD space
+            A = (Tf.conj().T @ Tg) / omega_in
+            ws.append(E6 - E6[gg])
+            am.append(w[gg] * np.abs(A) ** 2)
+        return np.concatenate(ws), np.concatenate(am), int(len(g))
+    E5, V5 = np.linalg.eigh(H[np.ix_(i5, i5)])
+    for gg in g:
+        b = V5.conj().T @ (S_in @ V6[:, gg])          # intermediate amplitudes
+        denom = omega_in - (E5 - E6[gg]) + 1j * gamma
+        c = V5 @ (b / denom)                          # back in p^5 SD space
+        A = Tf.conj().T @ c
+        ws.append(E6 - E6[gg])
+        am.append(w[gg] * np.abs(A) ** 2)
+    return np.concatenate(ws), np.concatenate(am), int(len(g))
+
+
+def rixs(E, V, states, t_dip, omega_in, q_in=0, q_out=0, gamma=0.3, ns=None):
     """Kramers-Heisenberg RIXS at incident energy omega_in.
 
     A_f = sum_n <f|T^+_qout|n><n|T_qin|g> / (omega_in - (E_n - E_g) + i gamma)
     Returns (w_loss, |A_f|^2).
+
+    ns: bit offset of the core shell for multi-bath sectors (default NS = 20;
+    build_core_sector_mb places the core at ND + 2*M).  t_dip must carry
+    core indices rebased the same way (dipole_tensor_mb(ns)).
     """
-    g = ground_p6(E, V, states)
+    g = ground_p6(E, V, states, ns=ns)
     Ti = _one_body_matrix(E, V, states, [(d, p, v) for (d, p, qq), v in t_dip.items() if qq == q_in])
     To = _one_body_matrix(E, V, states, [(d, p, v) for (d, p, qq), v in t_dip.items() if qq == q_out])
     Tog = To.conj().T  # <f|T^+|n>

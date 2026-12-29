@@ -27,8 +27,9 @@ RIXS 路线图管"光→谱闭环"，本文管"谱→权威方法对标与超越
 | ED-DMFT 收敛浴场（20 自旋轨道 = 5d + 5bath，无手调两能级 CT 模型） | `embedding/ed_dmft.py`、`multibath_ed.py` | NiO 团簇收敛链路；ZRS V² 律精确（w9 ∝ V² ×4/倍频） |
 | L2,3 KH-RIXS（含多浴场 CT、热布居、振动 FC+Duschinsky、Floquet 装扮、强场/Volkov/SFA、TDSE 泵浦-探测、XFEL SASE 系综） | `embedding/core_spectra.py`（`rixs`/`rixs_thermal`/`build_core_sector_mb`）、`vibronic.py`、`driven.py`、`volkov.py`、`sfa_pump.py`、`td_driven.py`、`volkov_dressed.py` | P0–P5 + SF1–SF6 全部门通过（精确恒等式锚 1e-13 级）；合成测量反演 s 复原 0.9945 |
 | 团簇-CI L2,3 XAS（DF 原子积分 + 配体场，嵌入 NEVPT2/QD-NEVPT2 升级链） | `embedding/charge_transfer_multiplet.py`、`embedded_cluster.py` | 冻结记分板 10 化合物 9 项领先 FEFF10/OCEAN |
-| XMCD 求和规则（模型内精确：轨道规则 2 n_h r；自旋规则拒绝理由复核） | `embedding/xmcd.py` | 18140c52 提交记录 |
+| XMCD 求和规则（模型内精确：轨道规则 2 n_h r；自旋规则拒绝理由复核）+ n_h/⟨T_z⟩ 输出 + 积分窗口扫描与解析误差传播 | `embedding/xmcd.py`、`charge_transfer_multiplet.tz_d_cubic` | 18140c52 + T_z 本征值锚（(2−m²)/14，|2,2,↑⟩→−1/7）+ 窗口扫描/传播门 |
 | K 前边缘（1s→3d E2）团簇-CI 全光子算符 | `embedding/kedge.py`、`core_multipole_cluster.py`、MP2 | 49c36d4a 提交记录 |
+| L2,3 脱共振 KH 发射谱（XES 极限：闭壳 sudden limit + 热脱阻 KH，发射侧含 DMFT 浴场卫星自由度） | `embedding/core_spectra.py`（`xes_sticks_blocked`；`rixs` 已补 `ns` 形参） | blocked==joint rixs 精确门 + closure≈far-detuned O(spread/ω) 标度门 |
 | 全单光子算符 e^{ik·r}(ε·p) 及其 Taylor 截断（MP1） | `embedding/retarded_photon.py` | EELS/q 依赖的现成支点 |
 | 动态屏蔽 2p-3d（shake-up 边带，κ(iω)） | `embedding/dynamic_screening.py` | — |
 | **ABACUS PW 波函数 dump + AE/PS 偶极重建管线** | `/data/runs/abacus_cu_ch/p6_v3_*.py`（运行目录） | G 空间部分波路线对解析检验 0.99998；二进制/文本解析互验；实空间路线已实测取消资格 |
@@ -261,6 +262,28 @@ RMSE 可达 0.5 eV。超快：SHARC 4.1 / Newton-X（CP2K 界面 2025）/ Hefei-
   同一 DMFT 浴场哈密顿量上算中间态衰减；XES = KH 中间态远离共振 + 发射侧末态求和。
   独有：DMFT 浴场的 Kα 卫星结构（屏蔽响应进发射线形——无任何权威代码做过）；
   3p 芯孔多重度用团簇-CI 严格处理（FEFF/OCEAN 无此自由度）。
+- **实现状态（2026-12-29）**：`core_spectra.xes_sticks_blocked` 已落地——热脱阻 KH 与
+  strict sudden 闭壳极限两模式，发射侧末态 = p⁶d^N*（dd/CT/浴场 shake-up）。证据门：
+  blocked 路径与 joint-sector `rixs` 完全一致（任意 detuning）；closure 与远脱阻 KH 在
+  O(spread/ω) 标度内一致（亮线逐 stick 实测 ~4×spread/ω）；γ 无关性通过。诚实边界：
+  当前团簇为 L 边（2p 芯），给出 3d→2p 发射；K 边 Kα/Kβ（1s 芯）需新建 1s 芯模块（T2）。
+  `rixs` 同步补 `ns` 形参（multi-bath 部门此前只能用默认值，joint-sector 参考实现会
+  在 mb 部门上选错基态）。
+- **首个生产数（2026-12-30，`scripts/xes_nio_demo.py`，NiO eddmft_U8J1 浴场）**：
+  脱阻 3 keV（中间态多重态宽 36 eV）下，弹性线占 95.7%、高损失（≥3 eV，CT/浴场
+  shake-up）卫星占 4.1%；**关浴（Vb→0）对照：高损失卫星 0.1%（40× 压制）**——
+  DMFT 浴场对发射侧卫星结构的贡献首次定量落地（FEFF/OCEAN 无此自由度）。
+  closure/detuned 总量比 0.953 = O(spread/ω) 脱阻残差（已声明）。
+- **K 边模块实施设计（待做，T2 第 1 项）**：现有 `core_multipole_cluster.KEdgeCluster`
+  是 1s/3d/4p 团簇（无 2p 半芯层），不能直接出 Kα。新模块 `kedge_xes.py`：
+  位布局 3d(10b) + bath + 1s(2b) + 2p(6b)（1s 无 SOC，2p 带 ζ2p）；相互作用 =
+  2p-3d 全 Slater（复用 `pd_coulomb`，p 指 2p）+ 1s-3d/1s-2p 单极 F0 + 1s 芯势
+  平均场减除（复用 `subtract_core_mf` 模式）；吸收算符 1s→3d E2（复用 `kedge.e2_cubic`）
+  或 1s→2p？否——K 边吸收是 1s→4p E1（4p 不在团簇则走 E2）；发射算符 2p→1s E1
+  （新：t[(p_bit, s_bit, q)] = <2p m|C^1_q|1s>，仅 q=0,±1 的 1s→2p 偶极）；
+  KH/XES 走 `xes_sticks_blocked` 同构的块分解（芯窗 (0,1) 1s 孔 + (5,6) 2p 孔）。
+  门：(i) 闭壳极限 Kα 强度 = 2（每 1s 自旋轨道）；(ii) Kα1/Kα2 分支比 = 2:1（2p
+  SOC 双态统计）；(iii) 与 `charge_transfer_multiplet` 的 d 多重度一致（同 d-d 表）。
 - 证据门：3d TM Kβ 主线 + Kβ′ 卫星冻结集（实验文献数字化）；分支比与卫星强度比为
   主要指标（对 3p–3d 交换最敏感）。
 
@@ -285,6 +308,11 @@ RMSE 可达 0.5 eV。超快：SHARC 4.1 / Newton-X（CP2K 界面 2025）/ Hefei-
 - atomx 设计：**已完成**——XMCD 模型内精确（轨道规则 2 n_h r 精确；自旋规则拒绝
   理由复核，18140c52）。独有增量：模型内直接输出 n_h、⟨T_z⟩ 与积分区间敏感性
   （误差传播系统化的真空地带，agent 2 缺口 #2）+ FY 产额自吸收畸变修正模块。
+- **实现状态（2026-12-29）**：`tz_d_cubic`（d 壳投影 T_z = (4σ_z−{σ·L,L_z})/28，
+  由 P r̂_αr̂_βP = (11δ−{L_α,L_β})/21 严格导出，本征值锚 (2−m²)/14）+ `XMCDResult`
+  直出 t_z；`window_scan`（L3/L2 边界 ±3 eV 扫描，d3/d2 窗口积分敏感性）+
+  `propagate`（n_h 与 r 独立不确定度解析传播）。已声明未覆盖：FY 自吸收（待几何
+  模块）、T_z 的 l 混合部分（模型外）、实验噪声（无噪声模型，由调用方注入 σ_r）。
 - 证据门：Fe/Co/Ni 金属 XMCD 冻结集（求和规则矩 vs 实验磁化强度）；m_L/m_S 比值
   为主指标（最稳健惯例）。
 
@@ -362,9 +390,9 @@ RMSE 可达 0.5 eV。超快：SHARC 4.1 / Newton-X（CP2K 界面 2025）/ Hefei-
 | 谱系 | 动作 | 证据门 |
 |---|---|---|
 | XAS L2,3（P6 收口） | 2×2×2 k 点开芯孔收敛 → v3 打分 → v3b 赝→AE 重建 | 冻结 r ≥ 0.80（注册判据，< 0.75 升级表示） |
-| XES（Kα/Kβ） | `core_spectra.rixs()` 脱共振极限出发射谱（同一 DMFT 浴场） | 3d TM Kβ 主线+卫星冻结集；卫星强度比指标 |
-| XMCD 误差传播 | 模型内 n_h/⟨T_z⟩/积分区间敏感性输出 + FY 自吸收修正 | Fe/Co/Ni 求和规则矩 vs 实验磁矩 |
-| 冻结 harness 泛化 | `fp_xas_crosscheck_all` 协议抽象为谱系无关模板 | 新谱系接入 < 1 天 |
+| XES（L 边发射已实现；K 边 Kα/Kβ 需 1s 芯模块） | `xes_sticks_blocked`：脱阻 KH + sudden 闭壳极限（同一 DMFT 浴场，发射侧浴场卫星）→ K 边芯模块后进冻结集 | 3d TM Kβ 主线+卫星冻结集；卫星强度比指标 |
+| XMCD 误差传播 | ✅ 模型内 n_h/⟨T_z⟩（`tz_d_cubic`）+ 窗口扫描 + 解析传播 + FY 自吸收修正（`fy_correction`，exact slab 反演；残差一阶 ∝ μ_ch·\|∂ln att/∂μ_tot\| 已声明，浓磁厚样需逐通道迭代） | Fe/Co/Ni 求和规则矩 vs 实验磁矩 |
+| 冻结 harness 泛化 | ✅ 谱系无关核心 `src/atomx/frozen_score.py` 已落地（Window + frozen_score + 指标注册表），与 kyushu harness 数值对齐门通过；XAS 适配层保留在原脚本不动 | 新谱系接入 < 1 天 |
 
 ### 第二梯队（1–3 个月，需要新建模块/数据集）
 

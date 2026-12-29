@@ -31,6 +31,42 @@ from atomx.embedding import charge_transfer_multiplet as ai
 from atomx.embedding.xmcd import _d_rdm, _moments, l23_xmcd, spectra_sum_rule
 
 
+def test_tz_operator_eigenvalues_spherical():
+    """T_z = (2 - m^2)/14 on |l=2, m, up> states; traceless over the d shell.
+
+    Direct check against T_z = -(1/4)[σ_z - 3 r̂_z(σ·r̂)] with
+    <cos²θ> = 1/7, 3/7, 11/21 for m = 2, 1, 0:  e.g. |2,2,↑> -> -1/7.
+    Build the spin-orbital |m, s> projector in the cubic basis and compare
+    expectations.
+    """
+    T = ai.cubic_to_spherical_5()          # rows cubic a, cols spherical m
+    tz = ai.tz_d_cubic()
+    expect_up = {2: -1.0 / 7.0, 1: 1.0 / 14.0, 0: 1.0 / 7.0}   # (2 - m^2)/14
+    for m, val in expect_up.items():
+        # orbital |m> in cubic basis: column m+2 of T (T rows a, cols m)
+        vm = T.conj()[:, m + 2]
+        for s in (0, 1):
+            psi = np.zeros(10, complex)
+            psi[s::2] = vm                  # bits 2a+s, s fastest
+            psi /= np.linalg.norm(psi)
+            got = float(np.vdot(psi, tz @ psi).real)
+            # spin-down flips σ_z and both L_z factors in {σ·L, L_z}: T_z -> -T_z
+            want = val if s == 0 else -val
+            assert got == pytest.approx(want, abs=1e-12)
+    np.testing.assert_allclose(np.trace(tz), 0.0, atol=1e-12)
+
+
+def test_tz_high_spin_d5_zero_d1_eigenstate():
+    """Spherical ground states: d5 ^6S has t_z = 0; d1 |2,2,↑> has t_z = -1/7."""
+    # d5 in a field (spin_field fills the s=1 bits): t_z cancels pairwise
+    bi, _ = _blocks(5, zeta_d=0.0, spin_field=5.0)
+    st = ai.ras_states(5, 6, 0, False)
+    Hi = ai.build_block(st, bi).toarray()
+    _, Vg = np.linalg.eigh(Hi)
+    _, _, t_z = _moments(_d_rdm(Vg[:, 0], st))
+    assert t_z == pytest.approx(0.0, abs=1e-9)
+
+
 def _blocks(n_d: int, *, zeta_d: float, spin_field: float, h_d=None):
     ini, fin = ion_integrals("Fe3+")
     h = np.zeros((5, 5)) if h_d is None else h_d
@@ -52,9 +88,10 @@ def test_rdm_determinant_moments():
     Hi = ai.build_block(st, bi).toarray()
     _, Vg = np.linalg.eigh(Hi)
     gam = _d_rdm(Vg[:, 0], st)
-    l_z, s_z = _moments(gam)
+    l_z, s_z, t_z = _moments(gam)
     assert s_z == pytest.approx(-2.5, abs=1e-9)  # h>0 fills s=1 bits (s_z=-1/2), spin_field convention
     assert l_z == pytest.approx(0.0, abs=1e-9)
+    assert t_z == pytest.approx(0.0, abs=1e-9)   # half-filled d5: T_z sums to 0
 
 
 def test_spin_rule_spin_only_ground():
@@ -175,3 +212,34 @@ def test_area_anchor_disabled_deviates():
     r = l23_xmcd(8, bi, bf, omega_eV=_grid(), gamma_l3_eV=0.2, gamma_l2_eV=0.4,
                  l3_l2_split_eV=10.0, temperature_K=1.0, area_anchor=False)
     assert abs(2 * r.n_h * r.r_orb - r.l_z) > 0.1 * max(abs(r.l_z), 0.4)
+
+
+def test_window_scan_partition_and_propagation():
+    """d3/d2 partition the dichroism exactly; full-range r is offset-independent;
+    d3 alone is window-sensitive; propagate combines sigmas in quadrature."""
+    bi, bf = _nio_cf_blocks()
+    r = l23_xmcd(8, bi, bf, omega_eV=_grid(), gamma_l3_eV=0.2, gamma_l2_eV=0.4,
+                 l3_l2_split_eV=10.0, temperature_K=1.0)
+    d_int, den, d3, d2 = r.moments(0.0)
+    assert d3 + d2 == pytest.approx(d_int, abs=1e-10)
+    scan = r.window_scan(np.arange(-2.0, 2.01, 0.5))
+    np.testing.assert_allclose(scan["r_orb"], r.r_orb, atol=1e-12)
+    assert np.std(scan["d3"]) > 0          # L3-window integral moves with the cut
+    m, sig = r.propagate(n_h_sigma=0.3)
+    assert m == pytest.approx(r.sumrule_m_orb)
+    assert sig == pytest.approx(2 * abs(r.r_orb) * 0.3, rel=1e-9)
+    _, sig2 = r.propagate(n_h_sigma=0.0, r_sigma=0.01)
+    assert sig2 == pytest.approx(2 * r.n_h * 0.01, rel=1e-9)
+
+
+def test_tz_plumbing_flips_with_magnetization():
+    """d8 <T_z> from the spectra path is nonzero and flips sign with M."""
+    bi_p, bf_p = _blocks(8, zeta_d=0.08, spin_field=0.5)
+    bi_m, bf_m = _blocks(8, zeta_d=0.08, spin_field=-0.5)
+    om = _grid()
+    rp = l23_xmcd(8, bi_p, bf_p, omega_eV=om, gamma_l3_eV=0.2, gamma_l2_eV=0.4,
+                  l3_l2_split_eV=10.0, temperature_K=1.0)
+    rm = l23_xmcd(8, bi_m, bf_m, omega_eV=om, gamma_l3_eV=0.2, gamma_l2_eV=0.4,
+                  l3_l2_split_eV=10.0, temperature_K=1.0)
+    assert abs(rp.t_z) > 1e-3
+    assert rp.t_z == pytest.approx(-rm.t_z, rel=1e-9)

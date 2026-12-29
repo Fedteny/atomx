@@ -31,12 +31,12 @@ python scripts/build_project_index.py --tests src/atomx/atom.py --limit 10
 
 | 查询路径 | Python 文件数 |
 |---|---:|
-| [src/atomx/](src/atomx/) | 14 |
+| [src/atomx/](src/atomx/) | 15 |
 | [src/atomx/angular/](src/atomx/angular/) | 16 |
 | [src/atomx/config/](src/atomx/config/) | 5 |
 | [src/atomx/corrections/](src/atomx/corrections/) | 20 |
 | [src/atomx/data/](src/atomx/data/) | 9 |
-| [src/atomx/embedding/](src/atomx/embedding/) | 29 |
+| [src/atomx/embedding/](src/atomx/embedding/) | 30 |
 | [src/atomx/fitting/](src/atomx/fitting/) | 2 |
 | [src/atomx/io/](src/atomx/io/) | 3 |
 | [src/atomx/lineshapes/](src/atomx/lineshapes/) | 3 |
@@ -57,7 +57,7 @@ python scripts/build_project_index.py --tests src/atomx/atom.py --limit 10
 
 ## 其他上下文
 
-- 测试 446，工具/示例 146，文档 568，配置 4 个文件。
+- 测试 449，工具/示例 147，文档 568，配置 4 个文件。
 - 详细路径、AST 定义/类方法、静态内部导入和内容 SHA 存在 PROJECT_INDEX.json（schema 2）。
 - 不含归档目录、source_* 源码快照和运行输出；保留的专题文档仍须按正文识别适用范围。
 - 名称匹配无结果时直接 rg；只查询源代码结构，不推断实现状态、正确性或性能。

@@ -49,6 +49,22 @@ Ground-state moments come from the 1-RDM of each Boltzmann-kept ground state:
 
     l_z = sum_a,m m * <c+_a c_a>  (lz_d_cubic spin-diagonal)
     s_z = sum_a,s s_z(s) * <c+_a c_a>
+    t_z = sum T_z(a,b) * <c+_b c_a>  (tz_d_cubic, d-projected magnetic dipole)
+
+ERROR PROPAGATION — the practical sum-rule error sources, covered and
+declared.  m_orb = 2 n_h r is linear in both factors, so
+
+    sigma_m = sqrt((2 r sigma_n_h)^2 + (2 n_h sigma_r)^2)
+
+- n_h uncertainty: caller-supplied sigma_n_h, propagated analytically.
+- L3/L2 integration window: ``window_scan`` re-integrates the stored
+  area-anchored spectra with the L3/L2 boundary shifted; the spread of
+  r/m_orb over offsets IS sigma_r from window choice (and from the
+  L2-tail/L3 leakage it controls).  Defaults to +-3 eV in 0.25 eV steps.
+- DECLARED ABSENT (not silently omitted): fluorescence-yield self-absorption
+  distortion (needs the FY geometry module), the l-mixing part of T_z
+  (outside the model, see tz_d_cubic), and experimental noise (no noise
+  model here; feed sigma_r from the experiment if available).
 """
 from __future__ import annotations
 
@@ -69,6 +85,7 @@ from atomx.embedding.charge_transfer_multiplet import (
     lz_d_cubic,
     ras_states,
     spin_diagonal,
+    tz_d_cubic,
 )
 
 L3_FRAC = 2.0 / 3.0  # statistical L3 share of the 2p -> 3d oscillator strength
@@ -84,7 +101,9 @@ class XMCDResult:
     ground_weights: np.ndarray
     l_z: float                    # Boltzmann-averaged d-shell <L_z>/hbar
     s_z: float                    # Boltzmann-averaged d-shell <S_z>/hbar
+    t_z: float                    # Boltzmann-averaged d-shell <T_z> (d-projected, mu_B)
     n_h: int
+    l3_l2_split_eV: float         # L3/L2 integration boundary used for the gamma switch
     sumrule_den: float            # ∫(mu_+ + mu_0 + mu_-) dω = (2/5) n_h (area-anchored)
     sumrule_int: float            # ∫(mu_+ - mu_-) dω = <L_z>/5 (area-anchored)
     dipole_norms: dict            # exact thermally-averaged ||T_q|i>||^2 per q
@@ -103,6 +122,58 @@ class XMCDResult:
     def sumrule_m_orb(self) -> float:
         """Orbital moment in mu_B: 2 n_h r_orb == <L_z> exactly in this model."""
         return 2 * self.n_h * self.r_orb
+
+    def moments(self, split_offset_eV: float = 0.0) -> tuple[float, float, float, float]:
+        """(∫Δ, ∫Σ, ∫_{L3}Δ, ∫_{L2}Δ) with the L3/L2 boundary moved by ``split_offset_eV``.
+
+        The full-range ∫Δ/∫Σ are exact in-model and offset-independent (area
+        anchoring restored the norms); the window-restricted d3/d2 integrals
+        ARE offset-sensitive and quantify L3/L2 mixing/leakage: a positive
+        offset counts more of the L2 tail as "L3".  Cheap: no Lanczos reruns.
+        """
+        den = float(np.trapezoid(self.mu_plus + self.mu_zero + self.mu_minus,
+                                 self.omega_eV))
+        d_int = float(np.trapezoid(self.xmcd, self.omega_eV))
+        om = self.omega_eV
+        cut = self.l3_l2_split_eV + split_offset_eV
+        d3 = float(np.trapezoid(np.where(om < cut, self.xmcd, 0.0), om))
+        d2 = float(np.trapezoid(np.where(om >= cut, self.xmcd, 0.0), om))
+        return d_int, den, d3, d2
+
+    def window_scan(self, offsets_eV: np.ndarray | None = None) -> dict:
+        """r_orb and m_orb vs L3/L2 boundary offset (default +-3 eV, 0.25 steps).
+
+        Returns dict with offsets, d3/d2 (L3/L2-window dichroism integrals),
+        r = (d3+d2)/den, m_orb = 2 n_h r, and their spread (std over offsets)
+        as the window-choice contribution to sigma_r.
+        """
+        if offsets_eV is None:
+            offsets_eV = np.arange(-3.0, 3.01, 0.25)
+        rows = [self.moments(off) for off in offsets_eV]
+        d3 = np.array([r[2] for r in rows])
+        d2 = np.array([r[3] for r in rows])
+        d_int = np.array([r[0] for r in rows])
+        den = rows[0][1]
+        r = d_int / den
+        m = 2 * self.n_h * r
+        return {"offsets_eV": offsets_eV, "d3": d3, "d2": d2,
+                "den": den, "r_orb": r, "m_orb": m,
+                "r_spread": float(np.std(r)), "m_spread": float(np.std(m))}
+
+    def propagate(self, n_h_sigma: float = 0.0,
+                  r_sigma: float | None = None) -> tuple[float, float]:
+        """m_orb and sigma from independent n_h and r uncertainties.
+
+        m = 2 n_h r with sigma_m = sqrt((2 r sigma_n_h)^2 + (2 n_h sigma_r)^2).
+        ``r_sigma=None`` takes the window-scan spread as sigma_r (the
+        in-model window contribution); combine with an experimental sigma_r
+        by quadrature yourself if both apply.
+        """
+        if r_sigma is None:
+            r_sigma = self.window_scan()["r_spread"]
+        m = self.sumrule_m_orb
+        sig = math.hypot(2 * self.r_orb * n_h_sigma, 2 * self.n_h * r_sigma)
+        return m, sig
 
 
 def _d_rdm(vec: np.ndarray, states: list[int]) -> np.ndarray:
@@ -129,11 +200,13 @@ def _d_rdm(vec: np.ndarray, states: list[int]) -> np.ndarray:
     return gam
 
 
-def _moments(gam: np.ndarray) -> tuple[float, float]:
-    """(l_z, s_z) from the d 1-RDM; bit order 2a+s, s = 0 -> +1/2 (spin_field convention)."""
+def _moments(gam: np.ndarray) -> tuple[float, float, float]:
+    """(l_z, s_z, t_z) from the d 1-RDM; bit order 2a+s, s = 0 -> +1/2 (spin_field convention)."""
     lz = spin_diagonal(lz_d_cubic())
     sz = np.kron(np.eye(5), np.diag([0.5, -0.5]))
-    return float(np.trace(gam @ lz).real), float(np.trace(gam @ sz).real)
+    tz = tz_d_cubic()
+    return (float(np.trace(gam @ lz).real), float(np.trace(gam @ sz).real),
+            float(np.trace(gam @ tz).real))
 
 
 def l23_xmcd(n_d: int, initial: BlockParameters, final: BlockParameters, *,
@@ -176,12 +249,13 @@ def l23_xmcd(n_d: int, initial: BlockParameters, final: BlockParameters, *,
     gam = np.where(omega_eV < l3_l2_split_eV, gamma_l3_eV, gamma_l2_eV)
     spec = {q: np.zeros_like(omega_eV, dtype=float) for q in (1, 0, -1)}
     dipole_norms = {q: 0.0 for q in (1, 0, -1)}
-    l_z = s_z = 0.0
+    l_z = s_z = t_z = 0.0
     for e0, vec, wt in zip(Eg, Vg.T, w, strict=True):
         g1 = _d_rdm(vec, st_i)
-        lz_i, sz_i = _moments(g1)
+        lz_i, sz_i, tz_i = _moments(g1)
         l_z += wt * lz_i
         s_z += wt * sz_i
+        t_z += wt * tz_i
         for q in (1, 0, -1):
             t = apply_dipole(vec, st_i, st_f, q)
             a, b, nrm = lanczos_coefficients(Hf, t, n_lanczos)
@@ -204,7 +278,8 @@ def l23_xmcd(n_d: int, initial: BlockParameters, final: BlockParameters, *,
     n_h = 10 - n_d
     return XMCDResult(omega_eV=omega_eV, mu_plus=spec[1], mu_minus=spec[-1],
                       mu_zero=spec[0], ground_energies_eV=Eg, ground_weights=w,
-                      l_z=l_z, s_z=s_z, n_h=n_h,
+                      l_z=l_z, s_z=s_z, t_z=t_z, n_h=n_h,
+                      l3_l2_split_eV=l3_l2_split_eV,
                       sumrule_den=den, sumrule_int=d_int,
                       dipole_norms=dipole_norms, area_scales=area_scales)
 

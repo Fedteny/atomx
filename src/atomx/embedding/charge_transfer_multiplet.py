@@ -318,6 +318,46 @@ def lz_d_cubic() -> np.ndarray:
     return d_to_cubic_one_body(np.diag(np.arange(-2, 3)).astype(complex))
 
 
+def _l_matrices_sph(l: int) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Spinless (L_x, L_y, L_z) in the spherical basis m = -l..l."""
+    n = 2 * l + 1
+    lz = np.diag(np.arange(-l, l + 1)).astype(complex)
+    lp = np.zeros((n, n), complex)   # L_+ |m> = c_m |m+1>; matrix [m+1, m]
+    for m in range(-l, l):
+        lp[m + 1 + l, m + l] = math.sqrt(l * (l + 1) - m * (m + 1))
+    lm = lp.conj().T
+    return (lp + lm) / 2.0, (lp - lm) / 2.0j, lz
+
+
+def tz_d_cubic() -> np.ndarray:
+    """Magnetic dipole T_z projected to the 3d manifold, cubic spin-orbital order.
+
+    T_z = -(1/4)[σ_z - 3 r̂_z (σ·r̂)]  (μ_B units).  Within l = 2 the identity
+
+        P r̂_α r̂_β P = (11 δ_αβ - {L_α, L_β}) / 21
+
+    holds exactly (verified against <cos²θ> = 1/7, 3/7, 11/21 for |2,m>,
+    m = 2, 1, 0), giving the closed d-shell form
+
+        T_z = (4 σ_z - {σ·L, L_z}) / 28 = (2 - m²)/14 on |l=2, m, ↑>
+
+    Traceless by construction.  This is the T_z entering the Carra-Chen spin
+    sum rule; the l-mixing part of the full magnetic dipole operator lies
+    outside this model and is declared absent here rather than dropped
+    silently.
+    """
+    lx, ly, lz = _l_matrices_sph(2)
+    sig_z = np.diag([1.0, -1.0])
+    sig_x = np.array([[0.0, 1.0], [1.0, 0.0]])
+    sig_y = np.array([[0.0, -1.0j], [1.0j, 0.0]])
+    ident = np.eye(5)
+    anticom = sum(np.kron(la @ lz + lz @ la, sa)
+                  for la, sa in ((lx, sig_x), (ly, sig_y), (lz, sig_z)))
+    tz_sph = (4.0 * np.kron(ident, sig_z) - anticom) / 28.0
+    u2 = np.kron(_T(), np.eye(2))          # rows (a, s), cols (m, s); as in d_soc_matrix
+    return u2.conj() @ tz_sph @ u2.T
+
+
 def dipole_cubic() -> dict:
     """t[(d_bit, p_bit, q)] = <d_a s|C^1_q|p m s> for the operator sum t c+_d c_p (cubic d)."""
     T = _T()
