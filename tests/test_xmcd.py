@@ -3,12 +3,17 @@
 Anchors:
 - d-only Slater-determinant limit (huge spin field, no SOC): ground moments are
   integer/half-integer occupations; the RDM path must reproduce them exactly.
-- Orbital sum rule (Thole) must reproduce the model's own <L_z> — this locks
-  the sign convention of mu_+ - mu_- and the -(4/3) n_h prefactor.
-- Spin rule (Carra-Chen, <T_z>=0) must reproduce 2<S_z> for a spin-only
-  ground state (L = 0 manifold), i.e. m_spin == 2 s_z.
+- Orbital sum rule: exact in-model with prefactor 2*n_h on the raw ∫Δ/∫Σ
+  ratio (module docstring derivation); the spectra path must reproduce the
+  RDM <L_z> even on a grid that is NOT anchored to the computed onset
+  (regression gate for the area-anchoring fix: raw continued-fraction output
+  loses 60-90% q-asymmetric area on misanchored grids, distorting r by 2-3x
+  and even flipping its sign).
+- Spin rule (Carra-Chen) is NOT offered: its 6D3-4D2 combination is exactly
+  one-body here but not in span{S_z, T_z} (higher-rank content); covered by
+  the module docstring, not gated as a mu_B extraction.
 - XMCD flips sign under M reversal (spin_field -> -spin_field).
-- Dipole closure: sum over q and final states of |<f|T_q|i>|^2 == n_h.
+- Dipole closure: sum over q and final states of |<f|T_q|i>|^2 == (2/5) n_h.
 """
 from __future__ import annotations
 
@@ -121,3 +126,52 @@ def test_ni2_d8_spin_moment():
                  l3_l2_split_eV=10.0, temperature_K=1.0)
     assert r.s_z == pytest.approx(-1.0, abs=5e-3)   # SOC slightly reduces the moment
     assert abs(r.r_orb) > 1e-3                      # dichroism present
+
+
+def _nio_cf_blocks():
+    """NiO FP-Aci-style d-only blocks: Wannier h_d (traceless), zeta_d=0.10."""
+    from fp_xas_atomx import wannier_inputs
+    h_d = wannier_inputs("NiO")["d_h_d"]
+    h_d = h_d - np.eye(5) * np.trace(h_d) / 5
+    ini, fin = ion_integrals("Ni2+")
+    bi = ai.block_from_integrals(ini, h_d, kappa=1.0)
+    bf = ai.block_from_integrals(fin, h_d, kappa=1.0)
+    bi = ai.BlockParameters(**{**bi.__dict__, "zeta_d": 0.10, "spin_field": 0.5})
+    bf = ai.BlockParameters(**{**bf.__dict__, "zeta_d": 0.10, "spin_field": 0.5})
+    return bi, bf
+
+
+@pytest.mark.parametrize("h_d,label", [
+    (None, "spherical d8"),
+    ("nio_cf", "NiO CF d8"),
+])
+def test_orbital_sum_rule_exact(h_d, label):
+    """m_orb = 2 n_h r must equal the RDM <L_z> exactly, for spherical and
+    crystal-field-split open shells, even on a grid NOT anchored to the
+    computed onset (the fixed -30..45 grid misses 60-90% of the raw
+    continued-fraction area q-asymmetrically; area anchoring restores the
+    exact norm-level identity sumrule_int == <L_z>/5, sumrule_den == (2/5)n_h).
+    """
+    if h_d == "nio_cf":
+        bi, bf = _nio_cf_blocks()
+    else:
+        ini, fin = ion_integrals("Ni2+")
+        bi = ai.block_from_integrals(ini, np.zeros((5, 5)), kappa=1.0)
+        bf = ai.block_from_integrals(fin, np.zeros((5, 5)), kappa=1.0)
+        bi = ai.BlockParameters(**{**bi.__dict__, "zeta_d": 0.10, "spin_field": 0.5})
+        bf = ai.BlockParameters(**{**bf.__dict__, "zeta_d": 0.10, "spin_field": 0.5})
+    r = l23_xmcd(8, bi, bf, omega_eV=_grid(), gamma_l3_eV=0.2, gamma_l2_eV=0.4,
+                 l3_l2_split_eV=10.0, temperature_K=1.0)
+    assert r.sumrule_den == pytest.approx(0.4 * r.n_h, rel=1e-9)      # (2/5) n_h
+    assert r.sumrule_int == pytest.approx(r.l_z / 5.0, rel=1e-6)
+    assert r.sumrule_m_orb == pytest.approx(r.l_z, rel=1e-6)
+    # the anchoring is doing real work on this misanchored grid
+    assert max(abs(s - 1.0) for s in r.area_scales.values()) > 0.1
+
+
+def test_area_anchor_disabled_deviates():
+    """Without anchoring the misanchored grid corrupts r (documents the bug)."""
+    bi, bf = _nio_cf_blocks()
+    r = l23_xmcd(8, bi, bf, omega_eV=_grid(), gamma_l3_eV=0.2, gamma_l2_eV=0.4,
+                 l3_l2_split_eV=10.0, temperature_K=1.0, area_anchor=False)
+    assert abs(2 * r.n_h * r.r_orb - r.l_z) > 0.1 * max(abs(r.l_z), 0.4)

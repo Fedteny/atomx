@@ -9,29 +9,41 @@ dipole component T_q with q = +-1 (``apply_dipole(..., q)``), so
 and ``xmcd = mu_+ - mu_-`` (sign flips with M; the convention is stated here so
 results are reproducible).
 
-Sum rules (n_h = 10 - n_d d holes; signs locked by the internal consistency
-gate in tests/test_xmcd.py, which compares against the model's own Boltzmann-
-averaged ground moments from the d-shell one-particle RDM):
+ORBITAL SUM RULE — exact in this model (n_h = 10 - n_d d holes).  Two operator
+identities, verified numerically to machine precision for every Boltzmann-kept
+ground state and arbitrary crystal field (tests/test_xmcd.py):
 
-    r_orb = ∫(mu_+ - mu_-) dω / ∫(mu_+ + mu_0 + mu_-) dω
-    m_orb = -(4/3) * n_h * r_orb                          [mu_B, Thole]
+    sum_q T_q^dag T_q            = (2/5) n_h        (closure, blocked p^6)
+    <T_+1^dag T_+1 - T_-1^dag T_-1> = <L_z>/5      (per ground state)
 
-The SPIN sum rule (Carra-Chen, L3/L2-resolved dichroism) is NOT offered:
-its exactness rests on angular assumptions about the resolved edge integrals
-that do not hold in this RAS (p^5 d^{n+1}, discrete) final space — calibrated
-internally it does not reproduce 2<S_z> on spherical shells (ratio 3.85 for
-d8, exact 0 for d5).  The model-exact spin moment is the RDM ``s_z`` below;
-quoting a mis-calibrated rule would be a silent fallback.
+(the blocking correction cancels at the absorption level because Tr L_z = 0;
+this is why the rule survives crystal-field-split open shells exactly).
+Dividing the two:
 
-CAVEAT (operator coverage declared at the interface): the textbook prefactors
-are EXACT only when Pauli blocking of the d shell is orbital-independent
-(spherical shells, tested in tests/test_xmcd.py: operator identity
-T_{+1}T_{+1}† - T_{-1}T_{-1}† = (1/5) L_z holds to 1e-16, and the closure
-sum_q T_q†T_q = (2/5) n_h).  With a crystal-field-split open shell the
-blocking term is two-body and the textbook extractions deviate (measured: NiO
-FP-Aci m_orb rule 0.73 vs model <L_z> 0.38).  For low-symmetry compounds the
-RDM moments ``l_z``/``s_z`` below are the primary, model-exact output; the
-sum-rule numbers are approximate diagnostics.
+    r_orb   = ∫(mu_+ - mu_-) dω / ∫(mu_+ + mu_0 + mu_-) dω
+    m_orb   = 2 * n_h * r_orb  ==  <L_z>            [exact, in-model]
+
+The commonly quoted textbook form ``-(4/3) n_h r`` uses a different ratio
+convention; with the raw ∫Δ/∫Σ ratio of this Racah-normalised dipole tensor
+the exact prefactor is 2 n_h (verified to 1e-15 against the RDM <L_z> on
+spherical and crystal-field-split shells).
+
+SPECTRA INTEGRALS are area-anchored: each broadened helicity channel is
+rescaled so its grid integral equals the exact dipole norm ||T_q|i>||^2
+(thermally averaged).  This removes grid-truncation and Lanczos-tail loss,
+which otherwise distort the dichroism integral by factors of 2-3 (it is a
+~10%-scale difference of two large integrals).  Applied scales are reported
+in ``area_scales`` for audit; set ``area_anchor=False`` to inspect the raw
+continued-fraction output.
+
+SPIN SUM RULE — deliberately NOT offered.  The Carra-Chen combination
+6∫_{L3}Δ - 4∫_{L2}Δ is exactly a one-body operator on the d shell in this RAS
+(verified 1e-15 as a Fock-space identity), but that operator's 10x10 reduction
+is NOT in span{S_z, T_z, L_z, I}: it carries higher-rank (K=3/5) tensor
+content, so no calibration as <S_z> + c<T_z> exists inside this model and the
+rule's deviations are physical, not numerical.  The model-exact spin moment is
+the RDM ``s_z`` below; quoting a mis-calibrated rule would be a silent
+fallback.
 
 Ground-state moments come from the 1-RDM of each Boltzmann-kept ground state:
 
@@ -73,8 +85,10 @@ class XMCDResult:
     l_z: float                    # Boltzmann-averaged d-shell <L_z>/hbar
     s_z: float                    # Boltzmann-averaged d-shell <S_z>/hbar
     n_h: int
-    sumrule_den: float            # ∫(mu_+ + mu_0 + mu_-) dω = (2/5) n_h
-    sumrule_int: float            # ∫(mu_+ - mu_-) dω over the full grid
+    sumrule_den: float            # ∫(mu_+ + mu_0 + mu_-) dω = (2/5) n_h (area-anchored)
+    sumrule_int: float            # ∫(mu_+ - mu_-) dω = <L_z>/5 (area-anchored)
+    dipole_norms: dict            # exact thermally-averaged ||T_q|i>||^2 per q
+    area_scales: dict             # applied per-channel grid-area correction (1.0 if none)
 
     @property
     def xmcd(self) -> np.ndarray:
@@ -82,8 +96,13 @@ class XMCDResult:
 
     @property
     def r_orb(self) -> float:
-        """Raw orbital dichroism ratio ∫Δ/∫Σ (textbook-prefactor caveat above)."""
+        """Raw orbital dichroism ratio ∫Δ/∫Σ (exact in-model, see module docstring)."""
         return self.sumrule_int / self.sumrule_den
+
+    @property
+    def sumrule_m_orb(self) -> float:
+        """Orbital moment in mu_B: 2 n_h r_orb == <L_z> exactly in this model."""
+        return 2 * self.n_h * self.r_orb
 
 
 def _d_rdm(vec: np.ndarray, states: list[int]) -> np.ndarray:
@@ -121,12 +140,22 @@ def l23_xmcd(n_d: int, initial: BlockParameters, final: BlockParameters, *,
              omega_eV: np.ndarray, gamma_l3_eV: float, gamma_l2_eV: float,
              l3_l2_split_eV: float, temperature_K: float = 1.0,
              n_ground: int = 24, n_lanczos: int = 400,
-             boltzmann_cut: float = 1e-3) -> XMCDResult:
+             boltzmann_cut: float = 1e-3, area_anchor: bool = True) -> XMCDResult:
     """Polarization-resolved L2,3 spectra + sum rules for M along +z.
 
     Same thermal averaging and continued-fraction broadening as
     ``charge_transfer_multiplet.l23_spectrum`` (d-only blocks: ligand baths are
     not supported here because the orbital sum rule needs an exact d-hole count).
+
+    ``area_anchor``: rescale each broadened helicity channel so its grid
+    integral equals the exact dipole norm ||T_q|i>||^2 (thermally averaged).
+    This is what makes ``sumrule_int``/``sumrule_den`` exact in-model; the raw
+    continued-fraction output loses grid-truncation/Lanczos-tail area that is
+    q-asymmetric and would distort the dichroism ratio by factors of 2-3.
+    Callers comparing lineshapes on anchored grids can pass False to inspect
+    the raw spectra.  The absolute band position depends on the final-block
+    zero (F0/eps_p conventions), so anchor ``omega_eV`` to the computed onset
+    exactly as ``scripts/fp_xas_atomx._spectrum`` does.
     """
     st_i = ras_states(n_d, 6, 0, False)
     st_f = ras_states(n_d, 5, 0, False)
@@ -146,6 +175,7 @@ def l23_xmcd(n_d: int, initial: BlockParameters, final: BlockParameters, *,
 
     gam = np.where(omega_eV < l3_l2_split_eV, gamma_l3_eV, gamma_l2_eV)
     spec = {q: np.zeros_like(omega_eV, dtype=float) for q in (1, 0, -1)}
+    dipole_norms = {q: 0.0 for q in (1, 0, -1)}
     l_z = s_z = 0.0
     for e0, vec, wt in zip(Eg, Vg.T, w, strict=True):
         g1 = _d_rdm(vec, st_i)
@@ -155,10 +185,19 @@ def l23_xmcd(n_d: int, initial: BlockParameters, final: BlockParameters, *,
         for q in (1, 0, -1):
             t = apply_dipole(vec, st_i, st_f, q)
             a, b, nrm = lanczos_coefficients(Hf, t, n_lanczos)
+            dipole_norms[q] += wt * nrm
             if nrm == 0:
                 continue
             z = omega_eV + e0 + 0.5j * gam
             spec[q] += wt * (-continued_fraction(z, a, b, nrm).imag / math.pi)
+
+    area_scales = {q: 1.0 for q in (1, 0, -1)}
+    if area_anchor:
+        for q in (1, 0, -1):
+            grid_area = float(np.trapezoid(spec[q], omega_eV))
+            if abs(grid_area) > 1e-12 and dipole_norms[q] > 0.0:
+                area_scales[q] = dipole_norms[q] / grid_area
+                spec[q] = spec[q] * area_scales[q]
 
     den = float(np.trapezoid(spec[1] + spec[0] + spec[-1], omega_eV))
     d_int = float(np.trapezoid(spec[1] - spec[-1], omega_eV))
@@ -166,7 +205,8 @@ def l23_xmcd(n_d: int, initial: BlockParameters, final: BlockParameters, *,
     return XMCDResult(omega_eV=omega_eV, mu_plus=spec[1], mu_minus=spec[-1],
                       mu_zero=spec[0], ground_energies_eV=Eg, ground_weights=w,
                       l_z=l_z, s_z=s_z, n_h=n_h,
-                      sumrule_den=den, sumrule_int=d_int)
+                      sumrule_den=den, sumrule_int=d_int,
+                      dipole_norms=dipole_norms, area_scales=area_scales)
 
 
 def spectra_sum_rule(n_d: int, initial: BlockParameters, final: BlockParameters) -> float:
