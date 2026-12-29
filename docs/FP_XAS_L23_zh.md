@@ -1178,7 +1178,7 @@ TDDFT+U 给出 NiO 在强场下 U 降低（Tancogne-Dejean, Sentef, Rubio, PRL 1
 ## 7. 下一步
 
 1. ~~四个氧化物的 OCEAN 基线~~：已完成。
-2. 用 cRPA 第一性计算 U（替换文献拟合值）。这也是 J₂ 和 MLFT 双计数的共同瓶颈：半局域 DFT 的 Δ 偏小。（NiO 基态重投影交叉验证已完成，**阴性**：U_LR=6.073 eV 把 10Dq 从 1.01 过冲到 1.94 eV，远离光学锚 1.13 eV，四条扫描一致掉分——见第 3 节 cRPA-U 条目。FP-B Δ 链路的 cRPA U_dd/U_pd 仍待做。）
+2. 用 cRPA 第一性计算 U（替换文献拟合值）。这也是 J₂ 和 MLFT 双计数的共同瓶颈：半局域 DFT 的 Δ 偏小。（NiO 基态重投影交叉验证已完成，**阴性**：U_LR=6.073 eV 把 10Dq 从 1.01 过冲到 1.94 eV，远离光学锚 1.13 eV，四条扫描一致掉分——见第 3 节 cRPA-U 条目。U_pd 的独立第一性计算**被阻塞**（2026-12-29）：混合通道 DFPT（O-2p 关联）在 NiO 上于受扰 SCF 与末态能带 diagonalization 两处 cholesky 失败（ortho-atomic 与 atomic 两种投影各试一次），根源是 O-2p 满壳无低能粒子-空穴响应使线性响应病态；U_pd 保持屏蔽分数估计 F0pd·(U_dd/F0dd_bare)=8.497 eV（与文献 8.5 一致，出处串已改正，见 output/fp_xas/nio_delta_from_J_ULR.json），FP-B 簇的 U_dd ±10% 敏感度见 scripts/fp_xas_u_sensitivity.py。真 cRPA U_pd 需 RPA 屏蔽码（如 rescrino/CASINA 类），记为外部依赖。）
 3. 把 Breit + ΔSCF 推广到 F²pd/G¹pd 的屏蔽（κ 的第一性来源）。
 4. ~~RIXS~~：已完成（第 5 节）。下一步加入入射/出射偏振几何，以及 Ni–Ni 超交换（双中心簇），用于自旋翻转。
 5. ~~修复 `core_spectra.pd_coulomb`~~：已由 `f58a2457` 修复，与本模块的交叉检验见第 3 节第 2 点和锚点 A1b。
