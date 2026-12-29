@@ -994,10 +994,17 @@ atomx−FEFF10 17/17 全胜（+0.449）。大晶胞投影注意：68 原子 × �
   NiO 0.970/0.966、CuO 0.849/0.819），Hellmann-Feynman 取 2p 空穴势
   对角元（简并流形按重叠配对），ln-ε 预算按 |o_a| 分配。**同样阴性**：
   文献/网格全部单元掉分（最佳 NiO S=0.29 −0.013）。结论（v1+v2 合并）：
-  卫星权重不是主多重态的任何位移拷贝——它必须来自 d-only CI 空间之外
-  的组态（CT/配体空穴 shake-up 组态，即 with_ligands 末态 CI）。这把
-  roadmap 第 4 项（p–d 多极与动态屏蔽）重定向为：给卫星峰的家是
-  CT 组态 CI，不是 plasmon 边带。
+  卫星权重不是主多重态的任何位移拷贝（**后续 CT 组态检验亦阴性，见下**）。
+- **CT 组态检验（2026-12-29，scripts_tmp/region_ct_models.py）**：v1/v2 阴性
+  后的重定向假设（卫星 = CT/配体空穴组态）用现有注册 FP-B 曲线做最小
+  分辨实验——**也被测量否决**：4 条 NiO 扫描一致，FP-B 各变体改善
+  branching 误差（−0.055→−0.03）并略增 r_L3（lit 0.957–0.961 vs
+  Aci 0.949–0.954），但一致失去卫星窗（Aci 0.90–0.95 vs lit 0.59–0.67、
+  fll −0.48~−0.56）。d-only 多重态已承载 post-edge 结构；CT shake-up
+  权重落在固定窗之上，冻结指标不计分。结论：在簇 CI 模型哈密顿量可达
+  的变化范围内，d-only Aci 处于局部最优；残差余量在惯例层面（branching）
+  或需要簇 CI 之外的新物理。三轮（plasmon shake-up v1、态依赖 v2、
+  CT 组态）全部阴性且互为正交——这是收敛性证据而非失败循环。
 - **d¹⁰ 连续谱/Fano（2026-12-29，d10_l23_spectrum 增 fano_q +
   scripts_tmp/validate_cu_continuum.py）**：arctan 阈台阶任意权重掉分
   （Cu 金属 0.650→0.58），单 q Fano 不对称在两个化合物上灾难性
