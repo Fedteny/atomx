@@ -1,0 +1,253 @@
+"""Isotropic K-edge scans in reciprocal, exactly cubic scattering clusters.
+
+For the complex spherical harmonics used by real_space, reciprocity is
+U.T @ J = J @ U with J(l,m;l,-m)=(-1)**m, separately at each site.
+There is no complex conjugation on U. In the p_z orbit basis Q, this
+becomes symmetry of G @ U_red with G = Q.T @ J @ Q. Each row of G has
+a single nonzero, generally complex, and its column need not be diagonal.
+"""
+
+from itertools import product
+
+import numba as nb
+import numpy as np
+from scipy.linalg.lapack import zsysv, zsysv_lwork
+
+from atomx.scattering import real_space as rs
+
+
+def _metric(q, m):
+    i = np.arange(q.shape[0])
+    order = m[i % len(m)]
+    g = (q.T @ q[i - 2 * order].multiply(np.where(order % 2, -1, 1)[:, None])).tocsr()
+    g.eliminate_zeros()
+    if (
+        np.any(np.diff(g.indptr) != 1)
+        or not np.array_equal(g.indices[g.indices], np.arange(g.shape[0]))
+        or not np.array_equal(g.data[g.indices], g.data)
+    ):
+        raise ArithmeticError("invalid cubic reciprocity metric")
+    return g.indices, g.data
+
+
+def _fold(xyz, sites):
+    """Rotate each receiver-emitter pair so the leg has x>=y>=0, z>=0."""
+    index = {tuple(p): i for i, p in enumerate(xyz)}
+    vectors = {}
+    shape = (len(sites), len(xyz))
+    block = np.full(shape, -1, dtype=np.int32)
+    emitter = np.zeros(shape, dtype=np.int32)
+    op = np.zeros(shape, dtype=np.int32)
+    actions = list(product((1, -1), (1, -1), range(4)))
+    for a, (s, t, turn) in enumerate(actions):
+        rotated = xyz * [1, s, t]
+        for _ in range(turn):
+            rotated = rotated[:, [1, 0, 2]] * [-1, 1, 1]
+        x, y, z = (rotated[sites, None] - rotated).transpose(2, 0, 1)
+        take = (block < 0) & (x >= y) & (y >= 0) & (z >= 0) & ((x > 0) | (z > 0))
+        for i, j in zip(*np.nonzero(take), strict=True):
+            block[i, j] = vectors.setdefault((x[i, j], y[i, j], z[i, j]), len(vectors))
+            emitter[i, j] = index[tuple(rotated[j])]
+            op[i, j] = a
+    if not np.array_equal(block < 0, sites[:, None] == np.arange(len(xyz))):
+        raise ArithmeticError("missing nonzero cubic leg")
+    return np.array(list(vectors)), block, emitter, op, actions
+
+
+def _layout(xyz, lm, reps, q):
+    """Precompute gather rows, signed orbit phases and upper triangle mask."""
+    n = len(lm)
+    ell, m = np.array(lm).T
+    perm, g = _metric(q, m)
+    # Row i of G U is g[i] times row perm[i] of the representative U.
+    recv = reps[perm]
+    sites, inverse = np.unique(recv // n, return_inverse=True)
+    if len(reps) * len(xyz) > 4_000_000:
+        raise ValueError("projection exceeds four million receiver-channel/site pairs")
+    vec, block, emitter, op, actions = _fold(xyz, sites)
+    if len(vec) * n * n * 16 > 2**30:
+        raise ValueError("translation blocks exceed 1 GiB")
+    s, t, turn = np.array(actions).T[:, op[inverse]]
+    lrow, mrow = ell[recv % n, None], m[recv % n, None]
+    rows = (block[inverse] * n + lrow * (lrow + 1) + s * mrow).astype(np.int32)
+    # The rotated receiver has the phase of Q at the transformed channel.
+    # Undo it on the bra. The rotated emitter uses Q as a ket, without a star.
+    phase = np.where((1 + lrow + mrow) % 2, t, 1) * np.where(mrow % 2, s, 1)
+    phase = phase * (1j) ** ((s * mrow * turn) % 4) * g[:, None]
+    if np.any(np.diff(q.indptr) > 1):
+        raise ArithmeticError("non-monomial orbit expansion")
+    cols = np.full(len(xyz) * n, -1, dtype=np.int32)
+    coefficients = np.zeros(len(cols), dtype=complex)
+    live = np.flatnonzero(np.diff(q.indptr))
+    cols[live] = q.indices
+    coefficients[live] = q.data
+    cols = cols.reshape(-1, n)
+    emit = emitter[inverse]
+    keep = (rows >= 0) & (cols.max(1)[emit] >= np.arange(len(reps))[:, None])
+    starts = np.r_[0, np.cumsum(keep.sum(1))]
+    return (
+        vec,
+        perm,
+        g,
+        (
+            starts,
+            rows[keep],
+            emit[keep],
+            phase[keep],
+            cols,
+            coefficients.reshape(-1, n),
+        ),
+    )
+
+
+@nb.njit(cache=True)
+def _upper(u, attenuation, starts, rows, emit, phase, columns, coefficients):
+    """Accumulate the upper triangle of G U_red. Attenuate before summing."""
+    size = len(starts) - 1
+    h = np.zeros((size, size), np.complex128)
+    n = u.shape[1]
+    for i in range(size):
+        for a in range(starts[i], starts[i + 1]):
+            r = rows[a]
+            site = emit[a]
+            c = phase[a] * attenuation[r // n]
+            for j in range(n):
+                k = columns[site, j]
+                if k >= i:
+                    h[i, k] += u[r, j] * (c * coefficients[site, j])
+    return h
+
+
+@nb.njit(cache=True)
+def _system(h, b, perm, g):
+    """Overwrite H with the upper triangle of G-bHb. Central p_z is row 0."""
+    rhs = b * h[0, :]
+    for i in range(len(b)):
+        for j in range(i, len(b)):
+            h[i, j] *= -b[i] * b[j]
+        if perm[i] >= i:
+            h[i, perm[i]] += g[i]
+    return rhs
+
+
+@nb.njit(cache=True)
+def _matvec(h, y):
+    """Symmetric (not Hermitian) matvec for the residual, using the same triangle."""
+    out = np.zeros_like(y)
+    for i in range(len(y)):
+        out[i] += h[i, i] * y[i]
+        for j in range(i + 1, len(y)):
+            out[i] += h[i, j] * y[j]
+            out[j] += h[i, j] * y[i]
+    return out
+
+
+def _solve(h, b, perm, g, work):
+    rhs = _system(h, b, perm, g)
+    # The transpose of the C-order upper triangle is Fortran lower.
+    # Preserve the matrix and right hand side for a residual in the original basis.
+    _, _, y, info = zsysv(h.T, rhs[:, None], lower=1, lwork=work)
+    if info:
+        raise np.linalg.LinAlgError(f"symmetric scattering solve failed: info={info}")
+    y = y[:, 0]
+    err = (_matvec(h, y) - rhs) / g
+    residual = np.linalg.norm(err) / max(1.0, np.linalg.norm(rhs / g))
+    # rhs=G b U[:,p], hence out=U[p,:] b = rhs.T / G[p,p].
+    return (rhs @ (rhs / g)[perm]) / g[0], (rhs @ y) / g[0], residual
+
+
+def cubic_k_edge_series(positions, k, phases, *, leg_factors):
+    """Solve an isotropic K-edge series with fixed geometry, momentum and phases.
+
+    As for real_space.k_edge_chi(cubic=True), site 0 absorbs and phases
+    [wave number, site, l] are real radians. Each callable in leg_factors
+    takes k[:,None] and lengths[None,:] in reciprocal units and returns a
+    real [k,leg] amplitude transmission in [0,1]. It must depend only on
+    k and length. Returns one KEdgeModulation per callable, in order.
+    An isolated site has no legs. Only nonempty scans and exact Oh
+    symmetry are supported. Caps: 40000 full and 3000 reduced channels,
+    lmax 16, four million receiver-channel/site pairs, 256 MiB for the
+    transmissions and 1 GiB for translation blocks at one wave number.
+    Channel matrices and the LAPACK workspace are additional allocations.
+    """
+    k = rs._wave_numbers(k)
+    xyz, d = np.asarray(positions), np.asarray(phases)
+    factors = tuple(leg_factors)
+    if not factors or not all(callable(f) for f in factors):
+        raise ValueError("expected a nonempty sequence of leg factors")
+    if (
+        xyz.ndim != 2
+        or xyz.shape[1] != 3
+        or not len(xyz)
+        or xyz.dtype.kind not in "iuf"
+        or not np.isfinite(xyz).all()
+    ):
+        raise ValueError("expected finite real 3D positions")
+    xyz = xyz.astype(float)
+    xyz -= xyz[0].copy()
+    if len(np.unique(xyz, axis=0)) != len(xyz):
+        raise ValueError("expected distinct sites")
+    if (
+        d.ndim != 3
+        or d.shape[:2] != (len(k), len(xyz))
+        or d.shape[2] < 2
+        or d.dtype.kind not in "iuf"
+        or not np.isfinite(d).all()
+    ):
+        raise ValueError("expected finite real phases[k,site,l]")
+    d = d.astype(float, copy=False)
+    lmax = d.shape[-1] - 1
+    n = (lmax + 1) ** 2
+    if n * len(xyz) > 40000 or lmax > 16:
+        raise ValueError("cubic budget exceeds 40000 channels or lmax 16")
+    lm = rs._lm(lmax)
+    reps, q = rs._cubic_z_basis(xyz, d, lm)
+    if len(reps) > 3000:
+        raise ValueError("cubic sector exceeds 3000 projected channels")
+    if len(factors) * (len(k) * 32 + 1024) > 256 * 2**20:
+        raise ValueError("scan output exceeds 256 MiB")
+    output = np.zeros((len(factors), 3, len(k)))
+    if len(xyz) > 1:
+        vec, perm, g, layout = _layout(xyz, lm, reps, q)
+        if reps[0] != 2 or perm[0] != 0:
+            raise ArithmeticError("missing central p_z orbit")
+        if len(factors) * len(k) * len(vec) * 8 > 256 * 2**20:
+            raise ValueError("attenuation table exceeds 256 MiB")
+        lengths = np.linalg.norm(vec, axis=1)
+        weights = np.empty((len(factors), len(k), len(vec)))
+        for a, factor in enumerate(factors):
+            w = np.asarray(factor(k[:, None], lengths[None, :]))
+            if (
+                w.shape != weights.shape[1:]
+                or w.dtype.kind not in "iuf"
+                or not np.isfinite(w).all()
+                or (w < 0).any()
+                or (w > 1).any()
+            ):
+                raise ValueError("expected finite real attenuation[k,leg] in [0,1]")
+            weights[a] = w
+        work, info = zsysv_lwork(len(reps), lower=1)
+        if info:
+            raise ArithmeticError("invalid symmetric workspace query")
+        ell = np.asarray(lm)[reps % n, 0]
+        for i, blocks in enumerate(rs._translation_blocks(vec, k, lmax)):
+            b = np.sqrt(0.5 * np.expm1(2j * d[i, reps // n, ell]))
+            if not np.array_equal(b, b[perm]):
+                raise ArithmeticError("incompatible site phases in reciprocal channels")
+            phase = np.exp(2j * d[i, 0, 1])
+            for a in range(len(factors)):
+                h = _upper(blocks.reshape(-1, n), weights[a, i], *layout)
+                single, full, residual = _solve(h, b, perm, g, int(work.real))
+                output[a, :, i] = (phase * single).real, (phase * full).real, residual
+                del h
+            del blocks
+    if (
+        not np.isfinite(output).all()
+        or output[:, 2].max() > 1e-9
+        or output[:, 1].min() < -1 - 1e-9
+    ):
+        raise ArithmeticError("nonfinite, unconverged or negative full absorption")
+    return [
+        rs.KEdgeModulation(k.copy(), single, full, residual, len(reps))
+        for single, full, residual in output
+    ]

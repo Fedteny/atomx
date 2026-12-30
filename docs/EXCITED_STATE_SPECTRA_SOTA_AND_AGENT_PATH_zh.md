@@ -1,11 +1,25 @@
 # 激发态谱学 SOTA 全景与 atomx 全面超越路径
 
-状态：设计文档 v1.0（2026-12-29 立项）。
+状态：2026-12-29 立项，2026-12-30 增补[非局域与多次散射实算](excited_chain/README.md)、[Cu K 边晶体与损失验证](cu_k_solid/README.md)及[第二梯队实验对照](spectra_tier2/README.md)。
 上位目标：在**所有涉及激发态的谱学**上超过领域权威方法。本文 = 深度调研（权威代码全景）
 + 物理优先超越设计 + 证据门路线图。与《RIXS 全链路路线图》
 （仪器/闭环线，`RIXS_ROADMAP_hyperx_atomx_zh.md` 未随本仓库发布）
 和 [FP_XAS_L23_zh.md](FP_XAS_L23_zh.md) §7（L2,3 XAS 证据阶梯）互补：
 RIXS 路线图管"光→谱闭环"，本文管"谱→权威方法对标与超越"。
+
+## 当前可重放的谱学链路
+
+|输入与算符|传播和观测量|已验证的范围|尚未通过|
+|---|---|---|---|
+|Cu PBE 原胞与中性 1s 芯孔超胞 → 光学多极点自能、路径相关 Debye|[K 边全阶与同窗路径](cu_k_solid/README.md) → 11–293 K 箔|79 原子 293 K r/R=0.9543/0.1471，自洽 FEFF10 为 0.9460/0.1550，十个温度双指标领先|55→79 原子未收敛，高 k 残差仍大，未证实体相优势|
+|中性 Cu 原子 DF → 局域球势、Dirac 相移|[实空间曲面波单次 / 全阶回程](excited_chain/cu_exchange.md) → K 边 χ(k)|双中心解析解、独立入射平面波积分、立方约化与角动量对照通过|[293 K 箔实验](excited_chain/cu_score.md)全阶 r=0.469，FEFF10 为 0.703|
+|同一 Cu 占据、几何与能零 → 标量 R 矩阵|局域 / 球内非局域 Fock 交换 × 单次 / 全阶|四组计算可分辨交叉项，见 §3.3|Fock 全阶 r=−0.049，缺少晶体屏蔽与损失等物理|
+|NiO 两套约束 SCF → 41 通道有效差势|[中间态 Dyson → 同源吸收与 KH 图](excited_chain/nio_map.md)|9 个入射能、原点重放、范数与分箱守恒通过|周期 3p 孔代理，局域 2p 多重态参数，尚无实验能标|
+|Cu LAPW 分波 → S(q,ω)|[角窗积分 → 独立低损复合 Poisson 卷积](excited_chain/cu_transport.md)|有限 q、偶极、零厚度、无回卷与质心对照通过|模型低损，尚缺匹配样品的低损和厚度|
+
+三类传播作用于不同自由度。NiO 的跨站点差势和 Cu 球内 Fock 交换是不同的非局域算符。
+前两种相干传播保留复振幅，独立的外部低损事件作用于已形成的强度。
+已有芯孔或自能贡献的宿主须先检查重复计数。§2 的调研判断沿用原登记，当前能力以实算边界为准。
 
 验收哲学（从 FP-XAS 线继承，对所有谱系一视同仁）：
 1. **冻结打分**：公开实验数据库（zenodo/kyushu）+ 预注册窗口/展宽/刚性平移协议，
@@ -66,7 +80,7 @@ EELS"、"同一团簇哈密顿量出 XAS+RIXS+XMCD+XES"四件事**没有任何�
 | GPAW | PAW 实空间/LCAO，芯孔 CHN/MND | 冻结芯+显式芯孔 | ZORA 类 | K 边好，L 边单粒子 | GPLv3 |
 | CASTEP/WIEN2k | 平面波/FP-LAPW + 芯孔赝势/超胞 | 全/半芯孔 | 标量+SOC 选项 | K 边半定量 | 商业/学术 |
 | CTM4XAS v5.5/6 | CT 多重度（Cowan+Butler+Thole） | 终态多重度 | 原子 2p SOC 全含 | 3d/4d L 边、RE M 边形状/分支比黄金标准 | 免费非开源 |
-| Quanty | 二次量子化多体脚本（晶场/Anderson 杂质） | 终态多重度 | 全原子 SOC | 同上+可扩展 | GPL |
+| Quanty | 二次量子化多体脚本（晶场/Anderson 杂质） | 终态多重度 | 全原子 SOC | 同上+可扩展 | [注册下载，许可见官方](https://www.quanty.org/download) |
 | ORCA ROCIS/DFT-ROCIS | DFT + 限制开壳层 CI singles（3 参数标定） | ROCIS 单激发 | 平均场 Breit–Pauli SOC | 3d L 边"好到优秀"；无卫星、无 CK 寿命 | 免费学术闭源 |
 | StoBe-deMon | 分子 TP-DFT/ΔSCF（半芯孔） | 过渡势 | 标量相对论 | C/N/O K 边经典 | 学术注册，活跃度降 |
 | QUESTAAL | FP-LMTO + QSGW/DMFT | 无专用芯激发模块 | 至全相对论 | 谱函数级 | GPLv3 |
@@ -113,7 +127,7 @@ ML 不能覆盖的绝对精度/新物理。
 | 代码 | 谱 | 技术 | 相对论 | 许可 | 状态 |
 |---|---|---|---|---|---|
 | EDRIXS | RIXS | 团簇多重度 ED + KH（Krylov） | 全原子多重度含 SOC | GPLv3 | 活跃；XFEL 实验标准对照 |
-| Quanty / Quanty4RIXS | RIXS/XAS/XPS/XES | 多重度 ED，Lanczos + KH | 全多重度含 SOC | GPL | 活跃；1s2p RIXS 标准工具 |
+| Quanty / Quanty4RIXS | RIXS/XAS/XPS/XES | 多重度 ED，Lanczos + KH | 全多重度含 SOC | [Quanty 注册下载](https://www.quanty.org/download)，扩展另核 | 活跃；1s2p RIXS 标准工具 |
 | CTM4XAS / CTM4RIXS | XAS/XMCD/RIXS/XPS | 电荷转移多重度 | 含 2p SOC | 免费非开源 | 维护为主；RIXS 后端 Windows-only |
 | CINCINNATI | XAS/XES/XPS | Tanaka 团簇多重度 | 多重度 | 学术免费【未完全核实】 | Butorin 组使用 |
 | OCEAN 3.x | XAS/XES/RIXS/NRIXS | DFT+BSE（屏蔽芯孔），GW 修正 | 标量相对论 + 边依赖 SOC | 开源 | 活跃；RIXS 内建 |
@@ -176,7 +190,7 @@ L3/L2 多重度混合限自旋规则精度（Piamonteze–de Groot PRB 80, 18441
 **基准结论**：GW100 仍是主基准（2024：G0W0@PBE 在 O3/BeO/MgO/BN/CuCN 多极困难；
 evGW MAE 12 meV）；scGW ~0.3 eV、qsGW ~0.2 eV（对 CCSD(T)）；**芯态 G0W0 不可靠是
 2024–2026 文献公认痛点**（常用经验剪刀差对齐）——BSE 芯谱的绝对定位是原子级代码的
-切入点。CORE65：最佳为 ΔCCSD(T) MaxAE ≈ 0.22 eV；GW 侧 G0W0@PBEh(α≈0.45)/evGW0@PBE
+切入点。[ΔCCSD(T) 最大误差 0.22 eV](https://doi.org/10.1021/acs.jctc.9b00568)来自该文的分子集，不能外推到 CORE65 全集。CORE65 的 GW 侧 G0W0@PBEh(α≈0.45)/evGW0@PBE
 0.2–0.3 eV MAE。BSE 缺三重激发 → shake-up 卫星缺失。
 
 **固体 BSE-XAS 三强格局**（Ti-O-10 头对头基准 PRM 8, 013801 (2024)）：
@@ -226,8 +240,7 @@ RMSE 可达 0.5 eV。超快：SHARC 4.1 / Newton-X（CP2K 界面 2025）/ Hefei-
 - 失败模式：单电子/多重散射给不出 L3/L2 分支比异常与局域多重度权重（de Groot 综述明确
   DFT 代码处理不了局域自旋与 3d–3d 多极）；BSE 强关联 dd/CT 激发失效；多重代码参数手调。
 - atomx 设计：**已完成**——团簇-CI（DF 原子积分 + 配体场 + 嵌入 NEVPT2/QD-NEVPT2 升级链）
-  冻结记分板 10 化合物 9 项领先；**进行中**——P6 Cu metal 能带+芯孔线（v3 偶极管线已验证，
-  2×2×2 k 点开芯孔在跑）。下一增量：v3b 赝→AE 导带重建（Numerov 匹配，注册升级），
+  冻结记分板 10 化合物 9 项领先；**进行中**——P6 Cu metal 能带+芯孔线（[LAPW 2p 孔自洽和有限 q 顶点通过，XAS 谱形未通过](exciting_2026_12_30/phase2/cu_nio.md)）。后续可比较赝势导带重建与直接 LAPW 分波，
   再把 ED-DMFT 自能接入能带 XAS（权威没有"多重度+DMFT"的能带 XAS）。
 - 证据门：P6 冻结 r ≥ 0.80（停止 < 0.75 升级表示，已注册）；4d/5d 体系扩展冻结集。
 
@@ -247,12 +260,34 @@ RMSE 可达 0.5 eV。超快：SHARC 4.1 / Newton-X（CP2K 界面 2025）/ Hefei-
 - 权威：FEFF（+IFEFFIT/Demeter/Athena/Larch 拟合生态）。
 - 失败模式：muffin-tin 势 + Hedin–Lundqvist 自能的经验性；S₀²/σ² 经验参数；
   近边多重散射与边外单散射在同一框架内精度不均；相对论只到原子散射相位移动。
-- atomx 设计（新模块）：实空间多重散射 Green 函数 + **AE DF 散射势**（`scattering/`
-  已有 shooting 连续谱、静态 HF-exchange 势、复标度 B 样条 Dirac）+ 已验证的
-  WFC/偶极管线；路径展开从单散射（弯曲波相位移动来自 DF 势，非 muffin-tin）起步，
-  非弹性损失用项目的动态屏蔽 κ(iω)（FEFF 用经验复势）。
-- 证据门：Cu metal / NiO EXAFS 冻结集（zenodo 数据库已含 EXAFS 段或自建 Artemis
-  参考拟合）；验收 = 拟合 R 因子优于 FEFF10 且 S₀²→1（物理损失函数替代经验阻尼）。
+- 已实现 [real_space.k_edge_chi](../src/atomx/scattering/real_space.py)，由球形势相移和几何
+  计算相对孤立原子的 K 偶极调制。固定 13 个 Cu 原子，ℓ≤12→14 最大 |Δχ| 为 3.59×10⁻⁵。
+  单次→全阶的实验 r 从 0.460 到 0.469，平方残差比 R 从 10.33 增至 11.05，
+  同几何 FEFF10 的 R 为 3.12。首轮未过，S₀² 固定为 1 只定义对照条件。
+- [同一非相对论 R 矩阵的四组对照](excited_chain/cu_exchange.md)显示，
+  更换交换算符会改变多次散射增量。两种交换下的「全阶减单次」之差的绝对值总和
+  占 Fock 全阶 ∑|χ| 的 30.51%。不能把两种效应当作独立修正相加。
+- [交换归因](cu_k_solid/exchange.md)中中心与近邻的相位变化在 61 个 k 点同向，
+  近邻相位项比模长项大。d 分波改变幅度大，净贡献却减小了部分实验残差。
+  球内冻结原子 Fock 与晶体动量依赖的自能有不同物理覆盖。
+- [晶体对照](cu_k_solid/README.md)固定 Cu 箔原 k²χ、能零和 S₀²=1。以全电子原胞势和
+  16 原子 1s 孔超胞、实频光学损失与相关 Debye 求曲面波全阶。与自洽 FEFF10
+  相比，293 K 改善主要在 k<6 Å⁻¹。另一条 [APS 室温透射](cu_k_solid/aps.md)
+  导数边能下 r=0.8393 对 0.8089，改用扫描头能零时两者均低于 0.8。
+  [扩壳与热协方差](spectra_tier2/exafs/README.md)补齐 8 Å 内全部 2–6 段。177 位点
+  全阶 r=0.95862、R=0.13509，FEFF10 为 0.95110、0.15278。7–9 Å⁻¹ 仍失分。
+  末两档全阶差 0.00473，有限路径未收敛。绝对吸收率和 S₀² 的微观计算仍未完成。
+  [高 k 分解与计时](spectra_tier2/diagnostics/README.md)显示十温度下振幅过大抵消了方向优势。
+  [正向求解与效率](spectra_tier2/production/README.md)保留完整六段窗口，可选
+  [最短共线族弯折](spectra_tier2/bending/README.md)把 293 K 全窗 R 降至 0.12750，
+  此时高 k 仍逊于 FEFF10。
+  进一步采用[Thomas–Fermi 有限动量色散](spectra_tier2/dispersion/README.md)，293 K 两窗 R 为
+  0.10776、0.24484，均低于 FEFF10 的 0.15278、0.25717。十温度与 APS 复核方向一致，高 k 振幅仍偏强。
+  [互易求解](spectra_tier2/reciprocal/README.md)保留全阶与六段空间，原色散两温预测耗时减半。
+  [点孔与轨迹干涉](spectra_tier2/loss/README.md)及[扩展共线弯折](spectra_tier2/focus/README.md)未过联合检验。
+  后续检验量子干涉和完整振动模型。固定球势直接采样热位移会引入球重叠。
+  [NiO](spectra_tier2/exafs/nio/atomx/README.md)冻结 11 温和 3.3–9 Å⁻¹，权重不明，
+  非磁弹性全阶在 300 K 的变号 F1 为 0.48。
 
 ### 3.4 XES（Kα/Kβ/VtC 发射）
 
@@ -301,6 +336,11 @@ RMSE 可达 0.5 eV。超快：SHARC 4.1 / Newton-X（CP2K 界面 2025）/ Hefei-
 
 ### 3.5 RIXS
 
+[NiO 入射能扫描](excited_chain/nio_map.md)已在同一套中间态给出吸收和 KH 能损谱。
+以全阶、完整势为基准，一次 Born 相对 L1 差 1.74%–12.71%，
+只保留同原子势块为 0.94%–4.17%。九点中四点后者更大。
+这是中间态传播的模型敏感性，未验证转移动量色散或实验精度。
+
 - 权威：EDRIXS/Quanty（多重度 KH 标准）、OCEAN（能带 KH）、Hariki–Kuneš LDA+DMFT RIXS。
 - 失败模式：参数手调 + 团簇尺寸小（EDRIXS/Quanty）；无局域多重度（OCEAN）；
   多重度参数仍源自 HF（LDA+DMFT）；**无头对头代码基准**。
@@ -337,15 +377,23 @@ RMSE 可达 0.5 eV。超快：SHARC 4.1 / Newton-X（CP2K 界面 2025）/ Hefei-
 - atomx 设计：**独有支点 = DF + 核模型 QED 绝对结合能**（Shabaev 全算符已移植，
   流形校准 1e-12 Ha）——对 4f/5d/锕系可达定量级（0.1–1 eV）优势；卫星结构走
   已有团簇/DMFT 浴场（`cluster_auger.py` + dynamic_screening 的 κ(iω)）。
-- 证据门：CORE65 式分子集（DF+QED vs ΔCCSD(T) 金标准 0.22 eV）+ 固体芯位移冻结集
-  （ABACUS ΔSCF 已有相对位移 <0.2 eV 优势，叠加 QED 夺绝对值）。
+- [气相绝对值](spectra_tier2/xps/README.md)已分开检验 Ne 原子 DF+Breit+QED 和
+  CORE65 子集的分子 sf-X2C ΔSCF。14 条线两套基组的最大误差为 0.371、0.319 eV，
+  均未过借用的 0.22 eV 目标。固体位移待冻，原子 QED 不直接移植到分子或固体。
 
 ### 3.8 EELS / ELNES（含 q 分辨与磁 EELS）
 
+[Cu L₂,₃ 有限 q](exciting_2026_12_30/phase2/cu_nio.md)已有独立粒子 S(q,ω) 与偶极极限检验。
+现已接上[平行束角窗与多次非弹性损失](excited_chain/cu_transport.md)。
+在 200 keV、0–20 mrad 下，偶极近似相对有限 q 单芯损的 L1 差为 5.10%。
+若每次附加损失 20 eV、平均 0.5 次，则 L1 差为 34.11%。这是条件计算。
+[实测几何与配对低损](spectra_tier2/eels/README.md)下 Cu L 的 r 从 0.3155 升至 0.9010。
+hBN B K 已有光学极限芯激子对照，整谱未稳定改善。仍缺 Cu 芯激子、角度再分配及有限 q 验收。
+
 - 权威：exciting/OCEAN（BSE EELS）、WIEN2k TELNES3、CASTEP、QUESTAAL。
 - 失败模式：主流实现限偶极近似；q 依赖/磁偶极 EELS 文献稀疏；芯势处理各家不一。
-- atomx 设计：EELS 与 XAS 共享跃迁算符，差异只在动量转移 q——`retarded_photon.py`
-  MP1 全算符已就位，天然给 q 分辨 EELS 与 EMCD（磁 EELS），团簇-CI 内严格多重度。
+- 算符边界：芯损取纵向密度顶点 exp(−iq·r)，光子吸收用横向光子算符。
+  偶极极限可交叉检验。EMCD 还需要不同动量间的复混合响应和衍射几何。
 - 证据门：BN/石墨 π*/σ* 双碰函数（Bethe 面）冻结集——q 依赖是最强区分度观测量。
 
 ### 3.9 光学/价激发（UV-Vis，第三梯队）
@@ -401,8 +449,8 @@ RMSE 可达 0.5 eV。超快：SHARC 4.1 / Newton-X（CP2K 界面 2025）/ Hefei-
 
 | 谱系 | 动作 | 证据门 |
 |---|---|---|
-| XAS L2,3（P6 收口） | 2×2×2 k 点开芯孔收敛 → v3 打分 → v3b 赝→AE 重建 | 冻结 r ≥ 0.80（注册判据，< 0.75 升级表示） |
-| XES（L 边发射已实现；K 边 Kα/Kβ 需 1s 芯模块） | `xes_sticks_blocked`：脱阻 KH + sudden 闭壳极限（同一 DMFT 浴场，发射侧浴场卫星）→ K 边芯模块后进冻结集 | 3d TM Kβ 主线+卫星冻结集；卫星强度比指标 |
+| XAS L2,3（P6 收口） | Cu 周期分数孔与 LAPW 分波已接通，实验未过。后续分离稀释芯孔和激子响应 | 冻结 r ≥ 0.80（注册判据，< 0.75 升级表示） |
+| XES | L 边 `xes_sticks_blocked` 与 K 边 `kedge_xes` 已有团簇级检验，见 §3.4 | 3d TM Kβ 主线+卫星冻结集；卫星强度比指标 |
 | XMCD 误差传播 | ✅ 模型内 n_h/⟨T_z⟩（`tz_d_cubic`）+ 窗口扫描 + 解析传播 + FY 自吸收修正（`fy_correction`，exact slab 反演；残差一阶 ∝ μ_ch·\|∂ln att/∂μ_tot\| 已声明，浓磁厚样需逐通道迭代）；✅ 冻结参考矩已注册（`data/xmcd_reference_moments.json` + `reference_data/xmcd_moments.py`：Fe 2.10/0.09、Co 1.58/0.14、Ni 0.61/0.05 μB，n_h 3.39/2.49/1.45，Chen 1995 PRL / Stöhr 1999 溯源， spread 显式登记不静默平均） | Fe/Co/Ni 求和规则矩 vs 实验磁矩 |
 | 冻结 harness 泛化 | ✅ 谱系无关核心 `src/atomx/frozen_score.py` 已落地（Window + frozen_score + 指标注册表），与 kyushu harness 数值对齐门通过；XAS 适配层保留在原脚本不动 | 新谱系接入 < 1 天 |
 
@@ -410,11 +458,11 @@ RMSE 可达 0.5 eV。超快：SHARC 4.1 / Newton-X（CP2K 界面 2025）/ Hefei-
 
 | 谱系 | 动作 | 证据门 |
 |---|---|---|
-| EXAFS 原型 | 实空间 MS Green 函数 + DF 散射势（散射模块已有 shooting 连续谱）单散射起步 | Cu/Ni EXAFS 冻结集；S₀²→1 拟合优于 FEFF10 R 因子 |
-| EELS q 分辨 | `retarded_photon` MP1 全算符接 KH-RIXS/团簇 XAS | BN 双碰函数（Bethe 面）冻结集 |
-| XPS 绝对结合能 | DF+核模型 QED 结合能 vs CORE65 式基准；卫星走浴场+cluster_auger | 分子集 vs ΔCCSD(T) 0.22 eV；固体位移集 |
-| RIXS 头对头基准平台 | 同参数同谱：atomx/EDRIXS/Quanty 三码复现协议发布 | 平台公开（空白地带立标准） |
-| XAS 多体重建线 | v3b 后进 4d/5d/RE 边；Ce 混合价（arXiv:2609.32968 为参照） | M4,5 冻结集 + 混合价复现 |
+| EXAFS | [Cu 177 位点六段、十温度](spectra_tier2/exafs/README.md)，[NiO 11 温](spectra_tier2/exafs/nio/atomx/README.md) | Cu [新色散与弯折](spectra_tier2/dispersion/README.md)在固定两窗的 R 均低于本次 FEFF10，NiO 未过 |
+| EELS q 分辨 | [Cu 实测角窗及低损、hBN B K 芯激子](spectra_tier2/eels/README.md) | 需有限 q Bethe 面与配对方向实验 |
+| XPS 绝对结合能 | [分子 14 线和 Ne 原子](spectra_tier2/xps/README.md) | 0.22 eV 最大误差未过，固体位移未验 |
+| RIXS 头对头基准平台 | [Ni²⁺ 四偏振同参](spectra_tier2/rixs/README.md)，[批量求和](spectra_tier2/rixs/batched.md)与 EDRIXS 通过 | 待原生 Quanty，尚未公开发布 |
+| XAS 多体重建线 | [CeO₂ 电荷转移与 L/M 检验](spectra_tier2/xas/README.md) | SPring-8 通过，APS 迁移失败，M₄,₅ 整谱待验 |
 
 ### 第三梯队（3–12 个月，系统工程）
 
@@ -428,8 +476,8 @@ RMSE 可达 0.5 eV。超快：SHARC 4.1 / Newton-X（CP2K 界面 2025）/ Hefei-
 
 ### 风险缓解对应
 - 浴场维度墙 → Lanczos/Krylov 已在 `build_core_sector_mb` 起头（§6.1）；
-- EXAFS/光学从零模块 → 复用 `scattering/`（shooting、复标度、HL 静态交换势）与
-  嵌入团簇，避免重写原子物理；
+- EXAFS 与光学分别复用 `scattering/` 径向相移、[能带光学与 BSE](EXCITING_REPRODUCTION_PLAN_zh.md)，
+  保留各自的能零与响应定义；
 - 冻结数据集缺失 → 先用文献数字化（RIXS 文献对比文档的工作流已跑通），
   逐步换正式数据库条目。
 

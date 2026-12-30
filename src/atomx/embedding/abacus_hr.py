@@ -234,7 +234,18 @@ def natural_d_projector(
     mu = fermi_level(E, n_electrons, nspin_deg)
     occ = (mu > E).astype(float)
     rho = np.einsum("kin,kn,kjn->ij", V, occ, V.conj(), optimize=True) / len(Hl)
-    nb = Hl.shape[1]
+    W, n_d, nz = natural_d_from_density(rho, layout, atom, nspin_deg)
+    return W, mu, n_d, nz
+
+
+def natural_d_from_density(rho, layout: Layout, atom: int, nspin_deg: int = 2):
+    """As natural_d_projector, given a per-spin Lowdin density, e.g. with smearing.
+
+    Returns the gauge-fixed cubic columns, d charge and zeta count.
+    """
+    nb = len(layout.labels)
+    if rho.shape != (nb, nb) or not np.allclose(rho, rho.conj().T, atol=1e-12):
+        raise ValueError("expected Hermitian per-spin density in layout order")
     W = np.zeros((nb, 5), complex)
     zetas = sorted({z for (a, _, L, z, _) in layout.labels if a == atom and L == 2})
     for m in range(5):
@@ -255,7 +266,7 @@ def natural_d_projector(
         # ABACUS dxy = -(atomx dxy): express the columns in the atomx cubic basis
         W[idx, m] = v / ph * ABACUS_TO_CUBIC_SIGN[m]
     n_d = nspin_deg * np.real(np.trace(W.conj().T @ rho @ W))
-    return W, mu, float(n_d), len(zetas)
+    return W, float(n_d), len(zetas)
 
 
 def fermi_level(E: np.ndarray, n_electrons: float, nspin_deg: int = 2) -> float:
@@ -263,3 +274,47 @@ def fermi_level(E: np.ndarray, n_electrons: float, nspin_deg: int = 2) -> float:
     nk = E.shape[0]
     n_states = int(round(n_electrons / nspin_deg * nk))
     return 0.5 * (e[n_states - 1] + e[n_states])
+
+
+def projected_core_difference(host, constrained, ks, sites, *, reference_band):
+    """Project a constrained-minus-host difference in a common Lowdin basis.
+
+    Both snapshots use identical S, local orbitals and full uniform k mesh.
+    Each site is (integer lattice translation, orthonormal local columns).
+    Align the Brillouin-zone mean of an isolated spectator band. Return
+    (Hermitian cluster matrix, k-dependent columns, removed scalar shift).
+    """
+    h, hc, k = map(np.asarray, (host, constrained, ks))
+    if (
+        h.ndim != 3
+        or h.shape != hc.shape
+        or h.shape[1] != h.shape[2]
+        or k.shape != (len(h), 3)
+    ):
+        raise ValueError("incompatible Hamiltonian or mesh")
+    b = reference_band
+
+    def reference(x):
+        if not np.allclose(x, x.conj().transpose(0, 2, 1), rtol=0, atol=1e-10):
+            raise ValueError("expected a Hermitian Hamiltonian")
+        e = np.linalg.eigvalsh(x)
+        if (
+            not 0 <= b < e.shape[1]
+            or (b and e[:, b - 1].max() >= e[:, b].min())
+            or (b + 1 < e.shape[1] and e[:, b + 1].min() <= e[:, b].max())
+        ):
+            raise ValueError("reference band must be isolated")
+        return e[:, b].mean()
+
+    shift = reference(hc) - reference(h)
+    columns = []
+    for r, w in sites:
+        if np.shape(r) != (3,) or not np.array_equal(r, np.rint(r)):
+            raise ValueError("site translations must be lattice vectors")
+        columns.append(np.exp(-2j * np.pi * (k @ r))[:, None, None] * w)
+    p = np.concatenate(columns, axis=2)
+    adj = p.conj().transpose(0, 2, 1)
+    if not np.allclose((adj @ p).mean(axis=0), np.eye(p.shape[2]), rtol=0, atol=1e-10):
+        raise ValueError("aliased or nonorthogonal site projectors")
+    delta = hc - h - shift * np.eye(h.shape[1])
+    return (adj @ delta @ p).mean(axis=0), p, shift

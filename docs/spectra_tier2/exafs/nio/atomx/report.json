@@ -1,0 +1,840 @@
+{
+  "sha256": {
+    "exciting_serial": "4b1a7067f0b06f532f23544ee729cd95de6014c45609e94ddf9528d68faf9773",
+    "libexcitingLib.so": "17fb41744dd63601efaeb0f248313ba729bc318e863962fd2172f40b52b3934f",
+    "frozen.csv": "55ea4d7562074f6ba9577cdd11b5ac37ca7d0ee2e173feca2a7a7e80338e7d34",
+    "tier2_nio_atomx.py": "85b8bb0a59e0f06189c21d29ee52680f979a99ddec04a4ae61c3b68d14d3e843",
+    "tier2_nio_exafs.py": "ff5aed4fbeb3a265e85c8e0bb5002ecea5b6edf68ad1c93e00986d2fd0fc50b4",
+    "cu_k_fields.py": "a959634a2df896390d90dbb64e13e6440f0dd104f23da06d28fc53364bcb3416",
+    "real_space.py": "9c47e86d06c7e52239993df0b328ae0de5cf5540cc9657a60d754d954a25569f",
+    "constants.py": "85e55d5b2f87ac120faf68c66a9e5f945548f35629f8b235a99fc1ae2015ac9d",
+    "dirac_continuum.py": "63e4596a04a8e8504b6cd327272d49c0396029cc4f250e5c21140ba174a3d520",
+    "spinor_harmonics.py": "9d35900460870c3c298eecf0dd00a76f4b437cfca783b0bd9b866bb5cfe0c0af",
+    "wigner.py": "40795ca4fca543be1a819b8cb1d4b3f9b06837febd7ca563d1ec071879546fc7",
+    "Ni.xml": "58be5ef3704e784653e35b45c1bcadc9e37b1f33c457daf68e80a146bed9ce53",
+    "O.xml": "fd38670cef2a1cd388b3bc13c79674c1fb27578f371c0db11ee13691088869ff",
+    "input.xml": "dac192c21910ceb144fc9acce4c31f533f5bbc44dcd8bc365110ab80ae0dc9f8",
+    "STATE.OUT": "e11c01e196767c69c7292a282e77566cac44ac45c3f4549fb2a7135ea1e8dd5d",
+    "INFO.OUT": "c30dc191f03aa9692a631fb76f595683cd2d7dcd1752184e299aa9aeb165b4d1",
+    "info.xml": "8c6ecacfc599dc93d78e2b619f9e75189ba9b1993f9a65e1a2573527f7038d6d",
+    "WARNINGS.OUT": "1bbf9c1f0b9cd855416cd0d035bcb74b769c5e9e94f487201becc4cbcbf0feb7",
+    "EFERMI.OUT": "d69f25781059be7423d9eed4340520ac5d70a27654c7af082191dc7310372d71",
+    "prediction.csv": "eb81baf826dc541890448a59952eb0ff9f4f46e5b9550f45d114240f345b7ad0",
+    "radial.csv": "ffd6916a49070a0fcfa410f8bf1282fc3c91c2f0ab4e0d1c8633c24261065e94"
+  },
+  "checks": {
+    "iterations": 22,
+    "scf_residual": [
+      4.38471012210457e-10,
+      2.5768713385332376e-08,
+      7.017840802274962e-11
+    ],
+    "total_core_valence": [
+      36.0,
+      14.0,
+      22.0
+    ],
+    "charges": [
+      26.248026011805496,
+      6.614352749015251
+    ],
+    "ef_Ha": 0.302808223855,
+    "surface_Ha": [
+      -0.1848408472300266,
+      -0.3740606636789196
+    ],
+    "zero_Ha": -0.25003292655551573,
+    "fermi_dos": 60.2116867905,
+    "probe_k": [
+      3.3,
+      6.15,
+      9.0
+    ],
+    "phase_checks": [
+      3.308435110689752e-05,
+      7.102891592151132e-05
+    ],
+    "l14_minus_l12": [
+      -7.105403362905882e-07,
+      1.2924482734044673e-09,
+      -5.795509091521822e-07
+    ],
+    "channels": [
+      1029,
+      1362
+    ],
+    "max_residual": 2.10779504079275e-15,
+    "passed_numerics": true
+  },
+  "warnings": "Inversion symmetry is present. Consider using input%groundstate%solver%type = \"inversionsymmetry\"",
+  "scores": {
+    "full": {
+      "main_crossings_Ainv": [
+        3.725,
+        4.175000000000001,
+        4.775,
+        4.875,
+        5.225,
+        5.475,
+        5.875,
+        6.125,
+        6.375,
+        6.775,
+        7.225,
+        7.574999999999999,
+        7.675000000000001,
+        7.975,
+        8.025,
+        8.175,
+        8.575
+      ],
+      "sign_after": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1
+      ],
+      "main": {
+        "300": {
+          "n": 115,
+          "same": 78,
+          "sign_agreement": 0.6782608695652174,
+          "measured_crossings": 8,
+          "predicted_crossings": 17,
+          "matched": 6,
+          "crossing_f1": 0.48,
+          "passed": false
+        },
+        "350": {
+          "n": 115,
+          "same": 78,
+          "sign_agreement": 0.6782608695652174,
+          "measured_crossings": 8,
+          "predicted_crossings": 17,
+          "matched": 6,
+          "crossing_f1": 0.48,
+          "passed": false
+        },
+        "375": {
+          "n": 115,
+          "same": 76,
+          "sign_agreement": 0.6608695652173913,
+          "measured_crossings": 8,
+          "predicted_crossings": 17,
+          "matched": 6,
+          "crossing_f1": 0.48,
+          "passed": false
+        },
+        "400": {
+          "n": 115,
+          "same": 77,
+          "sign_agreement": 0.6695652173913044,
+          "measured_crossings": 8,
+          "predicted_crossings": 17,
+          "matched": 6,
+          "crossing_f1": 0.48,
+          "passed": false
+        },
+        "500": {
+          "n": 115,
+          "same": 77,
+          "sign_agreement": 0.6695652173913044,
+          "measured_crossings": 8,
+          "predicted_crossings": 17,
+          "matched": 6,
+          "crossing_f1": 0.48,
+          "passed": false
+        },
+        "550": {
+          "n": 115,
+          "same": 76,
+          "sign_agreement": 0.6608695652173913,
+          "measured_crossings": 9,
+          "predicted_crossings": 17,
+          "matched": 6,
+          "crossing_f1": 0.46153846153846156,
+          "passed": false
+        },
+        "625": {
+          "n": 115,
+          "same": 74,
+          "sign_agreement": 0.6434782608695652,
+          "measured_crossings": 9,
+          "predicted_crossings": 17,
+          "matched": 5,
+          "crossing_f1": 0.38461538461538464,
+          "passed": false
+        },
+        "725": {
+          "n": 115,
+          "same": 72,
+          "sign_agreement": 0.6260869565217392,
+          "measured_crossings": 9,
+          "predicted_crossings": 17,
+          "matched": 5,
+          "crossing_f1": 0.38461538461538464,
+          "passed": false
+        },
+        "775": {
+          "n": 115,
+          "same": 72,
+          "sign_agreement": 0.6260869565217392,
+          "measured_crossings": 9,
+          "predicted_crossings": 17,
+          "matched": 5,
+          "crossing_f1": 0.38461538461538464,
+          "passed": false
+        },
+        "900": {
+          "n": 115,
+          "same": 70,
+          "sign_agreement": 0.6086956521739131,
+          "measured_crossings": 9,
+          "predicted_crossings": 17,
+          "matched": 4,
+          "crossing_f1": 0.3076923076923077,
+          "passed": false
+        },
+        "1000": {
+          "n": 115,
+          "same": 69,
+          "sign_agreement": 0.6,
+          "measured_crossings": 9,
+          "predicted_crossings": 17,
+          "matched": 4,
+          "crossing_f1": 0.3076923076923077,
+          "passed": false
+        }
+      },
+      "common": {
+        "300": {
+          "n": 111,
+          "same": 78,
+          "sign_agreement": 0.7027027027027027,
+          "measured_crossings": 8,
+          "predicted_crossings": 17,
+          "matched": 6,
+          "crossing_f1": 0.48,
+          "passed": false
+        },
+        "350": {
+          "n": 111,
+          "same": 78,
+          "sign_agreement": 0.7027027027027027,
+          "measured_crossings": 8,
+          "predicted_crossings": 17,
+          "matched": 6,
+          "crossing_f1": 0.48,
+          "passed": false
+        },
+        "375": {
+          "n": 111,
+          "same": 76,
+          "sign_agreement": 0.6846846846846847,
+          "measured_crossings": 8,
+          "predicted_crossings": 17,
+          "matched": 6,
+          "crossing_f1": 0.48,
+          "passed": false
+        },
+        "400": {
+          "n": 111,
+          "same": 77,
+          "sign_agreement": 0.6936936936936937,
+          "measured_crossings": 8,
+          "predicted_crossings": 17,
+          "matched": 6,
+          "crossing_f1": 0.48,
+          "passed": false
+        },
+        "500": {
+          "n": 111,
+          "same": 77,
+          "sign_agreement": 0.6936936936936937,
+          "measured_crossings": 8,
+          "predicted_crossings": 17,
+          "matched": 6,
+          "crossing_f1": 0.48,
+          "passed": false
+        },
+        "550": {
+          "n": 111,
+          "same": 76,
+          "sign_agreement": 0.6846846846846847,
+          "measured_crossings": 9,
+          "predicted_crossings": 17,
+          "matched": 6,
+          "crossing_f1": 0.46153846153846156,
+          "passed": false
+        },
+        "625": {
+          "n": 111,
+          "same": 74,
+          "sign_agreement": 0.6666666666666666,
+          "measured_crossings": 9,
+          "predicted_crossings": 17,
+          "matched": 5,
+          "crossing_f1": 0.38461538461538464,
+          "passed": false
+        },
+        "725": {
+          "n": 111,
+          "same": 72,
+          "sign_agreement": 0.6486486486486487,
+          "measured_crossings": 9,
+          "predicted_crossings": 17,
+          "matched": 5,
+          "crossing_f1": 0.38461538461538464,
+          "passed": false
+        },
+        "775": {
+          "n": 111,
+          "same": 72,
+          "sign_agreement": 0.6486486486486487,
+          "measured_crossings": 9,
+          "predicted_crossings": 17,
+          "matched": 5,
+          "crossing_f1": 0.38461538461538464,
+          "passed": false
+        },
+        "900": {
+          "n": 111,
+          "same": 70,
+          "sign_agreement": 0.6306306306306306,
+          "measured_crossings": 9,
+          "predicted_crossings": 17,
+          "matched": 4,
+          "crossing_f1": 0.3076923076923077,
+          "passed": false
+        },
+        "1000": {
+          "n": 111,
+          "same": 69,
+          "sign_agreement": 0.6216216216216216,
+          "measured_crossings": 9,
+          "predicted_crossings": 17,
+          "matched": 4,
+          "crossing_f1": 0.3076923076923077,
+          "passed": false
+        }
+      }
+    },
+    "single": {
+      "main_crossings_Ainv": [
+        3.475,
+        4.375,
+        4.975,
+        5.425000000000001,
+        5.875,
+        6.324999999999999,
+        6.425000000000001,
+        6.824999999999999,
+        7.275,
+        8.075,
+        8.525,
+        8.975
+      ],
+      "sign_after": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "main": {
+        "300": {
+          "n": 115,
+          "same": 89,
+          "sign_agreement": 0.7739130434782608,
+          "measured_crossings": 8,
+          "predicted_crossings": 12,
+          "matched": 5,
+          "crossing_f1": 0.5,
+          "passed": false
+        },
+        "350": {
+          "n": 115,
+          "same": 89,
+          "sign_agreement": 0.7739130434782608,
+          "measured_crossings": 8,
+          "predicted_crossings": 12,
+          "matched": 5,
+          "crossing_f1": 0.5,
+          "passed": false
+        },
+        "375": {
+          "n": 115,
+          "same": 87,
+          "sign_agreement": 0.7565217391304347,
+          "measured_crossings": 8,
+          "predicted_crossings": 12,
+          "matched": 4,
+          "crossing_f1": 0.4,
+          "passed": false
+        },
+        "400": {
+          "n": 115,
+          "same": 88,
+          "sign_agreement": 0.7652173913043478,
+          "measured_crossings": 8,
+          "predicted_crossings": 12,
+          "matched": 4,
+          "crossing_f1": 0.4,
+          "passed": false
+        },
+        "500": {
+          "n": 115,
+          "same": 88,
+          "sign_agreement": 0.7652173913043478,
+          "measured_crossings": 8,
+          "predicted_crossings": 12,
+          "matched": 4,
+          "crossing_f1": 0.4,
+          "passed": false
+        },
+        "550": {
+          "n": 115,
+          "same": 89,
+          "sign_agreement": 0.7739130434782608,
+          "measured_crossings": 9,
+          "predicted_crossings": 12,
+          "matched": 5,
+          "crossing_f1": 0.47619047619047616,
+          "passed": false
+        },
+        "625": {
+          "n": 115,
+          "same": 89,
+          "sign_agreement": 0.7739130434782608,
+          "measured_crossings": 9,
+          "predicted_crossings": 12,
+          "matched": 4,
+          "crossing_f1": 0.38095238095238093,
+          "passed": false
+        },
+        "725": {
+          "n": 115,
+          "same": 87,
+          "sign_agreement": 0.7565217391304347,
+          "measured_crossings": 9,
+          "predicted_crossings": 12,
+          "matched": 4,
+          "crossing_f1": 0.38095238095238093,
+          "passed": false
+        },
+        "775": {
+          "n": 115,
+          "same": 87,
+          "sign_agreement": 0.7565217391304347,
+          "measured_crossings": 9,
+          "predicted_crossings": 12,
+          "matched": 4,
+          "crossing_f1": 0.38095238095238093,
+          "passed": false
+        },
+        "900": {
+          "n": 115,
+          "same": 85,
+          "sign_agreement": 0.7391304347826086,
+          "measured_crossings": 9,
+          "predicted_crossings": 12,
+          "matched": 4,
+          "crossing_f1": 0.38095238095238093,
+          "passed": false
+        },
+        "1000": {
+          "n": 115,
+          "same": 84,
+          "sign_agreement": 0.7304347826086957,
+          "measured_crossings": 9,
+          "predicted_crossings": 12,
+          "matched": 4,
+          "crossing_f1": 0.38095238095238093,
+          "passed": false
+        }
+      },
+      "common": {
+        "300": {
+          "n": 111,
+          "same": 89,
+          "sign_agreement": 0.8018018018018018,
+          "measured_crossings": 8,
+          "predicted_crossings": 11,
+          "matched": 5,
+          "crossing_f1": 0.5263157894736842,
+          "passed": false
+        },
+        "350": {
+          "n": 111,
+          "same": 89,
+          "sign_agreement": 0.8018018018018018,
+          "measured_crossings": 8,
+          "predicted_crossings": 11,
+          "matched": 5,
+          "crossing_f1": 0.5263157894736842,
+          "passed": false
+        },
+        "375": {
+          "n": 111,
+          "same": 87,
+          "sign_agreement": 0.7837837837837838,
+          "measured_crossings": 8,
+          "predicted_crossings": 11,
+          "matched": 4,
+          "crossing_f1": 0.42105263157894735,
+          "passed": false
+        },
+        "400": {
+          "n": 111,
+          "same": 88,
+          "sign_agreement": 0.7927927927927928,
+          "measured_crossings": 8,
+          "predicted_crossings": 11,
+          "matched": 4,
+          "crossing_f1": 0.42105263157894735,
+          "passed": false
+        },
+        "500": {
+          "n": 111,
+          "same": 88,
+          "sign_agreement": 0.7927927927927928,
+          "measured_crossings": 8,
+          "predicted_crossings": 11,
+          "matched": 4,
+          "crossing_f1": 0.42105263157894735,
+          "passed": false
+        },
+        "550": {
+          "n": 111,
+          "same": 89,
+          "sign_agreement": 0.8018018018018018,
+          "measured_crossings": 9,
+          "predicted_crossings": 11,
+          "matched": 5,
+          "crossing_f1": 0.5,
+          "passed": false
+        },
+        "625": {
+          "n": 111,
+          "same": 89,
+          "sign_agreement": 0.8018018018018018,
+          "measured_crossings": 9,
+          "predicted_crossings": 11,
+          "matched": 4,
+          "crossing_f1": 0.4,
+          "passed": false
+        },
+        "725": {
+          "n": 111,
+          "same": 87,
+          "sign_agreement": 0.7837837837837838,
+          "measured_crossings": 9,
+          "predicted_crossings": 11,
+          "matched": 4,
+          "crossing_f1": 0.4,
+          "passed": false
+        },
+        "775": {
+          "n": 111,
+          "same": 87,
+          "sign_agreement": 0.7837837837837838,
+          "measured_crossings": 9,
+          "predicted_crossings": 11,
+          "matched": 4,
+          "crossing_f1": 0.4,
+          "passed": false
+        },
+        "900": {
+          "n": 111,
+          "same": 85,
+          "sign_agreement": 0.7657657657657657,
+          "measured_crossings": 9,
+          "predicted_crossings": 11,
+          "matched": 4,
+          "crossing_f1": 0.4,
+          "passed": false
+        },
+        "1000": {
+          "n": 111,
+          "same": 84,
+          "sign_agreement": 0.7567567567567568,
+          "measured_crossings": 9,
+          "predicted_crossings": 11,
+          "matched": 4,
+          "crossing_f1": 0.4,
+          "passed": false
+        }
+      }
+    },
+    "feff10": {
+      "main_crossings_Ainv": [
+        4.025,
+        4.925000000000001,
+        5.425000000000001,
+        5.824999999999999,
+        6.675000000000001,
+        7.175000000000001,
+        7.675000000000001,
+        7.775,
+        8.075,
+        8.575
+      ],
+      "sign_after": [
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1
+      ],
+      "main": {
+        "300": {
+          "n": 115,
+          "same": 105,
+          "sign_agreement": 0.9130434782608695,
+          "measured_crossings": 8,
+          "predicted_crossings": 10,
+          "matched": 8,
+          "crossing_f1": 0.8888888888888888,
+          "passed": true
+        },
+        "350": {
+          "n": 115,
+          "same": 105,
+          "sign_agreement": 0.9130434782608695,
+          "measured_crossings": 8,
+          "predicted_crossings": 10,
+          "matched": 8,
+          "crossing_f1": 0.8888888888888888,
+          "passed": true
+        },
+        "375": {
+          "n": 115,
+          "same": 103,
+          "sign_agreement": 0.8956521739130435,
+          "measured_crossings": 8,
+          "predicted_crossings": 10,
+          "matched": 7,
+          "crossing_f1": 0.7777777777777778,
+          "passed": false
+        },
+        "400": {
+          "n": 115,
+          "same": 104,
+          "sign_agreement": 0.9043478260869565,
+          "measured_crossings": 8,
+          "predicted_crossings": 10,
+          "matched": 7,
+          "crossing_f1": 0.7777777777777778,
+          "passed": false
+        },
+        "500": {
+          "n": 115,
+          "same": 104,
+          "sign_agreement": 0.9043478260869565,
+          "measured_crossings": 8,
+          "predicted_crossings": 10,
+          "matched": 7,
+          "crossing_f1": 0.7777777777777778,
+          "passed": false
+        },
+        "550": {
+          "n": 115,
+          "same": 103,
+          "sign_agreement": 0.8956521739130435,
+          "measured_crossings": 9,
+          "predicted_crossings": 10,
+          "matched": 7,
+          "crossing_f1": 0.7368421052631579,
+          "passed": false
+        },
+        "625": {
+          "n": 115,
+          "same": 101,
+          "sign_agreement": 0.8782608695652174,
+          "measured_crossings": 9,
+          "predicted_crossings": 10,
+          "matched": 7,
+          "crossing_f1": 0.7368421052631579,
+          "passed": false
+        },
+        "725": {
+          "n": 115,
+          "same": 99,
+          "sign_agreement": 0.8608695652173913,
+          "measured_crossings": 9,
+          "predicted_crossings": 10,
+          "matched": 7,
+          "crossing_f1": 0.7368421052631579,
+          "passed": false
+        },
+        "775": {
+          "n": 115,
+          "same": 101,
+          "sign_agreement": 0.8782608695652174,
+          "measured_crossings": 9,
+          "predicted_crossings": 10,
+          "matched": 7,
+          "crossing_f1": 0.7368421052631579,
+          "passed": false
+        },
+        "900": {
+          "n": 115,
+          "same": 99,
+          "sign_agreement": 0.8608695652173913,
+          "measured_crossings": 9,
+          "predicted_crossings": 10,
+          "matched": 7,
+          "crossing_f1": 0.7368421052631579,
+          "passed": false
+        },
+        "1000": {
+          "n": 115,
+          "same": 98,
+          "sign_agreement": 0.8521739130434782,
+          "measured_crossings": 9,
+          "predicted_crossings": 10,
+          "matched": 7,
+          "crossing_f1": 0.7368421052631579,
+          "passed": false
+        }
+      },
+      "common": {
+        "300": {
+          "n": 111,
+          "same": 101,
+          "sign_agreement": 0.9099099099099099,
+          "measured_crossings": 8,
+          "predicted_crossings": 10,
+          "matched": 8,
+          "crossing_f1": 0.8888888888888888,
+          "passed": true
+        },
+        "350": {
+          "n": 111,
+          "same": 101,
+          "sign_agreement": 0.9099099099099099,
+          "measured_crossings": 8,
+          "predicted_crossings": 10,
+          "matched": 8,
+          "crossing_f1": 0.8888888888888888,
+          "passed": true
+        },
+        "375": {
+          "n": 111,
+          "same": 99,
+          "sign_agreement": 0.8918918918918919,
+          "measured_crossings": 8,
+          "predicted_crossings": 10,
+          "matched": 7,
+          "crossing_f1": 0.7777777777777778,
+          "passed": false
+        },
+        "400": {
+          "n": 111,
+          "same": 100,
+          "sign_agreement": 0.9009009009009009,
+          "measured_crossings": 8,
+          "predicted_crossings": 10,
+          "matched": 7,
+          "crossing_f1": 0.7777777777777778,
+          "passed": false
+        },
+        "500": {
+          "n": 111,
+          "same": 100,
+          "sign_agreement": 0.9009009009009009,
+          "measured_crossings": 8,
+          "predicted_crossings": 10,
+          "matched": 7,
+          "crossing_f1": 0.7777777777777778,
+          "passed": false
+        },
+        "550": {
+          "n": 111,
+          "same": 99,
+          "sign_agreement": 0.8918918918918919,
+          "measured_crossings": 9,
+          "predicted_crossings": 10,
+          "matched": 7,
+          "crossing_f1": 0.7368421052631579,
+          "passed": false
+        },
+        "625": {
+          "n": 111,
+          "same": 97,
+          "sign_agreement": 0.8738738738738738,
+          "measured_crossings": 9,
+          "predicted_crossings": 10,
+          "matched": 7,
+          "crossing_f1": 0.7368421052631579,
+          "passed": false
+        },
+        "725": {
+          "n": 111,
+          "same": 95,
+          "sign_agreement": 0.8558558558558559,
+          "measured_crossings": 9,
+          "predicted_crossings": 10,
+          "matched": 7,
+          "crossing_f1": 0.7368421052631579,
+          "passed": false
+        },
+        "775": {
+          "n": 111,
+          "same": 97,
+          "sign_agreement": 0.8738738738738738,
+          "measured_crossings": 9,
+          "predicted_crossings": 10,
+          "matched": 7,
+          "crossing_f1": 0.7368421052631579,
+          "passed": false
+        },
+        "900": {
+          "n": 111,
+          "same": 95,
+          "sign_agreement": 0.8558558558558559,
+          "measured_crossings": 9,
+          "predicted_crossings": 10,
+          "matched": 7,
+          "crossing_f1": 0.7368421052631579,
+          "passed": false
+        },
+        "1000": {
+          "n": 111,
+          "same": 94,
+          "sign_agreement": 0.8468468468468469,
+          "measured_crossings": 9,
+          "predicted_crossings": 10,
+          "matched": 7,
+          "crossing_f1": 0.7368421052631579,
+          "passed": false
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+angular_init 0.7845 2.78515625 222108
+FMS_profiled 39.9918 3.1513671875 782856
+1929 4.097061976423697e-16 0.0
+         364225 function calls (364189 primitive calls) in 39.991 seconds
+
+   Ordered by: internal time
+   List reduced from 397 to 12 due to restriction <12>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+       61   11.203    0.184   11.205    0.184 _linalg.py:320(solve)
+     5030    9.767    0.002    9.767    0.002 {method 'ravel' of 'numpy.ndarray' objects}
+       62    6.697    0.108   27.259    0.440 real_space.py:198(_propagators)
+     4399    2.945    0.001    2.945    0.001 {method 'reshape' of 'numpy.ndarray' objects}
+     1891    2.809    0.001    2.809    0.001 {built-in method scipy.sparse._sparsetools.csc_matvecs}
+      549    2.556    0.005    2.556    0.005 {built-in method scipy.sparse._sparsetools.csr_matvecs}
+        1    1.395    1.395   39.991   39.991 real_space.py:239(k_edge_chi)
+       62    1.241    0.020    7.581    0.122 real_space.py:160(_translation_blocks)
+     2503    0.760    0.000    0.760    0.000 {built-in method numpy.zeros}
+        1    0.072    0.072    0.072    0.072 _multiufuncs.py:92(__call__)
+       61    0.064    0.001    0.070    0.001 _twodim_base_impl.py:163(eye)
+      122    0.037    0.000    0.037    0.000 _spherical_bessel.py:38(spherical_jn)
+
+
+paths_A1 28.5374 2.76416015625 782856
+[   9  141  977 2405  910] 0.0

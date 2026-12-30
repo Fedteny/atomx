@@ -1,0 +1,47 @@
+{
+  "arm": "A",
+  "seconds": 92.75652659701882,
+  "scores": {
+    "pearson_r": 0.9586215188104864,
+    "R": 0.13508960224865071,
+    "amplitude": 1.1904376901047558,
+    "high_amplitude": 1.3572253382328858,
+    "high_R": 0.30321225642891714
+  },
+  "hashes": {
+    "real_space.py": "9c47e86d06c7e52239993df0b328ae0de5cf5540cc9657a60d754d954a25569f",
+    "closed_paths.py": "320fb2ca0d0c82fcc99f25e9546dcf45a20e7e1151c8dc387a39d0cdd5466cf3",
+    "debye.py": "72386eb23268cff255d06d5868b44aa6401d3f9b7a5782c1a56e28f82660a1a3",
+    "tier2_cu_shells.py": "bb3d5f5d4e6ae98a77a0ee19601847d936f441f5a21d2a93dabd16f8bae1d90a",
+    "tier2_cu_report.py": "fb96744bc7c01149421b3817b4e7e8ff7c4fd54f5cdde454f9e4c5891491d663",
+    "cu_k_temperature.py": "3671900bb521551421d3cf9fa3de6098b08da77f64ba1ca808f97ea2110c6c2f",
+    "excited_cu_score.py": "5b45170040310617fb3ab7737071e065db622d8687b23d916086de4654912f33",
+    "cu_k_bending.py": "2af55b4d67abcc505bb962241a40492f1305b023184592c3ad12feab8b0d6cee",
+    "benchmark.py": "2b4192ed3ccf03dd171b3bc690b7ee17573e5694cde77730c2294f57335885bd",
+    "results.npz": "44f0f23603b03c3f435d91284ed7f059e27d54b62776105fecf9082884b40ab5",
+    "six.npz": "bd4dbaf8814d19b00a8cebfdc4f5505cb5193ce0b9ff5bc885febace997200b5",
+    "six_temperatures.csv": "118634ce46959cb649560e60afb175bde7d9754f242f7a0fbd59f11837e4a3f9",
+    "six_temperatures.json": "35993a551d68f5921bb858d1869ff6a8e95c0a4b4b96b9afba7df67759cef309",
+    "prediction.csv": "18073380a418dda0854aa17389845e9e89b1597493d716f8325a15b3721ffa3b"
+  },
+  "affinity": [
+    8
+  ],
+  "peak_KiB": 772228,
+  "cpu_ratio": [
+    0.9998991229042085,
+    0.9998992800575703
+  ],
+  "load": [
+    6.76904296875,
+    4.8251953125
+  ],
+  "guard": true,
+  "errors": {
+    "exact": 0.0,
+    "leg": 0.0,
+    "chi": 0.0,
+    "scores": 0.0,
+    "residual": 4.097061976423697e-16
+  }
+}

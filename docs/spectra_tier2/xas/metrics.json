@@ -1,0 +1,242 @@
+{
+  "model": {
+    "delta": 1.6,
+    "hybridization": 0.76,
+    "u_ff": 10.5,
+    "u_fc": 12.5,
+    "u_fd": 4.0,
+    "u_dc": 5.0,
+    "d_width": 6.0
+  },
+  "scans": {
+    "L3": {
+      "file": "223b6d91-901c-4a34-bc31-1bae557b2f56/Ce-L3_CeO2_Si111_100ms_181107.txt",
+      "sha256": "74e61a3a25043e4b90b17fd72ac9bef58b6024ec6862b175a7088e62ce0aad82",
+      "pre_points": 19,
+      "post_points": 28,
+      "pre": [
+        -0.0015461922230712163,
+        -0.4207490545475883
+      ],
+      "jump": 0.8889845426062822,
+      "anchor_eV": 5723.0,
+      "fwhm_eV": 3.48
+    },
+    "L2": {
+      "file": "0f975158-b624-4880-97c8-c0080426d55c/Ce-L2_CeO2_Si111_100ms_181107.txt",
+      "sha256": "e4d82372643d738ded0be155ba2114d1fbfb6f0c88ec3dfaba68cad0827a8eb7",
+      "pre_points": 30,
+      "post_points": 18,
+      "pre": [
+        -0.0014428613831940634,
+        -0.2976409910598884
+      ],
+      "jump": 0.40912669955076886,
+      "anchor_eV": 6164.0,
+      "fwhm_eV": 3.8
+    },
+    "APS": {
+      "file": "xaslib/Ce_271_CeO2.xdi",
+      "sha256": "47ad3a2dcf47c1b994f3804a80bc71c411d7bc7eff05cc3e32dea587dc0bac37",
+      "pre_points": 5,
+      "post_points": 19,
+      "pre": [
+        -0.0015267613157456542,
+        -0.41925358032162996
+      ],
+      "jump": 1.4440315049094128,
+      "anchor_eV": 5723.0,
+      "fwhm_eV": 3.48
+    }
+  },
+  "lines": {
+    "full": {
+      "n_f": 0.4856959451028859,
+      "shift_eV": 18.78,
+      "L3": {
+        "pearson_r": 0.8937539084481927,
+        "passed": true,
+        "upgrade": false,
+        "predicted_peaks_eV": [
+          6.859999999999747,
+          14.819999999999578
+        ],
+        "measured_peaks_eV": [
+          6.679999999999751,
+          13.459999999999607
+        ],
+        "predicted_gap_eV": 7.95999999999983,
+        "measured_gap_eV": 6.7799999999998555
+      },
+      "L2": {
+        "pearson_r": 0.8760485540669187,
+        "passed": true,
+        "upgrade": false,
+        "predicted_peaks_eV": [
+          6.819999999999748,
+          14.819999999999578
+        ],
+        "measured_peaks_eV": [
+          5.8599999999997685,
+          12.519999999999627
+        ],
+        "predicted_gap_eV": 7.9999999999998295,
+        "measured_gap_eV": 6.659999999999858
+      },
+      "APS": {
+        "pearson_r": 0.44229085581610056,
+        "passed": false,
+        "upgrade": true,
+        "predicted_peaks_eV": [
+          6.859999999999747,
+          14.819999999999578
+        ],
+        "measured_peaks_eV": [
+          9.759999999999685,
+          16.57999999999954
+        ],
+        "predicted_gap_eV": 7.95999999999983,
+        "measured_gap_eV": 6.819999999999855
+      }
+    },
+    "no_hopping": {
+      "n_f": 0.0,
+      "shift_eV": 12.78,
+      "L3": {
+        "pearson_r": 0.7094606141072952,
+        "passed": false,
+        "upgrade": true,
+        "predicted_peaks_eV": null,
+        "measured_peaks_eV": [
+          6.679999999999751,
+          13.459999999999607
+        ],
+        "predicted_gap_eV": null,
+        "measured_gap_eV": 6.7799999999998555
+      },
+      "L2": {
+        "pearson_r": 0.7158813456289513,
+        "passed": false,
+        "upgrade": true,
+        "predicted_peaks_eV": null,
+        "measured_peaks_eV": [
+          5.8599999999997685,
+          12.519999999999627
+        ],
+        "predicted_gap_eV": null,
+        "measured_gap_eV": 6.659999999999858
+      },
+      "APS": {
+        "pearson_r": 0.3521814461871727,
+        "passed": false,
+        "upgrade": true,
+        "predicted_peaks_eV": null,
+        "measured_peaks_eV": [
+          9.759999999999685,
+          16.57999999999954
+        ],
+        "predicted_gap_eV": null,
+        "measured_gap_eV": 6.819999999999855
+      }
+    },
+    "free_5d": {
+      "n_f": 0.4856959451028859,
+      "shift_eV": 20.2,
+      "L3": {
+        "pearson_r": 0.7169394180586783,
+        "passed": false,
+        "upgrade": true,
+        "predicted_peaks_eV": [
+          7.279999999999738,
+          23.1599999999994
+        ],
+        "measured_peaks_eV": [
+          6.679999999999751,
+          13.459999999999607
+        ],
+        "predicted_gap_eV": 15.879999999999661,
+        "measured_gap_eV": 6.7799999999998555
+      },
+      "L2": {
+        "pearson_r": 0.6588682774886702,
+        "passed": false,
+        "upgrade": true,
+        "predicted_peaks_eV": [
+          7.339999999999737,
+          23.1399999999994
+        ],
+        "measured_peaks_eV": [
+          5.8599999999997685,
+          12.519999999999627
+        ],
+        "predicted_gap_eV": 15.799999999999663,
+        "measured_gap_eV": 6.659999999999858
+      },
+      "APS": {
+        "pearson_r": 0.6603370050352342,
+        "passed": false,
+        "upgrade": true,
+        "predicted_peaks_eV": [
+          7.279999999999738,
+          23.1599999999994
+        ],
+        "measured_peaks_eV": [
+          9.759999999999685,
+          16.57999999999954
+        ],
+        "predicted_gap_eV": 15.879999999999661,
+        "measured_gap_eV": 6.819999999999855
+      }
+    }
+  },
+  "diagnostic": {
+    "APS_minus_SPring8_eV": [
+      3.0799999999999343,
+      3.1199999999999335
+    ],
+    "common_offset": true
+  },
+  "M": {
+    "reference_eV": [
+      5.0,
+      4.8,
+      18.1
+    ],
+    "gaps_eV": [
+      5.399349019036668,
+      5.399349019036668,
+      19.081067974371567
+    ],
+    "errors_eV": [
+      0.3993490190366682,
+      0.5993490190366684,
+      0.981067974371566
+    ],
+    "strongest_two_weights": [
+      [
+        1.104539759957743,
+        0.05370806743303201
+      ],
+      [
+        0.7363598399718287,
+        0.03580537828868801
+      ]
+    ],
+    "passed": true,
+    "closure_error": 2.220446049250313e-16,
+    "DF_split_ns80_eV": 19.081067974371567,
+    "DF_split_ns100_eV": 19.0810679678942,
+    "DF_config": "1s2 2s2 2p6 3s2 3p6 3d10 4s2 4p6 4d10 4f1 5s2 5p6"
+  },
+  "source_sha256": {
+    "tier2_xas_ce.py": "5e47dccb33a5e3b2e75e447c446537733f947c537425b83049a86d18913b0fe5",
+    "rare_earth_ct.py": "e46c8f632cb777928f1980bd66876bf7bfc569da893bb4e83a6e675567543e6a",
+    "charge_transfer_multiplet.py": "855a156ad064cde12428ea6d8fcdc274a2682165ec40c2510a9525c25691c084",
+    "impurity.py": "63f863c91076ee264d82fb2743fae644e60c390ed59710a08d076cb51c94600e",
+    "dirac_fock.py": "fa4d64a60227603d5e02cd99d810a1e1372a126eafe56798266979225f30e725",
+    "constants.py": "85e55d5b2f87ac120faf68c66a9e5f945548f35629f8b235a99fc1ae2015ac9d",
+    "frozen_score.py": "e6fcb9ac23fe0a9c0f7113720c181c3748b589ff42990e35d41565c5f78cc533"
+  },
+  "primary_passed": true,
+  "passed": false
+}

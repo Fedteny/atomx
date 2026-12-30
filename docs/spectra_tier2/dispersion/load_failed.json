@@ -1,0 +1,239 @@
+{
+  "runs": [
+    {
+      "name": "A1",
+      "engine": "direct",
+      "stage": false,
+      "seconds": 70.18983514700085,
+      "peak_KiB": 791524,
+      "load": [
+        2.513671875,
+        4.232421875
+      ],
+      "cpu_ratio": 0.9997852182303993,
+      "affinity": [
+        8
+      ],
+      "threads": {
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "NUMBA_NUM_THREADS": "1"
+      },
+      "guard": true,
+      "sources": {
+        "tier2_cu_predict.py": "3e713499624c6468f2688d3f487f87a02e7ee712f131e93b44c3062e0d260650",
+        "real_space.py": "3000d164c80551161a4c14dc174b3bab509e902e0a5afe31939b338a59886ace",
+        "reciprocal.py": "c61d60fd528194ef6dd0136aef4bb527c394cd290060d59b593744500f2d0931",
+        "closed_paths.py": "eb574931a2de514848cc3c79122a4934e59a3ac2f6197d9be6721d6388b4bbe4",
+        "debye.py": "f357cdb223e87cfea55f7daaea511c84c42a2d361d033200e8d78a060c596d50",
+        "tier2_cu_shells.py": "bb3d5f5d4e6ae98a77a0ee19601847d936f441f5a21d2a93dabd16f8bae1d90a",
+        "cu_k_bending.py": "2af55b4d67abcc505bb962241a40492f1305b023184592c3ad12feab8b0d6cee",
+        "excited_cu_score.py": "5b45170040310617fb3ab7737071e065db622d8687b23d916086de4654912f33"
+      },
+      "driver": "220d3a5e560c2a70f68f76b4116ea2b84713c03d52055533ce766d4da37694da",
+      "input": "6b8254686491ceb4a0e925576142ba109d086d69807a8f3bcecc7956bcedcd21"
+    },
+    {
+      "name": "B1",
+      "engine": "reciprocal",
+      "stage": false,
+      "seconds": 38.943159246991854,
+      "peak_KiB": 462432,
+      "load": [
+        4.232421875,
+        7.95458984375
+      ],
+      "cpu_ratio": 0.9994859166441818,
+      "affinity": [
+        8
+      ],
+      "threads": {
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "NUMBA_NUM_THREADS": "1"
+      },
+      "guard": true,
+      "sources": {
+        "tier2_cu_predict.py": "3e713499624c6468f2688d3f487f87a02e7ee712f131e93b44c3062e0d260650",
+        "real_space.py": "3000d164c80551161a4c14dc174b3bab509e902e0a5afe31939b338a59886ace",
+        "reciprocal.py": "c61d60fd528194ef6dd0136aef4bb527c394cd290060d59b593744500f2d0931",
+        "closed_paths.py": "eb574931a2de514848cc3c79122a4934e59a3ac2f6197d9be6721d6388b4bbe4",
+        "debye.py": "f357cdb223e87cfea55f7daaea511c84c42a2d361d033200e8d78a060c596d50",
+        "tier2_cu_shells.py": "bb3d5f5d4e6ae98a77a0ee19601847d936f441f5a21d2a93dabd16f8bae1d90a",
+        "cu_k_bending.py": "2af55b4d67abcc505bb962241a40492f1305b023184592c3ad12feab8b0d6cee",
+        "excited_cu_score.py": "5b45170040310617fb3ab7737071e065db622d8687b23d916086de4654912f33"
+      },
+      "driver": "220d3a5e560c2a70f68f76b4116ea2b84713c03d52055533ce766d4da37694da",
+      "input": "6b8254686491ceb4a0e925576142ba109d086d69807a8f3bcecc7956bcedcd21"
+    },
+    {
+      "name": "B2",
+      "engine": "reciprocal",
+      "stage": false,
+      "seconds": 45.431112477032,
+      "peak_KiB": 478340,
+      "load": [
+        7.95458984375,
+        14.44287109375
+      ],
+      "cpu_ratio": 0.999623247503775,
+      "affinity": [
+        8
+      ],
+      "threads": {
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "NUMBA_NUM_THREADS": "1"
+      },
+      "guard": false,
+      "sources": {
+        "tier2_cu_predict.py": "3e713499624c6468f2688d3f487f87a02e7ee712f131e93b44c3062e0d260650",
+        "real_space.py": "3000d164c80551161a4c14dc174b3bab509e902e0a5afe31939b338a59886ace",
+        "reciprocal.py": "c61d60fd528194ef6dd0136aef4bb527c394cd290060d59b593744500f2d0931",
+        "closed_paths.py": "eb574931a2de514848cc3c79122a4934e59a3ac2f6197d9be6721d6388b4bbe4",
+        "debye.py": "f357cdb223e87cfea55f7daaea511c84c42a2d361d033200e8d78a060c596d50",
+        "tier2_cu_shells.py": "bb3d5f5d4e6ae98a77a0ee19601847d936f441f5a21d2a93dabd16f8bae1d90a",
+        "cu_k_bending.py": "2af55b4d67abcc505bb962241a40492f1305b023184592c3ad12feab8b0d6cee",
+        "excited_cu_score.py": "5b45170040310617fb3ab7737071e065db622d8687b23d916086de4654912f33"
+      },
+      "driver": "220d3a5e560c2a70f68f76b4116ea2b84713c03d52055533ce766d4da37694da",
+      "input": "6b8254686491ceb4a0e925576142ba109d086d69807a8f3bcecc7956bcedcd21"
+    },
+    {
+      "name": "A2",
+      "engine": "direct",
+      "stage": false,
+      "seconds": 93.41718845797004,
+      "peak_KiB": 791992,
+      "load": [
+        14.88818359375,
+        17.79296875
+      ],
+      "cpu_ratio": 0.9984503911286607,
+      "affinity": [
+        8
+      ],
+      "threads": {
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "NUMBA_NUM_THREADS": "1"
+      },
+      "guard": false,
+      "sources": {
+        "tier2_cu_predict.py": "3e713499624c6468f2688d3f487f87a02e7ee712f131e93b44c3062e0d260650",
+        "real_space.py": "3000d164c80551161a4c14dc174b3bab509e902e0a5afe31939b338a59886ace",
+        "reciprocal.py": "c61d60fd528194ef6dd0136aef4bb527c394cd290060d59b593744500f2d0931",
+        "closed_paths.py": "eb574931a2de514848cc3c79122a4934e59a3ac2f6197d9be6721d6388b4bbe4",
+        "debye.py": "f357cdb223e87cfea55f7daaea511c84c42a2d361d033200e8d78a060c596d50",
+        "tier2_cu_shells.py": "bb3d5f5d4e6ae98a77a0ee19601847d936f441f5a21d2a93dabd16f8bae1d90a",
+        "cu_k_bending.py": "2af55b4d67abcc505bb962241a40492f1305b023184592c3ad12feab8b0d6cee",
+        "excited_cu_score.py": "5b45170040310617fb3ab7737071e065db622d8687b23d916086de4654912f33"
+      },
+      "driver": "220d3a5e560c2a70f68f76b4116ea2b84713c03d52055533ce766d4da37694da",
+      "input": "6b8254686491ceb4a0e925576142ba109d086d69807a8f3bcecc7956bcedcd21"
+    }
+  ],
+  "temperatures": [
+    11,
+    293
+  ],
+  "grid_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60
+  ],
+  "old_s": 81.80351180248545,
+  "new_s": 42.18713586201193,
+  "old_MiB": 773.201171875,
+  "new_MiB": 459.361328125,
+  "max_difference": {
+    "k": 0.0,
+    "temperatures_K": 0.0,
+    "xyz_A": 0.0,
+    "p_Ainv": 0.0,
+    "kappa_Ainv": 0.0,
+    "count": 0.0,
+    "classes": 0.0,
+    "chi": 1.6653345369377348e-16,
+    "delta_chi": 0.0,
+    "combined": 1.6653345369377348e-16,
+    "residual": 4.583915476819804e-16,
+    "channels": 0.0,
+    "full": 1.6653345369377348e-16,
+    "single": 1.6653345369377348e-16,
+    "exact": 0.0,
+    "leg": 0.0,
+    "ref_chi": 1.6653345369377348e-16,
+    "ref_delta_chi": 0.0,
+    "ref_combined": 1.6653345369377348e-16
+  },
+  "reference": "04b970f704f99656f1aa4d50246c46c33280f508941322a5b4d1cc483cf04ff3",
+  "ratios": [
+    1.8023662307885981,
+    2.0562381893068924
+  ],
+  "speedup": 1.9293022100477453,
+  "passed": false
+}

@@ -1,0 +1,177 @@
+{
+  "cold_angular_seconds": null,
+  "profile": {
+    "count": {
+      "eigh": 1610,
+      "_one_body_sparse": 1609
+    },
+    "seconds": {
+      "eigh": 0.25586876983288676,
+      "_one_body_sparse": 0.529776745592244
+    },
+    "wall": 2.275940370047465
+  },
+  "vsA": {
+    "max_energy_error_eV": {
+      "initial": 2.7284841053187847e-12,
+      "intermediate": 3.183231456205249e-12
+    },
+    "spectra": {
+      "xas": {
+        "relative_L2": 1.6437400331194366e-16,
+        "peak_relative_max": 1.278748648618257e-16
+      },
+      "zz": {
+        "relative_L2": 4.155676442597386e-16,
+        "peak_relative_max": 6.273441828574301e-16
+      },
+      "zy": {
+        "relative_L2": 3.681887621385237e-16,
+        "peak_relative_max": 5.171326423515958e-16
+      },
+      "LL": {
+        "relative_L2": 3.3907635119483875e-16,
+        "peak_relative_max": 7.278599221068685e-16
+      },
+      "LR": {
+        "relative_L2": 4.794160549005143e-16,
+        "peak_relative_max": 1.0813542024366414e-15
+      }
+    },
+    "passed": true
+  },
+  "vsEDRIXS": {
+    "max_energy_error_eV": {
+      "initial": 4.547473508864641e-12,
+      "intermediate": 5.9117155615240335e-12
+    },
+    "spectra": {
+      "xas": {
+        "relative_L2": 1.3944340443758802e-11,
+        "peak_relative_max": 1.506544932883113e-11
+      },
+      "zz": {
+        "relative_L2": 1.9144018003762038e-11,
+        "peak_relative_max": 2.064223755010469e-11
+      },
+      "zy": {
+        "relative_L2": 2.603733814032976e-11,
+        "peak_relative_max": 4.5626225185199536e-11
+      },
+      "LL": {
+        "relative_L2": 1.0323541469418718e-11,
+        "peak_relative_max": 9.714200485418796e-12
+      },
+      "LR": {
+        "relative_L2": 1.641268454263584e-11,
+        "peak_relative_max": 2.4069666582182205e-11
+      }
+    },
+    "passed": true
+  },
+  "amplitude_max": 2.0206364052201328e-16,
+  "hashes": {
+    "rixs_probe.py": "54ce20d997bd2921fd37ad5c5390dc9783251525566a89c50c46251cb59963ea",
+    "prereg.md": "7c70bd2675fdcabc2f21efa3e76b7a27662aea505fa1742e7b6e4b9129dc59a6",
+    "preregC.md": "676bfd6d66671d80c2f065c22515d5e184b7a0a043400fddde0b1eab9dda6165",
+    "tier2_rixs.py": "084e779acf9e9bb5b2cd11a52a07febc592c3bf12387059f96703f75e6b8ce3d",
+    "case.json": "fb79ec0a74c9d34f1dc7c96c40c26e5d2647db91c9cbe9e6163323c4ad403342",
+    "spectra.npz": "7338fc8cf30ba32d836c46c00d3677cf210ba7552decb8206e8f9bf02693e55f",
+    "core_spectra.py": "22a5cd664d1e9faa6b217614c9fd88d613c78c273ba6fd6285b0a9b81be826ed",
+    "ed_dmft.py": "e850c7d1355ba0fc64d1832337d100be88ce3a44e8733bcc161f63a278e5899d"
+  },
+  "affinity": [
+    8
+  ],
+  "runs": [
+    {
+      "tag": "A",
+      "wall": 2.021465312980581,
+      "cpu_ratio": 0.999884005934173,
+      "load": [
+        1.1748046875,
+        1.4013671875
+      ],
+      "pass_guard": true
+    },
+    {
+      "tag": "B",
+      "wall": 1.1710378550342284,
+      "cpu_ratio": 0.9998627132047548,
+      "load": [
+        1.4013671875,
+        1.4013671875
+      ],
+      "pass_guard": true
+    },
+    {
+      "tag": "B",
+      "wall": 1.1889796790201217,
+      "cpu_ratio": 0.9998824395213911,
+      "load": [
+        1.4013671875,
+        1.4013671875
+      ],
+      "pass_guard": true
+    },
+    {
+      "tag": "A",
+      "wall": 2.0106839280342683,
+      "cpu_ratio": 0.999883258113821,
+      "load": [
+        1.4013671875,
+        1.44970703125
+      ],
+      "pass_guard": true
+    },
+    {
+      "tag": "A",
+      "wall": 2.0040139949996956,
+      "cpu_ratio": 0.9998966723784299,
+      "load": [
+        1.44970703125,
+        1.44970703125
+      ],
+      "pass_guard": true
+    },
+    {
+      "tag": "B",
+      "wall": 1.186257817025762,
+      "cpu_ratio": 0.9998845849327205,
+      "load": [
+        1.44970703125,
+        1.44970703125
+      ],
+      "pass_guard": true
+    },
+    {
+      "tag": "B",
+      "wall": 1.1688499999581836,
+      "cpu_ratio": 0.9999193789124452,
+      "load": [
+        1.44970703125,
+        1.494140625
+      ],
+      "pass_guard": true
+    },
+    {
+      "tag": "A",
+      "wall": 2.0233720889664255,
+      "cpu_ratio": 0.9998990348994433,
+      "load": [
+        1.494140625,
+        1.494140625
+      ],
+      "pass_guard": true
+    }
+  ],
+  "pairs": [
+    1.7262168804282552,
+    1.6911003304037466,
+    1.68935788345256,
+    1.7310793421215835
+  ],
+  "median_ratio": 1.708658605416001,
+  "all_pass": true,
+  "maxrss_KiB": 154760
+}

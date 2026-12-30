@@ -1,0 +1,42 @@
+{
+  "metadata": {
+    "archive_sha256": "9b052b0756615ca674729c6415df52dcb409c86b87baf21e6bd0fbdfe55ccdbf",
+    "original_npz_sha256": "44f0f23603b03c3f435d91284ed7f059e27d54b62776105fecf9082884b40ab5",
+    "source_sha256": {
+      "tier2_cu_predict.py": "1dfa74e4adf0713dd4da66b602e9c0028a5dd19dd36c93a36576adafdc4a6841",
+      "closed_paths.py": "eb574931a2de514848cc3c79122a4934e59a3ac2f6197d9be6721d6388b4bbe4",
+      "debye.py": "f357cdb223e87cfea55f7daaea511c84c42a2d361d033200e8d78a060c596d50",
+      "real_space.py": "3000d164c80551161a4c14dc174b3bab509e902e0a5afe31939b338a59886ace",
+      "cu_k_bending.py": "2af55b4d67abcc505bb962241a40492f1305b023184592c3ad12feab8b0d6cee",
+      "tier2_cu_shells.py": "bb3d5f5d4e6ae98a77a0ee19601847d936f441f5a21d2a93dabd16f8bae1d90a",
+      "excited_cu_score.py": "5b45170040310617fb3ab7737071e065db622d8687b23d916086de4654912f33"
+    },
+    "model": "ip16_32",
+    "sites": 177,
+    "lmax": 12,
+    "max_legs": 6,
+    "half_length_A": 8,
+    "lattice_A": 3.615,
+    "theta_K": 343,
+    "S02": 1.0,
+    "shift_eV": 0.0,
+    "bending": true,
+    "units": "T in kelvin, k and p in inverse angstroms, dimensionless unweighted chi",
+    "max_residual": 5.495914433200034e-16
+  },
+  "temperatures": [
+    11.0,
+    293.0
+  ],
+  "errors": {
+    "chi": [
+      6.938893903907228e-17,
+      4.85722573273506e-17
+    ],
+    "combined": [
+      6.938893903907228e-17,
+      4.85722573273506e-17
+    ]
+  },
+  "csv_sha256": "26f3463702a294697a940694d0a097c0cac19926554c1dd60c03b0b94e2b5f69"
+}

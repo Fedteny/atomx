@@ -1,0 +1,22 @@
+{
+  "original_s": 99.70996411851957,
+  "same_physics_s": 57.958576003991766,
+  "increment_s": 3.6958297604869585,
+  "extended_s": 61.654405764478724,
+  "original_peak_rss_MiB": 749.0,
+  "extended_peak_rss_MiB": 772.609375,
+  "paired": [
+    1.7140105850528748,
+    1.7259312457467846
+  ],
+  "paired_median": 1.7199709153998297,
+  "paired_extended": [
+    1.6227871542838552,
+    1.6124466138552125
+  ],
+  "paired_extended_median": 1.617616884069534,
+  "met_speed_gate": true,
+  "extended_faster_both": true,
+  "ten_paths_s": 12.296698730031494,
+  "verification_sha256": "7f8a2d7a06f09b8675f6b193e797ea574a4862243de26f9949d710264b44bb75"
+}

@@ -1,0 +1,395 @@
+{
+  "cu_k": {
+    "scores": {
+      "single": {
+        "pearson_r": 0.4595559300323649,
+        "R": 10.330117670636756
+      },
+      "full": {
+        "pearson_r": 0.46882417396385495,
+        "R": 11.05364043259847
+      },
+      "feff10": {
+        "pearson_r": 0.7028178926225668,
+        "R": 3.124754221553738
+      }
+    },
+    "passed": false,
+    "observable": "k^2 chi(k) [angstrom^-2]",
+    "k_grid_inv_angstrom": [
+      3.0,
+      9.0,
+      0.1
+    ],
+    "reference": {
+      "doi": "10.5281/zenodo.15127434",
+      "member": "Cu/Cu_foil_293K_Cu_K-edge.dat",
+      "sha256": "c4818dd4af5100a87c26b3f38cf60953a16f25150421426f9f5b7b0016e053d1"
+    },
+    "theory_sha256": "b8ec2313b817e6c9733e92210a2bc11b44de1e3b562f6d97a32aff598853a4da",
+    "theory": {
+      "lattice_A": 3.615,
+      "radius_bohr": 2.4152504709732083,
+      "config": "1s2 2s2 2p6 3s2 3p6 3d10 4s1",
+      "converged": true,
+      "model": "neutral atomic DF density, local Slater alpha=2/3, elastic spheres, scalar phase centroid",
+      "interstitial_Ha": -0.26837366474743796,
+      "phase_refinement_max_sine": 4.427858788513672e-07,
+      "max_spin_split_rad": 0.03250995553919823,
+      "lmax": [
+        12,
+        14
+      ],
+      "channels": [
+        145,
+        192
+      ],
+      "max_residual": 8.613388370500239e-16,
+      "max_abs_chi_change": 3.593903004909388e-05,
+      "lmax_gate": true,
+      "sha256": {
+        "excited_cu_ms.py": "c495a49d1eeca63dbd4d396afeb7914aec7ef93c6cd68a6d0689d89561a1e131",
+        "constants.py": "85e55d5b2f87ac120faf68c66a9e5f945548f35629f8b235a99fc1ae2015ac9d",
+        "real_space.py": "0e5683b6570775bbe34b9b238a237f0d4346f73e05cc1dbedf71e547e7b85d8d",
+        "wigner.py": "40795ca4fca543be1a819b8cb1d4b3f9b06837febd7ca563d1ec071879546fc7",
+        "spinor_harmonics.py": "9d35900460870c3c298eecf0dd00a76f4b437cfca783b0bd9b866bb5cfe0c0af",
+        "dirac_continuum.py": "63e4596a04a8e8504b6cd327272d49c0396029cc4f250e5c21140ba174a3d520",
+        "dirac_coulomb.py": "3d019f60f96533a03a481978ebb52ec7e1fe36ec29c53399604e77574e8c04fc",
+        "static_field.py": "b451b0eca6933093d4504e7c9627801edeb4f1b515ba9774c89bcb8e26239e61",
+        "dirac_fock.py": "fa4d64a60227603d5e02cd99d810a1e1372a126eafe56798266979225f30e725"
+      }
+    },
+    "script_sha256": "5b45170040310617fb3ab7737071e065db622d8687b23d916086de4654912f33",
+    "feff10": {
+      "version": "10.0.0",
+      "flags": [
+        "IEEE_DENORMAL",
+        "IEEE_DIVIDE_BY_ZERO",
+        "IEEE_INVALID_FLAG",
+        "IEEE_UNDERFLOW_FLAG"
+      ],
+      "modules_sha256": {
+        "rdinp": "f5d4d9e612e2f5a4b30ffc99bb686e3f92c39d5c5b4c7852d16d0951dc5375c2",
+        "dmdw": "d0e9e03bb9c81d6a9173dd5c7669fdc60155eaa4bda20f477f5e010f27e7167b",
+        "atomic": "91709a23fd989ab9559e159e82e49e6b6111f6af54b857c1e9bc516f3a837d2c",
+        "pot": "7f678a99048a8c2fd7db95f32cc62842b810fd4316af073cf8a7da48f312b9eb",
+        "ldos": "47bc1c1e4e4a5bd15246df25e38d5d52fe2eba9c98606d92a472729144b72246",
+        "screen": "1cec48cd9f376781570314071f2965591c199be67881e1a416a58032f64e92ed",
+        "crpa": "a9a10ee2f14265d3524a073977556fcc61256f30ef6f4eb6c5c67efeb5c6da50",
+        "opconsat": "de2ea54483514d89f25ac803f81c1f66b7d0321a35da2ce5f5748c45fe657cf5",
+        "xsph": "f689fb52dc59c2e5abc0a614e67477c8092918fc7f392feb4a586b0e5f0f93e0",
+        "fms": "dd8e5709d58be2320c5f350ad4fb9cbce8242e0dcb3c583586e4be8e4e1a10d5",
+        "mkgtr": "24310b56172ce616c48b1aee186ba1ecdb1bb6c5f6f9b3222eac1de8d41bc815",
+        "path": "fa4827166376525900faf4c2056b5d9f26e64335e52392cb13025278d10ede9d",
+        "genfmt": "c61f20842c0a8b8e3df09f229b31565eb70c77d192b156a9a287fba132e2725c",
+        "ff2x": "5be6c1db3470f5eebfacc70f0479e0580b200ac07327def33130ce75bbe56dce"
+      },
+      "input_sha256": "40ddccf5c699cfb9da535c5391c0febef0d00d20f66c1d6148056199dfb225c7",
+      "chi_sha256": "40cb8a53afd3713147bb3be1ffda2f62c10abb2f1f004a22130296eaa8f85356"
+    }
+  },
+  "exchange": {
+    "config": "1s2 2s2 2p6 3s2 3p6 3d10 4s1",
+    "radius_bohr": 2.4152504709732083,
+    "interstitial_Ha": -0.26837366474743796,
+    "model": "scalar Schrodinger, spin-averaged frozen P exchange vs local Slater alpha=2/3",
+    "shells": [
+      [
+        "1s1/2",
+        0,
+        2.0
+      ],
+      [
+        "2s1/2",
+        0,
+        2.0
+      ],
+      [
+        "2p1/2",
+        1,
+        2.0
+      ],
+      [
+        "2p3/2",
+        1,
+        4.0
+      ],
+      [
+        "3s1/2",
+        0,
+        2.0
+      ],
+      [
+        "3p1/2",
+        1,
+        2.0
+      ],
+      [
+        "3p3/2",
+        1,
+        4.0
+      ],
+      [
+        "3d3/2",
+        2,
+        4.0
+      ],
+      [
+        "3d5/2",
+        2,
+        6.0
+      ],
+      [
+        "4s1/2",
+        0,
+        1.0
+      ]
+    ],
+    "max_residual": 7.415615551601226e-16,
+    "max_phase_sine_change": 1.3002836784925499e-05,
+    "relative_exchange_L1": 0.593095261692524,
+    "relative_cross_L1": 0.30512198790425693,
+    "relative_cross_change": 1.1194961323233631e-05,
+    "resolved": true,
+    "scores": {
+      "local_100_single": {
+        "pearson_r": 0.4166784061698163,
+        "R": 10.88700455504274
+      },
+      "local_100_full": {
+        "pearson_r": 0.41657629451392725,
+        "R": 11.848331128816703
+      },
+      "fock_100_single": {
+        "pearson_r": 0.032995725313738934,
+        "R": 13.667882313761288
+      },
+      "fock_100_full": {
+        "pearson_r": -0.04851283675465552,
+        "R": 15.43772277805237
+      }
+    },
+    "sha256": {
+      "excited_cu_exchange.py": "8225842678cc76e305ad42e8cfc2a5dafbb86f3f78ec2ae48ee0b0ae127fa470",
+      "excited_cu_ms.py": "c495a49d1eeca63dbd4d396afeb7914aec7ef93c6cd68a6d0689d89561a1e131",
+      "excited_cu_score.py": "5b45170040310617fb3ab7737071e065db622d8687b23d916086de4654912f33",
+      "real_space.py": "0e5683b6570775bbe34b9b238a237f0d4346f73e05cc1dbedf71e547e7b85d8d",
+      "evaluate.py": "233d9a2fd7bb466cf4ca4bd589ed3b90e828451f90500bd562d14f16c6b9c059",
+      "solver.py": "0974122089304e11b487b1aad26b7c0a9d1c5c7f1c90f0b14abc5c985ece303c",
+      "internal_region.py": "9a927b41e019ea6920cdc6ce33c82882631a67a91adfaae329f47b60508e035d",
+      "cc_potentials.py": "f6998a7a1aa84991d92aece97cb5995e14339fa6d76b5f30d3a8c1a61698fe90",
+      "surface.py": "7c72d0a8afdf9603d76899c04d4d9abadd256ad48ee313ff7b3a77d663338329",
+      "static_field.py": "b451b0eca6933093d4504e7c9627801edeb4f1b515ba9774c89bcb8e26239e61",
+      "dirac_fock.py": "fa4d64a60227603d5e02cd99d810a1e1372a126eafe56798266979225f30e725",
+      "constants.py": "85e55d5b2f87ac120faf68c66a9e5f945548f35629f8b235a99fc1ae2015ac9d"
+    }
+  },
+  "elnes": {
+    "beam_eV": 200000.0,
+    "inner_mrad": 0.0,
+    "outer_mrad": 20.0,
+    "L3_anchor_eV": 932.7,
+    "splitting_eV": 20.49348598703989,
+    "fwhm_eV": [
+      0.5,
+      3.5
+    ],
+    "step_eV": 0.05,
+    "model_low_loss_eV": 20.0,
+    "mean_losses": 0.5,
+    "units": "relative bin masses",
+    "assumptions": "Cu LAPW six-axis mean as isotropic, parallel scalar Born, independent low losses",
+    "single_mass": 3.9819739079348335e-06,
+    "dipole_mass": 4.185071818611555e-06,
+    "plural_mass": 3.9819739079330335e-06,
+    "overflow_fraction": 4.5202330666422964e-13,
+    "zero_extra_probability": 0.6065306597126334,
+    "dipole_L1_vs_single": 0.05100699819594723,
+    "plural_L1_vs_single": 0.3410837847632203,
+    "centroid_shift_eV": 9.999999999880743,
+    "sha256": {
+      "results.npz": "bb8d4e9f743022485b618ed96ae33ca7d32ab47718aec12e6283b241d80e1b10",
+      "excited_cu_transport.py": "e5835089e672710b3cc991a125895a1611f41013a2f4e38a137728740f465eaf",
+      "elnes_transport.py": "c1ae3f8ef867ab60dd729a708600dd173a85b3d2f5bf18e581cb2fb0480dd29e",
+      "constants.py": "85e55d5b2f87ac120faf68c66a9e5f945548f35629f8b235a99fc1ae2015ac9d",
+      "profiles.py": "921a9f058dab84b82075c23156f7fd0527d1f42b0eabc7f055997db151b409f2"
+    }
+  },
+  "nio": {
+    "detuning_eV": [
+      -4.0,
+      -2.0,
+      0.0,
+      2.0,
+      4.0,
+      6.0,
+      8.0,
+      10.0,
+      12.0
+    ],
+    "labels": [
+      "free",
+      "born",
+      "onsite",
+      "full"
+    ],
+    "max_exact_norm_error": 1.4765966227514582e-13,
+    "xas": [
+      [
+        0.002733276585270023,
+        0.006070726739241801,
+        0.014444271230680308,
+        0.013944941319678106,
+        0.00657823267318832,
+        0.0036875866548952874,
+        0.0031311105201097234,
+        0.004203601529588118,
+        0.008237496739385002
+      ],
+      [
+        0.003408301226743803,
+        0.008074929944684521,
+        0.01777112230621194,
+        0.010912660576764483,
+        0.004790679643752572,
+        0.003107253218765784,
+        0.003126819033272744,
+        0.004945734907566983,
+        0.010082513737074517
+      ],
+      [
+        0.0034380493866911495,
+        0.008198253382104665,
+        0.016533564632402974,
+        0.01120592898338693,
+        0.005251590524718318,
+        0.0032764068242554308,
+        0.0032025393650870347,
+        0.0050336863158929645,
+        0.009588690950454955
+      ],
+      [
+        0.0035616066655030846,
+        0.008570229491990454,
+        0.016675286930622698,
+        0.010824938963042133,
+        0.005094704362455439,
+        0.0032356454948284184,
+        0.0032332110523928276,
+        0.005193092159759498,
+        0.009721144689406321
+      ]
+    ],
+    "kh_integrals": [
+      [
+        0.001969571483355593,
+        0.0041946142059080885,
+        0.009797372070836103,
+        0.010709307322995085,
+        0.005840268135598023,
+        0.0033482595140664874,
+        0.002769683013757159,
+        0.003669260384054728,
+        0.007144003948840951
+      ],
+      [
+        0.002465600405516723,
+        0.005673664106926592,
+        0.013064265149845171,
+        0.010005939443737046,
+        0.0046879363758990655,
+        0.002891581361027218,
+        0.0027928929891196824,
+        0.00441719449202152,
+        0.009331291602052452
+      ],
+      [
+        0.0024483632756640153,
+        0.005584956522573154,
+        0.011478009323676461,
+        0.009117083292714068,
+        0.004752064370367684,
+        0.0029669839169906586,
+        0.0028258919664893817,
+        0.004392611598542128,
+        0.008339281618476297
+      ],
+      [
+        0.002531769615110789,
+        0.005827688209249698,
+        0.011634277280745673,
+        0.008877731907039168,
+        0.004619460058592339,
+        0.0029273925250792865,
+        0.002851114744829808,
+        0.004530618311851463,
+        0.008459894439867137
+      ]
+    ],
+    "l1_vs_full": [
+      [
+        0.2220588422089098,
+        0.28022719793249834,
+        0.1578873659503696,
+        0.20641799411850506,
+        0.264308780902986,
+        0.14380760361075307,
+        0.05174815805333073,
+        0.1924641676825992,
+        0.15589303191057768
+      ],
+      [
+        0.026135698277558222,
+        0.026429716866321014,
+        0.12291438015434525,
+        0.12708320228372524,
+        0.020360003276924953,
+        0.01737564179261303,
+        0.020422449067451512,
+        0.02503679749927827,
+        0.10300596072592672
+      ],
+      [
+        0.03300904869070517,
+        0.04169923275633559,
+        0.013460744266302466,
+        0.027080854263826917,
+        0.028971637756227547,
+        0.014219630241113387,
+        0.009438050628068025,
+        0.030470630523442274,
+        0.014261936362345105
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "sha256": {
+      "/data/code/atomx/scripts/excited_nio_map.py": "77327f7562b87919117b919de869c00b78880c6ad0dfa8067aeefe1fb605e2f3",
+      "/data/code/atomx/scripts/exciting_nio_scattering.py": "72d3c1c9585666f43764ed34f130bc835da74ee10987f3958a5cb0ba010164e9",
+      "/data/code/atomx/src/atomx/embedding/abacus_cf.py": "ae2daecd383758d1dda52f213d7c7dc0f4fe55ba1b3a805f59babc9c312e9a38",
+      "/data/code/atomx/src/atomx/embedding/abacus_hr.py": "80e2a6f6b014fe0a0c3f9f3e2f24f69a223f171c9d325e9bc0606f206095eea1",
+      "/data/code/atomx/src/atomx/embedding/band_optics.py": "59df3828fc48fc9616a9ee005522a5d08f6bf4419d8498a94d82b40cd93c6108",
+      "/data/code/atomx/src/atomx/embedding/charge_transfer_multiplet.py": "855a156ad064cde12428ea6d8fcdc274a2682165ec40c2510a9525c25691c084",
+      "/data/code/atomx/src/atomx/embedding/cluster_band_rixs.py": "5f78ffc1d4b370de79809d5438a397e178b09fa02b2b54d873d88d3a069082dc",
+      "/tmp/ax3-nio.npz": "0c3120d243e2f49f372fb85a7ad3300088366b2886d3e340179e0df3cc67cfac",
+      "/tmp/ax3-nio/summary.json": "5f873d0e55e33bdd7027701fe37e0b8390bb78307a05dbbc32491d21083ab6f0"
+    }
+  },
+  "inputs": {
+    "cu-ms.npz": "b8ec2313b817e6c9733e92210a2bc11b44de1e3b562f6d97a32aff598853a4da",
+    "exchange.npz": "a1576b38c0666a4e01a97f58221b3cd94354bfb01ae4466f12fbbd5b1c1bcc7f",
+    "nio.npz": "3638c03091a90df88b022ff19b971a4800239aee1230618880a2c43c2bbb80b9",
+    "loss.npz": "ac373edf03669cec0a2e4e62c0e1c0a6a634670ae0b55c81388c5cf384345129"
+  },
+  "report_sha256": "04a114c535998d97f8d3bc6c0b4188bd9a5f5db86d61c526b5205008ca86dd1f",
+  "results_sha256": "177dd4504345650c7e7576bb6495a91a378b7d09b2e56854df7a3e0880b434cf"
+}

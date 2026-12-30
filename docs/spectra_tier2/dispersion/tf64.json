@@ -1,0 +1,35 @@
+{
+  "dispersion": "thomas_fermi",
+  "kf": 0.975500893668645,
+  "bins": 64,
+  "fields_sha256": "ee812ceb2f0ad97eba5b151fbe88deb273c0760140e575a8a3136196b3b289cb",
+  "optical_sha256": "c844b7dffae3d48cf23746c164504ddfdca89c2d826b4a2ec70115f39743acb1",
+  "sha256": "d232f2f7406ec9341de1878aab19de40de775c61745fd507806746491871be79",
+  "radial": {
+    "p_16_0": 3.0950031470049894e-05,
+    "p_16_2": 3.0734530931893397e-06,
+    "p_1_0": 3.6837881578488656e-08
+  },
+  "sources": {
+    "produce.py": "e3216c85dd8ed6f85b635bc1b98e9a13dbcf8f54cc34a46407a8fbe84c55c24b",
+    "cu_k_solid.py": "0d24ae9c6778f19e011b1167b174762d735f7c776708279dfb0d2304c1a97b3a",
+    "tier2_cu_predict.py": "7355995a027c18b351c85be0c076a87e1145d7217f1fbeda893e1c08eeb47807",
+    "tier2_cu_shells.py": "bb3d5f5d4e6ae98a77a0ee19601847d936f441f5a21d2a93dabd16f8bae1d90a",
+    "closed_paths.py": "eb574931a2de514848cc3c79122a4934e59a3ac2f6197d9be6721d6388b4bbe4",
+    "debye.py": "f357cdb223e87cfea55f7daaea511c84c42a2d361d033200e8d78a060c596d50",
+    "cu_k_bending.py": "2af55b4d67abcc505bb962241a40492f1305b023184592c3ad12feab8b0d6cee",
+    "real_space.py": "3000d164c80551161a4c14dc174b3bab509e902e0a5afe31939b338a59886ace",
+    "reciprocal.py": "c61d60fd528194ef6dd0136aef4bb527c394cd290060d59b593744500f2d0931",
+    "many_pole.py": "07aa352ae7b626b06423fb1c55edf989aaac6e21983f0d9d5f1d7d373d0117e4",
+    "electron_gas.py": "8addf83d338ec3b74dfe022ff87d9c99299d23929aa30d31c3a8c5e4c8da0ec7"
+  },
+  "csv_sha256": "af1eb7967d627b60b2e1c66a05e47cc4655478f818b4dc5b472e8aa14d9ebb3e",
+  "count": [
+    176,
+    5310,
+    41910,
+    108960,
+    42240
+  ],
+  "channels": 1929
+}

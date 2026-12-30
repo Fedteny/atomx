@@ -22,6 +22,7 @@ from __future__ import annotations
 import itertools
 import math
 from dataclasses import dataclass, field
+from functools import cache
 
 import numpy as np
 from scipy.optimize import brentq, least_squares
@@ -35,9 +36,15 @@ NS = 20  # total spin-orbitals (d + bath)
 
 
 # ---------------------------------------------------------------- interaction
+@cache
+def _d_shell_angular_kernel():
+    """Private quadrature closure only. All three Slater integrals remain live."""
+    return _shell_k(ND)
+
+
 def coulomb_cubic(slater: dict) -> np.ndarray:
     """V[i,j,k,l] for cubic spin-orbitals (i = 2a+s), H = 1/2 V c+i c+j c_l c_k."""
-    vraw = _shell_k(10)
+    vraw = _d_shell_angular_kernel()
     f0, f2, f4 = slater["F0"], slater["F2"], slater["F4"]
     Vm = np.zeros((5, 5, 5, 5), complex)
     for m1, m2, m3, m4 in itertools.product(range(5), repeat=4):

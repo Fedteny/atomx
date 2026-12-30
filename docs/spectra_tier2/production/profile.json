@@ -1,0 +1,187 @@
+{
+  "seconds": 57.338398216001224,
+  "cpu_ratio": 0.99994285016493,
+  "load": [
+    2.7236328125,
+    3.42626953125
+  ],
+  "guard": true,
+  "affinity": [
+    8
+  ],
+  "peak_KiB": 792172,
+  "script_sha256": "f13b4de3dcde7f4f933a10c515760633398f6c9d0276dfc47ae99a7e8d031bab",
+  "reference_sha256": "26f3463702a294697a940694d0a097c0cac19926554c1dd60c03b0b94e2b5f69",
+  "metadata": {
+    "archive_sha256": "9b052b0756615ca674729c6415df52dcb409c86b87baf21e6bd0fbdfe55ccdbf",
+    "original_npz_sha256": "44f0f23603b03c3f435d91284ed7f059e27d54b62776105fecf9082884b40ab5",
+    "source_sha256": {
+      "tier2_cu_predict.py": "1dfa74e4adf0713dd4da66b602e9c0028a5dd19dd36c93a36576adafdc4a6841",
+      "closed_paths.py": "eb574931a2de514848cc3c79122a4934e59a3ac2f6197d9be6721d6388b4bbe4",
+      "debye.py": "f357cdb223e87cfea55f7daaea511c84c42a2d361d033200e8d78a060c596d50",
+      "real_space.py": "3000d164c80551161a4c14dc174b3bab509e902e0a5afe31939b338a59886ace",
+      "cu_k_bending.py": "2af55b4d67abcc505bb962241a40492f1305b023184592c3ad12feab8b0d6cee",
+      "tier2_cu_shells.py": "bb3d5f5d4e6ae98a77a0ee19601847d936f441f5a21d2a93dabd16f8bae1d90a",
+      "excited_cu_score.py": "5b45170040310617fb3ab7737071e065db622d8687b23d916086de4654912f33"
+    },
+    "model": "ip16_32",
+    "sites": 177,
+    "lmax": 12,
+    "max_legs": 6,
+    "half_length_A": 8,
+    "lattice_A": 3.615,
+    "theta_K": 343,
+    "S02": 1.0,
+    "shift_eV": 0.0,
+    "bending": true,
+    "units": "T in kelvin, k and p in inverse angstroms, dimensionless unweighted chi",
+    "max_residual": 4.097061976423697e-16
+  },
+  "max_abs": {
+    "chi": 0.0,
+    "delta_chi": 0.0,
+    "combined": 0.0
+  },
+  "functions": {
+    "tier2_cu_predict.py:110:run": {
+      "calls": 1,
+      "self_s": 0.000333168,
+      "cumulative_s": 57.33837264700001
+    },
+    "tier2_cu_shells.py:43:propagate": {
+      "calls": 1,
+      "self_s": 0.004436304,
+      "cumulative_s": 45.846794998
+    },
+    "real_space.py:289:k_edge_chi": {
+      "calls": 1,
+      "self_s": 3.370547707,
+      "cumulative_s": 45.842358694000005
+    },
+    "real_space.py:240:_propagators": {
+      "calls": 62,
+      "self_s": 0.004350056000000001,
+      "cumulative_s": 27.263732377
+    },
+    "real_space.py:161:_translation_blocks": {
+      "calls": 186,
+      "self_s": 3.8735713940000003,
+      "cumulative_s": 18.197825024
+    },
+    "_linalg.py:320:solve": {
+      "calls": 61,
+      "self_s": 14.954222186,
+      "cumulative_s": 14.960083446
+    },
+    "real_space.py:199:_project_orbits": {
+      "calls": 61,
+      "self_s": 13.108820959,
+      "cumulative_s": 13.109763104
+    },
+    "closed_paths.py:88:closed_paths_temperatures": {
+      "calls": 1,
+      "self_s": 0.08433818700000001,
+      "cumulative_s": 9.476566698000001
+    },
+    "closed_paths.py:194:_amplitudes": {
+      "calls": 1,
+      "self_s": 5.978200222000001,
+      "cumulative_s": 8.812862862000001
+    },
+    "_base.py:728:__matmul__": {
+      "calls": 793,
+      "self_s": 0.0060535070000000005,
+      "cumulative_s": 7.264025082000001
+    },
+    "_base.py:597:_matmul_dispatch": {
+      "calls": 793,
+      "self_s": 0.008608716,
+      "cumulative_s": 7.230158538
+    },
+    "_compressed.py:530:_matmul_multivector": {
+      "calls": 793,
+      "self_s": 0.025716081000000002,
+      "cumulative_s": 7.219676047
+    },
+    "~:0:<method 'reshape' of 'numpy.ndarray' objects>": {
+      "calls": 5549,
+      "self_s": 6.779125381,
+      "cumulative_s": 6.779125381
+    },
+    "~:0:<built-in method scipy.sparse._sparsetools.csr_matvecs>": {
+      "calls": 793,
+      "self_s": 5.577875485000001,
+      "cumulative_s": 5.577875485000001
+    },
+    "~:0:<built-in method builtins.next>": {
+      "calls": 61,
+      "self_s": 0.000307388,
+      "cumulative_s": 2.673512955
+    },
+    "cu_k_bending.py:162:correction": {
+      "calls": 1,
+      "self_s": 0.0009426770000000001,
+      "cumulative_s": 2.0088356910000003
+    },
+    "cu_k_bending.py:108:waves": {
+      "calls": 1,
+      "self_s": 0.613337998,
+      "cumulative_s": 1.996269953
+    },
+    "~:0:<built-in method numpy.zeros>": {
+      "calls": 864,
+      "self_s": 1.6799867990000001,
+      "cumulative_s": 1.6799867990000001
+    },
+    "closed_paths.py:11:_classes": {
+      "calls": 4443,
+      "self_s": 0.13821176200000002,
+      "cumulative_s": 0.563974331
+    },
+    "_arraysetops_impl.py:145:unique": {
+      "calls": 27,
+      "self_s": 0.000240217,
+      "cumulative_s": 0.38739747500000005
+    },
+    "_arraysetops_impl.py:339:_unique1d": {
+      "calls": 27,
+      "self_s": 0.037392698,
+      "cumulative_s": 0.385790736
+    },
+    "~:0:<method 'argsort' of 'numpy.ndarray' objects>": {
+      "calls": 24,
+      "self_s": 0.33873582,
+      "cumulative_s": 0.33873582
+    },
+    "_twodim_base_impl.py:163:eye": {
+      "calls": 61,
+      "self_s": 0.005499535000000001,
+      "cumulative_s": 0.18190340600000002
+    },
+    "_spherical_bessel.py:23:wrapper": {
+      "calls": 366,
+      "self_s": 0.004860860000000001,
+      "cumulative_s": 0.17930663800000002
+    },
+    "_util.py:84:_lazywhere": {
+      "calls": 366,
+      "self_s": 0.011974545000000001,
+      "cumulative_s": 0.170020723
+    },
+    "einsumfunc.py:1057:einsum": {
+      "calls": 2136,
+      "self_s": 0.001102881,
+      "cumulative_s": 0.12233846500000001
+    },
+    "~:0:<built-in method numpy._core._multiarray_umath.c_einsum>": {
+      "calls": 2136,
+      "self_s": 0.12123558400000001,
+      "cumulative_s": 0.12123558400000001
+    },
+    "_spherical_bessel.py:32:<lambda>": {
+      "calls": 366,
+      "self_s": 0.000417559,
+      "cumulative_s": 0.11559843600000001
+    }
+  }
+}

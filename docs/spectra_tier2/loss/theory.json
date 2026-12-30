@@ -1,0 +1,89 @@
+{
+  "source_sha256": {
+    "cu_k_intrinsic.py": "b0ec6aac2bf78047a3cc7f8c6a57e8821996f5e7857f5aca9c91db973383b576",
+    "protocol.md": "f523abdee97d2d3e57d8a9d06f9b91f3d957e2f3d59ad4d84b1a45774c545e0d",
+    "metrics.json": "328bae126f5fef4e05360557621e745f0f8b6584a243d206ea53186f59afe49f",
+    "poles.json": "427fd95edfa2b27038f9907850da02aaaa548e33d47ebabba1d747027c3676a0",
+    "six_temperatures.csv": "118634ce46959cb649560e60afb175bde7d9754f242f7a0fbd59f11837e4a3f9",
+    "ip16_32.json": "9b052b0756615ca674729c6415df52dcb409c86b87baf21e6bd0fbdfe55ccdbf",
+    "constants.py": "85e55d5b2f87ac120faf68c66a9e5f945548f35629f8b235a99fc1ae2015ac9d",
+    "closed_paths.py": "eb574931a2de514848cc3c79122a4934e59a3ac2f6197d9be6721d6388b4bbe4",
+    "debye.py": "f357cdb223e87cfea55f7daaea511c84c42a2d361d033200e8d78a060c596d50",
+    "real_space.py": "3000d164c80551161a4c14dc174b3bab509e902e0a5afe31939b338a59886ace",
+    "electron_gas.py": "8addf83d338ec3b74dfe022ff87d9c99299d23929aa30d31c3a8c5e4c8da0ec7",
+    "many_pole.py": "07aa352ae7b626b06423fb1c55edf989aaac6e21983f0d9d5f1d7d373d0117e4",
+    "cu_k_solid.py": "0d24ae9c6778f19e011b1167b174762d735f7c776708279dfb0d2304c1a97b3a",
+    "cu_k_bending.py": "2af55b4d67abcc505bb962241a40492f1305b023184592c3ad12feab8b0d6cee",
+    "cu_k_temperature.py": "3671900bb521551421d3cf9fa3de6098b08da77f64ba1ca808f97ea2110c6c2f",
+    "excited_cu_score.py": "5b45170040310617fb3ab7737071e065db622d8687b23d916086de4654912f33",
+    "tier2_cu_predict.py": "7355995a027c18b351c85be0c076a87e1145d7217f1fbeda893e1c08eeb47807",
+    "tier2_cu_report.py": "fb96744bc7c01149421b3817b4e7e8ff7c4fd54f5cdde454f9e4c5891491d663",
+    "tier2_cu_shells.py": "bb3d5f5d4e6ae98a77a0ee19601847d936f441f5a21d2a93dabd16f8bae1d90a",
+    "cu_k_aps.py": "352db4c4127f4162e148850c0e319d75d3529a6b13db32b9fd214a36e7b6cd7b"
+  },
+  "model": "prescribed round-trip point charges on the nine single-scattering shells only",
+  "moments": {
+    "32": {
+      "a": 0.3329284546485761,
+      "elastic": 0.7168214775656528,
+      "first_Ha": 0.32841039045731096,
+      "first_eV": 8.936501981927377,
+      "first_abs_error_Ha": 5.341082715942238e-17,
+      "static_sum": 0.9990129454248384
+    },
+    "64": {
+      "a": 0.33311351085533386,
+      "elastic": 0.7166888375753974,
+      "first_Ha": 0.3278377362032977,
+      "first_eV": 8.920919265836018,
+      "first_abs_error_Ha": 4.163942500297216e-17,
+      "static_sum": 0.9990129454248384
+    }
+  },
+  "checks": {
+    "host_max_abs": {
+      "p": 0.0,
+      "electronic": 0.0,
+      "core": 0.0,
+      "kf": 0.0
+    },
+    "single_max_abs": 1.1934897514720433e-15,
+    "quadrature_max_abs": [
+      5.290154466143387e-07,
+      1.1696827914175986e-06,
+      8.542638891273491e-07
+    ],
+    "poles_max_abs": [
+      0.01095415530771621,
+      0.021485871012740933,
+      0.013300787552059212
+    ],
+    "poles_passed": false,
+    "largest_mixed_modulus": 0.9596144866869564,
+    "gain_free": true,
+    "largest_trajectory_log_discrepancy": 1.864219034106124,
+    "first_shell_electron_gw": [
+      -0.3143311893678837,
+      -0.5215726141636243,
+      -0.3345436756869458
+    ],
+    "first_shell_electron_trajectory": [
+      -0.8327968238121951,
+      -0.5213979390117258,
+      -0.3227162465576582
+    ],
+    "first_shell_increment_modulus": [
+      1.3140415463987911,
+      1.097586865790799,
+      1.0369229822907633
+    ],
+    "first_shell_increment_phase": [
+      0.27079990521782543,
+      0.21843391073522633,
+      0.16282882864252135
+    ],
+    "max_normalized_hole_modulus": 0.7324496281774948,
+    "max_normalized_pair_modulus": 0.7509181735607716
+  },
+  "experiment_evaluated": false
+}

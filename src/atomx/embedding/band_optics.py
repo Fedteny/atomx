@@ -5,9 +5,8 @@ exciting-parity module (docs/EXCITING_REPRODUCTION_PLAN_zh.md R2): reproduce
 part of ``properties/elnes`` within atomx-native machinery.
 
 Physics (atomic units; Hartree, bohr):
-  velocity matrix   v_cv(k) = <c|-i grad|v> = sum_G c*_c(G) i(G+k) c_v(G)
-  (exact for norm-conserving pseudo PW states; no AE reconstruction needed
-   for valence-to-valence/conduction transitions)
+  bare gradient     i p_cv(k) = <c|grad|v> = sum_G c*_c(G) i(G+k) c_v(G)
+  (for scalar NC s,p UPF2 add nc_velocity.nonlocal_gradient for i dH/dk)
   IPA dielectric    eps2(w) = (8 pi^2 / V) (1/w^2)
                         sum_k w_k sum_{v occ} sum_{c empty}
                         |e_hat . v_cv|^2 delta(eps_c - eps_v - w)
@@ -100,7 +99,8 @@ def read_wavefunc(path):
 
 def signed_g(gidx, fft_n, rec, tpiba):
     """Unsigned FFT indices -> signed modes -> Cartesian G (bohr^-1)."""
-    m = gidx - fft_n * (gidx >= (fft_n // 2))
+    fft_n = np.asarray(fft_n)
+    m = gidx - fft_n * (gidx >= ((fft_n + 1) // 2))
     return m, m @ (rec * tpiba)
 
 
@@ -134,7 +134,7 @@ def read_eig_occ(path):
 # IPA dielectric
 # --------------------------------------------------------------------------
 def velocity_matrix(bands_c, bands_v, gk):
-    """v_cv = <c|-i grad|v> for one k-point.
+    """Bare gradient i p_cv for one k-point, excluding nonlocal velocity.
 
     bands_c: (nc, ngtot) complex; bands_v: (nv, ngtot); gk: (ngtot, 3)
     Cartesian G+k in bohr^-1. Returns (nc, nv, 3) complex, a.u.
@@ -191,8 +191,8 @@ def kramers_kronig(eps2, omega_ha, eps_inf=1.0):
     eps1 = np.full_like(omega_ha, eps_inf, dtype=float)
     for i, w in enumerate(omega_ha):
         denom = omega_ha**2 - w**2
-        integrand = np.where(np.abs(denom) > 1e-12,
-                             omega_ha * eps2 / denom, 0.0)
+        integrand = np.divide(omega_ha * eps2, denom, out=np.zeros_like(eps1),
+                              where=np.abs(denom) > 1e-12)
         eps1[i] += (2.0 / np.pi) * np.trapezoid(integrand, omega_ha)
     return eps1
 

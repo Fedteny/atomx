@@ -1,0 +1,17 @@
+<input>
+  <title>NiO nonmagnetic ground state</title>
+  <structure speciespath=".">
+    <crystal scale="7.880157945035452">
+      <basevect>0.0 0.5 0.5</basevect>
+      <basevect>0.5 0.0 0.5</basevect>
+      <basevect>0.5 0.5 0.0</basevect>
+    </crystal>
+    <species speciesfile="Ni.xml">
+      <atom coord="0 0 0" />
+    </species>
+    <species speciesfile="O.xml">
+      <atom coord="0.5 0.5 0.5" />
+    </species>
+  </structure>
+  <groundstate xctype="GGA_PBE" ngridk="8 8 8" rgkmax="7" nempty="20" swidth="0.01" stype="Gaussian" scfconv="multiple" epsengy="1d-7" epspot="1d-6" epschg="1d-6" outputlevel="high" />
+</input>

@@ -1,0 +1,491 @@
+{
+  "source_sha256": {
+    "cu_k_intrinsic.py": "b0ec6aac2bf78047a3cc7f8c6a57e8821996f5e7857f5aca9c91db973383b576",
+    "protocol.md": "f523abdee97d2d3e57d8a9d06f9b91f3d957e2f3d59ad4d84b1a45774c545e0d",
+    "metrics.json": "328bae126f5fef4e05360557621e745f0f8b6584a243d206ea53186f59afe49f",
+    "poles.json": "427fd95edfa2b27038f9907850da02aaaa548e33d47ebabba1d747027c3676a0",
+    "six_temperatures.csv": "118634ce46959cb649560e60afb175bde7d9754f242f7a0fbd59f11837e4a3f9",
+    "ip16_32.json": "9b052b0756615ca674729c6415df52dcb409c86b87baf21e6bd0fbdfe55ccdbf",
+    "constants.py": "85e55d5b2f87ac120faf68c66a9e5f945548f35629f8b235a99fc1ae2015ac9d",
+    "closed_paths.py": "eb574931a2de514848cc3c79122a4934e59a3ac2f6197d9be6721d6388b4bbe4",
+    "debye.py": "f357cdb223e87cfea55f7daaea511c84c42a2d361d033200e8d78a060c596d50",
+    "real_space.py": "3000d164c80551161a4c14dc174b3bab509e902e0a5afe31939b338a59886ace",
+    "electron_gas.py": "8addf83d338ec3b74dfe022ff87d9c99299d23929aa30d31c3a8c5e4c8da0ec7",
+    "many_pole.py": "07aa352ae7b626b06423fb1c55edf989aaac6e21983f0d9d5f1d7d373d0117e4",
+    "cu_k_solid.py": "0d24ae9c6778f19e011b1167b174762d735f7c776708279dfb0d2304c1a97b3a",
+    "cu_k_bending.py": "2af55b4d67abcc505bb962241a40492f1305b023184592c3ad12feab8b0d6cee",
+    "cu_k_temperature.py": "3671900bb521551421d3cf9fa3de6098b08da77f64ba1ca808f97ea2110c6c2f",
+    "excited_cu_score.py": "5b45170040310617fb3ab7737071e065db622d8687b23d916086de4654912f33",
+    "tier2_cu_predict.py": "7355995a027c18b351c85be0c076a87e1145d7217f1fbeda893e1c08eeb47807",
+    "tier2_cu_report.py": "fb96744bc7c01149421b3817b4e7e8ff7c4fd54f5cdde454f9e4c5891491d663",
+    "tier2_cu_shells.py": "bb3d5f5d4e6ae98a77a0ee19601847d936f441f5a21d2a93dabd16f8bae1d90a",
+    "cu_k_aps.py": "352db4c4127f4162e148850c0e319d75d3529a6b13db32b9fd214a36e7b6cd7b"
+  },
+  "model": "prescribed round-trip point charges on the nine single-scattering shells only",
+  "moments": {
+    "32": {
+      "a": 0.3329284546485761,
+      "elastic": 0.7168214775656528,
+      "first_Ha": 0.32841039045731096,
+      "first_eV": 8.936501981927377,
+      "first_abs_error_Ha": 5.341082715942238e-17,
+      "static_sum": 0.9990129454248384
+    },
+    "64": {
+      "a": 0.33311351085533386,
+      "elastic": 0.7166888375753974,
+      "first_Ha": 0.3278377362032977,
+      "first_eV": 8.920919265836018,
+      "first_abs_error_Ha": 4.163942500297216e-17,
+      "static_sum": 0.9990129454248384
+    }
+  },
+  "checks": {
+    "host_max_abs": {
+      "p": 0.0,
+      "electronic": 0.0,
+      "core": 0.0,
+      "kf": 0.0
+    },
+    "single_max_abs": 1.1934897514720433e-15,
+    "quadrature_max_abs": [
+      5.290154466143387e-07,
+      1.1696827914175986e-06,
+      8.542638891273491e-07
+    ],
+    "poles_max_abs": [
+      0.01095415530771621,
+      0.021485871012740933,
+      0.013300787552059212
+    ],
+    "poles_passed": false,
+    "largest_mixed_modulus": 0.9596144866869564,
+    "gain_free": true,
+    "largest_trajectory_log_discrepancy": 1.864219034106124,
+    "first_shell_electron_gw": [
+      -0.3143311893678837,
+      -0.5215726141636243,
+      -0.3345436756869458
+    ],
+    "first_shell_electron_trajectory": [
+      -0.8327968238121951,
+      -0.5213979390117258,
+      -0.3227162465576582
+    ],
+    "first_shell_increment_modulus": [
+      1.3140415463987911,
+      1.097586865790799,
+      1.0369229822907633
+    ],
+    "first_shell_increment_phase": [
+      0.27079990521782543,
+      0.21843391073522633,
+      0.16282882864252135
+    ],
+    "max_normalized_hole_modulus": 0.7324496281774948,
+    "max_normalized_pair_modulus": 0.7509181735607716
+  },
+  "experiment_evaluated": true,
+  "scores": {
+    "11": {
+      "baseline": {
+        "pearson_r": 0.9388804353733532,
+        "R": 0.16110681026036447,
+        "amplitude": 1.1435747666435632,
+        "high_amplitude": 1.2464065240772477,
+        "high_R": 0.2640669924613507,
+        "high_r": 0.9219966316836424
+      },
+      "hole": {
+        "pearson_r": 0.9309209739508945,
+        "R": 0.13551847984430473,
+        "amplitude": 0.8852462522665059,
+        "high_amplitude": 0.9887103904017207,
+        "high_R": 0.20180948877383803,
+        "high_r": 0.8984124160877743
+      },
+      "pair": {
+        "pearson_r": 0.8742776170951851,
+        "R": 0.35644008846019415,
+        "amplitude": 1.2200080976848136,
+        "high_amplitude": 1.3280361756920964,
+        "high_R": 0.5009571098970476,
+        "high_r": 0.8572094006937677
+      }
+    },
+    "50": {
+      "baseline": {
+        "pearson_r": 0.9433622056202458,
+        "R": 0.14938049655530616,
+        "amplitude": 1.1399471138530595,
+        "high_amplitude": 1.2432447492797674,
+        "high_R": 0.2457767631113496,
+        "high_r": 0.9282942380206873
+      },
+      "hole": {
+        "pearson_r": 0.9361582006210128,
+        "R": 0.1266879696244679,
+        "amplitude": 0.8810287792948388,
+        "high_amplitude": 0.984328247395986,
+        "high_R": 0.1852620233858732,
+        "high_r": 0.9063301982818014
+      },
+      "pair": {
+        "pearson_r": 0.8803990456264688,
+        "R": 0.3389049229256509,
+        "amplitude": 1.216228239480914,
+        "high_amplitude": 1.3244368105480728,
+        "high_R": 0.4753406774060971,
+        "high_r": 0.8653473210561903
+      }
+    },
+    "100": {
+      "baseline": {
+        "pearson_r": 0.9540503140596868,
+        "R": 0.126930141256739,
+        "amplitude": 1.145410587000587,
+        "high_amplitude": 1.2566214299639888,
+        "high_R": 0.21774951053215094,
+        "high_r": 0.9422311356377168
+      },
+      "hole": {
+        "pearson_r": 0.947936736317861,
+        "R": 0.10587301134821944,
+        "amplitude": 0.8813266158788626,
+        "high_amplitude": 0.9904859530888164,
+        "high_R": 0.15154464528608952,
+        "high_r": 0.9236037167150969
+      },
+      "pair": {
+        "pearson_r": 0.895756011635212,
+        "R": 0.3055351152835784,
+        "amplitude": 1.2226717808077001,
+        "high_amplitude": 1.338210610874131,
+        "high_R": 0.43715363032047505,
+        "high_r": 0.8837059926938203
+      }
+    },
+    "150": {
+      "baseline": {
+        "pearson_r": 0.9605234234989666,
+        "R": 0.11625543441849026,
+        "amplitude": 1.156522020630068,
+        "high_amplitude": 1.2813741854352827,
+        "high_R": 0.21328508641491295,
+        "high_r": 0.9500286561521806
+      },
+      "hole": {
+        "pearson_r": 0.9550663196009563,
+        "R": 0.0926709676592387,
+        "amplitude": 0.8857239376334339,
+        "high_amplitude": 1.0061035742848672,
+        "high_R": 0.132370469386062,
+        "high_r": 0.9342057886434267
+      },
+      "pair": {
+        "pearson_r": 0.9059413616978285,
+        "R": 0.28897339924556514,
+        "amplitude": 1.235725847773108,
+        "high_amplitude": 1.364248620328156,
+        "high_R": 0.4304034696799589,
+        "high_r": 0.8949016440154686
+      }
+    },
+    "175": {
+      "baseline": {
+        "pearson_r": 0.9627034287039818,
+        "R": 0.11289325609620501,
+        "amplitude": 1.1610023923897206,
+        "high_amplitude": 1.2925869063279558,
+        "high_R": 0.21508226837700245,
+        "high_r": 0.9519936389773098
+      },
+      "hole": {
+        "pearson_r": 0.9572077609975569,
+        "R": 0.08867507793391753,
+        "amplitude": 0.887100367820264,
+        "high_amplitude": 1.0131903637471298,
+        "high_R": 0.1273093395693494,
+        "high_r": 0.9371411106649588
+      },
+      "pair": {
+        "pearson_r": 0.9099426504609205,
+        "R": 0.28263833880769673,
+        "amplitude": 1.2412990809013642,
+        "high_amplitude": 1.3760831173107733,
+        "high_R": 0.431618509467383,
+        "high_r": 0.8982471716305831
+      }
+    },
+    "200": {
+      "baseline": {
+        "pearson_r": 0.9631999541726188,
+        "R": 0.11395654451677625,
+        "amplitude": 1.1665613406365578,
+        "high_amplitude": 1.3054772817140692,
+        "high_R": 0.22583983511061828,
+        "high_r": 0.9513528269029534
+      },
+      "hole": {
+        "pearson_r": 0.9579795047819755,
+        "R": 0.08700022459381572,
+        "amplitude": 0.8892950334108113,
+        "high_amplitude": 1.0216749098229874,
+        "high_R": 0.12746393067889442,
+        "high_r": 0.9377509334401053
+      },
+      "pair": {
+        "pearson_r": 0.9112384318388641,
+        "R": 0.28397553913376566,
+        "amplitude": 1.248145504755607,
+        "high_amplitude": 1.3897300767999419,
+        "high_R": 0.4470207468759026,
+        "high_r": 0.8975995698854273
+      }
+    },
+    "225": {
+      "baseline": {
+        "pearson_r": 0.9621098694958475,
+        "R": 0.11910784178462705,
+        "amplitude": 1.1728730306624964,
+        "high_amplitude": 1.3189263468595263,
+        "high_R": 0.24365359464242964,
+        "high_r": 0.948401068936878
+      },
+      "hole": {
+        "pearson_r": 0.9577073301844431,
+        "R": 0.08711629778832995,
+        "amplitude": 0.8920459887628833,
+        "high_amplitude": 1.0306478708708953,
+        "high_R": 0.13198015301322424,
+        "high_r": 0.93637328641767
+      },
+      "pair": {
+        "pearson_r": 0.9096543938531199,
+        "R": 0.2932368353931835,
+        "amplitude": 1.2559129920094487,
+        "high_amplitude": 1.4039906178666919,
+        "high_R": 0.4736945252550462,
+        "high_r": 0.8933903371464192
+      }
+    },
+    "250": {
+      "baseline": {
+        "pearson_r": 0.9603467790576746,
+        "R": 0.12778820437809063,
+        "amplitude": 1.1833530293861434,
+        "high_amplitude": 1.3393406074423395,
+        "high_R": 0.2704334434222118,
+        "high_r": 0.9444511801724451
+      },
+      "hole": {
+        "pearson_r": 0.9565170033025236,
+        "R": 0.0885151240108749,
+        "amplitude": 0.8979340175177473,
+        "high_amplitude": 1.045082930782826,
+        "high_R": 0.14117594881860898,
+        "high_r": 0.9334631810130695
+      },
+      "pair": {
+        "pearson_r": 0.9069910196218111,
+        "R": 0.308672201342841,
+        "amplitude": 1.2682595942680868,
+        "high_amplitude": 1.4256773113222463,
+        "high_R": 0.5132231380811199,
+        "high_r": 0.8878562989802239
+      }
+    },
+    "275": {
+      "baseline": {
+        "pearson_r": 0.9598315412460725,
+        "R": 0.13124965490527102,
+        "amplitude": 1.1883388603076357,
+        "high_amplitude": 1.3503730580268622,
+        "high_R": 0.28776780821498754,
+        "high_r": 0.941512974070872
+      },
+      "hole": {
+        "pearson_r": 0.9562859452831038,
+        "R": 0.08873734217806888,
+        "amplitude": 0.8996170416375345,
+        "high_amplitude": 1.052200609168914,
+        "high_R": 0.1457773370236979,
+        "high_r": 0.9321483985336286
+      },
+      "pair": {
+        "pearson_r": 0.9070545576348346,
+        "R": 0.31329016919600605,
+        "amplitude": 1.274828732160864,
+        "high_amplitude": 1.4373831161436428,
+        "high_R": 0.5377357448915465,
+        "high_r": 0.8841115030659777
+      }
+    },
+    "293": {
+      "baseline": {
+        "pearson_r": 0.9586215188104864,
+        "R": 0.13508960224865071,
+        "amplitude": 1.1904376901047558,
+        "high_amplitude": 1.3572253382328858,
+        "high_R": 0.30321225642891714,
+        "high_r": 0.9381163660327558
+      },
+      "hole": {
+        "pearson_r": 0.9555283201691058,
+        "R": 0.09009426798381372,
+        "amplitude": 0.8996837815148104,
+        "high_amplitude": 1.056475638010818,
+        "high_R": 0.15202265103584714,
+        "high_r": 0.9297845234050615
+      },
+      "pair": {
+        "pearson_r": 0.905207943560395,
+        "R": 0.32036696733938397,
+        "amplitude": 1.2780213408730612,
+        "high_amplitude": 1.4446505259414448,
+        "high_R": 0.5608725940900309,
+        "high_r": 0.8792326958390615
+      }
+    },
+    "cooling": {
+      "baseline": {
+        "pearson_r": 0.8851310015002168,
+        "R": 0.24169409310486034,
+        "amplitude": 1.0401506159615204,
+        "high_amplitude": 1.1058779781977293,
+        "high_R": 0.29356338865010106,
+        "high_r": 0.8762295877647305
+      },
+      "hole": {
+        "pearson_r": 0.8645779029629375,
+        "R": 0.25382784327419156,
+        "amplitude": 0.8291919953330191,
+        "high_amplitude": 0.8942305918258677,
+        "high_R": 0.304326842076989,
+        "high_r": 0.836596950557668
+      },
+      "pair": {
+        "pearson_r": 0.812812995003738,
+        "R": 0.4261598970838775,
+        "amplitude": 1.104708407126597,
+        "high_amplitude": 1.1794401761937026,
+        "high_R": 0.49553299532114486,
+        "high_r": 0.8086564922125938
+      }
+    },
+    "aps_derivative": {
+      "baseline": {
+        "pearson_r": 0.8424757617998392,
+        "R": 0.40895637274093627,
+        "amplitude": 1.1845819168496028,
+        "high_amplitude": 1.4048775229601327,
+        "high_R": 0.4757232995623626,
+        "high_r": 0.9080004203853345
+      },
+      "hole": {
+        "pearson_r": 0.8526685592349189,
+        "R": 0.2753141569079198,
+        "amplitude": 0.8952582292413223,
+        "high_amplitude": 1.0935685000759157,
+        "high_R": 0.27894334274551974,
+        "high_r": 0.8873602810040766
+      },
+      "pair": {
+        "pearson_r": 0.7508671098903275,
+        "R": 0.7101593493463294,
+        "amplitude": 1.2717347428851056,
+        "high_amplitude": 1.4953722092089465,
+        "high_R": 0.8126465301718219,
+        "high_r": 0.8349300269895927
+      }
+    },
+    "aps_header": {
+      "baseline": {
+        "pearson_r": 0.7607489260225686,
+        "R": 0.5672716669419816,
+        "amplitude": 1.1394502115189593,
+        "high_amplitude": 1.3774221355329008,
+        "high_R": 0.568064433070103,
+        "high_r": 0.8738918751837148
+      },
+      "hole": {
+        "pearson_r": 0.7738358229270761,
+        "R": 0.40981471465747077,
+        "amplitude": 0.8611495449686389,
+        "high_amplitude": 1.0721969951887573,
+        "high_R": 0.37439242214027796,
+        "high_r": 0.8459983963385271
+      },
+      "pair": {
+        "pearson_r": 0.657374686652686,
+        "R": 0.8918440317191382,
+        "amplitude": 1.2232825785744468,
+        "high_amplitude": 1.4661482927601726,
+        "high_R": 0.9240578665187588,
+        "high_r": 0.7939291062082315
+      }
+    }
+  },
+  "criteria": {
+    "11": {
+      "high_amplitude": false,
+      "high_R": false,
+      "R": false
+    },
+    "293": {
+      "high_amplitude": false,
+      "high_R": false,
+      "R": false
+    },
+    "aps_derivative": {
+      "high_amplitude": false,
+      "high_R": false,
+      "R": false
+    },
+    "cooling": {
+      "R": false
+    }
+  },
+  "score_passed": false,
+  "foil_sha256": {
+    "Cu/Cu_foil_011K_Cu_K-edge.dat": "79e547e42c7a12175307970cfb7d908b81ff0147f3459b6a1873bd403a5f5e1d",
+    "Cu/Cu_foil_050K_Cu_K-edge.dat": "2fb1e43339be3fe0ae3382a4b866ebd8c0c16df0e720c149c09f829d1be23c4d",
+    "Cu/Cu_foil_100K_Cu_K-edge.dat": "31628827de19b181b1b8ab9368bd8ef321b5436b33af2714ebe28f1d852b2861",
+    "Cu/Cu_foil_150K_Cu_K-edge.dat": "9cd0803a18d401c060010f25964f5dd0ce6f5a4e8c2dda90835cc7581634c074",
+    "Cu/Cu_foil_175K_Cu_K-edge.dat": "9a6fa43617246b3fe85e74a54b9475662102d3ff932255cb34350eb0e56db8a8",
+    "Cu/Cu_foil_200K_Cu_K-edge.dat": "f57aa3bf0b68a84add83ed935b1760d35921ed7b552b7c154587d1cc4166e086",
+    "Cu/Cu_foil_225K_Cu_K-edge.dat": "fa05e82ecb9c737622eaab2dd181b8a9f8fff2d13e0b801b13cec5ce24516d23",
+    "Cu/Cu_foil_250K_Cu_K-edge.dat": "63574ab3be45e6d47d88b203f85abf69c05d53c7afe49fb49c6991be880e94b7",
+    "Cu/Cu_foil_275K_Cu_K-edge.dat": "063d9d6980ad6cec536dc289cc7eeb8e925b242af856846d8bcb9ab628bd1da9",
+    "Cu/Cu_foil_293K_Cu_K-edge.dat": "c4818dd4af5100a87c26b3f38cf60953a16f25150421426f9f5b7b0016e053d1"
+  },
+  "aps_inputs": {
+    "aps_derivative": {
+      "e0_eV": 8980.1,
+      "edge_step": 2.653653875170794,
+      "interior_knots": 9,
+      "spline_verified": true,
+      "n_above": 402,
+      "k_domain_inv_A": [
+        0.16200872948731956,
+        12.988887599034191
+      ]
+    },
+    "aps_header": {
+      "e0_eV": 8979.0,
+      "edge_step": 2.653985924813249,
+      "interior_knots": 9,
+      "spline_verified": true,
+      "n_above": 413,
+      "k_domain_inv_A": [
+        0.16200872948731956,
+        12.999996775887071
+      ]
+    }
+  },
+  "aps_sha256": {
+    "xas-database/xaslib/89_Cu_Foil_rt_2016Foils_13IDE_01.xdi": "d99483b3550716f4f0ca0b4a3ccaa7412d2fe10bf40e70535d48e62ecde16019",
+    "webapp/xasnorm.py": "6d5f24b72e537514db12e37082ef719123fe68c59996efd1c1c96078bb332c3b"
+  },
+  "passed": false
+}

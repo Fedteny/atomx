@@ -1,0 +1,35 @@
+{
+  "dispersion": "high_frequency, 3/5 before and after exposing optional Thomas-Fermi",
+  "changed_sources": {
+    "electron_gas.py": {
+      "before": "52142af9ac2d4332c40ad5dcff83c8599fd1b79863c62f1884a78960991661dd",
+      "after": "8addf83d338ec3b74dfe022ff87d9c99299d23929aa30d31c3a8c5e4c8da0ec7"
+    },
+    "many_pole.py": {
+      "before": "4f2ed094a6436ad6b35b55e688c86a46347a9ac3cde5869b0a27c6fd6c90e42d",
+      "after": "07aa352ae7b626b06423fb1c55edf989aaac6e21983f0d9d5f1d7d373d0117e4"
+    },
+    "cu_k_solid.py": {
+      "before": "a54f5a5cefa88c72b750092519a0d4a886ccb2c239b2363c930dbe5e7039c6c9",
+      "after": "0d24ae9c6778f19e011b1167b174762d735f7c776708279dfb0d2304c1a97b3a"
+    }
+  },
+  "before": {
+    "metrics.json": "976661c24ef3377c3f394fb6b385fc004bf72b6454b7dbe1f2f26062648bf3ce",
+    "predictions.csv": "5d720ec7854c689afca50fdd781e5b550cab5be2b8f306b3315b53335149ddec",
+    "exponents.csv": "191a1040b3f4689fe55b184ac3ebfaf330e1298a1b443aa0b2d72aec683a81bf"
+  },
+  "after": {
+    "metrics.json": "b10507e5b7b512180f23db88fdf34ff7ab7a3d2a0557835b343d628ea9094c1e",
+    "predictions.csv": "5d720ec7854c689afca50fdd781e5b550cab5be2b8f306b3315b53335149ddec",
+    "exponents.csv": "191a1040b3f4689fe55b184ac3ebfaf330e1298a1b443aa0b2d72aec683a81bf"
+  },
+  "metrics_excluding_source_sha256_equal": true,
+  "predictions_and_exponents_bit_identical": true,
+  "theory_only": {
+    "metrics_sha256": "e4b6be32c726020f1b8e1ba57d5365c43d010172147d888bd07136e5412bf773",
+    "predictions_and_exponents_bit_identical": true,
+    "checks_moments_and_sources_equal": true,
+    "experiment_evaluated": false
+  }
+}

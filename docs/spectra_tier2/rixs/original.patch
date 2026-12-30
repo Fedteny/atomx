@@ -1,0 +1,236 @@
+--- a/scripts/tier2_rixs.py
++++ b/scripts/tier2_rixs.py
+@@ -74,4 +74,4 @@
+-    st, h, dipole, _ = atomx_model()
+-    kh = cs.prepare_core_kh(h, st, dipole, ns=10)
+-    e, weights = kh.xas_sticks("z")
+-    if np.count_nonzero(kh.weights) != 3 or abs(weights.sum() - 4 / 15) > 1e-9:
++    st, h, dipole, nc = atomx_model()
++    ei, en = (np.linalg.eigvalsh(h[np.ix_(nc == n, nc == n)]) for n in (6, 5))
++    e, weights, deg = cs.xas_sticks_blocked(h, st, dipole, ns=10, qs=("z",))
++    if deg != 3 or abs(weights.sum() - 4 / 15) > 1e-9:
+@@ -82,6 +82,17 @@
+-        maps[:, :, j] = kh.rixs_map(
+-            INC, LOSS, a, b, gamma=P["core_hwhm"], loss_hwhm=P["loss_hwhm"]
+-        )
+-    return dict(
+-        initial=kh.initial_eV, intermediate=kh.intermediate_eV, xas=xas, rixs=maps
+-    )
++        for i, omega in enumerate(INC):
++            f, intensity, deg = cs.xes_sticks_blocked(
++                h,
++                st,
++                dipole,
++                omega,
++                ns=10,
++                q_in=a,
++                q_out=b,
++                gamma=P["core_hwhm"],
++                temperature=0,
++                closure=False,
++            )
++            if deg != 3:
++                raise ArithmeticError("expected triplet")
++            maps[i, :, j] = lorentz(LOSS, f, intensity, P["loss_hwhm"])
++    return dict(initial=ei, intermediate=en, xas=xas, rixs=maps)
+--- a/src/atomx/embedding/core_spectra.py
++++ b/src/atomx/embedding/core_spectra.py
+@@ -34,4 +33,0 @@
+-from collections.abc import Mapping
+-from dataclasses import dataclass
+-from functools import cache
+-from types import MappingProxyType
+@@ -82 +77,0 @@
+-@cache
+@@ -98,2 +92,0 @@
+-    # Keep the large sampled harmonics only during this fixed-grid integral.
+-    @cache
+@@ -126,2 +119 @@
+-    same = {l: MappingProxyType(tab) for l, tab in D_same.items()}
+-    return MappingProxyType(same), MappingProxyType(D_mix)
++    return D_same, D_mix
+@@ -898,170 +889,0 @@
+-def _energy_axis(values, width):
+-    x = np.asarray(values)
+-    if (
+-        x.ndim != 1
+-        or not x.size
+-        or x.dtype.kind not in "iuf"
+-        or not np.isfinite(x).all()
+-        or np.asarray(width).dtype.kind not in "iuf"
+-        or np.ndim(width)
+-        or not np.isfinite(width)
+-        or width <= 0
+-    ):
+-        raise ValueError("expected a finite real energy vector and positive HWHM")
+-    return x.astype(float, copy=False)
+-
+-
+-def _blocks(n, size):
+-    if not isinstance(size, (int, np.integer)) or isinstance(size, bool) or size < 1:
+-        raise ValueError("block_size must be a positive integer")
+-    for start in range(0, n, size):
+-        yield slice(start, min(n, start + size))
+-
+-
+-def _readonly(a):
+-    """Seal the array against writes, including attempts to reset its write flag."""
+-    return np.frombuffer(a.tobytes(), dtype=a.dtype).reshape(a.shape)
+-
+-
+-@dataclass(frozen=True, eq=False)
+-class CoreKH:
+-    """Dense spectral snapshot produced by :func:`prepare_core_kh`.
+-
+-    Energies are in eV. The p6 initial and final spaces coincide. Each
+-    absorption matrix T[q] has rows in the p5 eigenbasis and columns in
+-    the p6 eigenbasis. All labels and amplitudes belong to this snapshot.
+-    Changes to H, the basis, the operators or temperature require preparation
+-    of a new snapshot. No prepared model is cached globally.
+-    """
+-
+-    initial_eV: np.ndarray
+-    intermediate_eV: np.ndarray
+-    weights: np.ndarray
+-    transitions: Mapping
+-
+-    def xas_sticks(self, q=0):
+-        """Transition energies and thermally weighted intensities for q."""
+-        g = np.flatnonzero(self.weights)
+-        w = self.intermediate_eV[:, None] - self.initial_eV[g]
+-        intensity = abs(self.transitions[q][:, g]) ** 2 * self.weights[g]
+-        return w.ravel(), intensity.ravel()
+-
+-    def amplitudes(self, omega_in, q_in, q_out, *, gamma=0.3, block_size=64):
+-        """Yield (g, incident slice, complex KH amplitude[incident, final]).
+-
+-        Amplitudes are unweighted. Sum coherently over intermediate states,
+-        then square before mixing the initial states with weights[g].
+-        gamma is the intermediate HWHM in eV.
+-        """
+-        omega = _energy_axis(omega_in, gamma)
+-        tin = self.transitions[q_in]
+-        tout_star = self.transitions[q_out].conj()
+-        for g in np.flatnonzero(self.weights):
+-            gap = self.intermediate_eV - self.initial_eV[g]
+-            for part in _blocks(len(omega), block_size):
+-                den = omega[part, None] - gap + 1j * gamma
+-                yield g, part, (tin[:, g] / den) @ tout_star
+-
+-    def rixs_map(
+-        self, omega_in, loss, q_in, q_out, *, gamma=0.3, loss_hwhm=0.15, block_size=64
+-    ):
+-        """Return intensity[incident, loss] for a single polarization pair.
+-
+-        Both grids are in eV. Includes the elastic line. Temporary incident
+-        and loss grids are bounded by block_size; the caller owns the full
+-        output grid. The loss Lorentzian is normalized to unit area.
+-        """
+-        omega = _energy_axis(omega_in, gamma)
+-        loss = _energy_axis(loss, loss_hwhm)
+-        result = np.zeros((len(omega), len(loss)))
+-        for g, part, amplitude in self.amplitudes(
+-            omega, q_in, q_out, gamma=gamma, block_size=block_size
+-        ):
+-            intensity = self.weights[g] * abs(amplitude) ** 2
+-            gap = self.initial_eV - self.initial_eV[g]
+-            for cols in _blocks(len(loss), block_size):
+-                dx = loss[None, cols] - gap[:, None]
+-                kernel = (loss_hwhm / np.pi) / (dx**2 + loss_hwhm**2)
+-                result[part, cols] += intensity @ kernel
+-        return result
+-
+-
+-def prepare_core_kh(H, states, t_dip, *, ns=None, temperature=0.0):
+-    """Diagonalize each dense p6/p5 block once for XAS and KH scans.
+-
+-    Use the determinant layout of build_core_sector[_mb]. ns gives the first
+-    of six core bits. t_dip maps (created, annihilated, polarization) to a
+-    complex coefficient, projected onto the supplied determinant spaces.
+-    The total electron count is fixed. At T=0 average all ground states
+-    within 1e-8 eV as in xas_sticks_blocked. At positive T (kelvin) include
+-    the full Boltzmann ensemble without a population threshold.
+-
+-    Besides diagonalization, storage includes a dense complex matrix of
+-    size n_p5 by n_p6 per polarization. Use a sparse solver for large spaces.
+-    """
+-    ns = NS if ns is None else ns
+-    st = np.asarray(states)
+-    h = np.asarray(H)
+-    if (
+-        not isinstance(ns, (int, np.integer))
+-        or not 1 <= ns <= 63 - NC
+-        or st.ndim != 1
+-        or st.dtype.kind not in "iu"
+-        or np.any(st < 0)
+-        or np.any(st > np.iinfo(np.int64).max)
+-        or np.unique(st).size != st.size
+-        or np.unique(_popcount(st)).size != 1
+-    ):
+-        raise ValueError("expected unique determinants at fixed electron count")
+-    st = st.astype(np.int64, copy=False)
+-    nc = _popcount(st >> ns)
+-    if set(nc) != {5, 6} or np.any((st >> ns) >= 1 << NC):
+-        raise ValueError("expected exactly the p6 and p5 core sectors")
+-    i, n = st[nc == 6], st[nc == 5]
+-    if (
+-        h.shape != (len(st), len(st))
+-        or h.dtype.kind not in "iufc"
+-        or not np.isfinite(h).all()
+-        or np.any(h[np.ix_(nc == 5, nc == 6)])
+-        or np.any(h[np.ix_(nc == 6, nc == 5)])
+-        or not np.allclose(h, h.conj().T, rtol=0, atol=1e-10)
+-    ):
+-        raise ValueError("expected a Hermitian block diagonal core Hamiltonian")
+-    if (
+-        np.ndim(temperature)
+-        or np.asarray(temperature).dtype.kind not in "iuf"
+-        or not np.isfinite(temperature)
+-        or temperature < 0
+-    ):
+-        raise ValueError("expected a finite nonnegative temperature")
+-    terms = {}
+-    for (d, p, q), value in t_dip.items():
+-        if (
+-            not isinstance(d, (int, np.integer))
+-            or not isinstance(p, (int, np.integer))
+-            or not (0 <= d < ns <= p < ns + NC)
+-            or np.ndim(value)
+-            or np.asarray(value).dtype.kind not in "iufc"
+-            or not np.isfinite(value)
+-        ):
+-            raise ValueError("invalid core absorption term")
+-        terms.setdefault(q, []).append((int(d), int(p), value))
+-    if not terms:
+-        raise ValueError("no core absorption operators")
+-    h = h.astype(np.complex128 if np.iscomplexobj(h) else np.float64, copy=False)
+-    ei, vi = np.linalg.eigh(h[np.ix_(nc == 6, nc == 6)])
+-    en, vn = np.linalg.eigh(h[np.ix_(nc == 5, nc == 5)])
+-    gap = ei - ei[0]
+-    w = np.exp(-gap / (KB * temperature)) if temperature else (gap < 1e-8).astype(float)
+-    transitions = {}
+-    for q, op in terms.items():
+-        d = _one_body_sparse(i, n, op)
+-        transitions[q] = _readonly(vn.conj().T @ (d @ vi))
+-    return CoreKH(
+-        _readonly(ei),
+-        _readonly(en),
+-        _readonly(w / w.sum()),
+-        MappingProxyType(transitions),
+-    )
+-
+-
+--- a/src/atomx/embedding/ed_dmft.py
++++ b/src/atomx/embedding/ed_dmft.py
+@@ -25 +24,0 @@
+-from functools import cache
+@@ -39,6 +37,0 @@
+-@cache
+-def _d_shell_angular_kernel():
+-    """Private quadrature closure only. All three Slater integrals remain live."""
+-    return _shell_k(ND)
+-
+-
+@@ -47 +40 @@
+-    vraw = _d_shell_angular_kernel()
++    vraw = _shell_k(10)

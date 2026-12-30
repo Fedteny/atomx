@@ -1,0 +1,51 @@
+{
+  "metadata": {
+    "engine": "reciprocal",
+    "archive_sha256": "9b052b0756615ca674729c6415df52dcb409c86b87baf21e6bd0fbdfe55ccdbf",
+    "original_npz_sha256": "44f0f23603b03c3f435d91284ed7f059e27d54b62776105fecf9082884b40ab5",
+    "source_sha256": {
+      "tier2_cu_predict.py": "3e713499624c6468f2688d3f487f87a02e7ee712f131e93b44c3062e0d260650",
+      "closed_paths.py": "eb574931a2de514848cc3c79122a4934e59a3ac2f6197d9be6721d6388b4bbe4",
+      "debye.py": "f357cdb223e87cfea55f7daaea511c84c42a2d361d033200e8d78a060c596d50",
+      "real_space.py": "3000d164c80551161a4c14dc174b3bab509e902e0a5afe31939b338a59886ace",
+      "cu_k_bending.py": "2af55b4d67abcc505bb962241a40492f1305b023184592c3ad12feab8b0d6cee",
+      "tier2_cu_shells.py": "bb3d5f5d4e6ae98a77a0ee19601847d936f441f5a21d2a93dabd16f8bae1d90a",
+      "excited_cu_score.py": "5b45170040310617fb3ab7737071e065db622d8687b23d916086de4654912f33",
+      "reciprocal.py": "c61d60fd528194ef6dd0136aef4bb527c394cd290060d59b593744500f2d0931"
+    },
+    "model": "ip16_32",
+    "dispersion": "high_frequency",
+    "sites": 177,
+    "lmax": 12,
+    "max_legs": 6,
+    "half_length_A": 8,
+    "lattice_A": 3.615,
+    "theta_K": 343,
+    "S02": 1.0,
+    "shift_eV": 0.0,
+    "bending": true,
+    "units": "T in kelvin, k and p in inverse angstroms, dimensionless unweighted chi",
+    "max_residual": 7.716475303362789e-16
+  },
+  "hashes": {
+    "verification.json": "7f8a2d7a06f09b8675f6b193e797ea574a4862243de26f9949d710264b44bb75",
+    "ten.csv": "ad1aec4b179ddc156b553fdff0c232f4e4760fc3c87437f00cd705bca63229b6",
+    "ten.npz": "ba1c6f167eb10a1d535c23af88a90d2063a39b1ed07f37eecd0b1cd4bb431a70",
+    "verify_ten.py": "54325da63549e3ddd3819bb10a7cb41839f610d8d001987b248a585171b05ec7",
+    "cu_k_temperature.py": "3671900bb521551421d3cf9fa3de6098b08da77f64ba1ca808f97ea2110c6c2f",
+    "tier2_cu_report.py": "fb96744bc7c01149421b3817b4e7e8ff7c4fd54f5cdde454f9e4c5891491d663"
+  },
+  "max_difference": {
+    "residual": 7.716475303362789e-16,
+    "single": 5.134781488891349e-16,
+    "base": 2.0122792321330962e-16,
+    "matched": 1.8041124150158794e-16,
+    "bent": 2.0122792321330962e-16,
+    "delta": 1.3877787807814457e-17,
+    "pearson_r": 4.440892098500626e-16,
+    "R": 7.216449660063518e-16,
+    "amplitude": 1.1102230246251565e-15,
+    "high_amplitude": 1.5543122344752192e-15,
+    "high_R": 1.4432899320127035e-15
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "final": "hole02",
+  "history": [
+    {
+      "step": 0,
+      "mu_eV": 15.039075984517108,
+      "occupation_residual": 0.41780259707375933,
+      "electrons": 24.0,
+      "holes": 1.0
+    },
+    {
+      "step": 1,
+      "mu_eV": 15.040328070445211,
+      "occupation_residual": 0.0018097683592250835,
+      "electrons": 24.0,
+      "holes": 1.0
+    },
+    {
+      "step": 2,
+      "mu_eV": 15.040322712905931,
+      "occupation_residual": 2.1204018074705289e-07,
+      "electrons": 24.0,
+      "holes": 1.0
+    }
+  ],
+  "sha256": {
+    "/data/code/atomx/scripts/exciting_core_scf.py": "bcda2fd6868d971a60eb4c7309a861d5fd653b00495a9a68479de46c060be6d3",
+    "/data/code/abacus-v3.11.0-beta15/build/abacus_std_para": "d6f2b5775bd7ac87ec1cbb2105cec469f1372ecdfff71cb8df84d17f1f9bbdc3",
+    "/home/zzhang/code/abacus-develop/tests/PP_ORB/Ni_ONCV_PBE-1.0.upf": "456e51c6e48dd2add9d78f0c77abf7d460f12b36f1d41f6b378c38b6c43a6237",
+    "/home/zzhang/code/abacus-develop/tests/PP_ORB/O_ONCV_PBE-1.0.upf": "8e871106df466470da52be4481695062782fb6c774bfd6079f4a2b1ae49a6139",
+    "/home/zzhang/code/abacus-develop/tests/PP_ORB/Ni_gga_9au_100Ry_4s2p2d1f.orb": "6d431a54bc59458f9d1a0fd15bc1377fa1819e5c525545367eaefc6e471c6c5e",
+    "/home/zzhang/code/abacus-develop/tests/PP_ORB/O_gga_7au_100Ry_2s2p1d.orb": "d92618d1bc3bae683d4240d80d76a6d8e64f11d920e79aec6d816dddad9332f5",
+    "/tmp/ax3-nio/ground/INPUT": "41eb9d135de8437e53d59d920ca755aa381d0e82e3c8a507a3e4da9eea060d1c",
+    "/tmp/ax3-nio/ground/STRU": "845bd8e31d151ef6044de2fada329ed8cbee7cd70e69af671189b1be269e9f5b",
+    "/tmp/ax3-nio/ground/KPT": "109809520b985be1c11ea431401f5420916fbd8dc4ca81bdd6cad1215336f659",
+    "/tmp/ax3-nio/ground/OUT.NiO_PM/eig_occ.txt": "027d8fc43756d0d6ee94e41b20a9794d90cdeffb462123b863b729a9317fccf4",
+    "/tmp/ax3-nio/ground/OUT.NiO_PM/KPT.info": "601345d2d652679bca4a3bbe32aa384188b17dfbd6ccccdf3a65d16e41e2e631",
+    "/tmp/ax3-nio/ground/OUT.NiO_PM/running_scf.log": "e0dbd6dd23905a279c4eaf282cf350af5f6f153c54e80cde65a17aa1d1c55d4e",
+    "/tmp/ax3-nio/ground/run.log": "9db42c1673ad85400de19b5f0b571c45bd35f83104f031071772a06205c7b4f6",
+    "/tmp/ax3-nio/ground/OUT.NiO_PM/sr_nao.csr": "f24041a6a7a57263ecb775f40a76b7328e62ef65584c14de32a43fe063cfa115",
+    "/tmp/ax3-nio/ground/OUT.NiO_PM/hrs1_nao.csr": "2fbdca502e41c55ac6091b846d7d51aff03fafdd7918b80235bca2cb4da9e235",
+    "/tmp/ax3-nio/hole00/INPUT": "e19008d16f2b011ba5ba4d6557a1dbef3402ae59e186dbc025182215007f0cce",
+    "/tmp/ax3-nio/hole00/STRU": "845bd8e31d151ef6044de2fada329ed8cbee7cd70e69af671189b1be269e9f5b",
+    "/tmp/ax3-nio/hole00/KPT": "109809520b985be1c11ea431401f5420916fbd8dc4ca81bdd6cad1215336f659",
+    "/tmp/ax3-nio/hole00/OUT.NiO_PM/eig_occ.txt": "fcc56c8dc4c7dfa70ca4ab2b8ab55d31fab4c649db4af0caedc446b39c16fb26",
+    "/tmp/ax3-nio/hole00/OUT.NiO_PM/KPT.info": "601345d2d652679bca4a3bbe32aa384188b17dfbd6ccccdf3a65d16e41e2e631",
+    "/tmp/ax3-nio/hole00/OUT.NiO_PM/running_scf.log": "81957039b38e6a2370cb6d6bfdad72a9538e5712d58c0f3e6d0d558bbd2fe930",
+    "/tmp/ax3-nio/hole00/run.log": "dae4700ced1f20b4ae325be014d8325695220b6ce39c249dcff4443dfb4a1a13",
+    "/tmp/ax3-nio/hole00/OUT.NiO_PM/sr_nao.csr": "c158ace12c57748a55b6948b725f512798d2643a6d25e578b0f6653c3fc6e930",
+    "/tmp/ax3-nio/hole00/OUT.NiO_PM/hrs1_nao.csr": "12e2152727affe1636df159d7ad5a582cb712baaa118f2c030d9f851ad31c113",
+    "/tmp/ax3-nio/hole01/INPUT": "99aa11f7ab3f00dfb87bf7029fbdb442cc2adfa0ea5700d8c0614781d763bafd",
+    "/tmp/ax3-nio/hole01/STRU": "845bd8e31d151ef6044de2fada329ed8cbee7cd70e69af671189b1be269e9f5b",
+    "/tmp/ax3-nio/hole01/KPT": "109809520b985be1c11ea431401f5420916fbd8dc4ca81bdd6cad1215336f659",
+    "/tmp/ax3-nio/hole01/OUT.NiO_PM/eig_occ.txt": "6e4f30b134a5012c447c912c5825b1400319d3e973f3fc1eda3ddce015464c3b",
+    "/tmp/ax3-nio/hole01/OUT.NiO_PM/KPT.info": "601345d2d652679bca4a3bbe32aa384188b17dfbd6ccccdf3a65d16e41e2e631",
+    "/tmp/ax3-nio/hole01/OUT.NiO_PM/running_scf.log": "b3a424476150026c36505849c1444dc509418f31178db23d862b4547a231ee85",
+    "/tmp/ax3-nio/hole01/run.log": "98377fdfc762af5e8c336c6b54c1e10bb3f4a2a049496131c19e3067a0809909",
+    "/tmp/ax3-nio/hole01/OUT.NiO_PM/sr_nao.csr": "52ae1490d9ac479b2dd892eaa3605971d794453f79103d3eab901c475479673d",
+    "/tmp/ax3-nio/hole01/OUT.NiO_PM/hrs1_nao.csr": "081025defea3f4f27e21d57615e86512d8220fd09e7bb0f62d5238c60c21f13b",
+    "/tmp/ax3-nio/hole02/INPUT": "d1a45177ca646989b8cb2395aa8c20b35f027df4eb1d61f9f4dd39c7ca82426f",
+    "/tmp/ax3-nio/hole02/STRU": "845bd8e31d151ef6044de2fada329ed8cbee7cd70e69af671189b1be269e9f5b",
+    "/tmp/ax3-nio/hole02/KPT": "109809520b985be1c11ea431401f5420916fbd8dc4ca81bdd6cad1215336f659",
+    "/tmp/ax3-nio/hole02/OUT.NiO_PM/eig_occ.txt": "fc777ed81d15be1e19e9286f7bb4cc0c11a6998895fde84e162254f5d01088e6",
+    "/tmp/ax3-nio/hole02/OUT.NiO_PM/KPT.info": "601345d2d652679bca4a3bbe32aa384188b17dfbd6ccccdf3a65d16e41e2e631",
+    "/tmp/ax3-nio/hole02/OUT.NiO_PM/running_scf.log": "3b672e34cf459ad70ee4ee1ce4d5c4015ffc62151c8df2ae2e4f71ac6e0d770c",
+    "/tmp/ax3-nio/hole02/run.log": "f52bf5736ce24d177adc3c3e9930b0a4e55163a2e7c20c7da6078749c3866a08",
+    "/tmp/ax3-nio/hole02/OUT.NiO_PM/sr_nao.csr": "e528525de417bae0c49aecc2a660a5550595f755ae924f24204f19902632aca2",
+    "/tmp/ax3-nio/hole02/OUT.NiO_PM/hrs1_nao.csr": "d74f2bb48736cf547f0315b841b63601e2327e556999bf00328aca7477bb76a8"
+  }
+}

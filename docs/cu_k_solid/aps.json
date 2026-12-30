@@ -1,0 +1,86 @@
+{
+  "input_sha256": {
+    "xas-database/xaslib/89_Cu_Foil_rt_2016Foils_13IDE_01.xdi": "d99483b3550716f4f0ca0b4a3ccaa7412d2fe10bf40e70535d48e62ecde16019",
+    "webapp/xasnorm.py": "6d5f24b72e537514db12e37082ef719123fe68c59996efd1c1c96078bb332c3b",
+    "predictions.csv": "d50027b3322704df18c6aa19db80c2e370e3abe814d9ffa094da39272419b352",
+    "feff/results.npz": "5568546ff49393f3ddabd87f79f1d467b41ad1340617af51ff99998db2c0945b"
+  },
+  "script_sha256": "352db4c4127f4162e148850c0e319d75d3529a6b13db32b9fd214a36e7b6cd7b",
+  "score_sha256": "5b45170040310617fb3ab7737071e065db622d8687b23d916086de4654912f33",
+  "numpy": "2.2.6",
+  "scipy": "1.15.3",
+  "room_temperature_assumed_K": 293,
+  "n_points": 532,
+  "rbkg_A": 1.0,
+  "primary": "derivative",
+  "grid_inv_A": [
+    3,
+    9,
+    0.1
+  ],
+  "observable": "k\u00b2\u03c7 [\u00c5\u207b\u00b2], positive edge \u03bc=ln(i0/itrans)",
+  "derivative": {
+    "e0_eV": 8980.1,
+    "edge_step": 2.653653875170794,
+    "interior_knots": 9,
+    "spline_verified": true,
+    "n_above": 402,
+    "k_domain_inv_A": [
+      0.16200872948731956,
+      12.988887599034191
+    ],
+    "scores": {
+      "atomx_79": {
+        "pearson_r": 0.8393168245462872,
+        "R": 0.41884057675455044,
+        "norm_ratio": 1.187784044290592
+      },
+      "matched_79": {
+        "pearson_r": 0.838631360366134,
+        "R": 0.3988653521742118,
+        "norm_ratio": 1.1558754860910279
+      },
+      "feff6_scf_debye": {
+        "pearson_r": 0.8089165684214885,
+        "R": 0.47276512591447906,
+        "norm_ratio": 1.1635854156751895
+      }
+    },
+    "wins_both": {
+      "atomx_79": true,
+      "matched_79": true
+    }
+  },
+  "scan_header": {
+    "e0_eV": 8979.0,
+    "edge_step": 2.653985924813249,
+    "interior_knots": 9,
+    "spline_verified": true,
+    "n_above": 413,
+    "k_domain_inv_A": [
+      0.16200872948731956,
+      12.999996775887071
+    ],
+    "scores": {
+      "atomx_79": {
+        "pearson_r": 0.7592222488748203,
+        "R": 0.5733267478286994,
+        "norm_ratio": 1.1425303402445854
+      },
+      "matched_79": {
+        "pearson_r": 0.7587860677703558,
+        "R": 0.5512723763953078,
+        "norm_ratio": 1.1118374747934117
+      },
+      "feff6_scf_debye": {
+        "pearson_r": 0.7238674437018499,
+        "R": 0.6344479613726679,
+        "norm_ratio": 1.1192536616948912
+      }
+    },
+    "wins_both": {
+      "atomx_79": true,
+      "matched_79": true
+    }
+  }
+}

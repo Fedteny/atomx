@@ -1,0 +1,15 @@
+{
+  "scripts/tier2_cu_predict.py": {
+    "current": "3e713499624c6468f2688d3f487f87a02e7ee712f131e93b44c3062e0d260650",
+    "before_tf": "7355995a027c18b351c85be0c076a87e1145d7217f1fbeda893e1c08eeb47807",
+    "original": "1dfa74e4adf0713dd4da66b602e9c0028a5dd19dd36c93a36576adafdc4a6841"
+  },
+  "docs/spectra_tier2/reciprocal/paired.py": {
+    "current": "220d3a5e560c2a70f68f76b4116ea2b84713c03d52055533ce766d4da37694da",
+    "before_tf": "1b03815a9d298b33db6dacbdef3e462d9d4eeeb19eda6f427ed847dbb7d04899"
+  },
+  "docs/spectra_tier2/reciprocal/refine.py": {
+    "current": "cd98076eafc1dec268e91f0c2d3e3026d78bcc47b2375bcd3f72fe7c2162cfe3",
+    "before_tf": "38138f65c8330550d5c468ed7e594a3e1be3b00eb8270ac2b0e89b8cb43d5dd3"
+  }
+}

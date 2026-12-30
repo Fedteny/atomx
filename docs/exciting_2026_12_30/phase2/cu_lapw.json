@@ -1,0 +1,180 @@
+{
+  "ground": {
+    "iterations": 15,
+    "charges": [
+      29.0,
+      12.0,
+      17.0
+    ],
+    "occupations": {
+      "1": 2.0,
+      "2": 4.0
+    },
+    "residuals": {
+      "rms": 2.062116644890814e-11,
+      "deltae": 9.322320693172514e-11,
+      "chgdst": 3.1974286629346387e-13
+    },
+    "fermi_Ha": 0.275336977665,
+    "EF_minus_core_eV": {
+      "1": 928.6719858336197,
+      "2": 908.1784998465798
+    }
+  },
+  "L3": {
+    "iterations": 15,
+    "charges": [
+      28.96875,
+      11.96875,
+      17.0
+    ],
+    "occupations": {
+      "1": 2.0,
+      "2": 3.96875
+    },
+    "residuals": {
+      "rms": 1.3064301466134794e-11,
+      "deltae": 7.571543392259628e-10,
+      "chgdst": 1.4745245252935744e-12
+    },
+    "fermi_Ha": 0.272823939966,
+    "EF_minus_core_eV": {
+      "1": 930.0678822905886,
+      "2": 909.5527897551012
+    }
+  },
+  "L2": {
+    "iterations": 15,
+    "charges": [
+      28.96875,
+      11.96875,
+      17.0
+    ],
+    "occupations": {
+      "1": 1.96875,
+      "2": 4.0
+    },
+    "residuals": {
+      "rms": 2.679790642710086e-11,
+      "deltae": 3.5993252822663635e-10,
+      "chgdst": 2.8228695615863186e-12
+    },
+    "fermi_Ha": 0.272823003691,
+    "EF_minus_core_eV": {
+      "1": 930.0897769489758,
+      "2": 909.5740089313698
+    }
+  },
+  "sha256": {
+    "/data/code/atomx/scripts/exciting_cu_lapw.py": "56deadf8a6ed2f2bf568b4585ec2f8c86de1c736653e29c0a4180eb55938c0a4",
+    "/tmp/ax2-exc/b/src/exciting_serial": "4b1a7067f0b06f532f23544ee729cd95de6014c45609e94ddf9528d68faf9773",
+    "/tmp/ax2-exc/b/src/libexcitingLib.so": "17fb41744dd63601efaeb0f248313ba729bc318e863962fd2172f40b52b3934f",
+    "/home/zzhang/code/exciting/exciting/species/Cu.xml": "c22a6adf95b054c37b61143667e4c70a867de19e9e4711aa052c0666b2a89834",
+    "/data/code/atomx/docs/exciting_2026_12_30/phase2/export_cu.py": "8b149a6f7c0c5a3de7e8cf261f176f3aaa0a4b84cfe355cc68db163d7fbc7318",
+    "/tmp/ax4-cu-lapw/ground/ax_cu_0001": "3582a509d9d3a8dee621fccbff0919a65d6f8aa58e0cfd1f9446e1b182dc24c1",
+    "/tmp/ax4-cu-lapw/ground/ax_cu_0002": "576fb49e3a8a372e6f12050dd292eccb2685f38fb891f1b068e8f35a9c844c22",
+    "/tmp/ax4-cu-lapw/ground/ax_cu_0003": "99f9977325c4837147003d9db51aa940f7c36efc3df86e8115a7d525b423022a",
+    "/tmp/ax4-cu-lapw/ground/ax_cu_0004": "e6545c1ef983399df97043b07905d187a43472e1595e55f097a8bac1b132c11d",
+    "/tmp/ax4-cu-lapw/ground/ax_cu_0005": "773968f8dd852172026d64c3ac4d5dbbe60dfad4d03f305f8b8e55f5f4e9f5b0",
+    "/tmp/ax4-cu-lapw/ground/ax_cu_0006": "4d2b49fd31b3113b4badb3b18ffe17fd2cde4924a1de46a6f6e59070f1da9fe2",
+    "/tmp/ax4-cu-lapw/ground/ax_cu_0007": "beff828f9f12b9f7af042be535b9e6f81e6060d454df36ff49fe44f399d9640c",
+    "/tmp/ax4-cu-lapw/ground/ax_cu_0008": "2b34d25d1e1b3087dcf05695e935996b091d2a5a985fc4393810d94e4f9f2db2",
+    "/tmp/ax4-cu-lapw/ground/ax_cu_0009": "e0c49c4700b29a82798d9b0f6af42cc3b208823422caa9d91bf40ac33d0a905f",
+    "/tmp/ax4-cu-lapw/ground/ax_cu_0010": "6743d17d575e75f6e45d41880c507653d2865259c2fdc75d7d71fcb3fd19d9a9",
+    "/tmp/ax4-cu-lapw/ground/ax_cu_0011": "1a6f65475a1b3a01100b7ae197ac92ebfcce080675821e0d4a41811fdec6b223",
+    "/tmp/ax4-cu-lapw/ground/ax_cu_0012": "81669962b715b19e5828d48b084096dac7155b077414ca9c21d548ae42e5bf78",
+    "/tmp/ax4-cu-lapw/ground/ax_cu_0013": "8a4d193f4f188d9d6692b191f20e1d6c61247af96e42a40e55b86a9c0f2be9f9",
+    "/tmp/ax4-cu-lapw/ground/ax_cu_0014": "bf6d50c18fbe45cd5b65272c6dd0606e2792f09d0b83e3a09747ea8157457524",
+    "/tmp/ax4-cu-lapw/ground/ax_cu_0015": "97aa9eec038525a154a69ec0283add15fb795c97c8915194c674d0cdbedf78af",
+    "/tmp/ax4-cu-lapw/ground/ax_cu_0016": "28fd1ca5796f74e402d08de0d130d606df8c3e6e3f7d19e42499d3af3f73de71",
+    "/tmp/ax4-cu-lapw/ground/ax_cu_0017": "4a122538ec233955ee88adc55654bbc97b5224e9dd887594d17ce0b7eba1d388",
+    "/tmp/ax4-cu-lapw/ground/ax_cu_0018": "be3be0fc4fed4420049443a6d83639a66d4a72fb152e70648630488ec3bda6ea",
+    "/tmp/ax4-cu-lapw/ground/ax_cu_0019": "f154c528c8690b9a8be6cdee9a9357b7850d373630106ac2b989e839c557a754",
+    "/tmp/ax4-cu-lapw/ground/ax_cu_0020": "7ad9d1ebb9c5ce310655ddd83b568c9fc5f0683fcd905db5de1c813dea284b75",
+    "/tmp/ax4-cu-lapw/ground/ax_cu_0021": "6832c30313770e96afa48de6acf501335217c4a0921e460224d3c11d42918cf9",
+    "/tmp/ax4-cu-lapw/ground/ax_cu_0022": "623b54269d854f1a8d2a2d5a46323309a27b1095cd483f792ee91f41cf22445f",
+    "/tmp/ax4-cu-lapw/ground/ax_cu_0023": "af81a82c34800221c989bdcf24ed4236478e15bcc5f8d58fa320ad7d209720d4",
+    "/tmp/ax4-cu-lapw/ground/ax_cu_0024": "008e7b4ec58691702ba6165f955ce28d31c0d032e7dc540addcf10fbb933b12d",
+    "/tmp/ax4-cu-lapw/ground/ax_cu_0025": "f6280db05df26bfdd5ba22adb5a83a27e5305b8fead1412873ae01eab15e02a5",
+    "/tmp/ax4-cu-lapw/ground/ax_cu_0026": "54834218722677fe4aa85f5a32decaf17bad801af603ef047ee8a73b5b9718aa",
+    "/tmp/ax4-cu-lapw/ground/ax_cu_0027": "ef72be9eeaa7a8da7fad3fcef482ab769a4a116efe1ec300373ec58bf6cded53",
+    "/tmp/ax4-cu-lapw/ground/ax_cu_0028": "9cc426cc87bc10d179b14b867436541c0e499d3d5e195cfa02c654972aa6a1a5",
+    "/tmp/ax4-cu-lapw/ground/ax_cu_0029": "c3c4a3dd40ff0b1262c94f4855900d943fc30419ea83f605796c9904ccedfc1c",
+    "/tmp/ax4-cu-lapw/ground/Cu.xml": "7efc6d4444a27a8e890e2ddd8dabb00f193929f4110e0be27875a9923ef9ec8c",
+    "/tmp/ax4-cu-lapw/ground/input.xml": "f618de08454c76b425e227cddaf44234c2b9029975f28ffd215973d1bf1fd6a9",
+    "/tmp/ax4-cu-lapw/ground/INFO.OUT": "08e4ea6eb9774cc27efca2b0884316c46a121890f8f116da659917880ba03e55",
+    "/tmp/ax4-cu-lapw/ground/info.xml": "7231d2631686947d858cbd2c2834e935d26db6732b77d425e2b4f3597593d2ce",
+    "/tmp/ax4-cu-lapw/ground/evalcore.xml": "45f22d03b98678e078c7b51032f76906dd62018df281cf7d4293eac442700b7b",
+    "/tmp/ax4-cu-lapw/ground/eigval.xml": "bed1ef63fe6e738497d9bdfdfe52946b2bb00501dae9d58d07d7031710b205a3",
+    "/tmp/ax4-cu-lapw/L3/ax_cu_0001": "01fe5ed82f823bd911ce87ba802186be1641fbeecd0529ab1bd3dd56abc3a901",
+    "/tmp/ax4-cu-lapw/L3/ax_cu_0002": "ca0fe28b893d9dee8e2e2a4965141969e8064357cb32912d1181e6f730e0f623",
+    "/tmp/ax4-cu-lapw/L3/ax_cu_0003": "488d12c9ce8fcb903803851cffdc8dc94769cb242b67915952dd2d274be0a1ad",
+    "/tmp/ax4-cu-lapw/L3/ax_cu_0004": "b6e865eb05c7d896c7e514e7089b94dbe7e9c155ef386bb44435e8d92354b81c",
+    "/tmp/ax4-cu-lapw/L3/ax_cu_0005": "3152d2a2fe49c2b4c3e865031472adb1271e62d20cb4290d5d04255978391963",
+    "/tmp/ax4-cu-lapw/L3/ax_cu_0006": "9ab8a5e07c71f65325ec64b778009f5d0ed40fe208bcaa73ba24b640f5128a3b",
+    "/tmp/ax4-cu-lapw/L3/ax_cu_0007": "cf11ee19cafbcdce341289f2d8eee5a9f65dce5b6b7aa8702e135411dc503edc",
+    "/tmp/ax4-cu-lapw/L3/ax_cu_0008": "7e48303eabd9cdf13643ff561b2242e6fddf4677819db173c395e2cfff0fe10c",
+    "/tmp/ax4-cu-lapw/L3/ax_cu_0009": "86febf55831b756ede3e750fe722b223136c0ec9c365b7ea9aa47b4a49376def",
+    "/tmp/ax4-cu-lapw/L3/ax_cu_0010": "9d59e438359666b747668f3a66a593d0b38c7350312287569238bf6ef62340ea",
+    "/tmp/ax4-cu-lapw/L3/ax_cu_0011": "0537ead4b8765b0d23e97b1e8e1ef1bc2ba0b232d4200f075d427043f202b272",
+    "/tmp/ax4-cu-lapw/L3/ax_cu_0012": "0d2ea7937bb92afa51b4fcf49b4aa12a2bbcb33cf0059c7d7f730fff7734e650",
+    "/tmp/ax4-cu-lapw/L3/ax_cu_0013": "ac99973eb7bbeb072d9fc2110ef0036b158069197ba219b25a92875d1a202b89",
+    "/tmp/ax4-cu-lapw/L3/ax_cu_0014": "e6aabb8426e27c626abb93dbf90dccbcd6e117b24299be8a1ac4abc67524818b",
+    "/tmp/ax4-cu-lapw/L3/ax_cu_0015": "e12876624caf084a7bc0109624ef0cae688739da7f7ae19a055377a1dedba1a6",
+    "/tmp/ax4-cu-lapw/L3/ax_cu_0016": "140d1e5af5caa3bf547008cdaa87b59d3c3456c12325b195e7a295f13baaa3c4",
+    "/tmp/ax4-cu-lapw/L3/ax_cu_0017": "28cb494d236dc106bda732f84bb8621fec92342d9e7e4f8fa424dd08e3324ec3",
+    "/tmp/ax4-cu-lapw/L3/ax_cu_0018": "1b4aea9ac6fdbfedf9314c37227fd1ca0c506845025bcefc2d81479eb251ccbf",
+    "/tmp/ax4-cu-lapw/L3/ax_cu_0019": "372ddcffbae47d2d8cc4d9d0f78ec9a7bf7f2a178e2d67fed617571f2bddd3a5",
+    "/tmp/ax4-cu-lapw/L3/ax_cu_0020": "c4a22a5ad9b61b79f0a52f4f67c49dc2081497d8d079eae6e8513bab87e21cdf",
+    "/tmp/ax4-cu-lapw/L3/ax_cu_0021": "24aaff020187eb51c9adf39f5b6c5a09919a1abdfedfec176523c3369bb793d9",
+    "/tmp/ax4-cu-lapw/L3/ax_cu_0022": "6c266af361fe96c6120738be0ca9dcaa11b4f0b33b3e1bdf599107d5fc851bfd",
+    "/tmp/ax4-cu-lapw/L3/ax_cu_0023": "7e5399e2e6935c868e1475f6e265341078e3b405e896974fdde88c39bf0f061b",
+    "/tmp/ax4-cu-lapw/L3/ax_cu_0024": "924ed76e79df5cd0060425796de2c7cd925b1f0cb00a839995d3cf5446ee0fd9",
+    "/tmp/ax4-cu-lapw/L3/ax_cu_0025": "21e0ac3505ba652f15a9ce32ad1caf841880778c2ffd12a521e39224e95e9ec3",
+    "/tmp/ax4-cu-lapw/L3/ax_cu_0026": "8e793b75393cfdc11b258f2e79211c3ee3c0515a0d47bef837c496b7ccdb14ce",
+    "/tmp/ax4-cu-lapw/L3/ax_cu_0027": "3a2177bdee537e13be62125e50ea6a4e502c3860e669beaa6bcbb72552e223cb",
+    "/tmp/ax4-cu-lapw/L3/ax_cu_0028": "936e0d12568e54d24810bd3c18340e4f7fb4278d20266ba1c616d65906c1a939",
+    "/tmp/ax4-cu-lapw/L3/ax_cu_0029": "e2124c4ebfd16e3697e71aa42313314fdfe3e265a638ac60d94f901a0757c852",
+    "/tmp/ax4-cu-lapw/L3/Cu.xml": "d224571879d9e740b82ab5a10225e112665357449ce16006bffa09fd55a581fa",
+    "/tmp/ax4-cu-lapw/L3/input.xml": "f618de08454c76b425e227cddaf44234c2b9029975f28ffd215973d1bf1fd6a9",
+    "/tmp/ax4-cu-lapw/L3/INFO.OUT": "70dc607d573ef36bb08af6ddf24232983f16989eafd24fae2718675816c27859",
+    "/tmp/ax4-cu-lapw/L3/info.xml": "b0a26f30d80cf799b1b31748fb41ea2060f456e0f4fd191251b5e87ad2d5af96",
+    "/tmp/ax4-cu-lapw/L3/evalcore.xml": "90cdd815307f8255a127004ccc7d4b631e31caffcec588af6fe4864696b632c0",
+    "/tmp/ax4-cu-lapw/L3/eigval.xml": "d941a6dd98dc43076b57c949943144c3c406a4a695396f0371cfac983e28c203",
+    "/tmp/ax4-cu-lapw/L2/ax_cu_0001": "f4eb6e723b51d638a6c919f70f1dd94f7d9348268f175d92f4b0da72a7d03722",
+    "/tmp/ax4-cu-lapw/L2/ax_cu_0002": "be374c13c5211b8b200179ed5e0a2b89671e385f94c61b3fc9f2fc64d14981b2",
+    "/tmp/ax4-cu-lapw/L2/ax_cu_0003": "cac32e36641d720a2b604a26cfe37412d0fe5fe5c6b7466b8abb2618fa48dcd2",
+    "/tmp/ax4-cu-lapw/L2/ax_cu_0004": "3fae3f309feb31d9abf5cc71937d984ff28ba6b697cd3db0e075786882547467",
+    "/tmp/ax4-cu-lapw/L2/ax_cu_0005": "ccadcc681bd7437e760dadd3d86562d77574e22b0c5bb61ad521d5357331c9ef",
+    "/tmp/ax4-cu-lapw/L2/ax_cu_0006": "e9e60d70b2f729a0e9ded8d57df9619fbf8bacf464f70f4a3dc45fc760a9e5ef",
+    "/tmp/ax4-cu-lapw/L2/ax_cu_0007": "817b15a0d596aea3b637daa3aea84991680d4c0aa017142d66eaa572b0fa36c3",
+    "/tmp/ax4-cu-lapw/L2/ax_cu_0008": "ef8a8da8fb6a252cefb1ef3c0a95dd5bce9d86f8ab0c0c0188c9e683f38b12c6",
+    "/tmp/ax4-cu-lapw/L2/ax_cu_0009": "eecdf14f096aac7da24ddbff189f27c3bb78aa7a0583a6a810c82a5c0a453e28",
+    "/tmp/ax4-cu-lapw/L2/ax_cu_0010": "2f04dcf1a67f90c85c2e80a48efea0768670d901870f38fa2d64bff4c39c5624",
+    "/tmp/ax4-cu-lapw/L2/ax_cu_0011": "7f95874fdf35675219da680abafd2601f1cab21ee077085231f23e86c00ca946",
+    "/tmp/ax4-cu-lapw/L2/ax_cu_0012": "7c02f4d0c3d287b6f00a960d12874487a47aa6ca1930584ddd1fe2d59db9db0f",
+    "/tmp/ax4-cu-lapw/L2/ax_cu_0013": "b44a3eaa094d7bb292309cb312c1224b05bb661ef957ad08ccb2ce017272419a",
+    "/tmp/ax4-cu-lapw/L2/ax_cu_0014": "7b47ad27dcf69f407bda4f0729ec2b03981801a2b3514ff4298e96a7e5efe6f5",
+    "/tmp/ax4-cu-lapw/L2/ax_cu_0015": "c674cef8e0332cd7543d96281aa13005d14637ab7b9d4f487d59ce27e6b9f834",
+    "/tmp/ax4-cu-lapw/L2/ax_cu_0016": "6f2ccc0ae85cbe1650491de0b905a1d8a2aa41eb3ec3bb4554324ed59c0e09da",
+    "/tmp/ax4-cu-lapw/L2/ax_cu_0017": "01b7925b97e29104304c787b52a8c240e39121a9de269556d7bd5d9d7328a639",
+    "/tmp/ax4-cu-lapw/L2/ax_cu_0018": "72e316c7f48c4fdc16544c5c5160533f46e7c8e9ba3679f44eedbfa8c69d2398",
+    "/tmp/ax4-cu-lapw/L2/ax_cu_0019": "8bc43e379cd2015e965abaa586c1792073a650627d855a645a2f7f6fefef26bc",
+    "/tmp/ax4-cu-lapw/L2/ax_cu_0020": "de9ec064daa6578ee68bad466cf880ee090493a398931011bf81a61b4b39c1b5",
+    "/tmp/ax4-cu-lapw/L2/ax_cu_0021": "86afeb0b16d6db1b0135de0d4a584a6425b90abdec89774c5b44cd053684678d",
+    "/tmp/ax4-cu-lapw/L2/ax_cu_0022": "3e9d859e682c7020d392cf6f09405f75a6ae593d0e3ba15ed55be74162552021",
+    "/tmp/ax4-cu-lapw/L2/ax_cu_0023": "55912b5de83be206494b1e108a4bb93e7b62017d3f9139b781100aa4197c6499",
+    "/tmp/ax4-cu-lapw/L2/ax_cu_0024": "1a9057b20f37b8c31ac223c9feb839040867513489c6512d46d777a55cf6652c",
+    "/tmp/ax4-cu-lapw/L2/ax_cu_0025": "f59d1e7c8832057518955346061df2825e1fc6add8cf5dc1f50c5a6c9080b02b",
+    "/tmp/ax4-cu-lapw/L2/ax_cu_0026": "5c7baec0def198a59f9726c70e7ac5fe67f1fe4566fdb000a60e11759634528c",
+    "/tmp/ax4-cu-lapw/L2/ax_cu_0027": "06aca780e29b0bccdc909572884757f2198c74c33347f414fbef3088fba27514",
+    "/tmp/ax4-cu-lapw/L2/ax_cu_0028": "412b46ab821f8f12dfecf74fb9e73c3839231454ea7361a8ea03a979285ebd59",
+    "/tmp/ax4-cu-lapw/L2/ax_cu_0029": "5e2897fdea06023757d5d43173c8074d6833f7d30a6c4778545ed39965421831",
+    "/tmp/ax4-cu-lapw/L2/Cu.xml": "8933ebe56cfa22eca79a7b93f3efd686032aafbe40b8da06c3ea380e4cbb014d",
+    "/tmp/ax4-cu-lapw/L2/input.xml": "f618de08454c76b425e227cddaf44234c2b9029975f28ffd215973d1bf1fd6a9",
+    "/tmp/ax4-cu-lapw/L2/INFO.OUT": "43af94640c56aba75f924aed35a6a9519579795fff7e9cdc125bcef58acb1256",
+    "/tmp/ax4-cu-lapw/L2/info.xml": "e8015ffb9442d37cbbe12fab3f857ddd566b31336d9d2ede6426619054ed1095",
+    "/tmp/ax4-cu-lapw/L2/evalcore.xml": "3c1632b9021228920bba41e54ec1de3b22e8d5614eb044a664f9def759b1a437",
+    "/tmp/ax4-cu-lapw/L2/eigval.xml": "e24fc152f58c0da64e4edc20d066a6576db2feaadef913e4fa6aee7d0376a544"
+  }
+}

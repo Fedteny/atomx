@@ -1,0 +1,272 @@
+--- a/src/atomx/scattering/closed_paths.py
++++ b/src/atomx/scattering/closed_paths.py
+@@ -2,2 +1,0 @@
+-
+-from itertools import islice
+@@ -7 +5 @@
+-from atomx.scattering.debye import _path_weights, correlated_debye_msrd
++from atomx.scattering.debye import correlated_debye_msrd, correlated_debye_path_msrd
+@@ -77,31 +74,0 @@
+-    return closed_paths_temperatures(
+-        positions_A,
+-        p_Ainv,
+-        phases,
+-        kappa_Ainv,
+-        temperatures_K=[temperature_K],
+-        half_length_A=half_length_A,
+-        max_legs=max_legs,
+-    )[0]
+-
+-
+-def closed_paths_temperatures(
+-    positions_A,
+-    p_Ainv,
+-    phases,
+-    kappa_Ainv,
+-    *,
+-    temperatures_K,
+-    half_length_A=5.5,
+-    max_legs=4,
+-):
+-    """Evaluate :func:`closed_paths` for a vector of temperatures in kelvin.
+-
+-    Return a list of independent results in input order. All temperatures
+-    share geometry, phases, momentum and loss. No electronic data survives
+-    the call. Changing any of these inputs (e.g. thermal expansion) requires
+-    a separate call. Leg-damped all-orders propagators are still T-dependent.
+-    Limits: four million site pairs, two million live prefixes, estimated
+-    output 512 MiB, translations 512 MiB per batch and 256 MiB for the
+-    half-path wave and amplitude buffers. These are not process RSS limits.
+-    """
+@@ -110 +76,0 @@
+-    temps = np.asarray(temperatures_K)
+@@ -115,2 +81 @@
+-            a.dtype.kind in "iuf" and np.isfinite(a).all()
+-            for a in (xyz, d, decay, temps)
++            a.dtype.kind in "iuf" and np.isfinite(a).all() for a in (xyz, d, decay)
+@@ -129,3 +94,2 @@
+-        or temps.ndim != 1
+-        or not temps.size
+-        or np.any(temps < 0)
++        or not np.isfinite(temperature_K)
++        or temperature_K < 0
+@@ -136 +99,0 @@
+-    max_legs = int(max_legs)  # avoid narrow NumPy integer overflow in budget arithmetic
+@@ -139,12 +102,2 @@
+-
+-    if len(xyz) ** 2 > 4_000_000:
+-        raise ValueError("path geometry exceeds four million pair distances")
+-    # Count the output buffers, copied counts and per-temperature Python
+-    # objects including array headers, even on very short momentum grids.
+-    per_temp = (len(p) + 1) * (max_legs - 1) * 16 + 1024
+-    if int(temps.size) * per_temp > 512 * 2**20:
+-        raise ValueError("path results exceed 512 MiB")
+-    _, reps, kind = np.unique(
+-        d.swapaxes(0, 1), axis=0, return_index=True, return_inverse=True
+-    )
+-    kind = kind.ravel()
++    n = d.shape[2] ** 2
++    types = np.unique(d.swapaxes(0, 1), axis=0, return_inverse=True)[1].ravel()
+@@ -153,49 +106,8 @@
+-    spectra = np.zeros((len(temps), 2, len(count), len(p)))
+-    paths = _classes(xyz, kind, 2 * half_length_A, max_legs)
+-    # Bound complex wave storage and class-by-k amplitudes before allocating.
+-    # At most six half-path nodes per class, each with three p sources.
+-    n = d.shape[2] ** 2
+-    batch = min(8192, (256 * 2**20) // (max_legs * 3 * n * 16 + len(p) * 32))
+-    if not batch:
+-        raise ValueError("single path workspace exceeds 256 MiB")
+-    while records := list(islice(paths, batch)):
+-        vertices, multiplicities = zip(*records, strict=True)
+-        mult = np.asarray(multiplicities)
+-        order = np.array([len(v) - 2 for v in vertices])
+-        np.add.at(count, order, mult)
+-        np.add.at(classes, order, 1)
+-        amplitudes = _amplitudes(xyz, vertices, kind, p, d[:, reps], d[:, 0, 1])
+-        # Group by leg count, retaining identical sites on every revisit.
+-        for row in np.unique(order):
+-            take = np.flatnonzero(order == row)
+-            points = xyz[np.stack([vertices[i] for i in take])]
+-            lengths, weights = _path_weights(points)
+-            distances = np.linalg.norm(points[:, :, None] - points[:, None, :], axis=-1)
+-            base = (
+-                amplitudes[take]
+-                * mult[take, None]
+-                * np.exp(-lengths.sum(1)[:, None] * decay)
+-            )
+-            for j, temp in enumerate(temps):
+-                pair = correlated_debye_msrd(distances, temperature_K=temp)
+-                exact = 2 * np.sum(weights * pair, axis=(1, 2))
+-                idx = np.arange(points.shape[1])
+-                leg = pair[:, idx, np.roll(idx, -1)].sum(axis=1)
+-                for dest, rate in zip(spectra[j, :, row], (exact, leg), strict=True):
+-                    dest += (base * np.exp(-rate[:, None] * p**2)).sum(axis=0)
+-    if not np.isfinite(spectra).all():
+-        raise ArithmeticError("nonfinite Cu path amplitudes")
+-    return [
+-        dict(exact=exact, leg=leg, count=count.copy(), classes=classes.copy())
+-        for exact, leg in spectra
+-    ]
+-
+-
+-def _amplitudes(xyz, vertices, kind, p, phases, center):
+-    """Contract directed prefix/suffix trees with no amplitude screening."""
+-    n = phases.shape[2] ** 2
+-    vectors, forward, backward = {}, {}, {}
+-    left = np.empty(len(vertices), dtype=int)
+-    right = np.empty_like(left)
+-    for i, path in enumerate(vertices):
+-        steps = xyz[np.roll(path, -1)] - xyz[path]
++    exact = np.zeros((max_legs - 1, len(p)))
++    leg = np.zeros_like(exact)
++    result = dict(exact=exact, leg=leg, count=count, classes=classes)
++    catalog = []
++    vectors = {}
++    for path, mult in _classes(xyz, types, 2 * half_length_A, max_legs):
++        points = xyz[path]
++        steps = np.roll(points, -1, axis=0) - points
+@@ -205,16 +117,12 @@
+-        # The join site's t is on the incoming side exactly once. Repeated
+-        # visits to the absorber inside the path scatter like any other site.
+-        mid = (len(path) + 1) // 2
+-        prefix = suffix = -1
+-        for j in range(mid):
+-            key = (prefix, ids[j], kind[path[j + 1]])
+-            prefix = forward.setdefault(key, len(forward))
+-        for j in range(len(path) - 1, mid - 1, -1):
+-            key = (suffix, ids[j], kind[path[(j + 1) % len(path)]])
+-            suffix = backward.setdefault(key, len(backward))
+-        left[i], right[i] = prefix, suffix
+-
+-    ell = np.repeat(np.arange(phases.shape[2]), 2 * np.arange(phases.shape[2]) + 1)
+-    incoming = np.empty((len(forward), n, 3), complex)
+-    outgoing = np.empty((len(backward), 3, n), complex)
+-    result = np.empty((len(vertices), len(p)))
++        lengths = np.linalg.norm(steps, axis=1)
++        variance = correlated_debye_path_msrd(points, temperature_K=temperature_K)
++        pair = correlated_debye_msrd(lengths, temperature_K=temperature_K)
++        thermal = np.exp(-(p**2) * np.array([[2 * variance], [pair.sum()]]))
++        weight = mult * thermal * np.exp(-decay * lengths.sum())
++        row = len(path) - 2
++        count[row] += mult
++        classes[row] += 1
++        catalog.append((row, path[1:], ids, weight))
++    if not catalog:
++        return result
++    ell = np.repeat(np.arange(d.shape[2]), 2 * np.arange(d.shape[2]) + 1)
+@@ -222,20 +130,15 @@
+-    blocks = _translation_blocks(np.array(list(vectors)), p, phases.shape[2] - 1)
+-    for i in range(len(p)):
+-        u = next(blocks)
+-        t = 0.5 * np.expm1(2j * phases[i][:, ell])
+-        for j, (prev, leg, site) in enumerate(forward):
+-            wave = u[leg, :, read] if prev < 0 else u[leg] @ incoming[prev]
+-            incoming[j] = t[site, :, None] * wave
+-        for j, (prev, leg, site) in enumerate(backward):
+-            outgoing[j] = (
+-                u[leg, read, :] if prev < 0 else (outgoing[prev] * t[site]) @ u[leg]
+-            )
+-        phase = np.exp(2j * center[i])
+-        # The trace is bilinear, not a Hermitian inner product. Only after
+-        # the complex p-channel trace may we retain its real part for chi.
+-        for start in range(0, len(vertices), 128):
+-            sl = slice(start, start + 128)
+-            trace = np.einsum("pij,pji->p", outgoing[right[sl]], incoming[left[sl]])
+-            result[sl, i] = (phase * trace).real / 3
+-        # The first step can be a view of u. Release it before advancing.
+-        del wave, u
++    for i, blocks in enumerate(
++        _translation_blocks(np.array(list(vectors)), p, d.shape[2] - 1)
++    ):
++        t = 0.5 * np.expm1(2j * d[i][:, ell])
++        center = np.exp(2j * d[i, 0, 1])
++        for row, sites, ids, weight in catalog:
++            wave = blocks[ids[0], :, read]
++            for site, idx in zip(sites[:-1], ids[1:-1], strict=True):
++                wave = blocks[idx] @ (t[site, :, None] * wave)
++            trace = np.trace(blocks[ids[-1], read, :] @ (t[sites[-1], :, None] * wave))
++            chi = (center * trace).real / 3
++            exact[row, i] += chi * weight[0, i]
++            leg[row, i] += chi * weight[1, i]
++    if not np.isfinite([exact, leg]).all():
++        raise ArithmeticError("nonfinite Cu path amplitudes")
+--- a/src/atomx/scattering/debye.py
++++ b/src/atomx/scattering/debye.py
+@@ -84,9 +84,2 @@
+-    _, weights = _path_weights(xyz)
+-    distances = np.linalg.norm(xyz[:, None] - xyz[None, :], axis=-1)
+-    return float(np.sum(weights * correlated_debye_msrd(distances, **conditions)))
+-
+-
+-def _path_weights(xyz):
+-    """Leg lengths and coefficients of pair MSRD for one or many closed paths."""
+-    legs = np.roll(xyz, -1, axis=-2) - xyz
+-    lengths = np.linalg.norm(legs, axis=-1)
++    legs = np.roll(xyz, -1, axis=0) - xyz
++    lengths = np.linalg.norm(legs, axis=1)
+@@ -95,2 +88,4 @@
+-    directions = legs / lengths[..., None]
+-    gradient = (np.roll(directions, 1, axis=-2) - directions) / 2
++    directions = legs / lengths[:, None]
++    gradient = (np.roll(directions, 1, axis=0) - directions) / 2
++    distances = np.linalg.norm(xyz[:, None] - xyz[None, :], axis=-1)
++    pair = correlated_debye_msrd(distances, **conditions)
+@@ -99 +94 @@
+-    return lengths, -0.5 * (gradient @ gradient.swapaxes(-1, -2))
++    return float(-0.5 * np.sum((gradient @ gradient.T) * pair))
+--- a/src/atomx/scattering/real_space.py
++++ b/src/atomx/scattering/real_space.py
+@@ -16 +15,0 @@
+-import numba as nb
+@@ -199,41 +197,0 @@
+-@nb.njit(cache=True)
+-def _project_orbits(u, gather, columns, factors):
+-    """Compute (U Q)[reps] directly, preserving unfolded summation order."""
+-    size = gather.shape[0]
+-    out = np.zeros((size, size), np.complex128)
+-    for i in range(size):
+-        for site in range(gather.shape[1]):
+-            row = gather[i, site]
+-            if row < 0:  # no propagation from a site to itself
+-                continue
+-            for j in range(u.shape[1]):
+-                col = columns[site, j]
+-                if col >= 0:
+-                    # Q expands a ket. Its signed complex phase is not conjugated.
+-                    out[i, col] += u[row, j] * factors[site, j]
+-    return out
+-
+-
+-def _orbit_layout(basis, n, size, n_sites, n_k):
+-    """Pack at most one reduced coefficient per full channel for large grids."""
+-    # Keep the tiled path for small jobs to avoid a cold JIT for less
+-    # than 512 MiB of cumulative complex128 row gathers.
+-    if (
+-        nb.config.DISABLE_JIT
+-        or size * n_sites * n * n_k < 2**25
+-        or not isinstance(basis, csr_matrix)
+-        or basis.shape != (n_sites * n, size)
+-        or basis.dtype != np.complex128
+-    ):
+-        return None
+-    counts = np.diff(basis.indptr)
+-    if np.any(counts > 1):
+-        return None
+-    active = np.flatnonzero(counts)
+-    columns = np.full(n_sites * n, -1, dtype=np.int64)
+-    factors = np.zeros(n_sites * n, dtype=complex)
+-    columns[active] = basis.indices
+-    factors[active] = basis.data
+-    return columns.reshape(n_sites, n), factors.reshape(n_sites, n)
+-
+-
+@@ -255,3 +212,0 @@
+-    layout = _orbit_layout(basis, n, len(reps), len(xyz), len(k_grid))
+-    if layout is not None:
+-        gather[~off[inverse]] = -1
+@@ -259,5 +213,0 @@
+-        if layout is not None:
+-            matrix = _project_orbits(unique.reshape(-1, n), gather, *layout)
+-            del unique
+-            yield matrix
+-            continue

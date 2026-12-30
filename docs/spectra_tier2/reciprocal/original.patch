@@ -1,0 +1,125 @@
+--- a/scripts/tier2_cu_predict.py
++++ b/scripts/tier2_cu_predict.py
+@@ -1,4 +1,4 @@
+-"""Predict unweighted Cu K EXAFS using fixed high-frequency or Thomas-Fermi poles.
+-
+-Accept pinned ip16_32.json, ip16_32_tf.json, or the original results.npz.
++"""Predict unweighted Cu K EXAFS from the frozen ip16_32 electronic archive.
++
++Accept the SHA-256-pinned ip16_32.json or the original results.npz snapshot.
+ Repacking either changes its digest. No spectra or FEFF files are read.
+@@ -12,3 +12,2 @@
+ import sys
+-from functools import partial
+ from pathlib import Path
+@@ -21,3 +20,3 @@
+
+-from atomx.scattering import closed_paths, debye, real_space, reciprocal
++from atomx.scattering import closed_paths, debye, real_space
+ from scripts import cu_k_bending as bend
+@@ -48,21 +47,10 @@
+
+-TF_COMPACT = COMPACT.parents[1] / "dispersion/ip16_32_tf.json"
+-TF_IDENTITY = {
+-    "model": "ip16_32_tf",
+-    "source_sha256": "ebd57527eb57594e746b98128b91a455dccf607b546087e2521191b513d17828",
+-    "units": IDENTITY["units"],
+-}
+-TF_SHA256 = "6b8254686491ceb4a0e925576142ba109d086d69807a8f3bcecc7956bcedcd21"
+-
+-
+ def export_json(archive):
+     """Return the reproducible compact input as bytes from the verified NPZ."""
+-    if foil.sha256(Path(archive)) == TF_IDENTITY["source_sha256"]:
+-        identity, prefix = TF_IDENTITY, ""
+-    else:
+-        bend.source(archive)
+-        identity, prefix = IDENTITY, "ip16_32_"
++    bend.source(archive)
+     with np.load(archive, allow_pickle=False) as f:
+-        arrays = {key: f[prefix + key].tolist() for key in VECTORS}
+-        arrays.update({key: f[prefix + key][:, :13].tolist() for key in SITE_TABLES})
++        arrays = {key: f["ip16_32_" + key].tolist() for key in VECTORS}
++        arrays.update(
++            {key: f["ip16_32_" + key][:, :13].tolist() for key in SITE_TABLES}
++        )
+
+@@ -73,3 +61,3 @@
+     fields = []
+-    for key, value in {**identity, **arrays}.items():
++    for key, value in {**IDENTITY, **arrays}.items():
+         if key in SITE_TABLES:
+@@ -84,9 +72,6 @@
+     raw = path.read_bytes()
+-    identity = {JSON_SHA256: IDENTITY, TF_SHA256: TF_IDENTITY}.get(
+-        hashlib.sha256(raw).hexdigest()
+-    )
+-    if identity is None:
++    if hashlib.sha256(raw).hexdigest() != JSON_SHA256:
+         raise ValueError("compact Cu input digest changed")
+     doc = json.loads(raw)
+-    if any(doc[key] != value for key, value in identity.items()):
++    if any(doc[key] != value for key, value in IDENTITY.items()):
+         raise ValueError("incompatible Cu model, archive or units")
+@@ -124,23 +109,3 @@
+
+-def propagate_series(electronic, temperatures, engine):
+-    """Solve each damped resolvent, sharing fixed angular data only."""
+-    if engine == "direct":
+-        return [shells.propagate(electronic, t) for t in temperatures]
+-    if engine != "reciprocal":
+-        raise ValueError("unknown Cu propagation engine")
+-    xyz, p, phases, decay = electronic
+-
+-    def transmission(k, r, *, temp):
+-        msrd = debye.correlated_debye_msrd(r, temperature_K=temp)
+-        return np.exp(-decay[:, None] * r - k * k * msrd)
+-
+-    return reciprocal.cubic_k_edge_series(
+-        xyz,
+-        p,
+-        phases,
+-        leg_factors=[partial(transmission, temp=t) for t in temperatures],
+-    )
+-
+-
+-def run(archive, output, *, temperatures=(293.0,), bending=False, engine="reciprocal"):
++def run(archive, output, *, temperatures=(293.0,), bending=False):
+     archive, output = Path(archive), Path(output)
+@@ -169,15 +134,7 @@
+     ]
+-    if engine == "reciprocal":
+-        files.append(Path(reciprocal.__file__))
+-    elif engine != "direct":
+-        raise ValueError("unknown Cu propagation engine")
+-    digest = foil.sha256(archive)
+-    identity = TF_IDENTITY if digest == TF_SHA256 else IDENTITY
+     meta = dict(
+-        engine=engine,
+-        archive_sha256=digest,
+-        original_npz_sha256=identity["source_sha256"],
++        archive_sha256=foil.sha256(archive),
++        original_npz_sha256=IDENTITY["source_sha256"],
+         source_sha256={f.name: foil.sha256(f) for f in files},
+-        model=identity["model"],
+-        dispersion="thomas_fermi" if identity is TF_IDENTITY else "high_frequency",
++        model="ip16_32",
+         sites=177,
+@@ -197,6 +154,6 @@
+     rows = []
+-    full = propagate_series(electronic, temps, engine)
+-    for temp, item, result in zip(temps, paths, full, strict=True):
++    for temp, item in zip(temps, paths, strict=True):
+         np.testing.assert_array_equal(item["count"], COUNT)
+         np.testing.assert_array_equal(item["classes"], CLASSES)
++        result = shells.propagate(electronic, temp)
+         np.testing.assert_array_equal(result.k, p)
+@@ -258,8 +215,2 @@
+     )
+-    parser.add_argument(
+-        "--engine",
+-        choices=("reciprocal", "direct"),
+-        default="reciprocal",
+-        help="share cubic translations or repeat the original per-temperature solve",
+-    )
+     args = parser.parse_args()

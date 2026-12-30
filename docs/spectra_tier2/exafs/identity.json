@@ -1,0 +1,17 @@
+{
+  "tier2_cu_transfer.py": {
+    "execution": "1c567a0a9f7bca9491a1029fe044d5d3821ef3f3e914eba850d6cc367d23eb19",
+    "formatted": "d53f1a9dcb2c8fefa58810213292284789f3a8c236d0a9c258d648174822f611",
+    "same_non_import_AST": true
+  },
+  "tier2_cu_shells.py": {
+    "execution": "ffa65a953114e8146c0ba1d4123a5550093ce2ea39bd49478818148197437bd3",
+    "formatted": "6717b6cb5774fc5c6538e1dd3983b51fd8f5ddd5bd822015f6487a973b584e9b",
+    "same_non_import_AST": true
+  },
+  "tier2_cu_reference.py": {
+    "execution": "36d8fed39d312753b3549cd2ed018be59a914c5dab6ecaa1d90a37daaa5f0bb6",
+    "formatted": "8f8d947c2cddb7ba4a5ae05897ac9ba333e2b4db9673f324c7b9a6c4b0e234e3",
+    "same_non_import_AST": true
+  }
+}

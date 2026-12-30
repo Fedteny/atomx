@@ -1,0 +1,319 @@
+{
+  "reference_eV": 870.33,
+  "doi": "10.3847/1538-4357/836/2/166",
+  "source_sha256": {
+    "scripts/tier2_xps_ne.py": "3a7dd4d9044d0c6b7cf90090f0b19584a977ecdb8bc2c3e2722b992042b42bed",
+    "src/atomx/constants.py": "85e55d5b2f87ac120faf68c66a9e5f945548f35629f8b235a99fc1ae2015ac9d",
+    "src/atomx/atom.py": "d7ff417f5b8b689083287bcb2975138d94a0cc0505d43aba7f7f9a23b06447d6",
+    "src/atomx/methods/dirac_fock.py": "fa4d64a60227603d5e02cd99d810a1e1372a126eafe56798266979225f30e725",
+    "src/atomx/potentials/nuclear.py": "d9caa6fb1ac418f40cd27d25e66df6a0bfd3f0377d60eee0fba7bf677c1c3d92",
+    "src/atomx/corrections/stack.py": "207de74926fc44454935d6d011e88facd596b93d843a280c589b2cb6d2edd6cd",
+    "src/atomx/corrections/dbsr_breit.py": "91a0f70da3fec49a5baa1a270908b8fab193d0bf6061ff52b12fa603d6a63c09",
+    "src/atomx/corrections/qed.py": "c8480258f7c497e32472fc0a08f54839ae691b4cf31ec877733f3a11a4e08084"
+  },
+  "model": "Ne 1s DF, static average Breit, Mohr SE, Uehling VP post-SCF",
+  "basis_order": 11,
+  "r_max_bohr": 75,
+  "HARTREE_EV": 27.211386245981167,
+  "results": {
+    "fermi_120": {
+      "initial": {
+        "config": "1s2 2s2 2p6",
+        "charge": 0,
+        "occupation": {
+          "1s1/2": 2.0,
+          "2s1/2": 2.0,
+          "2p1/2": 2.0,
+          "2p3/2": 4.0
+        },
+        "nucleus": {
+          "model": "fermi",
+          "radius_mass_number": 20,
+          "requested_mass_number": 20,
+          "rms_radius_fm": 3.0055,
+          "reference_rms_radius_fm": 3.0055,
+          "radius_source": "element_reference",
+          "radius_clamped": false,
+          "diffuseness_bohr": 9.890591372451268e-06,
+          "half_density_radius_bohr": 5.589069170946331e-05
+        },
+        "ns": 120,
+        "iterations": 22,
+        "residual": 8.171995653127681e-11,
+        "undamped_update": 1.0280898966650332e-10,
+        "max_same_kappa_overlap": 9.107298248878237e-18,
+        "terms_Ha": {
+          "DF": -128.6919258430405,
+          "Breit": 0.016643629964988152,
+          "SE": 0.012086416035431804,
+          "VP": -0.0006009371300727453
+        },
+        "energy_Ha": -128.66379673417015
+      },
+      "final": {
+        "config": "1s1 2s2 2p6",
+        "charge": 1,
+        "occupation": {
+          "1s1/2": 1.0,
+          "2s1/2": 2.0,
+          "2p1/2": 2.0,
+          "2p3/2": 4.0
+        },
+        "nucleus": {
+          "model": "fermi",
+          "radius_mass_number": 20,
+          "requested_mass_number": 20,
+          "rms_radius_fm": 3.0055,
+          "reference_rms_radius_fm": 3.0055,
+          "radius_source": "element_reference",
+          "radius_clamped": false,
+          "diffuseness_bohr": 9.890591372451268e-06,
+          "half_density_radius_bohr": 5.589069170946331e-05
+        },
+        "ns": 120,
+        "iterations": 19,
+        "residual": 5.892912807089137e-12,
+        "undamped_update": 6.9812458431023234e-12,
+        "max_same_kappa_overlap": 3.729655473350135e-17,
+        "terms_Ha": {
+          "DF": -96.7276390555985,
+          "Breit": 0.004442394785968334,
+          "SE": 0.006802379972925983,
+          "VP": -0.00034281924378654717
+        },
+        "energy_Ha": -96.71673710008339
+      },
+      "terms_eV": {
+        "DF": 869.792553850397,
+        "Breit": -0.3320125231343614,
+        "SE": -0.14378594623453939,
+        "VP": 0.007023745500729982
+      },
+      "qed_eV": -0.1367622007338094,
+      "binding_eV": 869.3237791265285,
+      "signed_error_eV": -1.006220873471534
+    },
+    "fermi_160": {
+      "initial": {
+        "config": "1s2 2s2 2p6",
+        "charge": 0,
+        "occupation": {
+          "1s1/2": 2.0,
+          "2s1/2": 2.0,
+          "2p1/2": 2.0,
+          "2p3/2": 4.0
+        },
+        "nucleus": {
+          "model": "fermi",
+          "radius_mass_number": 20,
+          "requested_mass_number": 20,
+          "rms_radius_fm": 3.0055,
+          "reference_rms_radius_fm": 3.0055,
+          "radius_source": "element_reference",
+          "radius_clamped": false,
+          "diffuseness_bohr": 9.890591372451268e-06,
+          "half_density_radius_bohr": 5.589069170946331e-05
+        },
+        "ns": 160,
+        "iterations": 22,
+        "residual": 8.137492242926812e-11,
+        "undamped_update": 1.0280831970355907e-10,
+        "max_same_kappa_overlap": 1.6046192152785466e-17,
+        "terms_Ha": {
+          "DF": -128.69192584304045,
+          "Breit": 0.016643629964988162,
+          "SE": 0.01208641603543181,
+          "VP": -0.0006009371300727496
+        },
+        "energy_Ha": -128.6637967341701
+      },
+      "final": {
+        "config": "1s1 2s2 2p6",
+        "charge": 1,
+        "occupation": {
+          "1s1/2": 1.0,
+          "2s1/2": 2.0,
+          "2p1/2": 2.0,
+          "2p3/2": 4.0
+        },
+        "nucleus": {
+          "model": "fermi",
+          "radius_mass_number": 20,
+          "requested_mass_number": 20,
+          "rms_radius_fm": 3.0055,
+          "reference_rms_radius_fm": 3.0055,
+          "radius_source": "element_reference",
+          "radius_clamped": false,
+          "diffuseness_bohr": 9.890591372451268e-06,
+          "half_density_radius_bohr": 5.589069170946331e-05
+        },
+        "ns": 160,
+        "iterations": 19,
+        "residual": 5.823672527078372e-12,
+        "undamped_update": 6.926898724014655e-12,
+        "max_same_kappa_overlap": 2.6020852139652106e-18,
+        "terms_Ha": {
+          "DF": -96.7276390555985,
+          "Breit": 0.004442394785974632,
+          "SE": 0.006802379972926366,
+          "VP": -0.0003428192437867132
+        },
+        "energy_Ha": -96.71673710008339
+      },
+      "terms_eV": {
+        "DF": 869.7925538503954,
+        "Breit": -0.3320125231341904,
+        "SE": -0.1437859462345291,
+        "VP": 0.007023745500725582
+      },
+      "qed_eV": -0.13676220073380352,
+      "binding_eV": 869.3237791265269,
+      "signed_error_eV": -1.0062208734731257
+    },
+    "point_120": {
+      "initial": {
+        "config": "1s2 2s2 2p6",
+        "charge": 0,
+        "occupation": {
+          "1s1/2": 2.0,
+          "2s1/2": 2.0,
+          "2p1/2": 2.0,
+          "2p3/2": 4.0
+        },
+        "nucleus": {
+          "model": "point",
+          "radius_mass_number": null,
+          "requested_mass_number": 20,
+          "rms_radius_fm": 0.0,
+          "radius_source": "point_nucleus"
+        },
+        "ns": 120,
+        "iterations": 22,
+        "residual": 8.175266771560982e-11,
+        "undamped_update": 1.0280916814001705e-10,
+        "max_same_kappa_overlap": 1.3877787807814457e-17,
+        "terms_Ha": {
+          "DF": -128.69196949453368,
+          "Breit": 0.01664365175952424,
+          "SE": 0.01208642402642898,
+          "VP": -0.0006009544678569765
+        },
+        "energy_Ha": -128.6638403732156
+      },
+      "final": {
+        "config": "1s1 2s2 2p6",
+        "charge": 1,
+        "occupation": {
+          "1s1/2": 1.0,
+          "2s1/2": 2.0,
+          "2p1/2": 2.0,
+          "2p3/2": 4.0
+        },
+        "nucleus": {
+          "model": "point",
+          "radius_mass_number": null,
+          "requested_mass_number": 20,
+          "rms_radius_fm": 0.0,
+          "radius_source": "point_nucleus"
+        },
+        "ns": 120,
+        "iterations": 19,
+        "residual": 5.883002103266078e-12,
+        "undamped_update": 7.031172801854021e-12,
+        "max_same_kappa_overlap": 2.7755575615628914e-17,
+        "terms_Ha": {
+          "DF": -96.72766395973048,
+          "Breit": 0.004442395833983775,
+          "SE": 0.006802384365234702,
+          "VP": -0.00034282913296951366
+        },
+        "energy_Ha": -96.71676200866423
+      },
+      "terms_eV": {
+        "DF": 869.7930639920836,
+        "Breit": -0.332013087675948,
+        "SE": -0.14378604415984098,
+        "VP": 0.007023948187495989
+      },
+      "qed_eV": -0.13676209597234498,
+      "binding_eV": 869.3242888084358,
+      "signed_error_eV": -1.0057111915642736
+    },
+    "point_160": {
+      "initial": {
+        "config": "1s2 2s2 2p6",
+        "charge": 0,
+        "occupation": {
+          "1s1/2": 2.0,
+          "2s1/2": 2.0,
+          "2p1/2": 2.0,
+          "2p3/2": 4.0
+        },
+        "nucleus": {
+          "model": "point",
+          "radius_mass_number": null,
+          "requested_mass_number": 20,
+          "rms_radius_fm": 0.0,
+          "radius_source": "point_nucleus"
+        },
+        "ns": 160,
+        "iterations": 22,
+        "residual": 8.140886148604694e-11,
+        "undamped_update": 1.0280873001760575e-10,
+        "max_same_kappa_overlap": 5.204170427930421e-17,
+        "terms_Ha": {
+          "DF": -128.6919694945337,
+          "Breit": 0.01664365175952432,
+          "SE": 0.012086424026429017,
+          "VP": -0.0006009544678739172
+        },
+        "energy_Ha": -128.66384037321563
+      },
+      "final": {
+        "config": "1s1 2s2 2p6",
+        "charge": 1,
+        "occupation": {
+          "1s1/2": 1.0,
+          "2s1/2": 2.0,
+          "2p1/2": 2.0,
+          "2p3/2": 4.0
+        },
+        "nucleus": {
+          "model": "point",
+          "radius_mass_number": null,
+          "requested_mass_number": 20,
+          "rms_radius_fm": 0.0,
+          "radius_source": "point_nucleus"
+        },
+        "ns": 160,
+        "iterations": 19,
+        "residual": 7.873556684558077e-12,
+        "undamped_update": 6.81300827243078e-12,
+        "max_same_kappa_overlap": 6.938893903907228e-18,
+        "terms_Ha": {
+          "DF": -96.7276639597305,
+          "Breit": 0.004442395833981342,
+          "SE": 0.006802384365236505,
+          "VP": -0.00034282913297920974
+        },
+        "energy_Ha": -96.71676200866428
+      },
+      "terms_eV": {
+        "DF": 869.7930639920836,
+        "Breit": -0.3320130876760164,
+        "SE": -0.1437860441597929,
+        "VP": 0.007023948187693126
+      },
+      "qed_eV": -0.1367620959720998,
+      "binding_eV": 869.3242888084354,
+      "signed_error_eV": -1.0057111915646146
+    }
+  },
+  "refined_minus_primary_eV": {
+    "point": -3.410605131648481e-13,
+    "fermi": -1.5916157281026244e-12
+  },
+  "fermi_minus_point_eV": -0.0005096819072605285,
+  "radial_pass": true,
+  "accuracy_pass": false
+}

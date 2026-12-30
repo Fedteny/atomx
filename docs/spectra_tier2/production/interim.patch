@@ -1,0 +1,39 @@
+--- a/src/atomx/scattering/closed_paths.py
++++ b/src/atomx/scattering/closed_paths.py
+@@ -104,3 +104 @@
+-    Limits: four million site pairs, two million live prefixes, estimated
+-    output 512 MiB, translations 512 MiB per batch and 256 MiB for the
+-    half-path wave and amplitude buffers. These are not process RSS limits.
++    The 512 MiB translation cap applies per batch, not to all paths at once.
+@@ -136 +133,0 @@
+-    max_legs = int(max_legs)  # avoid narrow NumPy integer overflow in budget arithmetic
+@@ -142,4 +139 @@
+-    # Count the output buffers, copied counts and per-temperature Python
+-    # objects including array headers, even on very short momentum grids.
+-    per_temp = (len(p) + 1) * (max_legs - 1) * 16 + 1024
+-    if int(temps.size) * per_temp > 512 * 2**20:
++    if int(temps.size) * len(p) * (max_legs - 1) * 16 > 512 * 2**20:
+@@ -222,3 +216,3 @@
+-    blocks = _translation_blocks(np.array(list(vectors)), p, phases.shape[2] - 1)
+-    for i in range(len(p)):
+-        u = next(blocks)
++    for i, u in enumerate(
++        _translation_blocks(np.array(list(vectors)), p, phases.shape[2] - 1)
++    ):
+@@ -240,2 +233,0 @@
+-        # The first step can be a view of u. Release it before advancing.
+-        del wave, u
+--- a/scripts/tier2_cu_transfer.py
++++ b/scripts/tier2_cu_transfer.py
+@@ -78,6 +77,0 @@
+-        paths_job = pool.submit(
+-            shells.closed_paths.closed_paths_temperatures,
+-            *inputs,
+-            temperatures_K=transfer.T[:-1],
+-            half_length_A=8,
+-        )
+@@ -87 +81,3 @@
+-        series = paths_job.result()
++        series = shells.closed_paths.closed_paths_temperatures(
++            *inputs, temperatures_K=transfer.T[:-1], half_length_A=8
++        )

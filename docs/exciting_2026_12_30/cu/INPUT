@@ -1,0 +1,17 @@
+INPUT_PARAMETERS
+esolver_type ksdft
+dft_functional pbe
+ecutwfc 80
+nbands 24
+scf_nmax 50
+scf_thr 1e-8
+basis_type pw
+nspin 1
+smearing_method gaussian
+smearing_sigma 0.02
+mixing_type broyden
+mixing_beta 0.4
+symmetry 1
+pseudo_dir ./
+out_wfc_pw 2
+out_chg 1

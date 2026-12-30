@@ -1,0 +1,59 @@
+{
+  "arm": "B",
+  "seconds": 61.80049286602298,
+  "scores": {
+    "pearson_r": 0.9586215188104862,
+    "R": 0.13508960224865063,
+    "amplitude": 1.1904376901047555,
+    "high_amplitude": 1.3572253382328854,
+    "high_R": 0.303212256428917
+  },
+  "hashes": {
+    "real_space.py": "3000d164c80551161a4c14dc174b3bab509e902e0a5afe31939b338a59886ace",
+    "closed_paths.py": "eb574931a2de514848cc3c79122a4934e59a3ac2f6197d9be6721d6388b4bbe4",
+    "debye.py": "f357cdb223e87cfea55f7daaea511c84c42a2d361d033200e8d78a060c596d50",
+    "tier2_cu_shells.py": "bb3d5f5d4e6ae98a77a0ee19601847d936f441f5a21d2a93dabd16f8bae1d90a",
+    "tier2_cu_report.py": "fb96744bc7c01149421b3817b4e7e8ff7c4fd54f5cdde454f9e4c5891491d663",
+    "cu_k_temperature.py": "3671900bb521551421d3cf9fa3de6098b08da77f64ba1ca808f97ea2110c6c2f",
+    "excited_cu_score.py": "5b45170040310617fb3ab7737071e065db622d8687b23d916086de4654912f33",
+    "cu_k_bending.py": "2af55b4d67abcc505bb962241a40492f1305b023184592c3ad12feab8b0d6cee",
+    "benchmark.py": "2b4192ed3ccf03dd171b3bc690b7ee17573e5694cde77730c2294f57335885bd",
+    "results.npz": "44f0f23603b03c3f435d91284ed7f059e27d54b62776105fecf9082884b40ab5",
+    "six.npz": "bd4dbaf8814d19b00a8cebfdc4f5505cb5193ce0b9ff5bc885febace997200b5",
+    "six_temperatures.csv": "118634ce46959cb649560e60afb175bde7d9754f242f7a0fbd59f11837e4a3f9",
+    "six_temperatures.json": "35993a551d68f5921bb858d1869ff6a8e95c0a4b4b96b9afba7df67759cef309",
+    "prediction.csv": "18073380a418dda0854aa17389845e9e89b1597493d716f8325a15b3721ffa3b"
+  },
+  "affinity": [
+    8
+  ],
+  "augmented_s": 66.15003605297534,
+  "bending_s": 4.34954318695236,
+  "augmented_scores": {
+    "pearson_r": 0.9599661408388145,
+    "R": 0.1274989172692061,
+    "amplitude": 1.1806497686806172,
+    "high_amplitude": 1.3416942710551663,
+    "high_R": 0.28345019415594996
+  },
+  "peak_KiB": 790076,
+  "cpu_ratio": [
+    0.9998741937537645,
+    0.9998607788064097
+  ],
+  "load": [
+    4.2685546875,
+    5.80810546875
+  ],
+  "guard": true,
+  "errors": {
+    "exact": 8.326672684688674e-17,
+    "leg": 7.632783294297951e-17,
+    "chi": 4.85722573273506e-17,
+    "scores": 4.440892098500626e-16,
+    "residual": 4.097061976423697e-16,
+    "augmented": 4.85722573273506e-17
+  },
+  "ten_temperature_paths_s": 12.296698730031494,
+  "matched_delta": 1.8041124150158794e-16
+}

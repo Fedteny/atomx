@@ -1,0 +1,157 @@
+{
+  "cu": {
+    "inputs": {
+      "archive": "bb8d4e9f743022485b618ed96ae33ca7d32ab47718aec12e6283b241d80e1b10",
+      "inputs": "523f92f7f4e90eedf8b132f87f490b1b59e42ee78518948a4d03d5126a3af4c4",
+      "core": "12f90319c3fa2984accd9866f17bdc60555d59559784365c6c53731a7d0101db",
+      "lapw": "7d0c33bc475b381594332296a8729368195f581d4a1856906d7e613a6e86cecd",
+      "code": "2a8e3a3e87a85d8de821ac35a70015ea6f7ba54befbc22824b855f8e6b122787",
+      "powder": "798e85fcabf87e703052b5e5e53e70c0db3c357e264c6190334c2e05b0b4cd17"
+    },
+    "fine_angle_relative_L1": 4.2962002192081256e-08,
+    "coarse_q_relative_L1": 1.336306341278044e-07,
+    "six_axes_relative_L1": 0.0008494532241640486,
+    "parallel_relative_L1": 0.10738877641688027,
+    "dipole_relative_L1": 0.008776208422567705,
+    "outside": 0.0,
+    "orientation_only_relative_L1": 0.000824680872613064,
+    "scores": {
+      "single": {
+        "r": 0.3154930762504523,
+        "R": 0.2332477274504061
+      },
+      "six_axes": {
+        "r": 0.3152557174432274,
+        "R": 0.2333943950373993
+      },
+      "parallel": {
+        "r": 0.3128751232513001,
+        "R": 0.23420487572043389
+      },
+      "dipole": {
+        "r": 0.3149149357459108,
+        "R": 0.23361484706342517
+      },
+      "measured": {
+        "r": 0.9010084196884519,
+        "R": 0.017392197351251238
+      },
+      "zero_only": {
+        "r": 0.5907622675242648,
+        "R": 0.06049021279886484
+      },
+      "six_axes_measured": {
+        "r": 0.9007359203998909,
+        "R": 0.017433121894020714
+      },
+      "parallel_measured": {
+        "r": 0.8995043487984311,
+        "R": 0.01764547469650339
+      },
+      "dipole_measured": {
+        "r": 0.900444442031584,
+        "R": 0.017479272166357494
+      }
+    },
+    "zero_fraction": 0.8003386087545861
+  },
+  "hbn3": {
+    "exp_peak": 195.0,
+    "bg_exponent": 4.866043636797025,
+    "files": {
+      "input.xml": "de4af29a08491f456fb65e36084e58fa219cf885a8e08dd81cec444f0e292006",
+      "B.xml": "ef873f1711d3f067f23722e4a64053190d92f640385de536f8ad1e5f64bbbd98",
+      "N.xml": "3ea7d252bbbf125dc41894165f2026dfb3e6cdba1386c20021506ef1237b1ff7",
+      "INFO.OUT": "e8a891a6d9d98971c92413ec4c30ae4bd156e45f60563faee55403569bd0d3bd",
+      "INFOXS.OUT": "464741297a287265ba56773651bf0d4ba52486b5e583068ea7ac3008f7dcd534",
+      "EPSILON_BSE-IP_SCR-full_OC11.OUT": "4132626878df5b675641fe384c700286be3c8e9f6ceb2b943aaef4b947f389cd",
+      "EPSILON_BSE-IP_SCR-full_OC22.OUT": "f1ab6292c43f038bf3da948f9eed61368c5544d29d0492c764b570ba612db979",
+      "EPSILON_BSE-IP_SCR-full_OC33.OUT": "4c3f88c8d07c835ea6e3e6a31000c559c44e6ccd54cbe76609cb7986bea3c19a",
+      "EPSILON_BSE-singlet-TDA-BAR_SCR-full_OC11.OUT": "3944b33fd76efcef96a4e71cd391efd47d7626c979801427d9cd4e0db618c0a5",
+      "EPSILON_BSE-singlet-TDA-BAR_SCR-full_OC22.OUT": "eb8393f5881dc657213a8d3c57e91a0ff65bfbce732d988b36e10a997362dd04",
+      "EPSILON_BSE-singlet-TDA-BAR_SCR-full_OC33.OUT": "8547f97d9325a12018b8fe5fb3b762ae20c231fe56209dfe5e18a941678b814c"
+    },
+    "IP": {
+      "z_peak": 175.4774936627809,
+      "shift": 19.522506337219113,
+      "xy_peak": 187.4108799893933,
+      "anisotropy": 67.97882713693362,
+      "outside": 0.0006574292472547596
+    },
+    "singlet": {
+      "z_peak": 171.6861573819301,
+      "shift": 23.313842618069913,
+      "xy_peak": 177.901462760374,
+      "anisotropy": 135.8755891311054,
+      "outside": 0.0006209109230176574
+    },
+    "redshift": 3.7913362808507998,
+    "scores": {
+      "IP": {
+        "r": 0.7832102880515067,
+        "R": 0.15475807587990228
+      },
+      "singlet": {
+        "r": 0.8256002063507848,
+        "R": 0.1292964028063027
+      }
+    }
+  },
+  "hbn4": {
+    "exp_peak": 195.0,
+    "bg_exponent": 4.866043636797025,
+    "files": {
+      "input.xml": "82e72891d3519e0e55500245049b366ddc89eb4f816ce197e51ea8243f73b442",
+      "B.xml": "ef873f1711d3f067f23722e4a64053190d92f640385de536f8ad1e5f64bbbd98",
+      "N.xml": "3ea7d252bbbf125dc41894165f2026dfb3e6cdba1386c20021506ef1237b1ff7",
+      "INFO.OUT": "3847731a118dfe447722084c3673a7dc1a6b529ffe2475d60bbe33e6af4d9f46",
+      "INFOXS.OUT": "21c4798e7644b3218f22e70eeef45bfd25711ea7abe6e0db67a94fa5cb87757e",
+      "EPSILON_BSE-IP_SCR-full_OC11.OUT": "240ef83a853d2667dad580e2d4b333c2d02f34906d451835f4c4dcf903e86a85",
+      "EPSILON_BSE-IP_SCR-full_OC22.OUT": "81fe3eaf40eff172da3cda8e50f9068179d92c4499da54aa4ea782c13f10bbc0",
+      "EPSILON_BSE-IP_SCR-full_OC33.OUT": "a76a1357849ccaff3e947ff344c08c171e7bf23466fd38332e9364a15678276c",
+      "EPSILON_BSE-singlet-TDA-BAR_SCR-full_OC11.OUT": "adf03eede482e175773ff9fb610dc99c67c3ad77f02da7a273bfed052a79fddd",
+      "EPSILON_BSE-singlet-TDA-BAR_SCR-full_OC22.OUT": "b17d50dd08275a581890f11e1b974354379ec7db0b81336e8f3f15f2365428c7",
+      "EPSILON_BSE-singlet-TDA-BAR_SCR-full_OC33.OUT": "86287786420fd153114ba04b772f576f8a61fbd5e4beeec9e632222c4b379cec"
+    },
+    "IP": {
+      "z_peak": 176.0368711468408,
+      "shift": 18.96312885315919,
+      "xy_peak": 185.7949005909979,
+      "anisotropy": 73.90901138451233,
+      "outside": 0.0006313941455900177
+    },
+    "singlet": {
+      "z_peak": 171.5618512743612,
+      "shift": 23.438148725638797,
+      "xy_peak": 178.0879219217273,
+      "anisotropy": 145.53856151096068,
+      "outside": 0.0006131292672796487
+    },
+    "redshift": 4.475019872479606,
+    "scores": {
+      "IP": {
+        "r": 0.8411711948069451,
+        "R": 0.11954813013036107
+      },
+      "singlet": {
+        "r": 0.8313135308879755,
+        "R": 0.12424375069345596
+      }
+    }
+  },
+  "experiment_sha256": {
+    "21634": "63cf0e8e6d5fb3850b0b0c2639b109ab9ee1900493076609682dc5da5fa0e684",
+    "21635": "6abef418d8c53f4b71e26c1bdbb8d0c5ac63d77fa7c2911c58cdfb86095d9fff",
+    "21611": "94084d257508735ee9bfb2338628dbcc191225d885a633f3e606fcbeaf7e7736",
+    "21614": "27e5898add81ae9036010ef2eeb3987fd2394cb037e0f7f52cc791100a95f12e"
+  },
+  "cu_improved": true,
+  "hbn_improved": false,
+  "hbn_peak_change": 0.12430610756888427,
+  "source": {
+    "tier2_eels.py": "76da7fc67308446e7b03b55da17bb9aa22f9d0c538c6b66c54bcf4ed3ca713c3",
+    "elnes_transport.py": "c1ae3f8ef867ab60dd729a708600dd173a85b3d2f5bf18e581cb2fb0480dd29e",
+    "elnes_aperture.py": "798e85fcabf87e703052b5e5e53e70c0db3c357e264c6190334c2e05b0b4cd17",
+    "tier2_hbn.py": "6f14211616e9735a579b89372e14d89fe04afa08abc836791bbf184afafeb99a"
+  }
+}

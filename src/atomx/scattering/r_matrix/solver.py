@@ -4,11 +4,8 @@
 to the surface-matching layer and packages the result in
 :class:`RMatrixResult` for downstream consumers.
 
-Phase 1 of HYP-172: a self-contained Wigner R-matrix on a local radial
-potential, valid for arbitrary short-range interactions and the
-centrifugal barrier. The multi-channel close-coupling driver
-(``compute(...)``) remains the scaffold ``NotImplementedError`` until
-Phase 2 lands.
+Short-range local potential with optional frozen-shell exchange.
+For multichannel close coupling see ``coupled_channels``.
 """
 
 from __future__ import annotations
@@ -19,7 +16,10 @@ from typing import Any, Callable, Dict
 import numpy as np
 
 from atomx.constants import BOHR_RADIUS_M, HARTREE_EV
-from atomx.scattering.r_matrix.internal_region import assemble_internal_region
+from atomx.scattering.r_matrix.internal_region import (
+    ExchangeShell,
+    assemble_internal_region,
+)
 from atomx.scattering.r_matrix.surface import (
     partial_wave_cross_section_au,
     phase_shift_from_R,
@@ -59,8 +59,10 @@ def compute_single_channel(
     l: int = 0,
     k_spline_order: int = 6,
     n_gauss: int = 10,
+    *,
+    exchange_shells: tuple[ExchangeShell, ...] = (),
 ) -> RMatrixResult:
-    """Single-channel Wigner R-matrix solve for a local radial potential.
+    """Single-channel Wigner R-matrix with optional nonlocal Fock exchange.
 
     Parameters
     ----------
@@ -81,6 +83,10 @@ def compute_single_channel(
         kinetic-energy assembly).
     n_gauss :
         Gauss-Legendre quadrature points per knot cell.
+    exchange_shells :
+        Occupied scalar orbitals for spin-averaged static exchange, restricted
+        to the sphere. Exclude their exchange from V_func. There is no
+        spin recoupling, occupied-space projection or exterior exchange.
 
     Returns
     -------
@@ -113,6 +119,7 @@ def compute_single_channel(
 
     energies_au = energies_eV / HARTREE_EV
 
+    exchange_shells = tuple(exchange_shells)
     interior = assemble_internal_region(
         V_func=V_func,
         a_au=a_au,
@@ -120,6 +127,7 @@ def compute_single_channel(
         l=l,
         k_spline_order=k_spline_order,
         n_gauss=n_gauss,
+        exchange_shells=exchange_shells,
     )
 
     R_E = r_matrix_from_eigenpairs(
@@ -147,5 +155,6 @@ def compute_single_channel(
             "bloch_constant_b": 0.0,
             "k_spline_order": k_spline_order,
             "n_gauss_per_cell": n_gauss,
+            "exchange_shells": [(s.label, s.l, s.occupation) for s in exchange_shells],
         },
     )

@@ -1,0 +1,121 @@
+{
+  "case": "ni2_d8_oh_v1",
+  "python": "3.10.21",
+  "versions": {
+    "edrixs": "0.2.0",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "sympy": "1.14.0",
+    "numba": "0.65.0"
+  },
+  "edrixs": {
+    "max_energy_error_eV": {
+      "initial": 4.547473508864641e-12,
+      "intermediate": 6.366462912410498e-12
+    },
+    "spectra": {
+      "xas": {
+        "relative_L2": 1.394428882018498e-11,
+        "peak_relative_max": 1.5065449328831134e-11
+      },
+      "zz": {
+        "relative_L2": 1.9144023613085885e-11,
+        "peak_relative_max": 2.064223755010469e-11
+      },
+      "zy": {
+        "relative_L2": 2.6037210276450472e-11,
+        "peak_relative_max": 4.562570805255719e-11
+      },
+      "LL": {
+        "relative_L2": 1.0323631083500613e-11,
+        "peak_relative_max": 9.714473432889584e-12
+      },
+      "LR": {
+        "relative_L2": 1.6412982028195156e-11,
+        "peak_relative_max": 2.4069764887109706e-11
+      }
+    },
+    "passed": true
+  },
+  "quanty": {
+    "status": "not_run"
+  },
+  "xas_peak_eV": 848.0,
+  "first_excited_gap_eV": 1.0474902325850053,
+  "channels": [
+    "zz",
+    "zy",
+    "LL",
+    "LR"
+  ],
+  "lua_KH_from_edrixs": {
+    "max_energy_error_eV": {
+      "initial": 0.0,
+      "intermediate": 0.0
+    },
+    "spectra": {
+      "xas": {
+        "relative_L2": 1.3008012803455045e-11,
+        "peak_relative_max": 1.6313380134984786e-11
+      },
+      "zz": {
+        "relative_L2": 1.82090713907201e-11,
+        "peak_relative_max": 2.3608216289236106e-11
+      },
+      "zy": {
+        "relative_L2": 2.3782735812111298e-11,
+        "peak_relative_max": 4.394567338101808e-11
+      },
+      "LL": {
+        "relative_L2": 1.0404472496528027e-11,
+        "peak_relative_max": 1.33605967302438e-11
+      },
+      "LR": {
+        "relative_L2": 1.3839469227277106e-11,
+        "peak_relative_max": 2.0835925992074672e-11
+      }
+    },
+    "passed": true
+  },
+  "three_engine_pass": false,
+  "sha256": {
+    "tier2_rixs.py": "084e779acf9e9bb5b2cd11a52a07febc592c3bf12387059f96703f75e6b8ce3d",
+    "case.json": "fb79ec0a74c9d34f1dc7c96c40c26e5d2647db91c9cbe9e6163323c4ad403342",
+    "tier2_rixs_quanty.lua": "0d0d510324dafcf5f91b1b81a1c2a7b4a735d77ca504470f0a61909c0f664e37",
+    "tier2_rixs_kh.lua": "a231f00e9a771468166b3866194e78b7c76d8d003c4fc65c11a2132c4d3ee475",
+    "ni2.Quanty": "d4be71602a1127831c196de470763b0f95384dfd3ea85fcb2bcee2a4eeb87c18",
+    "core_spectra.py": "22a5cd664d1e9faa6b217614c9fd88d613c78c273ba6fd6285b0a9b81be826ed",
+    "charge_transfer_multiplet.py": "855a156ad064cde12428ea6d8fcdc274a2682165ec40c2510a9525c25691c084",
+    "ed_dmft.py": "e850c7d1355ba0fc64d1832337d100be88ce3a44e8733bcc161f63a278e5899d",
+    "abacus_cf.py": "ae2daecd383758d1dda52f213d7c7dc0f4fe55ba1b3a805f59babc9c312e9a38",
+    "impurity.py": "63f863c91076ee264d82fb2743fae644e60c390ed59710a08d076cb51c94600e",
+    "edrixs-0.2.0-cp311-cp311-manylinux2014_x86_64.whl": "f2248155efb10a827e2360e5716e2665e2dfe36e903d4ff08d28f063758ed04a",
+    "replay.lua": "22af375b25ec44fb85b3a32a598acebd289d124165e808177551fe851162a8de",
+    "texlua": "7e6d260aaa9ac37e84bfd50812f6f72301c19cf221a277e1619a838a24ac962d",
+    "spectra.npz": "7338fc8cf30ba32d836c46c00d3677cf210ba7552decb8206e8f9bf02693e55f"
+  },
+  "edrixs_source_sha256": {
+    "__init__.py": "77cb8469d47ac4902792892706019d7afaa4b35e8cef7940ba834677d5505a40",
+    "_backend_options.py": "1517ad2345f7678e7a627b4d64b24d36155f08bb4527872bcf7d0f8a27d03c41",
+    "_operator_builder.py": "a41c30b9eff96c77c507f2fe5de787d8d676ce216965185d12ceec910fd37d5a",
+    "_solvers_helpers.py": "8fd03b57fc4a3a308f238b96c341c6748e51f343dc8f13d781b0e1e4dacb0f80",
+    "_version.py": "de08987720db8e6960e6a5293e3b88c3a28d3db50ac2e827499254d098f4ba8a",
+    "angular_momentum.py": "79c474ec8f710bf2d1b2e19fff1702122b05d8430776fa15ec2fd86969c72f80",
+    "basis_transform.py": "6b935e162894522714a854264876fc2ef3e438dea871fd70dea59fd0d23e7d77",
+    "coulomb_utensor.py": "c367c170e03f9c62bfba41bbd94dda2e2f66ec9a91b3699e301494ea6f681997",
+    "fit_hyb.py": "05e7b808594e75a222583cdee3d7579e43cb51e05c842d708bbc9bbd08c57dc9",
+    "fock_basis.py": "dc01797b2b27d521964101f17f4a2317515ef305da4af3a64d104e5fcc760d53",
+    "iostream.py": "f670834e7f54a6472ae62924f1cb81abde55b2d9114efbfef0d7cf593d8bed4a",
+    "manybody_operator.py": "592e2dabff0eb7e2f36e07d036844fd0b9fe35aa141fdd8c52b5d87d20265214",
+    "models.py": "6dd6f7e3c9da795fe6e181c9e5e31b9789041d312eb5929e988f7bdc9fdafa09",
+    "photon_transition.py": "bc54716d911ad0f05b3052d4dcb8b8802c38444aca55833712d0498e106b0832",
+    "plot_spectrum.py": "55692ea05a0dd8468b29d2512b5e281efee94f3e7838b738592e20c1681d4296",
+    "poles.py": "f51da883cf6b1b06e4f79311aef20aaa759892f6510c86974fe54c0297119055",
+    "rixs_utils.py": "a01aa1930660600a1c827f45dad17e865682ed6fc6b1187f2563b207df28abed",
+    "scripts.py": "0cee86172617499ea52b90859339a100b64880d2493e847c009c392d73ef034a",
+    "soc.py": "2a2d36958a6f255fb833578032692ce63275688456765bbf1929b61043933e36",
+    "solvers.py": "8955e8ec64ab9499170999ce1343306d385a520a4b89bf5846518e21316f514a",
+    "utils.py": "ee25fb7037e6f38816449af10f935eefcc76f24c0b40cfd0a73e4b2e579ea4d9",
+    "wannier_ham.py": "325850aab1f648f0e3b90a7cd95fd092d9118bf3a8d7ac578aa5c3eb1e9ff654"
+  }
+}

@@ -203,7 +203,7 @@ def ct_spectator_inputs(
     inp : SpectatorInputs
         Rows of ``dip2_fm``/``evals_f`` are tiled per q in ``q_outs``.
     sectors : dict
-        ``st_g``, ``st_c``, ``st_f``, ground eigenpair, for external checks.
+        ``st_g``, ``st_c``, ``st_f``, ground eigenpair and full initial eigensystem (evals_g, evecs_g).
     """
     from atomx.embedding.charge_transfer_multiplet import (
         NC,
@@ -246,6 +246,133 @@ def ct_spectator_inputs(
     sectors = {
         "st_g": st_g, "st_c": st_c, "st_f": st_f,
         "e_g": e_g, "g": g, "h_c": h_c, "h_f": h_f,
+        "evals_g": e_g_vals, "evecs_g": e_g_vecs,
         "evals_f": evals_f, "evecs_f": evecs_f,
     }
     return inp, sectors
+
+
+def core_dipole_source(inp, sectors, band_d, q_in, spin):
+    """Incident source [band,nu] for one polarization and spectator spin.
+
+    band_d[k,a] = <k|d_a> including sqrt(k weight) and radial factor,
+    in dipole_cubic order. Sum orbital and core-hole paths coherently.
+    Different outgoing spectator spins are orthogonal. Uses the ground
+    vector selected by ct_spectator_inputs, without thermal averaging.
+    """
+    from atomx.embedding.charge_transfer_multiplet import _apply_c, dipole_cubic
+
+    if (
+        spin not in (0, 1)
+        or q_in not in (-1, 0, 1)
+        or band_d.ndim != 2
+        or band_d.shape[1] != 5
+    ):
+        raise ValueError("expected five cubic orbitals, spin 0/1 and q=-1,0,1")
+    idx = {s: i for i, s in enumerate(sectors["st_c"])}
+    source = np.zeros((5, len(idx)), complex)
+    for (d, p, q), value in dipole_cubic().items():
+        if q != q_in or d % 2 != spin:
+            continue
+        for state, coef in zip(sectors["st_g"], sectors["g"], strict=True):
+            hole, sign = _apply_c(state, p)
+            source[d // 2, idx[hole]] += value * sign * coef
+    return band_d @ (source @ inp.evecs_c.conj())
+
+
+def scattering_response(
+    inp, omega, eps, source, gamma, projectors, potential, *, order=None
+):
+    """Return (absorption, KH amplitudes) for separable intermediate scattering.
+
+    Source[k,nu] is the complete absorption amplitude in the free product
+    basis. omega is relative to E_g, so use omega+E_g for comparison to
+    spectator_amplitudes' absolute denominator. All energies use one unit.
+    U[k,a]=<k|a> includes sqrt(k weight) and site phases. U V U† acts
+    on the spectator alone, independent of nu. Supply only the *additional*
+    perturbation absent from the host bands. The perturbation vanishes in
+    the final state. No continuum phase shifts, inelastic self-energy or
+    exchange of the spectator with the cluster are inferred.
+
+    order=None solves Dyson in channel space, 0 and 1 return free and
+    first Born amplitudes. Truncated absorption need not be positive.
+    """
+    u, v = np.asarray(projectors), np.asarray(potential)
+    eps, source = np.asarray(eps), np.asarray(source)
+    if (
+        eps.ndim != 1
+        or u.ndim != 2
+        or len(u) != len(eps)
+        or source.shape != (len(eps), len(inp.evals_c))
+    ):
+        raise ValueError("incompatible spectator, projector or source axes")
+    if v.shape != (u.shape[1], u.shape[1]) or not np.allclose(
+        v, v.conj().T, rtol=1e-12, atol=1e-12
+    ):
+        raise ValueError("expected Hermitian scattering potential")
+    if order not in (0, 1, None) or not np.isfinite(gamma) or gamma <= 0:
+        raise ValueError("use order 0, 1 or None and positive gamma")
+    if not all(
+        np.isfinite(x).all() for x in (eps, u, v, source, omega)
+    ) or not np.isrealobj(eps):
+        raise ValueError("non-finite inputs or non-real spectator energies")
+    # Work by pole: never materialize the dense band or product Hamiltonian.
+    psi = np.empty_like(source, dtype=complex)
+    eye = np.eye(len(v))
+    uh = u.conj().T
+    for j, ec in enumerate(inp.evals_c):
+        g = 1 / (omega + inp.e_g - ec + 1j * gamma - eps)
+        x = g * source[:, j]
+        if order != 0:
+            rhs = v @ (uh @ x)
+            if order is None:
+                rhs = np.linalg.solve(eye - v @ (uh @ (g[:, None] * u)), rhs)
+            x += g * (u @ rhs)
+        psi[:, j] = x
+    return -np.vdot(source, psi).imag / np.pi, psi @ inp.dip2_fm.T
+
+
+def channel_response(inp, omega, eps, coefficients, gamma, projectors, potentials):
+    """Yield (label, source index, absorption, amplitudes) for channel sources.
+
+    Same conventions as scattering_response. Source s is U @ coefficients[s].
+    Share U†G0 U across sources and (label, order, potential) cases. Avoid
+    storing an array of band-resolved amplitudes for every polarization.
+    """
+    u, c, eps = map(np.asarray, (projectors, coefficients, eps))
+    if (
+        eps.ndim != 1
+        or u.ndim != 2
+        or len(u) != len(eps)
+        or c.ndim != 3
+        or c.shape[1:] != (u.shape[1], len(inp.evals_c))
+        or not np.isrealobj(eps)
+        or not all(np.isfinite(x).all() for x in (eps, u, c, gamma, omega))
+        or gamma <= 0
+    ):
+        raise ValueError("incompatible channel scattering inputs")
+    cases = list(potentials)
+    eye = np.eye(u.shape[1])
+    for _, order, v in cases:
+        if (
+            order not in (0, 1, None)
+            or v.shape != eye.shape
+            or not np.allclose(v, v.conj().T, rtol=1e-12, atol=1e-12)
+            or not np.isfinite(v).all()
+        ):
+            raise ValueError(
+                "expected Hermitian scattering potential and order 0, 1 or None"
+            )
+    g = 1 / (omega + inp.e_g + 1j * gamma - inp.evals_c - eps[:, None])
+    uh = u.conj().T
+    projected = np.stack([uh @ (row[:, None] * u) for row in g.T])
+    rhs = c.transpose(2, 1, 0)
+    for label, order, v in cases:
+        y = rhs
+        if order == 1:
+            y = rhs + v @ (projected @ rhs)
+        elif order is None:
+            y = np.linalg.solve(eye - v @ projected, rhs)
+        for i, coef in enumerate(y.transpose(2, 1, 0)):
+            psi = g * (u @ coef)
+            yield label, i, -np.vdot(u @ c[i], psi).imag / np.pi, psi @ inp.dip2_fm.T

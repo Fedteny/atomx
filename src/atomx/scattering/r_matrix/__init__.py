@@ -2,7 +2,8 @@
 
 The single-channel driver :func:`compute_single_channel` uses a B-spline
 internal-region basis with a symmetric Bloch operator (``b = 0``) and
-Riccati–Bessel surface matching. :func:`compute` delegates to the implemented
+Riccati–Bessel surface matching. Optional :class:`ExchangeShell` inputs add
+spin-averaged nonlocal exchange inside the sphere. :func:`compute` delegates to the implemented
 multichannel driver :func:`compute_multichannel`; its supported target and
 channel models are documented in that module.
 
@@ -23,6 +24,7 @@ from atomx.scattering.r_matrix.coupled_channels import (
     extract_resonances,
     r_matrix_excitation_cross_section,
 )
+from atomx.scattering.r_matrix.internal_region import ExchangeShell
 from atomx.scattering.r_matrix.solver import RMatrixResult, compute_single_channel
 from atomx.scattering.r_matrix.target_states import (
     TargetState,
@@ -40,6 +42,7 @@ def compute(*args, **kwargs) -> CCResult:
 
 __all__ = [
     "CCResult",
+    "ExchangeShell",
     "RMatrixResult",
     "TargetState",
     "compute",
