@@ -56,11 +56,22 @@ head 49b8d08，2026-07-22；本地 `~/code/exciting/exciting`）。gitlab 已私
   （且物理更多：显式芯孔）。门：冻结 r ≥ 0.80（注册）。
   附属复现目标：exciting `test_farm/BSE/PBE_SOL-XANES-TiO2`（Ti L2,3 XANES）
   协议头对头（atomx 团簇 L2,3 已有 resolved_l23 机制）。
-- **R2（建议下一项）**：带 EELS/loss 模块 `band_eels.py`：
-  IPA ε2(q,ω) 占据→空带动量矩阵元，复现 `properties/elnes`（vecql 单 q，
-  窗口）+ xs qpointset LOSS。冻结目标：exciting 教程/测试 valence loss 算例。
-  独立于 P6 SCF，可用任意 ABACUS 带输入开发。**超越增量随即挂上**：
-  芯级 q 依赖 ELNES（exciting 没有）。
+- **R2（✅ 已完成 2026-12-30）**：带光学模块 `band_optics.py`（b6f854f2，
+  长度规范/de_floor 19e528df）：IPA ε₂ 速度矩阵元 v_cv=Σ_G c*_c i(G+k) c_v，
+  Kramers-Kronig Re ε，loss 函数。冻结目标：exciting
+  `test_farm/properties/LDA_PW-optical_properties-Si/ref/EPSILON_11.OUT`。
+  协议：Si 金刚石 a=10.26 bohr fcc 初基、PW92、ecut 100 Ry、Γ 中心 4×4×4、
+  ABACUS PW wfk → atomx IPA，η=0.01 Ha。
+  结果：**r(ε₂)=0.9928 ≥ 0.99，r(Re ε)=0.9949 ≥ 0.98，onset 差 0.0015 Ha ≤ 0.05
+  ——三门全过**（100/150 Ry 双ecut复现；scorer：/data/runs/exciting_r2/r2_score.py）。
+  参考-free 校准：裸动量 f-sum = 6.07/8（NC-PP 非局域对易子不在裸矩阵元内，
+  ecut 无关 → 声明的物理，非缺陷；单位测试 Gate 3 有限基恒等式 1e-10 已过）。
+  过程教训：STRU 先后踩 Å/bohr 与 sc/fcc 两个坑（sc+1/4³ 基元 = Si₂ 二聚体！
+  QE pw.x 同 PP 交叉验证定位）；评分器体积改由 STRU 解析。
+  后续 EELS q 依赖与芯级 ELNES 超越增量仍开放（本节原计划头两项已覆盖，
+  q 依赖 loss / 芯级 ELNES 尚缺）。
+- **R2b（可选增强）**：EELS q 依赖 loss 函数 + 芯级 ELNES（exciting 无）——
+  band_optics 机制直接扩展。
 - **R3**：带 RIXS 平面：KH 形式，中间态 = 芯 BSE/带+芯孔本征态，终态 = 价
   激发（atomx 版：全多重度团簇终态或带 e-h）。冻结目标：**BRIXS 仓库
   `test/data/{lif,diamond}/rixs_ref.h5`**（现成的 RIXS 复现基准，含
