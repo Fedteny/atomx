@@ -135,3 +135,42 @@ def test_g_sphere_and_coulomb():
     assert len(gs) == 7
     v = coulomb(np.array([[0.5, 0.0, 0.0]]))
     assert abs(v[0] - 4.0 * np.pi / 0.25) < 1e-12
+
+
+def test_g_sphere_skew_cell():
+    """Large integer coefficients can cancel in a skew reciprocal cell."""
+    rec = np.array([[1.0, 0.0, 0.0], [1.0, 0.25, 0.0], [0.0, 0.0, 1.5]])
+    q = np.array([0.13, -0.05, 0.12])
+    # Cartesian y bounds |j| by 4, then x bounds |i+j| by 1; k must be 0.
+    grid = np.indices((17, 17, 17)).reshape(3, -1).T - 8
+    expected = grid[np.linalg.norm(grid @ rec + q, axis=1) <= 1.0 + 1e-12]
+
+    gs, qgs = g_sphere(rec, q, 1.0)
+    assert gs.dtype == np.int64
+    np.testing.assert_array_equal(gs, expected)
+    np.testing.assert_allclose(qgs, expected @ rec + q, rtol=0, atol=1e-14)
+
+
+def test_g_sphere_reciprocal_shift():
+    rec = np.array([[1.0, 0.5, 0.0], [0.0, 1.0, 0.5], [0.0, 0.0, 1.0]])
+    q = np.array([0.25, -0.125, 0.0])
+    shift = np.array([5, -4, 2])
+    gs, qgs = g_sphere(rec, q, 1.0)
+    shifted, shifted_qgs = g_sphere(rec, q + shift @ rec, 1.0)
+    np.testing.assert_array_equal(shifted, gs - shift)
+    np.testing.assert_allclose(shifted_qgs, qgs, rtol=0, atol=1e-14)
+
+
+def test_g_sphere_inclusive_cutoff():
+    rec = np.diag([1.0, 1.0 + 1e-12, 1.0 + 2e-12])
+    for gmax in (1.0, np.float32(1.0)):
+        gs, qgs = g_sphere(rec, np.array([4.0, 0.0, 0.0]), gmax)
+        assert qgs.dtype == np.float64
+        np.testing.assert_array_equal(gs, [
+            [-5, 0, 0], [-4, -1, 0], [-4, 0, 0], [-4, 1, 0], [-3, 0, 0],
+        ])
+
+
+def test_g_sphere_empty():
+    gs, qgs = g_sphere(np.eye(3), np.array([0.5, 0.0, 0.0]), 0.1)
+    assert gs.shape == qgs.shape == (0, 3)
