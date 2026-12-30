@@ -72,10 +72,17 @@ head 49b8d08，2026-07-22；本地 `~/code/exciting/exciting`）。gitlab 已私
   q 依赖 loss / 芯级 ELNES 尚缺）。
 - **R2b（可选增强）**：EELS q 依赖 loss 函数 + 芯级 ELNES（exciting 无）——
   band_optics 机制直接扩展。
-- **R3**：带 RIXS 平面：KH 形式，中间态 = 芯 BSE/带+芯孔本征态，终态 = 价
-  激发（atomx 版：全多重度团簇终态或带 e-h）。冻结目标：**BRIXS 仓库
-  `test/data/{lif,diamond}/rixs_ref.h5`**（现成的 RIXS 复现基准，含
-  core/optical/pmat h5 输入）——"RIXS 无头对头基准"空白直接由复现建立。
+- **R3（✅ 已完成 2026-12-30）**：带 RIXS 平面：`band_rixs.py`（34973286）——
+  Kramers-Heisenberg 转移空间机制（t1 吸收顶点 / t2 芯孔收缩+窗口对齐 /
+  oscstr 能量分母，字面 27.211 常数，BRIXS 共轭与转置约定逐行对齐）。
+  冻结目标：**BRIXS test/data/lif/**（core/optical_output.h5 + pmat.h5 同输入）。
+  结果：**t1 偏差 3.0e-16、t2 6.1e-16、20 个入射能点 oscstr ~1e-15、
+  Pearson |r|=1.0 —— 机器精度复现**（门 1e-9；scorer
+  /data/runs/exciting_r3/r3_score.py；4 解析单测门）。
+  范围声明：BSE 本征态为模块输入（此处 = exciting 冻结输出），
+  ABACUS+atomx BSE 求解器自行产生本征态是 R4/R5 增量。
+  坑记录：h5 复数 (re,im) 尾随维、Fortran 二维写入的 h5py 转置、
+  pmat (pol, from, to) 绝对带标号布局。
 - **R4**：价 BSE 光学（转移空间 e-h，Lanczos 免显式空带），复现
   `test_farm/BSE/PBE_SOL-BN-XAS-N-K-edge` 同结构的价版与 fastBSE 算例。
 - **R5（超越增量）**：把团簇多重度/CI 终态接进带 RIXS/R2 芯级 ELNES
