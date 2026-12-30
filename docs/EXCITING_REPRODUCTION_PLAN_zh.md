@@ -135,8 +135,20 @@ head 49b8d08，2026-07-22；本地 `~/code/exciting/exciting`）。gitlab 已私
   成立，对解析网格内 Lorentzian 质量核对）；③无多重度极限（U=U'=J=t_c=
   δ=0）退化为单一带线 ε_k−ε_d；④双态芯孔混合与直接 resolvent 参考
   逐点一致（<1e-12）。玩具簇为双轨道 Hubbard+Hund，Fock 代数精确构造。
-  生产接线（charge_transfer_multiplet 的 BlockParameters/apply_dipole +
-  ABACUS pmat 的 p1_k）为下一步。
+  **生产接线（2026-12-30 二步）**：`ct_spectator_inputs` 适配器已提交——
+  三个 RAS 扇区全走 charge_transfer_multiplet 现有机制：基态
+  st_g=ras_states(n_d,6,mlh)（2p⁶3dⁿ）、中间 st_c=ras_states(n_d−1,5,mlh)
+  （2p⁵3dⁿ，守恒公式自动保持 d 计数——带电子显式化）、终态
+  st_f=ras_states(n_d−1,6,mlh)（2p⁶3d^{n−1}，dd 空穴多重度）。突近似重叠
+  ⟨ν_c|g⟩ 按去芯位 (d|配体) 键匹配；发射腿为 q 不相干粉末和
+  （T⁺=c†_p c_d 行堆叠）。生产门 4/4 过：①d¹→d⁰ 损失线位=−E_g+ε_k
+  （E_g=−0.4·10Dq 独立核对）；②d²→d¹ 适配器 evals_f 与独立 d¹ 块本征值
+  逐点一致、全部多重度线在谱中可见；③resolvent 求和规则（任意 ω_in）；
+  ④显式 resolvent 解+显式 T⁺ 应用与 spectator_amplitudes 一致 (<1e-10)。
+  捕获真 bug 二：spectator_amplitudes 对复 dipole 误取共轭（实 dipole
+  玩具下不可见，zeta_p 复本征矢量暴露）；适配器 overlap 漏 conj 同理。
+  下一步：ABACUS pmat 提供 p1_k（band_optics 机械）+ 真实材料
+  （NiO d⁸→d⁷ dd RIXS 带反冲）演示。
 
 ## 4. 超越锚点（复现基线之上的独有物理）
 

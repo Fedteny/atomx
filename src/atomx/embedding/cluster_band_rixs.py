@@ -112,7 +112,8 @@ def spectator_amplitudes(
                 + 1j * gamma)                                   # (nk, n_nu)
     w_knu = inp.overlap_g[None, :] / denom_kn                   # (nk, n_nu)
     # M[k, mu] = sum_nu dip2_fm[mu, nu] * overlap[nu] / denom_knu
-    m_kmu = w_knu @ inp.dip2_fm.conj().T                        # (nk, n_mu)
+    # (no conjugation: A = <mu|D2 G|g>, complex dipoles carried explicitly)
+    m_kmu = w_knu @ inp.dip2_fm.T                           # (nk, n_mu)
     return p1_k[:, None] * m_kmu
 
 
@@ -160,3 +161,91 @@ def overlap_and_dipoles(
     overlap_g = evecs_c.conj().T @ g
     dip2_fm = annihilators @ evecs_c
     return evals_c, overlap_g, dip2_fm, evecs_c
+
+
+# --------------------------------------------------------------- production adapter
+def ct_spectator_inputs(
+    n_d: int,
+    initial,
+    final,
+    *,
+    with_ligands: bool | int = False,
+    max_ligand_holes: int = 0,
+    q_outs: tuple[int, ...] = (-1, 0, 1),
+):
+    """Assemble ``SpectatorInputs`` from the charge_transfer_multiplet machinery.
+
+    Sectors (electron conservation via ``ras_states``; the band electron is
+    explicit, so the intermediate keeps the ground-state d count)::
+
+        ground  st_g = ras_states(n_d,   6, mlh, ligs)   2p^6 3d^n   L^{0..mlh}
+        interm  st_c = ras_states(n_d-1, 5, mlh, ligs)   2p^5 3d^n   L^{0..mlh}
+        final   st_f = ras_states(n_d-1, 6, mlh, ligs)   2p^6 3d^{n-1} L^{0..mlh}
+
+    The sudden core-hole creation strips one 2p electron without touching the
+    d|ligand part; the overlap ``<nu_c|g>`` is therefore the determinant match
+    on the core-stripped (d|ligand) keys.  Emission is the powder-incoherent
+    sum over ``q_outs`` of ``T_q^+ = c^+_p c_d`` (valence d fills the 2p hole),
+    stacked as extra rows of ``dip2_fm`` with ``evals_f`` tiled.
+
+    Parameters
+    ----------
+    n_d : int
+        Ground-state d count.
+    initial, final : BlockParameters
+        Core-hole-free / core-hole cluster parameters (``final`` carries
+        ``pd`` 2p-3d Coulomb terms, ``eps_p``, ``zeta_p`` for the 2p hole).
+    q_outs : tuple of int
+        Emission spherical components summed incoherently (powder).
+
+    Returns
+    -------
+    inp : SpectatorInputs
+        Rows of ``dip2_fm``/``evals_f`` are tiled per q in ``q_outs``.
+    sectors : dict
+        ``st_g``, ``st_c``, ``st_f``, ground eigenpair, for external checks.
+    """
+    from atomx.embedding.charge_transfer_multiplet import (
+        NC,
+        NS,
+        apply_dipole_dagger,
+        build_block,
+        ras_states,
+    )
+
+    st_g = ras_states(n_d, 6, max_ligand_holes, with_ligands)
+    st_c = ras_states(n_d - 1, 5, max_ligand_holes, with_ligands)
+    st_f = ras_states(n_d - 1, 6, max_ligand_holes, with_ligands)
+
+    h_g = build_block(st_g, initial).toarray()
+    e_g_vals, e_g_vecs = np.linalg.eigh(h_g)
+    e_g, g = float(e_g_vals[0]), e_g_vecs[:, 0]
+    h_c = build_block(st_c, final).toarray()
+    evals_c, evecs_c = np.linalg.eigh(h_c)
+    h_f = build_block(st_f, initial).toarray()
+    evals_f, evecs_f = np.linalg.eigh(h_f)
+
+    # overlap <nu_c|g> by (d|ligand)-key matching with core bits stripped
+    lo_mask = (1 << NS) - 1
+    hi_mask = (-1) << (NS + NC)
+    g_idx = {}
+    for j, s in enumerate(st_g):
+        g_idx[(s & lo_mask) | (s & hi_mask)] = j
+    match = np.array([g_idx[(s & lo_mask) | (s & hi_mask)] for s in st_c])
+    overlap_g = evecs_c.conj().T @ g[match]
+
+    nf = len(st_f)
+    dip2_fm = np.zeros((len(q_outs) * nf, len(st_c)), dtype=complex)
+    for qi, q in enumerate(q_outs):
+        for nu in range(len(st_c)):
+            out = apply_dipole_dagger(evecs_c[:, nu], st_c, st_f, q)
+            dip2_fm[qi * nf:(qi + 1) * nf, nu] = evecs_f.conj().T @ out
+    evals_f_stack = np.tile(evals_f, len(q_outs))
+
+    inp = SpectatorInputs(evals_c, evecs_c, overlap_g, dip2_fm, evals_f_stack, e_g)
+    sectors = {
+        "st_g": st_g, "st_c": st_c, "st_f": st_f,
+        "e_g": e_g, "g": g, "h_c": h_c, "h_f": h_f,
+        "evals_f": evals_f, "evecs_f": evecs_f,
+    }
+    return inp, sectors
