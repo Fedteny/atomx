@@ -1,0 +1,259 @@
+{
+  "checks": {
+    "pair_mesh_max_A2": 1.1940168241214577e-06,
+    "single": 4.85722573273506e-16,
+    "reference": 2.636779683484747e-16,
+    "combined": 0.0,
+    "deb_bending": 0.0,
+    "angular_integral": 2.391749992503023e-16,
+    "mesh_chi": 2.0561330062532097e-06
+  },
+  "orbits": [
+    10,
+    147,
+    977,
+    2405,
+    910
+  ],
+  "counts": [
+    176,
+    5310,
+    41910,
+    108960,
+    42240
+  ],
+  "frequency_THz": [
+    [
+      0.2448061528592671,
+      7.202493519360569
+    ],
+    [
+      0.1224975175763061,
+      7.202493519360569
+    ]
+  ],
+  "force_constants_N_per_m": [
+    13.278,
+    -1.351,
+    14.629,
+    -0.041,
+    -0.198
+  ],
+  "scores": {
+    "11": {
+      "debye": {
+        "pearson_r": 0.9439894826215464,
+        "R": 0.1333592174626488,
+        "amplitude": 1.0981735625222273,
+        "high_amplitude": 1.2038573787650548,
+        "high_R": 0.21546291425601705
+      },
+      "single_only": {
+        "pearson_r": 0.9433886564842576,
+        "R": 0.1254751016319615,
+        "amplitude": 1.0653311279843851,
+        "high_amplitude": 1.1611722115279477,
+        "high_R": 0.2014094367784812
+      },
+      "lattice": {
+        "pearson_r": 0.9451820994021506,
+        "R": 0.11921554496453082,
+        "amplitude": 1.0543308229765234,
+        "high_amplitude": 1.1461176829750879,
+        "high_R": 0.18573295634022788
+      },
+      "feff": {
+        "pearson_r": 0.9217158606750424,
+        "R": 0.19143312988385808,
+        "amplitude": 1.1225528912856675,
+        "high_amplitude": 1.1665208620891545,
+        "high_R": 0.25544202659645376
+      }
+    },
+    "293": {
+      "debye": {
+        "pearson_r": 0.9612254422023057,
+        "R": 0.10776400595595403,
+        "amplitude": 1.1383902325595483,
+        "high_amplitude": 1.3088283639198734,
+        "high_R": 0.24483724360684203
+      },
+      "single_only": {
+        "pearson_r": 0.9617021978875305,
+        "R": 0.07586825692853547,
+        "amplitude": 0.9866761559471738,
+        "high_amplitude": 1.0926091038709245,
+        "high_R": 0.16435170303821475
+      },
+      "lattice": {
+        "pearson_r": 0.9677904170039154,
+        "R": 0.06396921283263712,
+        "amplitude": 0.9490512287716194,
+        "high_amplitude": 1.0306284204785559,
+        "high_R": 0.1159947742069187
+      },
+      "feff": {
+        "pearson_r": 0.9511026823661259,
+        "R": 0.15278491262392382,
+        "amplitude": 1.1902488791717705,
+        "high_amplitude": 1.2792102543616741,
+        "high_R": 0.2571741286240973
+      }
+    },
+    "cooling": {
+      "debye": {
+        "pearson_r": 0.8945290530458594,
+        "R": 0.2132131814364499,
+        "amplitude": 1.005550526736769,
+        "high_amplitude": 1.0722365740529023,
+        "high_R": 0.2540701348723077
+      },
+      "single_only": {
+        "pearson_r": 0.9004584855989283,
+        "R": 0.2353040771936424,
+        "amplitude": 1.1120365836831423,
+        "high_amplitude": 1.1728784468749507,
+        "high_R": 0.2749763961684205
+      },
+      "lattice": {
+        "pearson_r": 0.8991750257583948,
+        "R": 0.25133633578628845,
+        "amplitude": 1.1412181007073636,
+        "high_amplitude": 1.204594065722431,
+        "high_R": 0.30910085900555767
+      },
+      "feff": {
+        "pearson_r": 0.8527990512833534,
+        "R": 0.29475833727160505,
+        "amplitude": 0.9968202048528747,
+        "high_amplitude": 1.0279569641171724,
+        "high_R": 0.3273902757392519
+      }
+    },
+    "derivative": {
+      "e0_eV": 8980.1,
+      "edge_step": 2.653653875170794,
+      "interior_knots": 9,
+      "spline_verified": true,
+      "n_above": 402,
+      "k_domain_inv_A": [
+        0.16200872948731956,
+        12.988887599034191
+      ],
+      "debye": {
+        "pearson_r": 0.8489365502016171,
+        "R": 0.3615848547830563,
+        "amplitude": 1.1327904811965326,
+        "high_amplitude": 1.3547813307683811,
+        "high_R": 0.3918747000016312
+      },
+      "single_only": {
+        "pearson_r": 0.8449590745388489,
+        "R": 0.3058081361111319,
+        "amplitude": 0.9818226874342743,
+        "high_amplitude": 1.130970612004952,
+        "high_R": 0.303735536005296
+      },
+      "feff": {
+        "pearson_r": 0.8156921746537241,
+        "R": 0.4719572061176563,
+        "amplitude": 1.184394034679224,
+        "high_amplitude": 1.324123329315902,
+        "high_R": 0.42188638759946623
+      },
+      "wins": true,
+      "lattice": {
+        "pearson_r": 0.8535072946205292,
+        "R": 0.28111382262451234,
+        "amplitude": 0.9443828375996953,
+        "high_amplitude": 1.0668137866770226,
+        "high_R": 0.218003201245169
+      }
+    },
+    "scan_header": {
+      "e0_eV": 8979.0,
+      "edge_step": 2.653985924813249,
+      "interior_knots": 9,
+      "spline_verified": true,
+      "n_above": 413,
+      "k_domain_inv_A": [
+        0.16200872948731956,
+        12.999996775887071
+      ],
+      "debye": {
+        "pearson_r": 0.7693764631904207,
+        "R": 0.5132297882309965,
+        "amplitude": 1.0896319917147026,
+        "high_amplitude": 1.3283049684467367,
+        "high_R": 0.4752785372547902
+      },
+      "single_only": {
+        "pearson_r": 0.7625699868671326,
+        "R": 0.4532435313093763,
+        "amplitude": 0.9444159605663932,
+        "high_amplitude": 1.1088681612119582,
+        "high_R": 0.3957695532060451
+      },
+      "feff": {
+        "pearson_r": 0.7288076111187289,
+        "R": 0.639490749645686,
+        "amplitude": 1.1392694875219662,
+        "high_amplitude": 1.2982461133923358,
+        "high_R": 0.5123241799172894
+      },
+      "wins": true,
+      "lattice": {
+        "pearson_r": 0.7735699664528084,
+        "R": 0.421830170324826,
+        "amplitude": 0.9084025416491894,
+        "high_amplitude": 1.0459651466018258,
+        "high_R": 0.2920842855220058
+      }
+    }
+  },
+  "criteria": {
+    "11": {
+      "R": true,
+      "high_R": true,
+      "amplitude": true
+    },
+    "293": {
+      "R": true,
+      "high_R": true,
+      "amplitude": true
+    },
+    "cooling": {
+      "R": false,
+      "high_R": false
+    }
+  },
+  "passed": false,
+  "inputs": {
+    "cu_k_lattice.py": "e9a6291d797ccacfc39819a83adc56f9f26dc88ca2d139993a0f713d10ca4e62",
+    "ip16_32_tf.json": "6b8254686491ceb4a0e925576142ba109d086d69807a8f3bcecc7956bcedcd21",
+    "tf32.csv": "04b970f704f99656f1aa4d50246c46c33280f508941322a5b4d1cc483cf04ff3",
+    "six_temperatures.csv": "118634ce46959cb649560e60afb175bde7d9754f242f7a0fbd59f11837e4a3f9",
+    "debye.py": "f357cdb223e87cfea55f7daaea511c84c42a2d361d033200e8d78a060c596d50",
+    "closed_paths.py": "eb574931a2de514848cc3c79122a4934e59a3ac2f6197d9be6721d6388b4bbe4",
+    "real_space.py": "3000d164c80551161a4c14dc174b3bab509e902e0a5afe31939b338a59886ace",
+    "tier2_cu_predict.py": "3e713499624c6468f2688d3f487f87a02e7ee712f131e93b44c3062e0d260650",
+    "tier2_cu_shells.py": "bb3d5f5d4e6ae98a77a0ee19601847d936f441f5a21d2a93dabd16f8bae1d90a",
+    "cu_k_bending.py": "2af55b4d67abcc505bb962241a40492f1305b023184592c3ad12feab8b0d6cee",
+    "tier2_cu_report.py": "fb96744bc7c01149421b3817b4e7e8ff7c4fd54f5cdde454f9e4c5891491d663",
+    "cu_k_temperature.py": "3671900bb521551421d3cf9fa3de6098b08da77f64ba1ca808f97ea2110c6c2f",
+    "excited_cu_score.py": "5b45170040310617fb3ab7737071e065db622d8687b23d916086de4654912f33",
+    "cu_k_aps.py": "352db4c4127f4162e148850c0e319d75d3529a6b13db32b9fd214a36e7b6cd7b"
+  },
+  "foil_members": [
+    "79e547e42c7a12175307970cfb7d908b81ff0147f3459b6a1873bd403a5f5e1d",
+    "c4818dd4af5100a87c26b3f38cf60953a16f25150421426f9f5b7b0016e053d1"
+  ],
+  "aps_inputs": {
+    "xas-database/xaslib/89_Cu_Foil_rt_2016Foils_13IDE_01.xdi": "d99483b3550716f4f0ca0b4a3ccaa7412d2fe10bf40e70535d48e62ecde16019",
+    "webapp/xasnorm.py": "6d5f24b72e537514db12e37082ef719123fe68c59996efd1c1c96078bb332c3b"
+  },
+  "outputs": {
+    "shells.csv": "99887eac244311767152caf118eadcf5a5958c445d2e0276502ceacba914a6bb",
+    "prediction.csv": "bfead92277e4fa06c5800b013a7ef1fdcd10aea004e7516f8d03793dceab8bc6"
+  }
+}

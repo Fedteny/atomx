@@ -156,14 +156,18 @@ def _solve(h, b, perm, g, work):
     return (rhs @ (rhs / g)[perm]) / g[0], (rhs @ y) / g[0], residual
 
 
-def cubic_k_edge_series(positions, k, phases, *, leg_factors):
+def cubic_k_edge_series(positions, k, phases, *, leg_factors=None, orbit_factors=None):
     """Solve an isotropic K-edge series with fixed geometry, momentum and phases.
 
     As for real_space.k_edge_chi(cubic=True), site 0 absorbs and phases
     [wave number, site, l] are real radians. Each callable in leg_factors
     takes k[:,None] and lengths[None,:] in reciprocal units and returns a
     real [k,leg] amplitude transmission in [0,1]. It must depend only on
-    k and length. Returns one KEdgeModulation per callable, in order.
+    k and length. Alternatively, supply orbit_factors. These take k[:,None]
+    and a [leg,3] table of displacement representatives, each with absolute
+    components in ascending order. Return one column per representative.
+    This enforces inversion and cubic symmetry but distinguishes inequivalent
+    directions of equal length. Returns one KEdgeModulation per callable, in order.
     An isolated site has no legs. Only nonempty scans and exact Oh
     symmetry are supported. Caps: 40000 full and 3000 reduced channels,
     lmax 16, four million receiver-channel/site pairs, 256 MiB for the
@@ -172,7 +176,9 @@ def cubic_k_edge_series(positions, k, phases, *, leg_factors):
     """
     k = rs._wave_numbers(k)
     xyz, d = np.asarray(positions), np.asarray(phases)
-    factors = tuple(leg_factors)
+    if (leg_factors is None) == (orbit_factors is None):
+        raise ValueError("supply exactly one of leg_factors and orbit_factors")
+    factors = tuple(leg_factors if orbit_factors is None else orbit_factors)
     if not factors or not all(callable(f) for f in factors):
         raise ValueError("expected a nonempty sequence of leg factors")
     if (
@@ -213,19 +219,28 @@ def cubic_k_edge_series(positions, k, phases, *, leg_factors):
             raise ArithmeticError("missing central p_z orbit")
         if len(factors) * len(k) * len(vec) * 8 > 256 * 2**20:
             raise ValueError("attenuation table exceeds 256 MiB")
-        lengths = np.linalg.norm(vec, axis=1)
+        if orbit_factors is None:
+            args = np.linalg.norm(vec, axis=1)[None, :]
+            columns = slice(None)
+            count = len(vec)
+        else:
+            args, columns = np.unique(
+                np.sort(np.abs(vec), axis=1), axis=0, return_inverse=True
+            )
+            columns = columns.ravel()
+            count = len(args)
         weights = np.empty((len(factors), len(k), len(vec)))
         for a, factor in enumerate(factors):
-            w = np.asarray(factor(k[:, None], lengths[None, :]))
+            w = np.asarray(factor(k[:, None].copy(), args.copy()))
             if (
-                w.shape != weights.shape[1:]
+                w.shape != (len(k), count)
                 or w.dtype.kind not in "iuf"
                 or not np.isfinite(w).all()
                 or (w < 0).any()
                 or (w > 1).any()
             ):
                 raise ValueError("expected finite real attenuation[k,leg] in [0,1]")
-            weights[a] = w
+            weights[a] = w[:, columns]
         work, info = zsysv_lwork(len(reps), lower=1)
         if info:
             raise ArithmeticError("invalid symmetric workspace query")

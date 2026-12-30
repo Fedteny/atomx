@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "sources": {
+      "cu_k_satellite_predict.py": "74e9ae06355e64104e4e89ca8ebd48710e849bab6a5d71aeacb3a9c217784d18",
+      "low.json": "e1ce732f9e4bbdf2c04cd4ec68133bf0bbd910c89f19c89a07dc8dfbc88be88e",
+      "ip16_32_tf.json": "6b8254686491ceb4a0e925576142ba109d086d69807a8f3bcecc7956bcedcd21",
+      "poles.json": "427fd95edfa2b27038f9907850da02aaaa548e33d47ebabba1d747027c3676a0",
+      "cu_k_satellites.py": "56932876efec7a2e66dba7119db6cbda5d2dec1b745ebb0b9016dfba925f170e",
+      "satellites.py": "f75d19e4daa543760463e6c083103dc183a99845d0f9a565f4f73dee31d143b3",
+      "cu_k_intrinsic.py": "b0ec6aac2bf78047a3cc7f8c6a57e8821996f5e7857f5aca9c91db973383b576",
+      "tier2_cu_predict.py": "3e713499624c6468f2688d3f487f87a02e7ee712f131e93b44c3062e0d260650",
+      "cu_k_bending.py": "2af55b4d67abcc505bb962241a40492f1305b023184592c3ad12feab8b0d6cee",
+      "closed_paths.py": "eb574931a2de514848cc3c79122a4934e59a3ac2f6197d9be6721d6388b4bbe4",
+      "debye.py": "f357cdb223e87cfea55f7daaea511c84c42a2d361d033200e8d78a060c596d50",
+      "real_space.py": "3000d164c80551161a4c14dc174b3bab509e902e0a5afe31939b338a59886ace",
+      "reciprocal.py": "05dd7d80f7f7d3476e887f63db0cd0a7b2186d09915724628fdd7dbf2c6a9794",
+      "tier2_cu_shells.py": "bb3d5f5d4e6ae98a77a0ee19601847d936f441f5a21d2a93dabd16f8bae1d90a"
+    },
+    "model": "Cu TF 32 poles + 60 bends + intrinsic point-hole satellites",
+    "grid": "k in inverse angstroms, T in K, unweighted signed chi",
+    "theta_K": 343,
+    "lmax": 12,
+    "sites": 177,
+    "half_length_A": 8,
+    "shift_eV": 0,
+    "step_eV": 0.01,
+    "mean_count": 0.3903920822401963,
+    "overflow": 0.00026809660075255426
+  },
+  "driver": "0c319e0840f9ff7c1c7b206f9f368d1a5a991981fa8002289aa6b2c87ba9343a",
+  "reference": "5b68d0f3e649563440d6429475b168039c93fed75d4c11152b192ca3b3765a61",
+  "max_abs": {
+    "chi_input": 0.0,
+    "chi": 0.0
+  },
+  "max_residual": 1.4393170162674282e-14
+}

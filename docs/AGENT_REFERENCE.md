@@ -33,7 +33,7 @@ checkout. They retain the original evidence location and are not GitHub links.
 
 | 当前任务 | 建议先读 | 旧 § |
 |---|---|---|
-| 第二梯队实验对照 | [Cu/NiO EXAFS、EELS、XPS、RIXS 与 Ce XAS](spectra_tier2/README.md)，[Cu 正向预测](spectra_tier2/production/README.md) | Cu [新色散](spectra_tier2/dispersion/README.md)两窗改善，[互易计时](spectra_tier2/reciprocal/README.md)限原色散。跨材料与跨束线仍有失败 |
+| 第二梯队实验对照 | [Cu/NiO EXAFS、EELS、XPS、RIXS 与 Ce XAS](spectra_tier2/README.md)，[Cu 正向预测](spectra_tier2/production/README.md) | Cu [卫星卷积](spectra_tier2/satellites/README.md)、[晶向热无序](spectra_tier2/lattice_full/README.md)与[两种色散的互易计时](spectra_tier2/reciprocal/README.md)。同核 FEFF10 全窗仍有反例 |
 | Cu K 边晶体与实频损失 | [芯孔超胞、全阶与 FEFF10、十温度与独立透射](cu_k_solid/README.md) | 有限团簇实验窗通过，截断未收敛 |
 | 激发态谱学的非局域效应与多次散射 | [路线图](EXCITED_STATE_SPECTRA_SOTA_AND_AGENT_PATH_zh.md)和[Cu K 边实验失败、NiO 入射能扫描与 Cu 芯损重放](excited_chain/README.md) | 新专题 |
 | 原子全阶 CCSD、FS-CCSDT 与完整核—价虚空间 | [当前接口](ATOMIC_FSCC.md)及[电子方程/规模实算](atomic_allorder_fscc_2026_10_09/README.md)：原生积分、真实外部张量后端、三电子完整 CI、复旋转、明确核层与完整能窗；[按需表示续篇](atomic_streaming_tail_2026_10_09/README.md)保留完整原生能窗并独立约束后端；[公共精确轴向分块续篇](atomic_pci_sd_native_2026_10_09/README.md#exp-t完整三激发的精确轴向宇称分块控制)保留有限19项全带符号/粒子/空穴/FCI检查；不是原生线性化 SD 或一般 CI+all-order | 新专题 |

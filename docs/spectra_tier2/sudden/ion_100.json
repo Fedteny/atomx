@@ -1,0 +1,92 @@
+{
+  "initial": {
+    "config": "1s2 2s2 2p6 3s2 3p6 3d10",
+    "n": 28,
+    "energy_Ha": -1653.2211175127354,
+    "ns": 100,
+    "iterations": 67,
+    "converged": true,
+    "residual": 6.321153448900979e-09,
+    "proposal": 8.664774149206183e-09,
+    "applied": 8.664774149206183e-09,
+    "nucleus": {
+      "model": "point",
+      "radius_mass_number": null,
+      "requested_mass_number": null,
+      "rms_radius_fm": 0.0,
+      "radius_source": "point_nucleus"
+    },
+    "rotation": "local_stationary_v1"
+  },
+  "final": {
+    "config": "1s1 2s2 2p6 3s2 3p6 3d10",
+    "n": 27,
+    "energy_Ha": -1322.0248734891634,
+    "ns": 100,
+    "iterations": 32,
+    "converged": true,
+    "residual": 3.5460803902474127e-09,
+    "proposal": 4.524806131428987e-09,
+    "applied": 4.524806131428987e-09,
+    "nucleus": {
+      "model": "point",
+      "radius_mass_number": null,
+      "requested_mass_number": null,
+      "rms_radius_fm": 0.0,
+      "radius_source": "point_nucleus"
+    },
+    "rotation": "local_stationary_v1"
+  },
+  "valence": false,
+  "blocks": {
+    "-1": [
+      [
+        0.9999679438261393,
+        0.0007968898931242914,
+        -0.00039560730513072003
+      ],
+      [
+        -0.0006605312877985992,
+        0.9995921871155293,
+        -0.017395058438464037
+      ],
+      [
+        0.00020833250776769254,
+        0.01823219055535531,
+        0.9987814251279431
+      ]
+    ],
+    "1": [
+      [
+        0.9992968295716838,
+        -0.022147187111787144
+      ],
+      [
+        0.02364516544453283,
+        0.9977220422597944
+      ]
+    ],
+    "-2": [
+      [
+        0.9993133922697962,
+        -0.02186402251979531
+      ],
+      [
+        0.023332760093208508,
+        0.9977498123121022
+      ]
+    ],
+    "2": [
+      [
+        0.9928394128753826
+      ]
+    ],
+    "-3": [
+      [
+        0.9926212710878876
+      ]
+    ]
+  },
+  "orthogonality": 1.3322676295501878e-15,
+  "radial_crosscheck": 4.440892098500626e-16
+}

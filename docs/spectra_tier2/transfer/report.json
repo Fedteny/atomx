@@ -1,0 +1,172 @@
+{
+  "xaslib": 92,
+  "input_sha256": {
+    "cu_metal_rt.xdi": "17b7076f1c3b5eccfa76dc6a7b3d26ea1fd388fa27f621a058779f70b71351d6",
+    "webapp/xasnorm.py": "6d5f24b72e537514db12e37082ef719123fe68c59996efd1c1c96078bb332c3b",
+    "dispersion/tf32.csv": "04b970f704f99656f1aa4d50246c46c33280f508941322a5b4d1cc483cf04ff3",
+    "reciprocal/ten.csv": "ad1aec4b179ddc156b553fdff0c232f4e4760fc3c87437f00cd705bca63229b6",
+    "exafs/six_temperatures.csv": "118634ce46959cb649560e60afb175bde7d9754f242f7a0fbd59f11837e4a3f9"
+  },
+  "sources": {
+    "cu_k_transfer_validation.py": "c9a68c9283fd369995d2dea27cb0042457669b10895fdbd6d76f1c63b86252c4",
+    "protocol.md": "ff843f386c13d4b6f40dff11c15170b098cd8ef6f5e72a03b95c12daf3136333",
+    "cu_k_aps.py": "352db4c4127f4162e148850c0e319d75d3529a6b13db32b9fd214a36e7b6cd7b",
+    "excited_cu_score.py": "5b45170040310617fb3ab7737071e065db622d8687b23d916086de4654912f33",
+    "tier2_cu_report.py": "fb96744bc7c01149421b3817b4e7e8ff7c4fd54f5cdde454f9e4c5891491d663"
+  },
+  "numpy": "2.2.6",
+  "scipy": "1.15.3",
+  "n_points": 408,
+  "energy_eV": [
+    8779.0,
+    10145.86
+  ],
+  "max_abs_mutrans": 4.103856143800044e-12,
+  "assumed_K": 293,
+  "primary": "derivative",
+  "rbkg_A": 1.0,
+  "windows_inv_A": [
+    [
+      3,
+      9,
+      61
+    ],
+    [
+      7,
+      9,
+      21
+    ]
+  ],
+  "results": {
+    "derivative": {
+      "e0_eV": 8980.5,
+      "edge_step": 2.7740986798205336,
+      "interior_knots": 11,
+      "spline_verified": true,
+      "n_above": 346,
+      "k_domain_inv_A": [
+        0.3622625320813622,
+        17.48914062473763
+      ],
+      "independent": {
+        "max_abs_k2chi": 2.828848266744899e-13,
+        "abs_edge_step": 2.1316282072803006e-13
+      },
+      "scores": {
+        "atomx": {
+          "pearson_r": 0.8796450524658077,
+          "R": 0.337875398605777,
+          "amplitude": 1.2127705284775323,
+          "high_amplitude": 1.422937663931025,
+          "high_R": 0.5405536702250789,
+          "high_pearson_r": 0.8938739855642206
+        },
+        "previous": {
+          "pearson_r": 0.8727557427024779,
+          "R": 0.3872356055036292,
+          "amplitude": 1.257791223920019,
+          "high_amplitude": 1.458668962557536,
+          "high_R": 0.6165661796030192,
+          "high_pearson_r": 0.8827665318953051
+        },
+        "feff": {
+          "pearson_r": 0.839099473876233,
+          "R": 0.48034839521621353,
+          "amplitude": 1.2680175223986123,
+          "high_amplitude": 1.3907373198778321,
+          "high_R": 0.5940124212199486,
+          "high_pearson_r": 0.8664941084355049
+        }
+      },
+      "gates": {
+        "previous": {
+          "full": {
+            "both": true,
+            "amplitude": true
+          },
+          "high": {
+            "both": true,
+            "amplitude": true
+          }
+        },
+        "feff": {
+          "full": {
+            "both": true,
+            "amplitude": true
+          },
+          "high": {
+            "both": true,
+            "amplitude": false
+          }
+        }
+      }
+    },
+    "scan_header": {
+      "e0_eV": 8980.0,
+      "edge_step": 2.775404166719469,
+      "interior_knots": 11,
+      "spline_verified": true,
+      "n_above": 347,
+      "k_domain_inv_A": [
+        0.3622625320813622,
+        17.49289209747771
+      ],
+      "independent": {
+        "max_abs_k2chi": 2.660094367001875e-13,
+        "abs_edge_step": 1.7275070263167436e-13
+      },
+      "scores": {
+        "atomx": {
+          "pearson_r": 0.8579688367312457,
+          "R": 0.3901401013976242,
+          "amplitude": 1.2118914444657571,
+          "high_amplitude": 1.3965093208873833,
+          "high_R": 0.5912876668824226,
+          "high_pearson_r": 0.8655204252062174
+        },
+        "previous": {
+          "pearson_r": 0.8497853440560735,
+          "R": 0.44459408724796956,
+          "amplitude": 1.2568795063863756,
+          "high_amplitude": 1.4315769790457045,
+          "high_R": 0.6702451982594223,
+          "high_pearson_r": 0.8528942185737314
+        },
+        "feff": {
+          "pearson_r": 0.8123780780359469,
+          "R": 0.5475392092323838,
+          "amplitude": 1.2670983922710106,
+          "high_amplitude": 1.3649070365808205,
+          "high_R": 0.6521823888219943,
+          "high_pearson_r": 0.8348891051203126
+        }
+      },
+      "gates": {
+        "previous": {
+          "full": {
+            "both": true,
+            "amplitude": true
+          },
+          "high": {
+            "both": true,
+            "amplitude": true
+          }
+        },
+        "feff": {
+          "full": {
+            "both": true,
+            "amplitude": true
+          },
+          "high": {
+            "both": true,
+            "amplitude": false
+          }
+        }
+      }
+    }
+  },
+  "robust": {
+    "previous": true,
+    "feff": true
+  }
+}

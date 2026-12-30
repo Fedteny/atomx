@@ -1,0 +1,39 @@
+--- a/scripts/cu_k_lattice.py
++++ b/scripts/cu_k_lattice.py
+@@ -58 +58 @@
+-def covariance(n, separations, temps=TEMPS, *, bonds_fn=bonds):
++def covariance(n, separations, temps=TEMPS):
+@@ -64 +64 @@
+-    for v, pair in bonds_fn():
++    for v, pair in bonds():
+@@ -66 +66 @@
+-        k[tuple(primitive(v) % n)] -= pair
++        k[tuple(primitive(v))] -= pair
+@@ -254,2 +254 @@
+-def evaluate(*, bonds_fn, mesh):
+-    """Apply one lattice model to the same frozen 8 Å electronic returns."""
++def changes():
+@@ -270 +269 @@
+-    tensor, freq = covariance(mesh, pairs, bonds_fn=bonds_fn)
++    tensor, freq = covariance(80, pairs)
+@@ -284,0 +284 @@
++    checks["endpoint"] = bend.error(replacement[[0, -1]], endpoints()[:, :, 4])
+@@ -309,0 +310 @@
++            force_constants_N_per_m=BVK,
+@@ -311 +311,0 @@
+-        tensor,
+@@ -315,9 +314,0 @@
+-def changes():
+-    curves, data, shells, details, _ = evaluate(bonds_fn=bonds, mesh=80)
+-    details["force_constants_N_per_m"] = BVK
+-    details["checks"]["endpoint"] = bend.error(
+-        curves["lattice"][[0, -1]], endpoints()[:, :, 4]
+-    )
+-    return curves, data, shells, details
+-
+-
+@@ -408,4 +398,0 @@
+-    write_result(dest, sha, data, shells, details)
+-
+-
+-def write_result(dest, sha, data, shells, details):

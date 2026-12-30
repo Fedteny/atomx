@@ -1,16 +1,19 @@
 # 第二梯队实算与实验对照
 
-2026-12-30 · [路线图](../EXCITED_STATE_SPECTRA_SOTA_AND_AGENT_PATH_zh.md) ·
+2026-12-31 · [路线图](../EXCITED_STATE_SPECTRA_SOTA_AND_AGENT_PATH_zh.md) ·
 [生成实验对照图](../../scripts/tier2_compare.py)
 
-**Cu K 边在这批十温度箔谱和独立透射扫描上，全窗和高 k 的残差均低于本次 FEFF10。**
-[有限动量色散实验与图](dispersion/README.md)采用固定的 Thomas–Fermi 色散和 60 条共线闭路弯折。
-293 K 的带符号 k²χ 在 3–9 Å⁻¹ 的 r/R 为 0.96123/0.10776，FEFF10 为 0.95110/0.15278。
-7–9 Å⁻¹ 的 R 为 0.24484 对 0.25717。未拟合能零、振幅、温度、展宽或晶格。高 k 振幅仍偏强。
-这些是已有数据上的检验，体相收敛与跨材料表现仍待验证。
+**Cu K 边的[内禀卫星卷积](satellites/README.md)降低了十温、冷却和两条 APS 扫描的两窗残差。**
+293 K 的带符号 k²χ 在 3–9 Å⁻¹ 的 r/R 为 0.98217/0.08240，7–9 Å⁻¹ 的 R 为 0.03966。
+对照本次 FEFF10 的两个 R 分别为 0.15278、0.25717。给 FEFF10 也加[同一个核](satellites/feff_control.md)后为 0.06420、0.04680。
+同核比较高 k 的 15 项全部领先，全窗仅 7 项领先。温度与能零不是独立盲测。没有重新拟合能量、振幅、展宽或晶格。
+
+[有限动量色散与弯折](dispersion/README.md)构成此次基线。[新增 XASLIB #92](transfer/README.md)检验了另一条室温扫描。
+[原子突然近似](sudden/README.md)和[两套中子力常数全阶检验](lattice_full/README.md)都出现单温改进、温差退步。
+保留原默认值与反例。冷却振幅过低、内外禀干涉、体相收敛与跨材料表现仍待验证。
 
 [正向入口](production/README.md)保留原电子档和线性热无序选项。
-[互易求解](reciprocal/README.md)在原 3/5 色散两温全网格上加速 2.00 倍，峰值内存降低 41.7%。
+[互易求解](reciprocal/README.md)在 3/5、1/3 色散两温 61 点上分别加速 2.00、2.20 倍。计时未含上游自洽场或卫星卷积。
 原[高 k 误差分解](diagnostics/README.md)和[最短共线族检验](bending/README.md)记录了改进前的振幅问题。
 [扩大共线族](focus/README.md)和[内禀损失与干涉](loss/README.md)未通过联合检验。
 Ni²⁺ 已接入[批量 Kramers–Heisenberg 接口](rixs/batched.md)。下图上排保留最初的 3/5 线性热无序结果。
@@ -38,7 +41,7 @@ Ni²⁺ 已接入[批量 Kramers–Heisenberg 接口](rixs/batched.md)。下图�
   会丢失相消。四段失败完整保留，补全六段是一项追加检验。Cu K 的非局域交换诊断仍见
   [共同静电参照](../cu_k_solid/bare.md)，这里没有往 PBE 再叠加裸 Fock。
 - 本轮用仓库 .venv 与现有已授权的外部程序。重放命令、原始数据出处、源与输入指纹分别见各专题。
-  [NiO 截窗数据](exafs/nio/README.md#数据与复算)按 CC BY 4.0 附带。其余原始扫描与本地 NPZ 存档需按重放步骤读取或生成。Quanty 需要本机合法可用的可执行文件。
+  [NiO 截窗数据](exafs/nio/README.md#数据与复算)按 CC BY 4.0 附带，[XASLIB #92](transfer/README.md)按 CC0 附带。其余原始扫描与本地 NPZ 存档需按重放步骤读取或生成。Quanty 需要本机合法可用的可执行文件。
 
 ## 首轮实验交付核对
 

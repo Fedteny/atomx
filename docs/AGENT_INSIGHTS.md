@@ -16,6 +16,8 @@ checkout. They retain the original evidence location and are not GitHub links.
 
 ## 当前登记
 
+2026-12-31 `validated`，比较带后处理的谱时，同时保留原生参考和[同核对照](spectra_tier2/satellites/feff_control.md)，逐项验证阈值至目标能量的输入覆盖、能量变化与带符号振幅。在这批 Cu 谱上，两者给出的全窗胜负数分别是 15 和 7。另以[冷却差谱](spectra_tier2/lattice_full/README.md)和独立位移量检验热模型，防止单温振幅误差相互抵消。适用范围是比较和归因，未证明点孔模型的普适性。沿用现有同物理与独立验证要求。
+
 2026-12-31 `validated`，[立方多次散射的互易求解](spectra_tier2/reciprocal/README.md)。在复球谐轨道基底中利用互易性之前，先按有符号展开构造 G=QᵀJQ，核对非对角置换及转置对称，回到原方程检验残差。只测对角小壳或改用厄米求解会漏掉复相位。对这组 Cu 输入，原直接解与互易解 610 点带符号 χ 最大差低于 2.1×10⁻¹⁶。更换[有限动量色散](spectra_tier2/dispersion/README.md)需重建配套的传播和相移，单独检验精度和性能。沿用既有物理身份与计时规则。
 
 2026-12-31 `validated`，固定输入下的谱学复用。仅当几何、相移、传播动量与消光完全相同时，才在不同温度间复用[Cu 闭路电子振幅](spectra_tier2/production/README.md)。逐段阻尼应在投影之前施加，全阶传播仍逐温求解。[Ni²⁺ KH 扫描](spectra_tier2/rixs/batched.md)只在同一基底、H、算符和初态权重内复用跃迁矩阵，先检验复振幅再检验谱。两个算例均独立计时，实测比值不外推。沿用现有缓存与物理身份规则。

@@ -1,0 +1,24 @@
+{
+  "mesh": 80,
+  "shells": 2,
+  "orbits": 45,
+  "sources": {
+    "cu_k_lattice_full.py": "6e8b42c91cc21cfa0a9e4e71541340f87c8913da7bb3e3fe752a785a014d82f9",
+    "cu_k_lattice.py": "7c3f5d43f4cdecaf35f1898f302cbabc7151ce6509d75d2dc41b1c31b0f56f87",
+    "reciprocal.py": "05dd7d80f7f7d3476e887f63db0cd0a7b2186d09915724628fdd7dbf2c6a9794",
+    "real_space.py": "3000d164c80551161a4c14dc174b3bab509e902e0a5afe31939b338a59886ace",
+    "closed_paths.py": "eb574931a2de514848cc3c79122a4934e59a3ac2f6197d9be6721d6388b4bbe4",
+    "tier2_cu_predict.py": "3e713499624c6468f2688d3f487f87a02e7ee712f131e93b44c3062e0d260650",
+    "debye.py": "f357cdb223e87cfea55f7daaea511c84c42a2d361d033200e8d78a060c596d50",
+    "ip16_32_tf.json": "6b8254686491ceb4a0e925576142ba109d086d69807a8f3bcecc7956bcedcd21",
+    "tf32.csv": "04b970f704f99656f1aa4d50246c46c33280f508941322a5b4d1cc483cf04ff3",
+    "prediction.csv": "443fa3df7198068fdb84a0a52125ae84dcdd7a9cbb08505567fa4c3ecf8c45b1"
+  },
+  "single_error": 4.163336342344337e-16,
+  "residual": 7.271221072672323e-16,
+  "freq_THz": [
+    0.1224975175763061,
+    7.202493519360569
+  ],
+  "csv": "276f36e734a766ccdfc4071a35caf3c22e2379fdcf84d5a99ddb9d010714614d"
+}

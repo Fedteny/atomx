@@ -11,6 +11,7 @@ RIXS 路线图管"光→谱闭环"，本文管"谱→权威方法对标与超越
 
 |输入与算符|传播和观测量|已验证的范围|尚未通过|
 |---|---|---|---|
+|固定 16 位点 1s 孔与有限动量自能 → 177 位点全阶及相关短路径|[芯孔内禀卫星](spectra_tier2/satellites/README.md) → 十温、冷却差谱与两条 APS 扫描|293 K 全窗 r/R 为 0.98217/0.08240，高 k R 为 0.03966。FEFF10 同核高 k 为 0.04680|同核 FEFF10 全窗为 0.06420。冷却振幅偏低，忽略内外禀干涉|
 |Cu PBE 原胞与中性 1s 芯孔超胞 → 光学多极点自能、路径相关 Debye|[K 边全阶与同窗路径](cu_k_solid/README.md) → 11–293 K 箔|79 原子 293 K r/R=0.9543/0.1471，自洽 FEFF10 为 0.9460/0.1550，十个温度双指标领先|55→79 原子未收敛，高 k 残差仍大，未证实体相优势|
 |中性 Cu 原子 DF → 局域球势、Dirac 相移|[实空间曲面波单次 / 全阶回程](excited_chain/cu_exchange.md) → K 边 χ(k)|双中心解析解、独立入射平面波积分、立方约化与角动量对照通过|[293 K 箔实验](excited_chain/cu_score.md)全阶 r=0.469，FEFF10 为 0.703|
 |同一 Cu 占据、几何与能零 → 标量 R 矩阵|局域 / 球内非局域 Fock 交换 × 单次 / 全阶|四组计算可分辨交叉项，见 §3.3|Fock 全阶 r=−0.049，缺少晶体屏蔽与损失等物理|
@@ -283,7 +284,10 @@ RMSE 可达 0.5 eV。超快：SHARC 4.1 / Newton-X（CP2K 界面 2025）/ Hefei-
   此时高 k 仍逊于 FEFF10。
   进一步采用[Thomas–Fermi 有限动量色散](spectra_tier2/dispersion/README.md)，293 K 两窗 R 为
   0.10776、0.24484，均低于 FEFF10 的 0.15278、0.25717。十温度与 APS 复核方向一致，高 k 振幅仍偏强。
-  [互易求解](spectra_tier2/reciprocal/README.md)保留全阶与六段空间，原色散两温预测耗时减半。
+  [互易求解](spectra_tier2/reciprocal/README.md)保留全阶与六段空间，3/5 与 1/3 色散的两温正向分别加速 2.00 和 2.20 倍。
+  [独立热模型检验](spectra_tier2/lattice_full/README.md)发现两套中子力常数均改善十条单温曲线，但冷却残差升高。
+  [点孔内禀卫星卷积](spectra_tier2/satellites/README.md)对十温、冷却与两条 APS 扫描两种能零均改善两窗 R。
+  同核对照中高 k 15 项全领先，全窗 7 项领先。仍须分离干涉、真实原子背景与温度响应，不能把降幅归给裸交换或重标度。
   [点孔与轨迹干涉](spectra_tier2/loss/README.md)及[扩展共线弯折](spectra_tier2/focus/README.md)未过联合检验。
   后续检验量子干涉和完整振动模型。固定球势直接采样热位移会引入球重叠。
   [NiO](spectra_tier2/exafs/nio/atomx/README.md)冻结 11 温和 3.3–9 Å⁻¹，权重不明，
@@ -458,7 +462,7 @@ hBN B K 已有光学极限芯激子对照，整谱未稳定改善。仍缺 Cu �
 
 | 谱系 | 动作 | 证据门 |
 |---|---|---|
-| EXAFS | [Cu 177 位点六段、十温度](spectra_tier2/exafs/README.md)，[NiO 11 温](spectra_tier2/exafs/nio/atomx/README.md) | Cu [新色散与弯折](spectra_tier2/dispersion/README.md)在固定两窗的 R 均低于本次 FEFF10，NiO 未过 |
+| EXAFS | [Cu 177 位点六段、十温度](spectra_tier2/exafs/README.md)，[NiO 11 温](spectra_tier2/exafs/nio/atomx/README.md) | [Cu 同核比较](spectra_tier2/satellites/feff_control.md)高 k 领先，全窗有反例，NiO 未过 |
 | EELS q 分辨 | [Cu 实测角窗及低损、hBN B K 芯激子](spectra_tier2/eels/README.md) | 需有限 q Bethe 面与配对方向实验 |
 | XPS 绝对结合能 | [分子 14 线和 Ne 原子](spectra_tier2/xps/README.md) | 0.22 eV 最大误差未过，固体位移未验 |
 | RIXS 头对头基准平台 | [Ni²⁺ 四偏振同参](spectra_tier2/rixs/README.md)，[批量求和](spectra_tier2/rixs/batched.md)与 EDRIXS 通过 | 待原生 Quanty，尚未公开发布 |

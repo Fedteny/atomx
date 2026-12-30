@@ -1,0 +1,67 @@
+{
+  "sources": {
+    "paired.py": "42eb206925e67370fa82ece1f563b17e44989cae90f44728bdf7670a74de9a7f",
+    "cu_k_satellites.py": "56932876efec7a2e66dba7119db6cbda5d2dec1b745ebb0b9016dfba925f170e",
+    "satellites.py": "f75d19e4daa543760463e6c083103dc183a99845d0f9a565f4f73dee31d143b3",
+    "poles.json": "427fd95edfa2b27038f9907850da02aaaa548e33d47ebabba1d747027c3676a0",
+    "threshold.csv": "2b1f48b032e0d09a7f5d2a67b08256804fea72068f8dd21ab6e990a455aeddd3",
+    "tf32.csv": "04b970f704f99656f1aa4d50246c46c33280f508941322a5b4d1cc483cf04ff3"
+  },
+  "cpu": 11,
+  "threads": {
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "NUMBA_NUM_THREADS": "1"
+  },
+  "runs": [
+    {
+      "tag": "A1",
+      "seconds": 0.03281250960426405,
+      "cpu_ratio": 1.000025307291212,
+      "load": [
+        1.55126953125,
+        1.55126953125
+      ],
+      "guard": true
+    },
+    {
+      "tag": "B1",
+      "seconds": 0.0169807611964643,
+      "cpu_ratio": 1.0000316360102757,
+      "load": [
+        1.55126953125,
+        1.55126953125
+      ],
+      "guard": true
+    },
+    {
+      "tag": "B2",
+      "seconds": 0.016579960007220507,
+      "cpu_ratio": 1.0000380213691236,
+      "load": [
+        1.55126953125,
+        1.55126953125
+      ],
+      "guard": true
+    },
+    {
+      "tag": "A2",
+      "seconds": 0.03280022640246898,
+      "cpu_ratio": 1.0000150607963785,
+      "load": [
+        1.55126953125,
+        1.55126953125
+      ],
+      "guard": true
+    }
+  ],
+  "repeats": 5,
+  "max_abs": 1.2351231148954867e-15,
+  "ratios": [
+    1.9323344356963341,
+    1.9783055199279496
+  ],
+  "median": 1.9553199778121417,
+  "passed": true
+}

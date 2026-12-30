@@ -1,0 +1,92 @@
+{
+  "initial": {
+    "config": "1s2 2s2 2p6 3s2 3p6 3d10",
+    "n": 28,
+    "energy_Ha": -1653.2211175127159,
+    "ns": 140,
+    "iterations": 67,
+    "converged": true,
+    "residual": 6.331489109891644e-09,
+    "proposal": 8.664589511477687e-09,
+    "applied": 8.664589511477687e-09,
+    "nucleus": {
+      "model": "point",
+      "radius_mass_number": null,
+      "requested_mass_number": null,
+      "rms_radius_fm": 0.0,
+      "radius_source": "point_nucleus"
+    },
+    "rotation": "local_stationary_v1"
+  },
+  "final": {
+    "config": "1s1 2s2 2p6 3s2 3p6 3d10",
+    "n": 27,
+    "energy_Ha": -1322.0248734891252,
+    "ns": 140,
+    "iterations": 32,
+    "converged": true,
+    "residual": 3.5333552952089687e-09,
+    "proposal": 4.524726206297903e-09,
+    "applied": 4.524726206297903e-09,
+    "nucleus": {
+      "model": "point",
+      "radius_mass_number": null,
+      "requested_mass_number": null,
+      "rms_radius_fm": 0.0,
+      "radius_source": "point_nucleus"
+    },
+    "rotation": "local_stationary_v1"
+  },
+  "valence": false,
+  "blocks": {
+    "-1": [
+      [
+        0.9999679438261448,
+        0.0007968898951880615,
+        -0.000395607305346984
+      ],
+      [
+        -0.0006605312899003286,
+        0.9995921871155955,
+        -0.017395058438531088
+      ],
+      [
+        0.0002083325079893873,
+        0.018232190555250247,
+        0.9987814251279434
+      ]
+    ],
+    "1": [
+      [
+        0.9992968295716853,
+        -0.022147187111785344
+      ],
+      [
+        0.023645165444532386,
+        0.9977220422597864
+      ]
+    ],
+    "-2": [
+      [
+        0.9993133922697723,
+        -0.021864022519746732
+      ],
+      [
+        0.02333276009326292,
+        0.9977498123120935
+      ]
+    ],
+    "2": [
+      [
+        0.9928394128754128
+      ]
+    ],
+    "-3": [
+      [
+        0.9926212710879003
+      ]
+    ]
+  },
+  "orthogonality": 8.881784197001252e-16,
+  "radial_crosscheck": 4.440892098500626e-16
+}

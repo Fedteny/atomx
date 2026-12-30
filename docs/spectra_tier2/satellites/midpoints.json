@@ -1,0 +1,46 @@
+{
+  "sources": {
+    "current.npz": "ee812ceb2f0ad97eba5b151fbe88deb273c0760140e575a8a3136196b3b289cb",
+    "extend.py": "346a990517194e4862cd3ec847e094258645c2466e85f308e3c010281a4baf72",
+    "ip16_32_tf.json": "6b8254686491ceb4a0e925576142ba109d086d69807a8f3bcecc7956bcedcd21",
+    "poles.json": "427fd95edfa2b27038f9907850da02aaaa548e33d47ebabba1d747027c3676a0",
+    "tf32.csv": "04b970f704f99656f1aa4d50246c46c33280f508941322a5b4d1cc483cf04ff3",
+    "cu_k_solid.py": "0d24ae9c6778f19e011b1167b174762d735f7c776708279dfb0d2304c1a97b3a",
+    "cu_k_temperature.py": "3671900bb521551421d3cf9fa3de6098b08da77f64ba1ca808f97ea2110c6c2f",
+    "cu_k_intrinsic.py": "b0ec6aac2bf78047a3cc7f8c6a57e8821996f5e7857f5aca9c91db973383b576",
+    "tier2_cu_predict.py": "3e713499624c6468f2688d3f487f87a02e7ee712f131e93b44c3062e0d260650",
+    "real_space.py": "3000d164c80551161a4c14dc174b3bab509e902e0a5afe31939b338a59886ace",
+    "reciprocal.py": "c61d60fd528194ef6dd0136aef4bb527c394cd290060d59b593744500f2d0931",
+    "closed_paths.py": "eb574931a2de514848cc3c79122a4934e59a3ac2f6197d9be6721d6388b4bbe4",
+    "debye.py": "f357cdb223e87cfea55f7daaea511c84c42a2d361d033200e8d78a060c596d50",
+    "cu_k_bending.py": "2af55b4d67abcc505bb962241a40492f1305b023184592c3ad12feab8b0d6cee",
+    "tier2_cu_shells.py": "bb3d5f5d4e6ae98a77a0ee19601847d936f441f5a21d2a93dabd16f8bae1d90a",
+    "excited_cu_score.py": "5b45170040310617fb3ab7737071e065db622d8687b23d916086de4654912f33",
+    "electron_gas.py": "8addf83d338ec3b74dfe022ff87d9c99299d23929aa30d31c3a8c5e4c8da0ec7",
+    "many_pole.py": "07aa352ae7b626b06423fb1c55edf989aaac6e21983f0d9d5f1d7d373d0117e4"
+  },
+  "radial": {
+    "radial_p_16_0": 4.986822966869028e-05,
+    "radial_p_16_2": 5.026779353635082e-06,
+    "radial_p_1_0": 5.974020877985704e-08
+  },
+  "phases": "9e79fc8bf5f975515c93968e20ae23eb3071d59168853e3d5bd2461c96cde7f5",
+  "csv": "059691a1fb42bdf0b2f94cb92c0e396921783575fab212adc00f3bf9c988caff",
+  "max_residual": 8.688033851151416e-15,
+  "mode": "midpoints",
+  "channels": 1929,
+  "count": [
+    176,
+    5310,
+    41910,
+    108960,
+    42240
+  ],
+  "classes": [
+    9,
+    141,
+    977,
+    2405,
+    910
+  ]
+}
