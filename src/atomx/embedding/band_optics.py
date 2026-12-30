@@ -143,17 +143,26 @@ def velocity_matrix(bands_c, bands_v, gk):
 
 
 def ip_epsilon2(eig_ha, occ, wk, vels, pol, omega_ha, eta_ha,
-                volume, spin_deg=2):
+                volume, spin_deg=2, length_gauge=True, de_floor=0.0):
     """Independent-particle eps2 on a grid (Hartree).
 
-    eig_ha: (nk, nb) eigenvalues (Ha); occ: (nk, nb); wk: (nk,) weights
-    summing to 1; vels: list over k of (nc, nv, 3) velocity matrices between
-    empty and occupied bands; pol: (3,) polarization unit vector;
-    volume: cell volume in bohr^3.
+    eig_ha: (nk, nb) eigenvalues (Ha); occ: (nk, nb) 0/2 occupation flags;
+    wk: (nk,) irreducible-star weights summing to 1; vels: list over k of
+    (nc, nv, 3) velocity matrices between empty and occupied bands;
+    pol: (3,) polarization unit vector; volume: cell volume in bohr^3.
 
-    eps2(w) = (4 pi^2 n_spin / V) (1/w^2) sum_k w_k sum_cv
-              |e.v_cv|^2 delta(eps_c - eps_v - w)
-    with n_spin = 2 for spin_deg 2 (closed shell), 1 for spin_deg 1.
+    velocity gauge:  eps2 = (4 pi^2 n_spin / V) (1/w^2)
+                     sum_k w_k sum_cv |e.v_cv|^2 delta(eps_c - eps_v - w)
+    length gauge:    |v_cv|^2/w^2 -> |r_cv|^2 = |v_cv|^2/(eps_c-eps_v)^2,
+    which is exactly equivalent on the delta support (v = i de r) and removes
+    the 1/w^2 tail amplification of near-degenerate transitions under
+    Lorentzian broadening. length_gauge=True is the recommended evaluation.
+
+    de_floor: drop transitions with |eps_c - eps_v| < de_floor (Ha). This is
+    the resolution floor of the broadening kernel: structure narrower than
+    the kernel is unresolved, and numerically symmetry-broken exact
+    degeneracies (|v| ~ 1e-6 residue, de ~ 1e-7) would otherwise inject
+    spurious |r|^2 ~ |v|^2/de^2 weight. Callers should set de_floor ~ eta_ha.
     """
     pre = 4.0 * np.pi**2 * (2.0 if spin_deg == 2 else 1.0) / volume
     eps2 = np.zeros_like(omega_ha)
@@ -162,13 +171,18 @@ def ip_epsilon2(eig_ha, occ, wk, vels, pol, omega_ha, eta_ha,
         emp_k = ~occ_k
         v = np.einsum("cvi,i->cv", vels[ik][:, :, :], pol)
         de = eig_ha[ik][emp_k][:, None] - eig_ha[ik][occ_k][None, :]
+        wgt = np.abs(v)**2
+        if de_floor > 0.0:
+            wgt = np.where(np.abs(de) >= de_floor, wgt, 0.0)
+        if length_gauge:
+            wgt = wgt / np.where(np.abs(de) > 1e-12, de**2, np.inf)
+        else:
+            wgt = wgt / omega_ha[:, None, None]**2
         # Lorentzian delta: eta/pi / ((w-de)^2 + eta^2)
         lor = (eta_ha / np.pi) / ((omega_ha[:, None, None] - de[None])**2
                                   + eta_ha**2)
-        eps2 += w_k * (np.abs(v)**2 * lor).sum(axis=(1, 2))
-    with np.errstate(divide="ignore", invalid="ignore"):
-        eps2 = pre * eps2 / omega_ha**2
-    eps2[omega_ha == 0.0] = 0.0
+        eps2 += w_k * (wgt * lor).sum(axis=(1, 2))
+    eps2 = pre * eps2
     return eps2
 
 

@@ -59,18 +59,22 @@ def test_ip_epsilon2_analytic_two_level():
     occ = np.array([[2.0, 0.0]])
     wk = np.array([1.0])
     pol = np.array([1.0, 0.0, 0.0])
-    # grid away from the 1/omega^2 tail: the peak-local statement is the gate
+    # grid away from the velocity-gauge 1/omega^2 tail
     omega = np.linspace(0.1, 1.0, 4000)
     eta = 0.02
     eps2 = ip_epsilon2(eig, occ, wk, [v], pol, omega, eta, volume=vol,
-                       spin_deg=2)
+                       spin_deg=2, length_gauge=True)
     peak = omega[np.argmax(eps2)]
     assert abs(peak - de_ha) < 3 * eta, f"peak {peak} vs {de_ha}"
-    # S(-2) identity: int omega*eps2 = pre*|v|^2/de (Lorentzian delta ~ 1);
-    # the 4% shortfall is the Lorentzian tail below the 0.1 Ha grid edge.
     pre = 8.0 * np.pi**2 / vol
+    # length gauge: eps2 = pre * |r|^2 delta, |r|^2 = |v|^2/de^2 = 0.25/0.0625
     integ = np.trapezoid(omega * eps2, omega)
-    assert abs(integ - pre * 0.25 / de_ha) < 0.06 * pre * 0.25 / de_ha
+    assert abs(integ - pre * 4.0 * de_ha) < 0.02 * pre * 4.0 * de_ha
+    # velocity gauge: S(-2) identity int omega*eps2 = pre*|v|^2/de
+    eps2v = ip_epsilon2(eig, occ, wk, [v], pol, omega, eta, volume=vol,
+                        spin_deg=2, length_gauge=False)
+    integv = np.trapezoid(omega * eps2v, omega)
+    assert abs(integv - pre * 0.25 / de_ha) < 0.06 * pre * 0.25 / de_ha
 
 
 def _random_eigensystem(rng, nb):
@@ -105,7 +109,8 @@ def test_dipole_velocity_gauge_consistency():
     pol = np.array([1.0, 0.0, 0.0])
     omega = np.linspace(1e-4, 3.0, 6000)
     eta = 0.01
-    eps2_v = ip_epsilon2(eig, occ, wk, vels, pol, omega, eta, volume=vol)
+    eps2_v = ip_epsilon2(eig, occ, wk, vels, pol, omega, eta, volume=vol,
+                         length_gauge=False)
 
     # length gauge: eps2 = pre * omega * sum |e.r|^2 delta(omega - de)
     pre = 8.0 * np.pi**2 / vol
