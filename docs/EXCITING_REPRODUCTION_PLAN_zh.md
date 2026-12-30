@@ -82,13 +82,11 @@ head 49b8d08，2026-07-22；本地 `~/code/exciting/exciting`）。gitlab 已私
 
 ## 5. 复现冻结目标登记（从 exciting 仓库直接取得）
 
-- [ ] clone 完成后核对：`test/test_farm/BSE/PBE_SOL-BN-XAS-N-K-edge_LAPACK/ref/`
-      （input.xml + EPSILON/EXCITON 参考输出）
-- [ ] `test/test_farm/BSE/PBE_SOL-XANES-TiO2/ref/`
-- [ ] `test/test_farm/BSE/PBE_SOL-diamond-brixshdf5/ref/bse_output.h5`
-- [ ] `test/test_farm/BSE/PBE_SOL-LiF-q-dep*`、`PBE-MoS2-dichroism`、`fastBSE/` 组
-- [ ] BRIXS 仓库 `test/data/{lif,diamond}/`（rixs_ref.h5 复现基准）→ 需另克隆
-      github.com/exciting/BRIXS
+- [x] clone 完成（49b8d08d Magnesium，~/code/exciting/exciting）；BN-XAS / TiO2-XANES /
+      LiF-q-dep 参考输出已核对存在；diamond-brixshdf5/ref/bse_output.h5 ✓
+- [x] BRIXS 已克隆（~/code/exciting/BRIXS）；test/data/lif/ 含 core_output.h5、
+      optical_output.h5、pmat.h5、rixs_ref.h5、input.cfg（R3 现成复现基准）；
+      test/data/diamond/ 有 coherence/ 与 pathway/ 两组
 - [ ] 教程 notebooks：rixs_from_bse、xray_absorption_spectra_using_bse、
       xray_emission_spectra、rt_tddft pump-probe
 
