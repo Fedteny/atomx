@@ -223,6 +223,14 @@ identity are in the [CI repair record](ci_repair_2026_10_10/README.md).
 
 ## Fixtures and numerical regressions
 
+Run `pytest -q tests/test_band_bse.py -k g_sphere` to check the reciprocal
+cutoff in [band_bse.g_sphere](../src/atomx/embedding/band_bse.py).
+For reciprocal basis rows `rec`, compare the ordered integer labels `g` and
+Cartesian vectors `q + g @ rec` against direct enumeration in a skew cell
+where large coefficients cancel. A reciprocal shift of `q` must relabel the
+same vectors. The cutoff includes the absolute tolerance of `1e-12`; an
+empty sphere returns two arrays of shape `(0, 3)`.
+
 Tests must read fixtures from tracked paths. `tests/data/ne_native_1000eV.json`
 is the unchanged native 134-configuration table, SHA-256
 `17d9126593cda0a18a7e47f1d62833b125e57d5110e603eea351402765c008ae`;

@@ -71,21 +71,32 @@ def transition_density(c_c, c_v, g_signed, fft_n, vol, g_list):
 
 
 def g_sphere(rec, q_cart, gmax):
-    """Lattice G vectors with |q+G| <= gmax. Returns (nG, 3) int arrays and
-    cartesian (nG,) magnitudes."""
-    b1, b2, b3 = rec
-    gmax_over = int(np.ceil(gmax / min(np.linalg.norm(b) for b in rec))) + 1
+    """Return lexicographic int64 G labels and Cartesian q+G, both (nG, 3).
+
+    For reciprocal basis rows in rec and D = inv(rec), the label g obeys
+    g = -q @ D + (q + g @ rec) @ D. Thus |q+G| <= gmax + 1e-12 bounds
+    each coordinate about -q @ D by the cutoff times the corresponding
+    column norm of D.
+    """
+    rec = np.asarray(rec, dtype=float)
+    q_cart = np.asarray(q_cart, dtype=float)
+    dual = np.linalg.inv(rec)
+    radius = float(gmax) + 1e-12
+    center = -q_cart @ dual
+    extent = radius * np.linalg.norm(dual, axis=0)
+    # Round outwards; only the Cartesian norm decides inclusion.
+    lo = np.floor(center - extent).astype(np.int64)
+    hi = np.ceil(center + extent).astype(np.int64)
     gs, qgs = [], []
-    for i in range(-gmax_over, gmax_over + 1):
-        for j in range(-gmax_over, gmax_over + 1):
-            for k in range(-gmax_over, gmax_over + 1):
+    for i in range(lo[0], hi[0] + 1):
+        for j in range(lo[1], hi[1] + 1):
+            for k in range(lo[2], hi[2] + 1):
                 g = np.array([i, j, k], dtype=np.int64)
-                gc = i * b1 + j * b2 + k * b3
-                qg = q_cart + gc
-                if np.linalg.norm(qg) <= gmax + 1e-12:
+                qg = q_cart + g @ rec
+                if np.linalg.norm(qg) <= radius:
                     gs.append(g)
                     qgs.append(qg)
-    return np.array(gs, dtype=np.int64), np.array(qgs)
+    return np.array(gs, dtype=np.int64).reshape(-1, 3), np.array(qgs).reshape(-1, 3)
 
 
 def coulomb(qg_cart):
