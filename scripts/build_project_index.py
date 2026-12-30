@@ -40,7 +40,7 @@ def kind(path: str) -> str | None:
         if path.startswith(("scripts/", "benchmarks/", "examples/", "docs/gallery/")):
             return "tool"
     if path.endswith(".md") and (
-        path.startswith("docs/") or path in {"README.md", "AGENTS.md"}
+        path.startswith("docs/") or path in {"README.md", "AGENTS.md", "CONTRIBUTING.md"}
     ):
         return "doc"
     if path in {"pyproject.toml", ".pre-commit-config.yaml"} or path.startswith(
@@ -164,7 +164,7 @@ def build(inputs: dict[str, bytes]) -> dict[str, bytes]:
         "",
     ]
     for path in (
-        "AGENTS.md", "src/atomx/__init__.py", "src/atomx/atom.py", "src/atomx/atom_inputs.py",
+        "AGENTS.md", "CONTRIBUTING.md", "src/atomx/__init__.py", "src/atomx/atom.py", "src/atomx/atom_inputs.py",
         "src/atomx/calculation_spec.py", "docs/README.md", "docs/ARCHITECTURE_DESIGN.md",
         "docs/ARCHITECTURE_CAPABILITIES.md", "docs/TESTING.md", "docs/AGENT_REFERENCE.md",
     ):

@@ -54,8 +54,8 @@ processes still compare energies, every orbital energy and signed wave bytes.
 They reuse compiled kernels from the ordinary suite; only the optional bounds
 diagnostic requires an isolated compilation cache.
 
-The link check covers root and top-level documentation entry points and requires
-tracked repository targets. It excludes external URLs, heading anchors, fenced
+The link check covers root guides, contribution templates and top-level
+documentation. Targets must be tracked. It excludes external URLs, heading anchors, fenced
 examples and archived report bodies. It cannot judge scientific claims; review
 the [owning guide](DEVELOPMENT.md#code-to-documentation-entry-points) with each change.
 Historical selected-panel counts live in [validation history](VALIDATION_HISTORY.md).
@@ -199,6 +199,7 @@ failure and isolated-cache rerun remain in the [baseline record](TIN_EUV_BASELIN
 | Public live behavior and corrections | Canonical Atom energy panel, correction ledgers/stack and native checkpoint round trips |
 | Rates and dynamics | Tracked native Ne table, complete signed multi-electron CI channels and analytic XFEL kinetics |
 | Reproducibility and maintenance | Two-process C/Ne/Be comparison, NIST workflow, documentation links and staged project-index behavior |
+| [Human and agent collaboration](../CONTRIBUTING.md) | `tests/test_agent_work.py` checks source routing, independent review flags, dependency order, failed gates and staged scope in temporary Git repositories |
 
 Selection is explicit and reviewable; no runtime-based skipping, relaxed
 thresholds or truncated production models are used. Extended subsystem tests

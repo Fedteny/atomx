@@ -505,6 +505,10 @@ have their own documented workflows and are separate from this routine check.
 
 ## Contributing checks
 
+See [CONTRIBUTING.md](CONTRIBUTING.md) for shared work by people and agents.
+To find the responsible area, review partners and starting tests for a file, run
+`python scripts/agent_work.py route src/atomx/scattering/reciprocal.py`.
+
 ```bash
 python -m ruff check --no-cache src tests scripts benchmarks
 pre-commit install

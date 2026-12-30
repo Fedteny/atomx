@@ -59,7 +59,10 @@ def main() -> int:
     root = Path(__file__).resolve().parents[1]
     tracked = set(subprocess.check_output(["git", "-C", str(root), "ls-files", "-z"]).decode().split("\0"))
     documents = ([root / path for path in args.paths] if args.paths else
-                 [root / "README.md", root / "AGENTS.md", *sorted((root / "docs").glob("*.md"))])
+                 [root / "README.md", root / "AGENTS.md", root / "CONTRIBUTING.md",
+                  root / ".github/pull_request_template.md",
+                  *sorted((root / ".github/ISSUE_TEMPLATE").glob("*.md")),
+                  *sorted((root / "docs").glob("*.md"))])
     errors = broken_links(root, documents, tracked)
     for error in errors:
         print(error)

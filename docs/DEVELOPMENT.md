@@ -1,5 +1,7 @@
 # Development and documentation maintenance
 
+- [Shared contribution and review process](../CONTRIBUTING.md) covers domain routing, file assignments, dependency checks and handoffs.
+
 
 - [Project index](../PROJECT_INDEX.md): compact code map; query symbols and static test candidates on demand. Rebuilt automatically from staged files before commits once the hook is installed.
 - [Documentation maintenance and insight workflow](AGENT_KNOWLEDGE_WORKFLOW.md): update, merge or remove affected documentation with each code change.

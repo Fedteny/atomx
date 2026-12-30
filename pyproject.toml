@@ -157,6 +157,7 @@ testpaths = [
     "tests/test_xfel_kinetics.py",
     "tests/test_determinism.py",
     "tests/test_documentation_links.py",
+    "tests/test_agent_work.py",
     "tests/test_project_index.py",
 ]
 # A typo'd `-m` selector must not silently select nothing.

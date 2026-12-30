@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "id": "example-cu-k-refinement",
+  "base": "c1f21af982b49b90e0c035f0236a5b252339eef9",
+  "target": "origin/main",
+  "integrator": "integration-lead",
+  "goal": "演练 Cu K 互易方程加速的增量复核。角色为示例，既有记录只作为基线。",
+  "inputs": "使用基线 Git 快照，docs/spectra_tier2/kgrid/{protocol.md,live.json,paired.json,scores.json}。外部实测输入按原协议核验 SHA。",
+  "contract": "固定 177 位点、91 个 k 点、原双精度方程与有符号度量、同一损失核和两个能零。两窗全部报告。不得拟合或删样本。",
+  "budget": "先做小例，确认资源后再做双温。每进程 BLAS 1 线程，总工作线程不超过 4。负载不符停止计时，保留正确性检查。",
+  "work": [
+    {
+      "id": "baseline",
+      "area": "evidence",
+      "owner": "data-agent",
+      "reviewer": "integration-lead",
+      "reads": ["docs/spectra_tier2/kgrid/scores.json", "tests/test_spectra_atlas.py"],
+      "writes": [],
+      "after": [],
+      "accept": "重放既有两窗排名。该项只核对评分基线。",
+      "status": "handoff",
+      "gates": {
+        "code": {"status": "pass", "evidence": "python -m pytest -q tests/test_spectra_atlas.py::test_signed_comparison_and_failures"},
+        "physics": {"status": "pass", "evidence": "docs/spectra_tier2/kgrid/README.md 中同核对照，3–9 Å⁻¹ 为 8/17，7–9 Å⁻¹ 为 17/17。全窗仍有失败，观测不独立。"},
+        "performance": {"status": "na", "evidence": "只复核已存评分，本项不计时。"}
+      },
+      "next": "交给求解与对照两组。冻结已有评分，不据此断言新实现有效。"
+    },
+    {
+      "id": "solver",
+      "area": "observables",
+      "owner": "solver-agent",
+      "reviewer": "numerics-reviewer",
+      "reads": ["docs/spectra_tier2/kgrid/protocol.md"],
+      "writes": ["src/atomx/scattering/reciprocal.py", "tests/test_reciprocal.py"],
+      "after": ["baseline"],
+      "accept": "双精度原方程残差小于 1e-13，保留近奇异回退和非对角置换反例。失败时交回最小复现。",
+      "status": "planned"
+    },
+    {
+      "id": "control",
+      "area": "evidence",
+      "owner": "data-agent",
+      "reviewer": "spectroscopy-reviewer",
+      "reads": ["docs/spectra_tier2/kgrid/scores.json"],
+      "writes": ["tests/test_cu_k_heldout.py"],
+      "after": ["baseline"],
+      "accept": "独立核对有符号输入与双能零判据，保留 10 K 全窗反例。联调前只读冻结输入。",
+      "status": "planned"
+    },
+    {
+      "id": "replay",
+      "area": "numerics",
+      "owner": "integration-lead",
+      "reviewer": "spectroscopy-reviewer",
+      "reads": ["src/atomx/scattering/reciprocal.py", "tests/test_cu_k_heldout.py", "tests/test_reciprocal.py"],
+      "writes": ["docs/spectra_tier2/kgrid/README.md"],
+      "after": ["solver", "control"],
+      "accept": "复算原指标与两窗全部排序，检验有符号 χ 及冷却差谱。固定双温交替计时，分别报告墙钟、CPU 秒与峰值 RSS，超限不宣称提速。",
+      "status": "planned"
+    }
+  ]
+}

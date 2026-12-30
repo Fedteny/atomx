@@ -5,6 +5,7 @@ bind claims to their original source and inputs.
 
 ## Current guides
 
+- [人与 agent 协作](../CONTRIBUTING.md)说明任务拆分、领域责任、交接格式、代码与物理验收，以及同一计算任务的性能对照。
 - [Architecture](ARCHITECTURE_DESIGN.md): ownership, dependency direction and remaining work.
 - [Capabilities and limits](ARCHITECTURE_CAPABILITIES.md): implemented physics and supported interfaces.
 - [Atomic states and optimization](ATOMIC_STATE_DESIGN.md): current selectors, common-orbital objectives, explicit basis tracking and remaining proposals.
