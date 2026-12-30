@@ -2,9 +2,11 @@
 
 import argparse
 import json
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
+from threadpoolctl import threadpool_limits
 
 from scripts import cu_k_satellites as model
 from scripts import tier2_cu_predict as cu
@@ -50,7 +52,62 @@ def sources():
     return {p.name: model.sha(p) for p in files}
 
 
-def predict(temperatures):
+def _returns(electronic, phases, t, workers, refine):
+    """Enumerate paths once while independent k blocks share angular tables."""
+    xyz, p, delta, decay = electronic
+
+    def paths():
+        return cu.closed_paths.closed_paths_temperatures(
+            *electronic, temperatures_K=t, half_length_A=8, max_legs=6
+        )
+
+    def block(sl):
+        data = xyz, p[sl], delta[sl], decay[sl]
+        rows = cu.propagate_series(data, t, "reciprocal", refine=refine)
+        bends = []
+        for temp, row in zip(t, rows, strict=True):
+            np.testing.assert_array_equal(row.k, p[sl])
+            if row.channels != 1929 or row.residual.max() > 1e-9:
+                raise ArithmeticError("Cu K full return failed")
+            bends.append(cu.bend.correction(temp, p[sl], phases[sl], decay[sl]))
+        return rows, np.stack(bends)
+
+    if workers == 1:
+        sequence = paths()
+        rows, bends = block(slice(None))
+        return sequence, rows, bends
+
+    # Populate the shared read-only sparse coefficients before starting threads.
+    cu.real_space._translation_coefficients(delta.shape[-1] - 1)
+    edges = np.linspace(0, len(p), min(2 * workers, len(p)) + 1, dtype=int)
+    slices = [slice(i, j) for i, j in zip(edges[:-1], edges[1:], strict=True)]
+    with (
+        threadpool_limits(limits=1, user_api="blas"),
+        ThreadPoolExecutor(max_workers=workers) as pool,
+    ):
+        pending = pool.submit(paths)
+        parts, bends = zip(*pool.map(block, slices), strict=True)
+        sequence = pending.result()
+    # Join by input index before applying the nonlocal energy convolution.
+    rows = [
+        cu.real_space.KEdgeModulation(
+            p.copy(),
+            np.concatenate([r.single for r in group]),
+            np.concatenate([r.full for r in group]),
+            np.concatenate([r.residual for r in group]),
+            group[0].channels,
+        )
+        for group in zip(*parts, strict=True)
+    ]
+    return sequence, rows, np.concatenate(bends, axis=1)
+
+
+def predict(temperatures, *, workers=1, refine=False):
+    """Use up to four k workers. Parallel calls temporarily limit process BLAS."""
+    if type(workers) is not int or not 1 <= workers <= 4:
+        raise ValueError("workers must be an integer from one to four")
+    if type(refine) is not bool:
+        raise ValueError("refine must be boolean")
     t = np.asarray(temperatures)
     if (
         t.ndim != 1
@@ -63,20 +120,15 @@ def predict(temperatures):
     t = t.astype(float)
     sha = sources()
     electronic, phases = inputs()
-    xyz, p, _, decay = electronic
-    paths = cu.closed_paths.closed_paths_temperatures(
-        *electronic, temperatures_K=t, half_length_A=8, max_legs=6
-    )
-    rows = cu.propagate_series(electronic, t, "reciprocal")
+    xyz, p, _, _ = electronic
+    paths, rows, bends = _returns(electronic, phases, t, workers, refine)
     base = []
-    for temp, path, result in zip(t, paths, rows, strict=True):
+    for bend, path, result in zip(bends, paths, rows, strict=True):
         np.testing.assert_array_equal(path["count"], cu.COUNT)
         np.testing.assert_array_equal(path["classes"], cu.CLASSES)
         np.testing.assert_array_equal(result.k, p)
-        if result.channels != 1929 or result.residual.max() > 1e-9:
-            raise ArithmeticError("Cu K full return failed")
         chi = cu.shells.assemble(xyz, result, path)["chi"]
-        base.append(chi + cu.bend.correction(temp, p, phases, decay))
+        base.append(chi + bend)
     base = np.stack(base)
     kernel = model.kernel()
     chi, available = model.apply(base, kernel)
@@ -84,6 +136,8 @@ def predict(temperatures):
         raise ArithmeticError("nonfinite prediction or source changed")
     metadata = dict(
         sources=sha,
+        workers=workers,
+        refine=refine,
         model="Cu TF 32 poles + 60 bends + intrinsic point-hole satellites",
         grid="k in inverse angstroms, T in K, unweighted signed chi",
         theta_K=343,
@@ -111,7 +165,15 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("out", type=Path)
     ap.add_argument("--temperatures", nargs="+", type=float, default=[293.0])
+    ap.add_argument("--workers", type=int, default=1, choices=range(1, 5))
+    ap.add_argument(
+        "--refine",
+        action="store_true",
+        help="Use complex64 factors with complex128 residual correction (needs csytrs)",
+    )
     args = ap.parse_args()
     if args.out.suffix != ".npz" or args.out.exists():
         ap.error("provide a new .npz output")
-    np.savez_compressed(args.out, **predict(args.temperatures))
+    np.savez_compressed(
+        args.out, **predict(args.temperatures, workers=args.workers, refine=args.refine)
+    )

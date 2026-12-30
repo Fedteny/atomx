@@ -1,0 +1,153 @@
+{
+  "frozen_sha256": "c3b4ed3bff2e9d141fc37b87b9a9ea104a5d99e3cc2a4390df6b3423cb3e7afa",
+  "sources": {
+    "cu_k_heldout.py": "daee956384b0a900f2e3165ad6fc250b3fc380a11398557f808f6695affff92c",
+    "cu_k_validation.py": "b56652f902b3d029c950d3a52e1892ba2931324dcd2b97105e231a9c885eb70a",
+    "tier2_cu_report.py": "fb96744bc7c01149421b3817b4e7e8ff7c4fd54f5cdde454f9e4c5891491d663",
+    "excited_cu_score.py": "5b45170040310617fb3ab7737071e065db622d8687b23d916086de4654912f33",
+    "residuals.py": "e59ac96fe8a7edc311f32e7211a8ba13ce0dff4b96e1c986f4bcf7b8b82761e1",
+    "cu_k_satellites.py": "56932876efec7a2e66dba7119db6cbda5d2dec1b745ebb0b9016dfba925f170e",
+    "satellites.py": "f75d19e4daa543760463e6c083103dc183a99845d0f9a565f4f73dee31d143b3",
+    "cu_k_intrinsic.py": "b0ec6aac2bf78047a3cc7f8c6a57e8821996f5e7857f5aca9c91db973383b576",
+    "poles.json": "427fd95edfa2b27038f9907850da02aaaa548e33d47ebabba1d747027c3676a0"
+  },
+  "cases": {
+    "derivative": {
+      "scores": {
+        "atomx": {
+          "pearson_r": 0.8961095799467678,
+          "R": 0.2714746329776717,
+          "amplitude": 1.1679842290204445,
+          "high_amplitude": 1.2904955440341277,
+          "high_R": 0.33674265434390116,
+          "high_pearson_r": 0.912661816131414
+        },
+        "feff": {
+          "pearson_r": 0.8559139711340016,
+          "R": 0.3821777543721512,
+          "amplitude": 1.1939125819992384,
+          "high_amplitude": 1.250471743905403,
+          "high_R": 0.3913566898009915,
+          "high_pearson_r": 0.8827143359784563
+        },
+        "atomx_kernel": {
+          "pearson_r": 0.9416826430054323,
+          "R": 0.1378075694117882,
+          "amplitude": 0.7850465153135341,
+          "high_amplitude": 0.8724782037177112,
+          "high_R": 0.09871176575840433,
+          "high_pearson_r": 0.9571283824753519
+        },
+        "feff_kernel": {
+          "pearson_r": 0.9135261380135836,
+          "R": 0.17777227867099385,
+          "amplitude": 0.8028124959515821,
+          "high_amplitude": 0.8453998373503737,
+          "high_R": 0.14275003636981673,
+          "high_pearson_r": 0.9364969454022832
+        }
+      },
+      "same_kernel": true,
+      "vs_native": true,
+      "both_native": true,
+      "signed_full_R": {
+        "3_to_5": {
+          "atomx_amplitude": 0.7557173106076585,
+          "feff_amplitude": 0.8437564332596773,
+          "atomx_cosine": 0.8462503562431011,
+          "feff_cosine": 0.6847071148306444,
+          "delta_amplitude": -0.00015610070598433677,
+          "delta_angle": -0.006686538347384338,
+          "delta_R": -0.006842639053368668
+        },
+        "5_to_7": {
+          "atomx_amplitude": 0.69621847894745,
+          "feff_amplitude": 0.7590870010611639,
+          "atomx_cosine": 0.9470279185153507,
+          "feff_cosine": 0.9125698510963106,
+          "delta_amplitude": 0.01286963282734152,
+          "delta_angle": -0.025391159148136683,
+          "delta_R": -0.012521526320795128
+        },
+        "7_to_9": {
+          "atomx_amplitude": 0.8724782037177111,
+          "feff_amplitude": 0.8453998373503737,
+          "atomx_cosine": 0.9527495604589228,
+          "feff_cosine": 0.9297085113885176,
+          "delta_amplitude": -0.002084721425404473,
+          "delta_angle": -0.01851582245963734,
+          "delta_R": -0.02060054388504186
+        }
+      }
+    },
+    "nearest_header": {
+      "scores": {
+        "atomx": {
+          "pearson_r": 0.9626883234289206,
+          "R": 0.11366525980567357,
+          "amplitude": 1.1636016488739882,
+          "high_amplitude": 1.3163877791227452,
+          "high_R": 0.16425809935216626,
+          "high_pearson_r": 0.9804044727401214
+        },
+        "feff": {
+          "pearson_r": 0.9508550741318547,
+          "R": 0.15284285379820078,
+          "amplitude": 1.1894327119389532,
+          "high_amplitude": 1.275560949764773,
+          "high_R": 0.16549122462041832,
+          "high_pearson_r": 0.972527931598859
+        },
+        "atomx_kernel": {
+          "pearson_r": 0.9754563627773978,
+          "R": 0.08591094569607019,
+          "amplitude": 0.7821008169157542,
+          "high_amplitude": 0.8899834255410546,
+          "high_R": 0.03202520096127043,
+          "high_pearson_r": 0.9897811835247505
+        },
+        "feff_kernel": {
+          "pearson_r": 0.9754956243719924,
+          "R": 0.07931206957518179,
+          "amplitude": 0.7998001349807193,
+          "high_amplitude": 0.8623617644439987,
+          "high_R": 0.040847656081088125,
+          "high_pearson_r": 0.9896359427697258
+        }
+      },
+      "same_kernel": false,
+      "vs_native": true,
+      "both_native": true,
+      "signed_full_R": {
+        "3_to_5": {
+          "atomx_amplitude": 0.7310379618916216,
+          "feff_amplitude": 0.8162020039042464,
+          "atomx_cosine": 0.8975316026383606,
+          "feff_cosine": 0.8062958227178743,
+          "delta_amplitude": 0.0003660346969982166,
+          "delta_angle": -0.0038746446142635988,
+          "delta_R": -0.003508609917265378
+        },
+        "5_to_7": {
+          "atomx_amplitude": 0.6802882484382141,
+          "feff_amplitude": 0.7417182708864773,
+          "atomx_cosine": 0.983631672220366,
+          "feff_cosine": 0.9790387342521976,
+          "delta_amplitude": 0.017481767344646095,
+          "delta_angle": -0.003437711817017588,
+          "delta_R": 0.014044055527628534
+        },
+        "7_to_9": {
+          "atomx_amplitude": 0.8899834255410545,
+          "feff_amplitude": 0.8623617644439987,
+          "atomx_cosine": 0.9888079071284509,
+          "feff_cosine": 0.9873003575197696,
+          "delta_amplitude": -0.002757824831638705,
+          "delta_angle": -0.0011787446578360452,
+          "delta_R": -0.003936569489474762
+        }
+      }
+    }
+  },
+  "passed": false
+}

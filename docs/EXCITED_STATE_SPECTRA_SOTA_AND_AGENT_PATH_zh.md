@@ -287,11 +287,15 @@ RMSE 可达 0.5 eV。超快：SHARC 4.1 / Newton-X（CP2K 界面 2025）/ Hefei-
   [互易求解](spectra_tier2/reciprocal/README.md)保留全阶与六段空间，3/5 与 1/3 色散的两温正向分别加速 2.00 和 2.20 倍。
   [独立热模型检验](spectra_tier2/lattice_full/README.md)发现两套中子力常数均改善十条单温曲线，但冷却残差升高。
   [点孔内禀卫星卷积](spectra_tier2/satellites/README.md)对十温、冷却与两条 APS 扫描两种能零均改善两窗 R。
-  同核对照中高 k 15 项全领先，全窗 7 项领先。仍须分离干涉、真实原子背景与温度响应，不能把降幅归给裸交换或重标度。
+  同核对照中高 k 15 项全领先，全窗 7 项领先。改用[能量归一的单中心偶极背景](spectra_tier2/background/README.md)后，全窗 R 均上升。
+  新增 [NSLS 10 K 铜箔](spectra_tier2/heldout/README.md)，两种能零下高 k 的 R 均领先同核 FEFF10，全窗各胜一次。
+  [91 点并行和残差修正](spectra_tier2/kgrid/README.md)复算全部 17 项，六项指标最大变化低于 3.54×10⁻¹⁴。
+  5–7 Å⁻¹ 振幅和冷却响应仍偏弱，不能把残差变化归给裸交换或用振幅重标度消除。
   [点孔与轨迹干涉](spectra_tier2/loss/README.md)及[扩展共线弯折](spectra_tier2/focus/README.md)未过联合检验。
   后续检验量子干涉和完整振动模型。固定球势直接采样热位移会引入球重叠。
   [NiO](spectra_tier2/exafs/nio/atomx/README.md)冻结 11 温和 3.3–9 Å⁻¹，权重不明，
-  非磁弹性全阶在 300 K 的变号 F1 为 0.48。
+  非磁弹性全阶在 300 K 的变号 F1 为 0.48。[加入寿命和单极点自能](spectra_tier2/exafs/nio/loss/README.md)后
+  匹配从 6 次降至 0 次。色散进一步使变号向高 k 偏移，采用相同有限路径窗口后退化仍存在。
 
 ### 3.4 XES（Kα/Kβ/VtC 发射）
 

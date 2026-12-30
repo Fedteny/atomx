@@ -3,10 +3,15 @@
 2026-12-31 · [路线图](../EXCITED_STATE_SPECTRA_SOTA_AND_AGENT_PATH_zh.md) ·
 [生成实验对照图](../../scripts/tier2_compare.py)
 
-**Cu K 边的[内禀卫星卷积](satellites/README.md)降低了十温、冷却和两条 APS 扫描的两窗残差。**
+**Cu K 边加入 [10 K 独立铜箔扫描](heldout/README.md)后，同核 FEFF10 对照中高 k 窗的 R 有 17/17 项由 atomx 领先，全窗为 8/17。**
+新增扫描的全窗排序随能零选择反转。靠近文件头标称值时，5–7 Å⁻¹ 的振幅不足抵消了谱形优势。
+同一次扫描的两个能零、冷却差谱和单温结果存在关联，不能视为 17 次独立实验。
+[加速后的重算](kgrid/README.md)保留逐项排序。[单中心偶极背景](background/README.md)令原 15 项的全窗 R 全部增大，保留平坦背景基线。
+
+[内禀卫星卷积](satellites/README.md)降低了十温、冷却和两条 APS 扫描的两窗残差。
 293 K 的带符号 k²χ 在 3–9 Å⁻¹ 的 r/R 为 0.98217/0.08240，7–9 Å⁻¹ 的 R 为 0.03966。
 对照本次 FEFF10 的两个 R 分别为 0.15278、0.25717。给 FEFF10 也加[同一个核](satellites/feff_control.md)后为 0.06420、0.04680。
-同核比较高 k 的 15 项全部领先，全窗仅 7 项领先。温度与能零不是独立盲测。没有重新拟合能量、振幅、展宽或晶格。
+原 15 项同核比较中高 k 全部领先，全窗仅 7 项领先。没有重新拟合能量、振幅、展宽或晶格。
 
 [有限动量色散与弯折](dispersion/README.md)构成此次基线。[新增 XASLIB #92](transfer/README.md)检验了另一条室温扫描。
 [原子突然近似](sudden/README.md)和[两套中子力常数全阶检验](lattice_full/README.md)都出现单温改进、温差退步。
@@ -27,7 +32,7 @@ Ni²⁺ 已接入[批量 Kramers–Heisenberg 接口](rixs/batched.md)。下图�
 |任务|可复核结果|限制与下一项判据|
 |---|---|---|
 |[Cu K EXAFS](exafs/README.md)|补齐 8 Å 内 198596 条路径后 r 从 0.93848 回到 0.95862。再加入最短族弯折并重算[有限动量自能](dispersion/README.md)后为 0.96123。FEFF10 补全后为 0.95110|135→177 位点全阶最大变化 0.00473，有限路径仍变 0.01204。需继续检验体相、高 k 振幅和非谐无序|
-|[NiO K EXAFS](exafs/nio/atomx/README.md)|11 温度实测。300 K 变号 F1 为全阶 0.480、单散射 0.500、静态 FEFF10 0.889|原始实验 k 权重未明，仅判符号。非磁 PBE 无芯孔、无损失，11 温度均未通过。下一步分开检验反铁磁基态与屏蔽芯孔|
+|[NiO K EXAFS](exafs/nio/atomx/README.md)|11 温实验。300 K 弹性全阶变号匹配 6 次，加[寿命和虚部](exafs/nio/loss/README.md)后 2 次，再加色散后 0 次。静态 FEFF10 匹配 8 次|原始实验 k 权重未明，仅判符号。非磁 PBE 未加芯孔吸引势。同路径复核仍退步，下一步分开检验反铁磁基态与屏蔽芯孔|
 |[EELS](eels/README.md)|Cu L 实测低损把 r 从 0.3155 提至 0.9010。hBN B K 的 BSE 使主峰间距更接近实验，细网格整谱 r 从 0.8412 降至 0.8313|零损镜像已解释约 80% 的 Cu 残差降幅。hBN 只验证粉末与光学极限，缺实验 Bethe 面和 Cu 芯激子|
 |[XPS](xps/README.md)|9 分子 14 条 1s，主计算 MAE 0.116 eV、最大 0.371 eV。释放重原子 s 收缩后为 0.088、0.319 eV。Ne 有限核 DF、Breit 与差分 QED 合计低 1.006 eV|分子用 sf-X2C PBE0 ΔSCF，未套原子 QED。两组均未过最大误差 0.22 eV，仍缺固体芯位移|
 |[Ni²⁺ RIXS](rixs/README.md)|同参 d⁸，atomx 与 EDRIXS 独立构造，四张偏振图最大相对二范数差 2.60×10⁻¹¹|仅代码一致性。Quanty 生成输入和 Lua 求和已检，未运行其原生求解器，未对外发布|
@@ -41,7 +46,7 @@ Ni²⁺ 已接入[批量 Kramers–Heisenberg 接口](rixs/batched.md)。下图�
   会丢失相消。四段失败完整保留，补全六段是一项追加检验。Cu K 的非局域交换诊断仍见
   [共同静电参照](../cu_k_solid/bare.md)，这里没有往 PBE 再叠加裸 Fock。
 - 本轮用仓库 .venv 与现有已授权的外部程序。重放命令、原始数据出处、源与输入指纹分别见各专题。
-  [NiO 截窗数据](exafs/nio/README.md#数据与复算)按 CC BY 4.0 附带，[XASLIB #92](transfer/README.md)按 CC0 附带。其余原始扫描与本地 NPZ 存档需按重放步骤读取或生成。Quanty 需要本机合法可用的可执行文件。
+  [NiO 截窗数据](exafs/nio/README.md#数据与复算)按 CC BY 4.0 附带，XASLIB [#91](heldout/README.md) 和 [#92](transfer/README.md) 按 CC0 附带。其余原始扫描与本地 NPZ 存档需按重放步骤读取或生成。Quanty 需要本机合法可用的可执行文件。
 
 ## 首轮实验交付核对
 

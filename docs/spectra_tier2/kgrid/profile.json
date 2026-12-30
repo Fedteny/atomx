@@ -1,0 +1,168 @@
+{
+  "sources": {
+    "cu_k_satellite_predict.py": "74e9ae06355e64104e4e89ca8ebd48710e849bab6a5d71aeacb3a9c217784d18",
+    "low.json": "e1ce732f9e4bbdf2c04cd4ec68133bf0bbd910c89f19c89a07dc8dfbc88be88e",
+    "ip16_32_tf.json": "6b8254686491ceb4a0e925576142ba109d086d69807a8f3bcecc7956bcedcd21",
+    "poles.json": "427fd95edfa2b27038f9907850da02aaaa548e33d47ebabba1d747027c3676a0",
+    "cu_k_satellites.py": "56932876efec7a2e66dba7119db6cbda5d2dec1b745ebb0b9016dfba925f170e",
+    "satellites.py": "f75d19e4daa543760463e6c083103dc183a99845d0f9a565f4f73dee31d143b3",
+    "cu_k_intrinsic.py": "b0ec6aac2bf78047a3cc7f8c6a57e8821996f5e7857f5aca9c91db973383b576",
+    "tier2_cu_predict.py": "3e713499624c6468f2688d3f487f87a02e7ee712f131e93b44c3062e0d260650",
+    "cu_k_bending.py": "2af55b4d67abcc505bb962241a40492f1305b023184592c3ad12feab8b0d6cee",
+    "closed_paths.py": "eb574931a2de514848cc3c79122a4934e59a3ac2f6197d9be6721d6388b4bbe4",
+    "debye.py": "f357cdb223e87cfea55f7daaea511c84c42a2d361d033200e8d78a060c596d50",
+    "real_space.py": "3000d164c80551161a4c14dc174b3bab509e902e0a5afe31939b338a59886ace",
+    "reciprocal.py": "05dd7d80f7f7d3476e887f63db0cd0a7b2186d09915724628fdd7dbf2c6a9794",
+    "tier2_cu_shells.py": "bb3d5f5d4e6ae98a77a0ee19601847d936f441f5a21d2a93dabd16f8bae1d90a"
+  },
+  "seconds": 51.06924408703344,
+  "affinity": [
+    8
+  ],
+  "rows": [
+    [
+      "cu_k_satellite_predict.py",
+      53,
+      "predict",
+      1,
+      0.00021156900000000002,
+      51.068145918000006
+    ],
+    [
+      "tier2_cu_predict.py",
+      125,
+      "propagate_series",
+      1,
+      2.7392e-05,
+      37.515262384
+    ],
+    [
+      "reciprocal.py",
+      159,
+      "cubic_k_edge_series",
+      1,
+      0.532895031,
+      37.515233018
+    ],
+    [
+      "reciprocal.py",
+      145,
+      "_solve",
+      182,
+      22.206227843,
+      23.837309105000003
+    ],
+    [
+      "reciprocal.py",
+      103,
+      "_upper",
+      182,
+      10.321763452,
+      10.323065978
+    ],
+    [
+      "real_space.py",
+      161,
+      "_translation_blocks",
+      368,
+      1.809717205,
+      8.935362343000001
+    ],
+    [
+      "closed_paths.py",
+      88,
+      "closed_paths_temperatures",
+      1,
+      0.005871138000000001,
+      7.876617539000001
+    ],
+    [
+      "closed_paths.py",
+      194,
+      "_amplitudes",
+      1,
+      4.893254194000001,
+      7.453680548
+    ],
+    [
+      "cu_k_bending.py",
+      162,
+      "correction",
+      2,
+      9.573e-05,
+      5.59710847
+    ],
+    [
+      "cu_k_bending.py",
+      108,
+      "waves",
+      2,
+      1.685888993,
+      5.556225209
+    ],
+    [
+      "reciprocal.py",
+      133,
+      "_matvec",
+      182,
+      0.974968728,
+      0.976179236
+    ],
+    [
+      "reciprocal.py",
+      121,
+      "_system",
+      182,
+      0.6461874120000001,
+      0.646930978
+    ],
+    [
+      "closed_paths.py",
+      11,
+      "_classes",
+      4443,
+      0.058190206,
+      0.39349867000000005
+    ],
+    [
+      "real_space.py",
+      115,
+      "_cubic_z_basis",
+      1,
+      0.034126417,
+      0.05740722
+    ],
+    [
+      "cu_k_satellites.py",
+      51,
+      "kernel",
+      1,
+      1.1231000000000001e-05,
+      0.055335389000000006
+    ],
+    [
+      "satellites.py",
+      85,
+      "point_hole_loss",
+      1,
+      0.034444923,
+      0.055052316000000004
+    ],
+    [
+      "debye.py",
+      24,
+      "correlated_debye_msrd",
+      30,
+      0.0005676300000000001,
+      0.041680778
+    ],
+    [
+      "cu_k_bending.py",
+      82,
+      "thermal",
+      2,
+      6.2597e-05,
+      0.028692616
+    ]
+  ]
+}

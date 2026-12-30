@@ -1,0 +1,197 @@
+{
+  "baseline": {
+    "cu_k_satellite_predict.py": "74e9ae06355e64104e4e89ca8ebd48710e849bab6a5d71aeacb3a9c217784d18",
+    "low.json": "e1ce732f9e4bbdf2c04cd4ec68133bf0bbd910c89f19c89a07dc8dfbc88be88e",
+    "ip16_32_tf.json": "6b8254686491ceb4a0e925576142ba109d086d69807a8f3bcecc7956bcedcd21",
+    "poles.json": "427fd95edfa2b27038f9907850da02aaaa548e33d47ebabba1d747027c3676a0",
+    "cu_k_satellites.py": "56932876efec7a2e66dba7119db6cbda5d2dec1b745ebb0b9016dfba925f170e",
+    "satellites.py": "f75d19e4daa543760463e6c083103dc183a99845d0f9a565f4f73dee31d143b3",
+    "cu_k_intrinsic.py": "b0ec6aac2bf78047a3cc7f8c6a57e8821996f5e7857f5aca9c91db973383b576",
+    "tier2_cu_predict.py": "3e713499624c6468f2688d3f487f87a02e7ee712f131e93b44c3062e0d260650",
+    "cu_k_bending.py": "2af55b4d67abcc505bb962241a40492f1305b023184592c3ad12feab8b0d6cee",
+    "closed_paths.py": "eb574931a2de514848cc3c79122a4934e59a3ac2f6197d9be6721d6388b4bbe4",
+    "debye.py": "f357cdb223e87cfea55f7daaea511c84c42a2d361d033200e8d78a060c596d50",
+    "real_space.py": "3000d164c80551161a4c14dc174b3bab509e902e0a5afe31939b338a59886ace",
+    "reciprocal.py": "05dd7d80f7f7d3476e887f63db0cd0a7b2186d09915724628fdd7dbf2c6a9794",
+    "tier2_cu_shells.py": "bb3d5f5d4e6ae98a77a0ee19601847d936f441f5a21d2a93dabd16f8bae1d90a"
+  },
+  "candidate": {
+    "cu_k_satellite_predict.py": "b94768a9c0778d271f2d4a8497b1916194db35753b1a7f2bc4ff3d66cdf4933c",
+    "low.json": "e1ce732f9e4bbdf2c04cd4ec68133bf0bbd910c89f19c89a07dc8dfbc88be88e",
+    "ip16_32_tf.json": "6b8254686491ceb4a0e925576142ba109d086d69807a8f3bcecc7956bcedcd21",
+    "poles.json": "427fd95edfa2b27038f9907850da02aaaa548e33d47ebabba1d747027c3676a0",
+    "cu_k_satellites.py": "56932876efec7a2e66dba7119db6cbda5d2dec1b745ebb0b9016dfba925f170e",
+    "satellites.py": "f75d19e4daa543760463e6c083103dc183a99845d0f9a565f4f73dee31d143b3",
+    "cu_k_intrinsic.py": "b0ec6aac2bf78047a3cc7f8c6a57e8821996f5e7857f5aca9c91db973383b576",
+    "tier2_cu_predict.py": "4644d6bf3ec6a2ba6b0589e8eed1a0451d61d016bd6ce13189c96afaa13a0fbd",
+    "cu_k_bending.py": "2af55b4d67abcc505bb962241a40492f1305b023184592c3ad12feab8b0d6cee",
+    "closed_paths.py": "eb574931a2de514848cc3c79122a4934e59a3ac2f6197d9be6721d6388b4bbe4",
+    "debye.py": "f357cdb223e87cfea55f7daaea511c84c42a2d361d033200e8d78a060c596d50",
+    "real_space.py": "3000d164c80551161a4c14dc174b3bab509e902e0a5afe31939b338a59886ace",
+    "reciprocal.py": "93b40d4c619994e8608fa769201e7266f5d401a9bebe8752e29e1e5357aacc3d",
+    "tier2_cu_shells.py": "bb3d5f5d4e6ae98a77a0ee19601847d936f441f5a21d2a93dabd16f8bae1d90a"
+  },
+  "timing_script": "4922d5ff1f2541c93a0ef20ad8f025398a8957c3374787afcade87aba7f94dd5",
+  "runs": [
+    {
+      "tag": "A1",
+      "seconds": 45.295234157005325,
+      "cpu_seconds": 45.289125432,
+      "cpu_ratio": 0.9998651353697797,
+      "load": [
+        7.15478515625,
+        5.068359375
+      ],
+      "cpus": [
+        8
+      ],
+      "MiB": 509.36328125,
+      "guard": true,
+      "versions": {
+        "python": "3.10.21",
+        "numpy": "2.2.6",
+        "scipy": "1.15.3",
+        "numba": "0.65.0"
+      },
+      "max_residual": 5.780506005228814e-15,
+      "chi_error": 0.0
+    },
+    {
+      "tag": "C1",
+      "seconds": 33.55278978100978,
+      "cpu_seconds": 33.547854768,
+      "cpu_ratio": 0.9998529179528144,
+      "load": [
+        4.982421875,
+        3.86865234375
+      ],
+      "cpus": [
+        8
+      ],
+      "MiB": 446.640625,
+      "guard": true,
+      "versions": {
+        "python": "3.10.21",
+        "numpy": "2.2.6",
+        "scipy": "1.15.3",
+        "numba": "0.65.0"
+      },
+      "max_residual": 8.622733815618213e-14,
+      "chi_error": 1.75545342151473e-14
+    },
+    {
+      "tag": "B1",
+      "seconds": 22.914026986982208,
+      "cpu_seconds": 46.898886467,
+      "cpu_ratio": 2.046732619004243,
+      "load": [
+        3.71875,
+        3.9580078125
+      ],
+      "cpus": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "MiB": 1018.40625,
+      "guard": true,
+      "versions": {
+        "python": "3.10.21",
+        "numpy": "2.2.6",
+        "scipy": "1.15.3",
+        "numba": "0.65.0"
+      },
+      "max_residual": 8.622733815618213e-14,
+      "chi_error": 1.75545342151473e-14
+    },
+    {
+      "tag": "B2",
+      "seconds": 26.60003685200354,
+      "cpu_seconds": 49.791157216,
+      "cpu_ratio": 1.8718454223588672,
+      "load": [
+        3.9580078125,
+        4.6044921875
+      ],
+      "cpus": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "MiB": 1018.40234375,
+      "guard": true,
+      "versions": {
+        "python": "3.10.21",
+        "numpy": "2.2.6",
+        "scipy": "1.15.3",
+        "numba": "0.65.0"
+      },
+      "max_residual": 8.622733815618213e-14,
+      "chi_error": 1.75545342151473e-14
+    },
+    {
+      "tag": "C2",
+      "seconds": 33.97070642496692,
+      "cpu_seconds": 33.967972325000005,
+      "cpu_ratio": 0.9999195159519878,
+      "load": [
+        4.6044921875,
+        3.791015625
+      ],
+      "cpus": [
+        8
+      ],
+      "MiB": 432.99609375,
+      "guard": true,
+      "versions": {
+        "python": "3.10.21",
+        "numpy": "2.2.6",
+        "scipy": "1.15.3",
+        "numba": "0.65.0"
+      },
+      "max_residual": 8.622733815618213e-14,
+      "chi_error": 1.75545342151473e-14
+    },
+    {
+      "tag": "A2",
+      "seconds": 46.27310641098302,
+      "cpu_seconds": 46.268167219999995,
+      "cpu_ratio": 0.9998932600085424,
+      "load": [
+        3.791015625,
+        3.78857421875
+      ],
+      "cpus": [
+        8
+      ],
+      "MiB": 468.80078125,
+      "guard": true,
+      "versions": {
+        "python": "3.10.21",
+        "numpy": "2.2.6",
+        "scipy": "1.15.3",
+        "numba": "0.65.0"
+      },
+      "max_residual": 5.780506005228814e-15,
+      "chi_error": 0.0
+    }
+  ],
+  "ratios": {
+    "B": [
+      1.9767470022941933,
+      1.7395880565292405
+    ],
+    "C": [
+      1.3499692410865203,
+      1.3621473110425044
+    ]
+  },
+  "median": {
+    "B": 1.858167529411717,
+    "C": 1.3560582760645123
+  },
+  "guarded": true,
+  "passed": true
+}

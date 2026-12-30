@@ -7,6 +7,7 @@ becomes symmetry of G @ U_red with G = Q.T @ J @ Q. Each row of G has
 a single nonzero, generally complex, and its column need not be diagonal.
 """
 
+import warnings
 from itertools import product
 
 import numba as nb
@@ -100,7 +101,7 @@ def _layout(xyz, lm, reps, q):
     )
 
 
-@nb.njit(cache=True)
+@nb.njit(cache=True, nogil=True)
 def _upper(u, attenuation, starts, rows, emit, phase, columns, coefficients):
     """Accumulate the upper triangle of G U_red. Attenuate before summing."""
     size = len(starts) - 1
@@ -118,7 +119,7 @@ def _upper(u, attenuation, starts, rows, emit, phase, columns, coefficients):
     return h
 
 
-@nb.njit(cache=True)
+@nb.njit(cache=True, nogil=True)
 def _system(h, b, perm, g):
     """Overwrite H with the upper triangle of G-bHb. Central p_z is row 0."""
     rhs = b * h[0, :]
@@ -130,7 +131,7 @@ def _system(h, b, perm, g):
     return rhs
 
 
-@nb.njit(cache=True)
+@nb.njit(cache=True, nogil=True)
 def _matvec(h, y):
     """Symmetric (not Hermitian) matvec for the residual, using the same triangle."""
     out = np.zeros_like(y)
@@ -142,8 +143,40 @@ def _matvec(h, y):
     return out
 
 
-def _solve(h, b, perm, g, work):
-    rhs = _system(h, b, perm, g)
+def _refine(h, rhs, g, work):
+    """Reuse a complex64 symmetric factor. Test in the original orbit metric."""
+    try:
+        from scipy.linalg.lapack import csysv, csytrs
+    except ImportError as exc:
+        raise ImportError("refinement requires SciPy with LAPACK csytrs") from exc
+    with np.errstate(over="ignore", invalid="ignore"):
+        a = h.T.astype(np.complex64)
+        r = rhs[:, None].astype(np.complex64)
+    if not (np.isfinite(a).all() and np.isfinite(r).all()):
+        return None
+    fac, piv, x, info = csysv(a, r, lower=1, lwork=work, overwrite_a=1)
+    if info or not np.isfinite(x).all():
+        return None
+    y = x[:, 0].astype(complex)
+    scale = max(1.0, np.linalg.norm(rhs / g))
+    for step in range(5):
+        error = rhs - _matvec(h, y)
+        residual = np.linalg.norm(error / g) / scale
+        if residual < 1e-13:
+            return y, residual
+        if step == 4 or not np.isfinite(residual):
+            return None
+        with np.errstate(over="ignore", invalid="ignore"):
+            correction = error[:, None].astype(np.complex64)
+        if not np.isfinite(correction).all():
+            return None
+        dy, info = csytrs(fac, piv, correction, lower=1)
+        if info or not np.isfinite(dy).all():
+            return None
+        y += dy[:, 0]
+
+
+def _direct(h, rhs, g, work):
     # The transpose of the C-order upper triangle is Fortran lower.
     # Preserve the matrix and right hand side for a residual in the original basis.
     _, _, y, info = zsysv(h.T, rhs[:, None], lower=1, lwork=work)
@@ -152,11 +185,28 @@ def _solve(h, b, perm, g, work):
     y = y[:, 0]
     err = (_matvec(h, y) - rhs) / g
     residual = np.linalg.norm(err) / max(1.0, np.linalg.norm(rhs / g))
+    return y, residual
+
+
+def _solve(h, b, perm, g, work, *, refine=False):
+    rhs = _system(h, b, perm, g)
+    solution = _refine(h, rhs, g, work) if refine else None
+    if solution is None:
+        if refine:
+            warnings.warn(
+                "refinement failed, retrying the original complex128 system",
+                RuntimeWarning,
+                stacklevel=2,
+            )
+        solution = _direct(h, rhs, g, work)
+    y, residual = solution
     # rhs=G b U[:,p], hence out=U[p,:] b = rhs.T / G[p,p].
     return (rhs @ (rhs / g)[perm]) / g[0], (rhs @ y) / g[0], residual
 
 
-def cubic_k_edge_series(positions, k, phases, *, leg_factors=None, orbit_factors=None):
+def cubic_k_edge_series(
+    positions, k, phases, *, leg_factors=None, orbit_factors=None, refine=False
+):
     """Solve an isotropic K-edge series with fixed geometry, momentum and phases.
 
     As for real_space.k_edge_chi(cubic=True), site 0 absorbs and phases
@@ -173,7 +223,15 @@ def cubic_k_edge_series(positions, k, phases, *, leg_factors=None, orbit_factors
     lmax 16, four million receiver-channel/site pairs, 256 MiB for the
     transmissions and 1 GiB for translation blocks at one wave number.
     Channel matrices and the LAPACK workspace are additional allocations.
+
+    By default solve in complex128. With refine=True (requires SciPy
+    csytrs), use complex64 factors and up to four corrections, measuring
+    the original complex128 residual after every solve. Warn and retry in
+    complex128 on failure to reach 1e-13. This controls the residual, not
+    the forward error near a singularity.
     """
+    if not isinstance(refine, (bool, np.bool_)):
+        raise ValueError("refine must be boolean")
     k = rs._wave_numbers(k)
     xyz, d = np.asarray(positions), np.asarray(phases)
     if (leg_factors is None) == (orbit_factors is None):
@@ -252,7 +310,9 @@ def cubic_k_edge_series(positions, k, phases, *, leg_factors=None, orbit_factors
             phase = np.exp(2j * d[i, 0, 1])
             for a in range(len(factors)):
                 h = _upper(blocks.reshape(-1, n), weights[a, i], *layout)
-                single, full, residual = _solve(h, b, perm, g, int(work.real))
+                single, full, residual = _solve(
+                    h, b, perm, g, int(work.real), refine=refine
+                )
                 output[a, :, i] = (phase * single).real, (phase * full).real, residual
                 del h
             del blocks

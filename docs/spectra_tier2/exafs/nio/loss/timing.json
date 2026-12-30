@@ -1,0 +1,78 @@
+{
+  "runs": [
+    {
+      "mode": "warmup",
+      "wall_s": 23.55285236198688,
+      "cpu_s": 23.50156197,
+      "load1min": [
+        6.8408203125,
+        7.03857421875
+      ],
+      "load_ok": true
+    },
+    {
+      "mode": "separate",
+      "wall_s": 29.742662617005408,
+      "cpu_s": 29.737956055,
+      "load1min": [
+        7.03857421875,
+        7.25
+      ],
+      "load_ok": true
+    },
+    {
+      "mode": "shared",
+      "wall_s": 21.99179273302434,
+      "cpu_s": 21.988388376000003,
+      "load1min": [
+        7.25,
+        6.56787109375
+      ],
+      "load_ok": true
+    },
+    {
+      "mode": "shared",
+      "wall_s": 26.937273240007926,
+      "cpu_s": 26.932158234,
+      "load1min": [
+        6.56787109375,
+        7.43212890625
+      ],
+      "load_ok": true
+    },
+    {
+      "mode": "separate",
+      "wall_s": 30.422641772020143,
+      "cpu_s": 30.417392124000003,
+      "load1min": [
+        7.43212890625,
+        7.98681640625
+      ],
+      "load_ok": true
+    }
+  ],
+  "sha256": {
+    "scripts/tier2_nio_loss.py": "fc8c88774b6dce345fd647f49f544002db180a773c72aefccd794dd2bb0c0f19",
+    "scripts/tier2_nio_exafs.py": "ff5aed4fbeb3a265e85c8e0bb5002ecea5b6edf68ad1c93e00986d2fd0fc50b4",
+    "scripts/tier2_nio_atomx.py": "85b8bb0a59e0f06189c21d29ee52680f979a99ddec04a4ae61c3b68d14d3e843",
+    "scripts/cu_k_fields.py": "a959634a2df896390d90dbb64e13e6440f0dd104f23da06d28fc53364bcb3416",
+    "src/atomx/scattering/real_space.py": "3000d164c80551161a4c14dc174b3bab509e902e0a5afe31939b338a59886ace",
+    "src/atomx/scattering/reciprocal.py": "93b40d4c619994e8608fa769201e7266f5d401a9bebe8752e29e1e5357aacc3d",
+    "src/atomx/scattering/electron_gas.py": "8addf83d338ec3b74dfe022ff87d9c99299d23929aa30d31c3a8c5e4c8da0ec7",
+    "src/atomx/scattering/closed_paths.py": "eb574931a2de514848cc3c79122a4934e59a3ac2f6197d9be6721d6388b4bbe4",
+    "src/atomx/constants.py": "85e55d5b2f87ac120faf68c66a9e5f945548f35629f8b235a99fc1ae2015ac9d",
+    "src/atomx/numerics/shooting/dirac_continuum.py": "63e4596a04a8e8504b6cd327272d49c0396029cc4f250e5c21140ba174a3d520",
+    "src/atomx/angular/spinor_harmonics.py": "9d35900460870c3c298eecf0dd00a76f4b437cfca783b0bd9b866bb5cfe0c0af",
+    "src/atomx/angular/wigner.py": "40795ca4fca543be1a819b8cb1d4b3f9b06837febd7ca563d1ec071879546fc7",
+    "docs/spectra_tier2/exafs/nio/loss/protocol.md": "3ad5a2f749c16856d388914128a624555015a0e66f11e8933ff9b52491d6d8a7",
+    "docs/spectra_tier2/exafs/nio/loss/path_protocol.md": "bb7909986c2af027d86d938138169125de4071667b7f78070acd8d5a072af79f",
+    "docs/spectra_tier2/exafs/nio/frozen.csv": "55ea4d7562074f6ba9577cdd11b5ac37ca7d0ee2e173feca2a7a7e80338e7d34",
+    "docs/spectra_tier2/exafs/nio/atomx/radial.csv": "ffd6916a49070a0fcfa410f8bf1282fc3c91c2f0ab4e0d1c8633c24261065e94",
+    "docs/spectra_tier2/exafs/nio/atomx/report.json": "440c766a78441bb1925686c433719cdc7b158f0966da1b8215fdf3a0d64aec85",
+    "docs/spectra_tier2/exafs/nio/atomx/prediction.csv": "eb81baf826dc541890448a59952eb0ff9f4f46e5b9550f45d114240f345b7ad0"
+  },
+  "benchmark_sha256": "c9113dd4944e85b7acdc493bebbc798f5291eaafb69b658f5f66d9fa8be12ad4",
+  "prediction_sha256": "bfa8f0be656934ff954beb41a69c4f33213072b0f69c70dae96eb6807631c6b9",
+  "cpu": 3,
+  "peak_KiB": 503156
+}

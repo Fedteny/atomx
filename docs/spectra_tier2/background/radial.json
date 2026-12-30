@@ -1,0 +1,45 @@
+{
+  "fields_sha256": "ee812ceb2f0ad97eba5b151fbe88deb273c0760140e575a8a3136196b3b289cb",
+  "inner_Ha": 0.35725968869019675,
+  "zero_Ha": -0.13486934619119678,
+  "2000": {
+    "initial_Ha": -324.7614684990523,
+    "norm": 1.000000000000004
+  },
+  "low.json": {
+    "momentum": 0.0,
+    "phase": 0.0
+  },
+  "ip16_32_tf.json": {
+    "momentum": 0.0,
+    "phase": 0.0
+  },
+  "4000": {
+    "initial_Ha": -324.7614684990685,
+    "norm": 1.0000000000000004
+  },
+  "max_relative_change": 5.516843239450342e-05,
+  "csv": "6e611d7e8b658a84a40349e60b9917cd0449bb7d802f8da0209e4c641504e605",
+  "sources": {
+    "low.json": "e1ce732f9e4bbdf2c04cd4ec68133bf0bbd910c89f19c89a07dc8dfbc88be88e",
+    "ip16_32_tf.json": "6b8254686491ceb4a0e925576142ba109d086d69807a8f3bcecc7956bcedcd21",
+    "poles.json": "427fd95edfa2b27038f9907850da02aaaa548e33d47ebabba1d747027c3676a0",
+    "constants.py": "85e55d5b2f87ac120faf68c66a9e5f945548f35629f8b235a99fc1ae2015ac9d",
+    "coefficients.py": "0299bc96e53ddf7f529dae4aeab8caaaaf48687abd02dd9a7ee01e997ee57710",
+    "dirac_bound.py": "ee5d4c61f62f9cd57652db4bd3492a289a38252edce9ab7f20b328d230b69139",
+    "dirac_continuum.py": "63e4596a04a8e8504b6cd327272d49c0396029cc4f250e5c21140ba174a3d520",
+    "dirac_coulomb.py": "3d019f60f96533a03a481978ebb52ec7e1fe36ec29c53399604e77574e8c04fc",
+    "dirac_integrator.py": "075f7cd5ca198ef13246e874c9dc0d9b76f418509fd86a70585e5b00d18ab037",
+    "dirac_power_series.py": "adad12edb5608f9b6937060a6f77e0dfc4b82cd6b566d322253d6a214d43d354",
+    "dirac_sampling.py": "03bdd74bbcc9bff0775d64e43713f155efbf79408182e7a182aebba7fbb6f373",
+    "grid.py": "bcad8272938ca99b49340d2a31e019a33df55e1f3941ecb2abe4af6cfe4d6d49",
+    "quadrature.py": "6c4f1522ccc40179b29be3847984aaefa03569093ff2f41b161afa72d13e849a",
+    "spline.py": "f64b9a129842474ad318ed1d3b69e405e4e2f9712db5665c4b0eacbf5551ed4e",
+    "cu_k_lapw.py": "944f0beef3253cd8ef8f5dc51718722d02b8251889f793dec1e3bdc2b04ee16a",
+    "cu_k_solid.py": "0d24ae9c6778f19e011b1167b174762d735f7c776708279dfb0d2304c1a97b3a",
+    "cu_k_intrinsic.py": "b0ec6aac2bf78047a3cc7f8c6a57e8821996f5e7857f5aca9c91db973383b576",
+    "many_pole.py": "07aa352ae7b626b06423fb1c55edf989aaac6e21983f0d9d5f1d7d373d0117e4",
+    "electron_gas.py": "8addf83d338ec3b74dfe022ff87d9c99299d23929aa30d31c3a8c5e4c8da0ec7",
+    "cu_k_background.py": "35d901e40604ed617d42d618724b43c032a2b13c26e3cce5de8de64a79399bd4"
+  }
+}

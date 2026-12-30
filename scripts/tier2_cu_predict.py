@@ -122,9 +122,11 @@ def inputs(archive):
     return (xyz, momentum, delta, attenuation), (p, phase, decay)
 
 
-def propagate_series(electronic, temperatures, engine):
+def propagate_series(electronic, temperatures, engine, *, refine=False):
     """Solve each damped resolvent, sharing fixed angular data only."""
     if engine == "direct":
+        if refine:
+            raise ValueError("refinement requires reciprocal propagation")
         return [shells.propagate(electronic, t) for t in temperatures]
     if engine != "reciprocal":
         raise ValueError("unknown Cu propagation engine")
@@ -139,6 +141,7 @@ def propagate_series(electronic, temperatures, engine):
         p,
         phases,
         leg_factors=[partial(transmission, temp=t) for t in temperatures],
+        refine=refine,
     )
 
 

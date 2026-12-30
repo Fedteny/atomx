@@ -119,8 +119,9 @@ def test_forward_cli_one_shared_path_pass_and_signed_sum(
             inputs[1], x, -2 * x, np.full(61, 1e-13), 1929
         )
 
-    def series(xyz, k, d, *, leg_factors):
+    def series(xyz, k, d, *, leg_factors, refine=False):
         calls.append("series")
+        assert refine is False  # the original CLI retains complex128 factorization
         assert len(leg_factors) == len(temps)
         return [
             predict.real_space.KEdgeModulation(k, x, -2 * x, np.full(61, 1e-13), 1929)
