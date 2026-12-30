@@ -10,13 +10,14 @@ exciting `m_setup_bse.f90` / `modbse.f90` source (verified line by line):
   full valence -> empty transitions                       [modbse]
 * screening: static RPA chi0 WITHOUT scissor              [dfq.f90]
 
-Transition density (lattice G only; pair momentum q lives in W):
+Same-k transition density for exchange at zero external momentum:
 
     rho_cv(k, G) = <c,k| e^{iG.r} |v,k> = sum_G' c*_c(G'+G) c_v(G')
 
-evaluated by FFT on the common wavefunction grid. The screened Coulomb
-matrix elements use rho at the SAME k on both sides; q = k'-k appears
-only inside W(G,G';q) and the G-sphere selection |q+G| <= gqmax.
+evaluated by FFT on the common wavefunction grid. Exchange couples
+these transitions across k points. The screened direct term
+requires conduction-conduction and valence-valence vertices between k
+and k' with the reciprocal shift from folding k' - k included.
 
 Internal gates (tests): W=0 and V=0 must reduce the excitonic spectrum
 exactly to `band_optics.ip_epsilon2` on the same transitions (length
@@ -138,8 +139,11 @@ def exciton_epsilon2(evals, evecs, de_t, r_t, omega_ha, eta_ha, pre):
     """Excitonic epsilon2 (length gauge) on a frequency grid.
 
     evals/evecs: exciton eigenpairs (nS), evecs columns over transitions;
-    de_t: transition energies (with scissor) for the length gauge r = v/de;
-    r_t: (nt,) e.r_t = (e.v_t)/de_t; pre: 4*pi^2*spin/V.
+    de_t: retained for compatibility. The energy denominator is already
+        included in the supplied length-gauge dipoles r_t.
+    r_t: (nt,) projected dipoles including sqrt(k weight). For a rigid
+        scissor shift with unchanged dipoles, use unshifted gaps in v/de.
+    pre: 4*pi^2*spin/V.
     """
     r_s = evecs.T @ r_t  # (nS,)
     x = omega_ha[None, :] - evals[:, None]

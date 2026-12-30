@@ -20,6 +20,12 @@ Historical results apply to their recorded source, inputs, and models.
 
 - Start with `git status --short`. Preserve other sessions' changes; do not
   overwrite, revert, stage, or commit work outside the authorized scope.
+- For every update, protect local work and pull the latest target branch before
+  editing and again before publishing. Default to `origin/main` for atomx
+  unless the user specifies another target.
+- Resolve conflicts hunk by hunk using physical definitions, conventions,
+  symmetry and independent evidence. Combine compatible changes from both
+  sides. Never choose a whole side by default or force-push to resolve conflicts.
 - Use `rg` to locate implementations, tests, and references. Read the relevant
   code and [architecture](docs/ARCHITECTURE_DESIGN.md) before changing a design.
   Distinguish implemented interfaces from proposals and historical capabilities.
@@ -108,6 +114,8 @@ Historical results apply to their recorded source, inputs, and models.
 - Do not merge degraded or unverified work. Revert only your own failed attempts
   and retain their evidence. Deliver what changed, why, validation, measured results,
   limitations, and remaining work; self-consistency does not establish experimental accuracy.
+- Commit and push verified changes in scope. If upstream advances, pull, resolve
+  conflicts and rerun affected checks before pushing. Verify the remote commit.
 
 ## 6. Maintain documentation and learn
 

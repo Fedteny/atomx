@@ -88,6 +88,10 @@ head 49b8d08，2026-07-22；本地 `~/code/exciting/exciting`）。gitlab 已私
 
   `tests/test_density_vertices.py` 对照实空间积分和 q=0 的 FFT；
   该接口不计算屏蔽、loss 或芯级 ELNES。
+  切换到负指数约定时，应对调左右态并取复共轭，保留同一折回向量 u。
+  在零外部动量的单重态 BSE 中，交换项耦合不同 k 点各自的带间跃迁。
+  屏蔽直接项需要跨 k 的导带与导带、价带与价带顶点，折回时须同时处理倒格平移。
+  [斜晶格截断和光学归一化检验](../tests/test_band_bse.py)覆盖倒格平移和无相互作用极限。
 - **R3（✅ 已完成 2026-12-30）**：带 RIXS 平面：`band_rixs.py`（34973286）——
   Kramers-Heisenberg 转移空间机制（t1 吸收顶点 / t2 芯孔收缩+窗口对齐 /
   oscstr 能量分母，字面 27.211 常数，BRIXS 共轭与转置约定逐行对齐）。
