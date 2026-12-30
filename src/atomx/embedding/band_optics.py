@@ -1,0 +1,193 @@
+"""Band-structure optics: independent-particle dielectric / loss from PW bands.
+
+exciting-parity module (docs/EXCITING_REPRODUCTION_PLAN_zh.md R2): reproduce
+``properties/dielmat`` (IP-RPA epsilon at q->0, no local fields) and the valence
+part of ``properties/elnes`` within atomx-native machinery.
+
+Physics (atomic units; Hartree, bohr):
+  velocity matrix   v_cv(k) = <c|-i grad|v> = sum_G c*_c(G) i(G+k) c_v(G)
+  (exact for norm-conserving pseudo PW states; no AE reconstruction needed
+   for valence-to-valence/conduction transitions)
+  IPA dielectric    eps2(w) = (8 pi^2 / V) (1/w^2)
+                        sum_k w_k sum_{v occ} sum_{c empty}
+                        |e_hat . v_cv|^2 delta(eps_c - eps_v - w)
+  Re eps via Kramers-Kronig (principal-value Hilbert transform).
+  Loss function     L(w) = -Im[1/eps] = eps2 / (eps1^2 + eps2^2).
+
+Declared approximations (per AGENTS.md "declare coverage at the interface"):
+  independent particle only (no e-h BSE, no local fields, no xc kernel);
+  q = 0 dipole (long-wavelength) limit; norm-conserving pseudopotential
+  valence space; spin-degenerate (nspin 1); constant Lorentzian broadening.
+
+WAVEFUNC binary layout follows write_wfc_pw.cpp (out_wfc_pw=2), documented in
+/data/runs/abacus_cu_ch/p6_v3_dipoles.py (validated 2026-12-29); the parser is
+reimplemented here so atomx does not depend on run-directory scripts.
+"""
+
+from __future__ import annotations
+
+import struct
+
+import numpy as np
+
+EV_PER_HA = 27.211386245988
+BOHR = 0.529177210903
+
+
+# --------------------------------------------------------------------------
+# ABACUS readers
+# --------------------------------------------------------------------------
+def read_wavefunc(path):
+    """Parse one binary WAVEFUNC{ik}.dat -> dict with k, weight, G (signed,
+    Cartesian bohr^-1), and a bands array (nbands, ngtot) complex128.
+
+    Layout (Binstream, raw little-endian):
+      int32 72, int ikstot+1, int nkstot, double kx ky kz, double wk,
+          int ikngtot, int NBANDS, double ecutwfc, double lat0, double tpiba,
+          int32 72
+      int32 72, 9x double reciprocal lattice, int32 72
+      int32 ikngtot*12, ikngtot x (int32 ix, iy, iz), int32 ikngtot*12
+      per band: int32 ikngtot*16, ikngtot x (double re, im), int32 same
+    G indices are UNSIGNED FFT indices; sign with the FFT grid N of the run.
+    """
+    with open(path, "rb") as f:
+        raw = f.read()
+    off = 0
+
+    def i32():
+        nonlocal off
+        v = struct.unpack_from("<i", raw, off)[0]
+        off += 4
+        return v
+
+    def f64(n=1):
+        nonlocal off
+        v = struct.unpack_from(f"<{n}d", raw, off)
+        off += 8 * n
+        return v if n > 1 else v[0]
+
+    assert i32() == 72
+    ikstot1 = i32()
+    nkstot = i32()
+    kx, ky, kz = f64(3)
+    wk = f64()
+    ikngtot = i32()
+    nbands = i32()
+    ecut = f64()
+    lat0 = f64()
+    tpiba = f64()
+    assert i32() == 72
+    assert i32() == 72
+    rec = np.array(f64(9)).reshape(3, 3)
+    assert i32() == 72
+    n = i32()
+    assert n == ikngtot * 12
+    gidx = np.frombuffer(raw[off:off + n], dtype="<i4").reshape(-1, 3).copy()
+    off += n
+    assert i32() == n
+    bands = np.empty((nbands, ikngtot), dtype=np.complex128)
+    for ib in range(nbands):
+        n = i32()
+        assert n == ikngtot * 16, f"band {ib}: marker {n}"
+        c = np.frombuffer(raw[off:off + n], dtype="<f8").reshape(-1, 2)
+        bands[ib] = c[:, 0] + 1j * c[:, 1]
+        off += n
+        assert i32() == n
+    return dict(ikstot=ikstot1 - 1, nkstot=nkstot, k=np.array([kx, ky, kz]),
+                wk=wk, ngtot=ikngtot, nbands=nbands, ecut=ecut, lat0=lat0,
+                tpiba=tpiba, rec=rec, gidx=gidx, bands=bands)
+
+
+def signed_g(gidx, fft_n, rec, tpiba):
+    """Unsigned FFT indices -> signed modes -> Cartesian G (bohr^-1)."""
+    m = gidx - fft_n * (gidx >= (fft_n // 2))
+    return m, m @ (rec * tpiba)
+
+
+def read_eig_occ(path):
+    """Parse eig_occ.txt -> (eig_eV, occ) arrays of shape (nkpts, nbands).
+
+    Row format: band-index, energy (eV), occupation, under a
+    ``spin=1 k-point=i/N`` header line per k-point.
+    """
+    blocks = []
+    cur = None
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            s = line.split()
+            if not s:
+                continue
+            if s[0].startswith("spin="):
+                if cur is not None:
+                    blocks.append(cur)
+                cur = []
+            elif cur is not None and len(s) >= 3 and s[0].lstrip("-").isdigit():
+                cur.append((float(s[1]), float(s[2])))
+    if cur is not None:
+        blocks.append(cur)
+    eig = np.array([[e for e, _ in b] for b in blocks])
+    occ = np.array([[o for _, o in b] for b in blocks])
+    return eig, occ
+
+
+# --------------------------------------------------------------------------
+# IPA dielectric
+# --------------------------------------------------------------------------
+def velocity_matrix(bands_c, bands_v, gk):
+    """v_cv = <c|-i grad|v> for one k-point.
+
+    bands_c: (nc, ngtot) complex; bands_v: (nv, ngtot); gk: (ngtot, 3)
+    Cartesian G+k in bohr^-1. Returns (nc, nv, 3) complex, a.u.
+    """
+    return np.einsum("cg,gi,vg->cvi", bands_c.conj(), 1j * gk, bands_v)
+
+
+def ip_epsilon2(eig_ha, occ, wk, vels, pol, omega_ha, eta_ha,
+                volume, spin_deg=2):
+    """Independent-particle eps2 on a grid (Hartree).
+
+    eig_ha: (nk, nb) eigenvalues (Ha); occ: (nk, nb); wk: (nk,) weights
+    summing to 1; vels: list over k of (nc, nv, 3) velocity matrices between
+    empty and occupied bands; pol: (3,) polarization unit vector;
+    volume: cell volume in bohr^3.
+
+    eps2(w) = (4 pi^2 n_spin / V) (1/w^2) sum_k w_k sum_cv
+              |e.v_cv|^2 delta(eps_c - eps_v - w)
+    with n_spin = 2 for spin_deg 2 (closed shell), 1 for spin_deg 1.
+    """
+    pre = 4.0 * np.pi**2 * (2.0 if spin_deg == 2 else 1.0) / volume
+    eps2 = np.zeros_like(omega_ha)
+    for ik, w_k in enumerate(wk):
+        occ_k = occ[ik] > 0.5
+        emp_k = ~occ_k
+        v = np.einsum("cvi,i->cv", vels[ik][:, :, :], pol)
+        de = eig_ha[ik][emp_k][:, None] - eig_ha[ik][occ_k][None, :]
+        # Lorentzian delta: eta/pi / ((w-de)^2 + eta^2)
+        lor = (eta_ha / np.pi) / ((omega_ha[:, None, None] - de[None])**2
+                                  + eta_ha**2)
+        eps2 += w_k * (np.abs(v)**2 * lor).sum(axis=(1, 2))
+    with np.errstate(divide="ignore", invalid="ignore"):
+        eps2 = pre * eps2 / omega_ha**2
+    eps2[omega_ha == 0.0] = 0.0
+    return eps2
+
+
+def kramers_kronig(eps2, omega_ha, eps_inf=1.0):
+    """Re eps(omega) = eps_inf + (2/pi) P int w' eps2(w')/(w'^2 - w^2) dw'."""
+    eps1 = np.full_like(omega_ha, eps_inf, dtype=float)
+    for i, w in enumerate(omega_ha):
+        denom = omega_ha**2 - w**2
+        integrand = np.where(np.abs(denom) > 1e-12,
+                             omega_ha * eps2 / denom, 0.0)
+        eps1[i] += (2.0 / np.pi) * np.trapezoid(integrand, omega_ha)
+    return eps1
+
+
+def loss_function(eps1, eps2):
+    """-Im(1/eps)."""
+    return eps2 / (eps1**2 + eps2**2)
+
+
+def cell_volume(latvec_bohr):
+    """Volume of the simulation cell from 3x3 lattice vectors (bohr)."""
+    return abs(float(np.linalg.det(np.asarray(latvec_bohr))))
