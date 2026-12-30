@@ -1123,6 +1123,114 @@ def _assemble_near_rkb(rising_left, falling_right, rising_right,
 
 
 @nb.njit(cache=True)
+def _exchange_output_strip(near, rising_l, falling_l, rising_r, falling_r, symmetric):
+    """Pack the integrals needed when the *output* splines overlap.
+
+    For output r,c we need all pairs (r,u),(c,v). The original strip
+    covers overlapping *products* only. Include separated products in
+    this slightly wider strip, without subtracting large moment products
+    on the diagonal. i=min(r,u), j=min(c,v), |j-i| <= L+R-2.
+    """
+    left, right, ns, _ = near.shape
+    width = left + right - 2
+    # The lower triangle only has j-i <= r-i <= left-1.
+    stop = left if symmetric else width + 1
+    bank = np.zeros((left, right, width + stop, ns))
+    for ip in range(left):
+        for jp in range(right):
+            for i in range(ns - ip):
+                first = i + ip - left + 1
+                last = i + right - jp - 1
+                for j in range(max(0, i - width), min(ns - jp, i + stop)):
+                    if j < first:
+                        val = falling_l[ip, i] * rising_r[jp, j]
+                    elif j > last:
+                        val = rising_l[ip, i] * falling_r[jp, j]
+                    else:
+                        val = near[ip, jp, i, j - first]
+                    bank[ip, jp, j - i + width, i] = val
+    return bank
+
+
+@nb.njit(cache=True)
+def _moment_action(moment, source):
+    """Apply the full symmetric pair moment stored by upper diagonals."""
+    order, ns = moment.shape
+    result = moment[0] * source
+    for offset in range(1, order):
+        for i in range(ns - offset):
+            entry = moment[offset, i]
+            result[i] += entry * source[i + offset]
+            result[i + offset] += entry * source[i]
+    return result
+
+
+@nb.njit(cache=True)
+def _exchange_from_orbitals(strip, rising_l, falling_l, rising_r, falling_r,
+                            sources_l, sources_r, weights, symmetric):
+    """Contract exact signed source products, without a dense Coulomb bank.
+
+    Separated output supports imply separated pair products for *every*
+    source coefficient. Compute those rectangles as outer products of
+    moment actions. In the overlapping strip form only required diagonals
+    of the source density. No expansion, quadrature or rank cutoff changes.
+    """
+    left, right, _, ns = strip.shape
+    width = left + right - 2
+    result = np.zeros((ns, ns))
+    # c-r in [1-L, R-1], u-r in [1-L,L-1], v-c in [1-R,R-1].
+    # Hence v-u in [1-L-width, R-1+width].
+    origin = width + left - 1
+    offset_stop = width + (1 if symmetric else right)
+    density = np.zeros((origin + offset_stop, ns))
+    for a in range(len(weights)):
+        coeff = weights[a]
+        if coeff == 0.0:
+            continue
+        x, y = sources_l[a], sources_r[a]
+        for offset in range(-origin, offset_stop):
+            for u in range(max(0, -offset), min(ns, ns - offset)):
+                density[offset + origin, u] += coeff * x[u] * y[u + offset]
+
+        fl = _moment_action(falling_l, x)
+        rr = _moment_action(rising_r, y)
+        for r in range(left, ns):
+            val = coeff * fl[r]
+            for c in range(r - left + 1):
+                result[r, c] += val * rr[c]
+        if not symmetric:
+            rl = _moment_action(rising_l, x)
+            fr = _moment_action(falling_r, y)
+            for r in range(ns - right):
+                val = coeff * rl[r]
+                for c in range(r + right, ns):
+                    result[r, c] += val * fr[c]
+
+    # Stream each output diagonal c = r + delta. With u = r + du and
+    # v = c + dv the two product offsets and the density diagonal are
+    # constant, so the innermost traversal is contiguous in both inputs.
+    for delta in range(1 - left, 1 if symmetric else right):
+        diagonal = np.zeros(ns)
+        for du in range(1 - left, left):
+            di = min(0, du)
+            for dv in range(1 - right, right):
+                dj = delta + min(0, dv)
+                bank = strip[abs(du), abs(dv), dj - di + width]
+                source = density[delta + dv - du + origin]
+                start = max(0, -delta, -du, -delta - dv)
+                stop = ns - max(0, delta, du, delta + dv)
+                for r in range(start, stop):
+                    diagonal[r] += bank[r + di] * source[r + du]
+        for r in range(max(0, -delta), min(ns, ns - delta)):
+            result[r, r + delta] = diagonal[r]
+    if symmetric:
+        for r in range(ns):
+            for c in range(r):
+                result[c, r] = result[r, c]
+    return result
+
+
+@nb.njit(cache=True)
 def _convol_case1_semiseparable_t(near, rising_left, falling_left,
                                   rising_right, falling_right, density,
                                   ns, ks_left, ks_right):
@@ -1656,6 +1764,36 @@ class ConvolCache:
         self._cache[key] = (near, rising_left, falling_left,
                             rising_right, falling_right)
         return self._cache[key]
+
+    def exchange_from_orbitals(self, k, itype, left, right, weights):
+        """Exchange matrix from a signed sum of real orbital outer products.
+
+        Each stack is shaped (n_sources, ns) with the same zero padding
+        as the Coulomb bank. Equal-component blocks supply the same stack.
+        Only geometry is cached. Sources can change at every Fock build.
+        """
+        left, right = np.asarray(left), np.asarray(right)
+        weights = np.asarray(weights)
+        if np.iscomplexobj(weights):
+            raise TypeError("exchange requires real weights")
+        weights = np.asarray(weights, dtype=np.float64)
+        shape = (weights.size, self.bsp_data["ns"])
+        if weights.ndim != 1 or left.shape != shape or right.shape != shape:
+            raise ValueError("expected matched (n_sources, ns) orbital stacks and weights")
+        if left.dtype != np.float64 or right.dtype != np.float64:
+            raise TypeError("exchange requires real float64 orbital coefficients")
+        if not (np.isfinite(weights).all() and np.isfinite(left).all()
+                and (left is right or np.isfinite(right).all())):
+            raise ValueError("exchange requires finite sources and weights")
+        symmetric = itype in ("pppp", "qqqq")
+        if symmetric and left is not right and not np.array_equal(left, right):
+            raise ValueError("symmetric exchange requires identical source stacks")
+        factors = self.get_coulomb_factors(k, itype)
+        key = (k, itype, "exchange_strip")
+        if key not in self._cache:
+            self._cache[key] = _exchange_output_strip(*factors, symmetric)
+        return _exchange_from_orbitals(
+            self._cache[key], *factors[1:], left, right, weights, symmetric)
 
     def get_symmetric_exchange_factors(self, k, itype="pppp"):
         """Return the same-component subset needed by symmetric exchange."""

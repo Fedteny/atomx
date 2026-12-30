@@ -252,11 +252,13 @@ def test_residual_core_continuum_has_correct_charge():
     np.testing.assert_allclose(qq, 0, atol=1e-12)
 
 
-def test_mixed_basis_fock_is_derivative_of_hf_energy():
+@pytest.mark.parametrize("kb,route", [(False, "standard"), (True, "standard"), (True, "orbital")])
+def test_mixed_basis_fock_is_derivative_of_hf_energy(kb, route):
     """Unequal P/Q spline orders need both complete exchange band widths."""
     from atomx.methods.dirac_fock import DFSolver, Subshell
     solver = DFSolver(Z=20, subshells=[Subshell(1, -1, 2), Subshell(2, -1, 1)],
-                      ns=30, ks=7, exchange="hf", include_breit=False, include_qed=False)
+                      ns=30, ks=7, exchange="hf", include_breit=False, include_qed=False,
+                      kinetic_balance=kb, exchange_contraction=route)
     result = solver.solve(max_iter=2)
     orbitals = result.orbitals_raw
     p, q, ni = orbitals[-1][1]

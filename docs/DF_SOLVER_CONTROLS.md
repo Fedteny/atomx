@@ -23,6 +23,7 @@ agreement with experiment or completeness of correlation/QED.
 | `exchange="gu"` / `"slater"` | Explicit | Local exchange models | Faster alternative model; incompatible with Hamiltonian averaging |
 | `engine="shooting"` | Single-configuration default | Coupled inhomogeneous Dirac boundary-value solves and occupied rotations | Direct DF uses radial samples; explicit MCDHF uses a finite electron space |
 | `engine="bspline"` | Explicit; implicit default for expanded configurations | Galerkin radial equations; direct DF solves constrained source equations | Same DF electron branch as shooting; explicit MCDHF retains its no-pair variational optimizer |
+| Explicit `DiracFock(exchange_contraction="orbital")` or `DFSolver(..., exchange_contraction="orbital")` | `"standard"` by default | Factor separated Coulomb moments by source orbital in batch HF | [Scope and checks](#batch-hf-exchange-contraction) |
 | `nuclear` | `"fermi"` | Finite nuclear charge potential; `"point"` is explicit | Physical input; use the same nucleus when comparing engines |
 | `corrections` | Breit + QED enabled | DF orbitals optimized for Dirac–Coulomb; static Breit added to state Hamiltonian, QED evaluated afterward | These switches do not imply self-consistent Breit/QED orbital optimization |
 | `Corrections(stack=...)` | Explicit | Requested recoil/QED/Breit stack | Included operators and stages recorded in results; recoil is not implied by `qed=True` |
@@ -34,6 +35,41 @@ agreement with experiment or completeness of correlation/QED.
 | `Correlation(radial_optimization=...)` | `"mcdhf"` for expanded configurations | Variational or explicit frozen-orbital protocol | The historical option name is not evidence that a DF run invokes MCDHF |
 | `solve(tol=..., max_iter=...)` | `1e-5`, 40 | SCF acceptance and iteration cap | Direct DF checks energy, undamped orbital updates, occupied stationarity and state-density consistency; initializer and DF sweeps are separate stages |
 | `environment` | Isolated atom | Optional plasma screening potential | Physical input; separate from discretization |
+
+## Batch HF exchange contraction
+
+Use the same explicit method and the same state averaging on both sides.
+For example, to repeat a statistical jj-average B-spline calculation,
+
+```python
+from atomx import Atom
+from atomx.methods.dirac_fock import DiracFock
+
+result = Atom(Z=10, engine="bspline").solve(
+    DiracFock(exchange_contraction="orbital"),
+    tol=1e-8, max_iter=100, orbital_tolerance=1e-7,
+).result
+assert result.converged
+assert result.calculation_spec.numerics["exchange_contraction"] == "orbital"
+```
+
+The option is local to the batch HF implementation in
+[`methods/dirac_fock.py`](../src/atomx/methods/dirac_fock.py).
+An explicit `DiracFock` call uses statistical jj averaging. Switching
+from automatic Hamiltonian averaging to this example changes the orbital
+objective. Keep the original dispatch for that calculation. The option
+does not change the shooting, direct coherent DF or MCDHF solvers.
+It rejects local exchange and the separate `DFSolver.solve(mode="orbital")`
+algorithm. With `mode="batch"` the numerical route is recorded in
+`CalculationSpec.numerics`. The default keeps the existing contraction.
+
+The orbital route keeps the full nonlocal exchange, uses the original
+overlap integrals near the diagonal and contracts separated moments
+against every nonzero source. Only the geometry is shared across Fock
+builds. Floating-point summation changes, so check state identity,
+native orbital distances, stationarity and the target observable on new
+systems. See [the performance guide](PERFORMANCE_PLAN.md) for fixed-input
+timings, memory, JIT effects and the independent four-block tests.
 
 ## Implementation boundaries
 

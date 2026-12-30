@@ -54,12 +54,12 @@ def spectrum(envelope, tau, sigma, t_end, w_in, loss, dt=0.02):
     HI = lambda t: td.peierls_hamiltonian(H0I, KI, M.t, phi(t))  # noqa: E731
     tg = np.arange(0.0, t_end + 0.5 * dt, dt)
     w_out = w_in - loss
-    S = np.zeros((len(E0g), len(loss)))
-    for Dout in DOUTS:
-        A = td.trrixs_amplitudes(Hg, HI, DIN, Dout, V0g[:, 0], V0g, tg,
-                                 td.gaussian_probe(tau, sigma), w_in, GAMMA, w_out)
-        S += np.abs(A) ** 2
-    return S
+    amplitudes = td.trrixs_amplitudes_batch(
+        Hg, HI, DIN, DOUTS, V0g[:, 0], V0g, tg,
+        td.gaussian_probe(tau, sigma), w_in, GAMMA, w_out,
+    )
+    # Orthogonal outgoing polarizations contribute incoherently.
+    return (np.abs(amplitudes) ** 2).sum(axis=0)
 
 
 def centroid(loss, s, lo=0.0, hi=0.45):

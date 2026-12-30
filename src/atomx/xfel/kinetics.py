@@ -133,6 +133,33 @@ class PopulationDynamics:
         return self.populations @ self.charges
 
 
+def _radau_operators(decay, photon, pulse):
+    """Prepare the fixed CSC pattern once per solve, including event counters."""
+
+    def jac(t, _y=None):
+        # Radau can hold on to a Jacobian across multiple RHS evaluations.
+        return (decay + float(pulse.flux(t)) * photon) * 1e-15
+
+    # A numerical sum could lose a signed entry at a particular flux.
+    work = (decay.astype(bool) + photon.astype(bool)).astype(float)
+    if not work.nnz or decay.dtype != np.float64 or photon.dtype != np.float64:
+        # Preserve SciPy's scalar promotion and rounding for other input types.
+        return lambda t, y: jac(t) @ y, jac
+
+    columns = np.repeat(np.arange(work.shape[1]), np.diff(work.indptr))
+    dark = np.asarray(decay[work.indices, columns]).ravel()
+    light = np.asarray(photon[work.indices, columns]).ravel()
+
+    def rhs(t, y):
+        # Retain the Jacobian's operation order and CSC summation order.
+        np.multiply(float(pulse.flux(t)), light, out=work.data)
+        np.add(dark, work.data, out=work.data)
+        work.data *= 1e-15
+        return work @ y
+
+    return rhs, jac
+
+
 class KineticGraph:
     """Validated Markov graph, spontaneous s^-1 and light-driven cm^2 edges."""
 
@@ -402,10 +429,7 @@ class KineticGraph:
             ):
                 raise ValueError("initial populations must sum to one")
 
-        def jac(t, _y=None):
-            return (
-                self.decay_matrix + float(pulse.flux(t)) * self.photon_matrix
-            ) * 1e-15
+        rhs, jac = _radau_operators(self.decay_matrix, self.photon_matrix, pulse)
 
         # Resolve temporal envelopes even when all initial derivatives vanish.
         max_step = (
@@ -414,7 +438,7 @@ class KineticGraph:
             else float(np.min(np.diff(pulse.times_fs))) / 2
         )
         sol = solve_ivp(
-            lambda t, y: jac(t) @ y,
+            rhs,
             (start, end),
             y0,
             t_eval=times,

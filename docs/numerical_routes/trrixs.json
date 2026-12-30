@@ -1,0 +1,128 @@
+{
+  "model": {
+    "t": 0.4,
+    "U": 4.0,
+    "Uc": 3.0,
+    "Omega": 1.5,
+    "Gamma": 0.6,
+    "a0": 1.6
+  },
+  "J0_meV": 154.06592285380066,
+  "JF_meV": 172.6878168936725,
+  "flat_top": [
+    {
+      "sigma_probe_fs": 9.8731793535,
+      "centroid_meV": 173.65665912179452,
+      "err_vs_floquet_meV": 0.9688422281220188
+    },
+    {
+      "sigma_probe_fs": 19.746358707,
+      "centroid_meV": 173.01030512804073,
+      "err_vs_floquet_meV": 0.32248823436822893
+    },
+    {
+      "sigma_probe_fs": 29.619538060500002,
+      "centroid_meV": 172.88166290678592,
+      "err_vs_floquet_meV": 0.19384601311342453
+    }
+  ],
+  "dt_shift_meV": 0.008219348817760874,
+  "delay_scan": [
+    {
+      "delay_fs": -78.985434828,
+      "centroid_meV": 153.82161216335578,
+      "adiabatic_pred_meV": 154.07592984641857,
+      "deviation_meV": -0.25431768306280467,
+      "magnon_weight": 15779.632422475916
+    },
+    {
+      "delay_fs": -65.82119569,
+      "centroid_meV": 153.9561650730444,
+      "adiabatic_pred_meV": 154.17791512870417,
+      "deviation_meV": -0.22175005565980288,
+      "magnon_weight": 15777.346718503133
+    },
+    {
+      "delay_fs": -52.656956552,
+      "centroid_meV": 154.8302925884314,
+      "adiabatic_pred_meV": 154.88520804528508,
+      "deviation_meV": -0.05491545685368249,
+      "magnon_weight": 15755.898553445459
+    },
+    {
+      "delay_fs": -39.492717414,
+      "centroid_meV": 158.444622878345,
+      "adiabatic_pred_meV": 157.97200411220743,
+      "deviation_meV": 0.4726187661375503,
+      "magnon_weight": 15597.80306857224
+    },
+    {
+      "delay_fs": -26.328478276,
+      "centroid_meV": 166.73677689823973,
+      "adiabatic_pred_meV": 165.3544968753428,
+      "deviation_meV": 1.3822800228969478,
+      "magnon_weight": 14923.39834488836
+    },
+    {
+      "delay_fs": -13.164239138,
+      "centroid_meV": 173.74577540553443,
+      "adiabatic_pred_meV": 172.01427040989097,
+      "deviation_meV": 1.7315049956434514,
+      "magnon_weight": 13570.348623950656
+    },
+    {
+      "delay_fs": 0.0,
+      "centroid_meV": 173.19723489304744,
+      "adiabatic_pred_meV": 173.03828614563037,
+      "deviation_meV": 0.15894874741709253,
+      "magnon_weight": 12809.31842989665
+    },
+    {
+      "delay_fs": 13.164239138,
+      "centroid_meV": 170.15574257279323,
+      "adiabatic_pred_meV": 172.01427040989094,
+      "deviation_meV": -1.8585278370977232,
+      "magnon_weight": 13756.859610693893
+    },
+    {
+      "delay_fs": 26.328478276,
+      "centroid_meV": 163.39880780971075,
+      "adiabatic_pred_meV": 165.35449687534282,
+      "deviation_meV": -1.9556890656320658,
+      "magnon_weight": 15096.505110754308
+    },
+    {
+      "delay_fs": 39.492717414,
+      "centroid_meV": 157.02631266927798,
+      "adiabatic_pred_meV": 157.9720041122074,
+      "deviation_meV": -0.9456914429294139,
+      "magnon_weight": 15656.600012198141
+    },
+    {
+      "delay_fs": 52.656956552,
+      "centroid_meV": 154.47023734736317,
+      "adiabatic_pred_meV": 154.88520804528514,
+      "deviation_meV": -0.41497069792195695,
+      "magnon_weight": 15765.43443310521
+    },
+    {
+      "delay_fs": 65.82119569,
+      "centroid_meV": 153.89581785254717,
+      "adiabatic_pred_meV": 154.17791512870417,
+      "deviation_meV": -0.28209727615702285,
+      "magnon_weight": 15777.952704985533
+    },
+    {
+      "delay_fs": 78.985434828,
+      "centroid_meV": 153.81502820647532,
+      "adiabatic_pred_meV": 154.07592984641857,
+      "deviation_meV": -0.2609016399432451,
+      "magnon_weight": 15779.109607262615
+    }
+  ],
+  "gates": {
+    "G_sfc2_flat_top_converges_to_floquet": true,
+    "G_sfc2_dt_converged": true,
+    "G_sfc2_far_delays_unpumped": true
+  }
+}

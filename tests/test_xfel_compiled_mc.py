@@ -2,7 +2,9 @@
 
 import copy
 import json
+import random
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
 import pytest
@@ -13,6 +15,7 @@ from atomx.xfel import (
     RateProvider,
     TableRateProvider,
     cascade_mc,
+    table_mc,
 )
 from atomx.xfel.cascade import build_rate_table, config_label, enumerate_configs
 
@@ -82,6 +85,38 @@ def test_compiled_walk_matches_independent_python_rng_path(
     assert actual.mean_emitted == pytest.approx(actual.mean_charge)
 
 
+@pytest.mark.parametrize("fluence", [0.0, 1e20, 1e23])
+def test_batches_consume_one_contiguous_stream(complete_table, monkeypatch, fluence):
+    issued, consumed = [], []
+    original = table_mc._walk
+
+    class RecordedRandom(random.Random):
+        def random(self):
+            value = super().random()
+            issued.append(value)
+            return value
+
+    def record_batch(uniforms, *args):
+        result = original(uniforms, *args)
+        used = result[-1]
+        assert 0 <= used <= len(uniforms)
+        consumed.extend(uniforms[:used])
+        return result
+
+    graph = CompiledRateTable(complete_table, BASE)
+    pulse = Pulse(1000, fluence)
+    reference = graph.run(pulse, n_trajectories=101, n_bins=16, seed=71)
+    monkeypatch.setattr(table_mc, "random", SimpleNamespace(Random=RecordedRandom))
+    monkeypatch.setattr(table_mc, "_walk", record_batch)
+    result = graph.run(pulse, n_trajectories=101, n_bins=16, seed=71, batch_size=20)
+    assert result == reference
+    assert list(result.charge_distribution) == list(reference.charge_distribution)
+    expected = random.Random(71)
+    assert issued == [expected.random() for _ in issued]
+    assert consumed == issued[: len(consumed)]
+    assert len(issued) - len(consumed) <= 20 * (16 + graph.base_nelec)
+
+
 def test_analytic_single_electron_bin_survival():
     base = {(1, -1): 1}
     table = {
@@ -103,6 +138,11 @@ def test_analytic_single_electron_bin_survival():
     standard_error = np.sqrt(survival * (1 - survival) / result.n_trajectories)
     assert abs(result.charge_distribution[0] - survival) < 5 * standard_error
     assert result.mean_absorbed == result.mean_emitted == result.mean_charge
+    # Every trajectory needs the last allowed draw to choose its only edge.
+    saturated = compiled.run(
+        Pulse(1000, 1e21), n_trajectories=31, n_bins=1, batch_size=3
+    )
+    assert saturated.charge_distribution == {1: 1.0}
 
 
 def test_serial_builder_preserves_distinct_jj_states(complete_table):

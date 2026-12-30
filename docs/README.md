@@ -5,6 +5,7 @@ bind claims to their original source and inputs.
 
 ## Current guides
 
+- [数值加速与架构选型](PERFORMANCE_PLAN.md)比较非局域交换、时域 RIXS 和 XFEL 的同任务耗时、内存、冷启动与精度。
 - [人与 agent 协作](../CONTRIBUTING.md)说明任务拆分、领域责任、交接格式、代码与物理验收，以及同一计算任务的性能对照。
 - [Architecture](ARCHITECTURE_DESIGN.md): ownership, dependency direction and remaining work.
 - [Capabilities and limits](ARCHITECTURE_CAPABILITIES.md): implemented physics and supported interfaces.

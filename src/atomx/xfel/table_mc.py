@@ -292,18 +292,23 @@ class CompiledRateTable:
         visited = np.zeros(len(self.keys), dtype=bool)
         encountered = np.zeros(len(self.keys), dtype=bool)
         absorbed = emitted = 0
-        # Every PI/Auger event removes one electron: at most N PI draws
-        # plus N Auger draws, in addition to one absorption draw per bin.
-        draws_per_trajectory = n_bins + 2 * self.base_nelec
-        memory_batch = max(1, 262144 // draws_per_trajectory)
-        for start in range(0, n_trajectories, min(batch_size, memory_batch)):
-            size = min(batch_size, memory_batch, n_trajectories - start)
-            state = rng.getstate()
-            uniforms = np.fromiter(
-                (rng.random() for _ in range(size * draws_per_trajectory)), dtype=float
-            )
+        # One acceptance draw per bin. Each subsequent PI or Auger choice
+        # removes one electron, so the two kinds together use at most N more.
+        draws_per_trajectory = int(n_bins) + self.base_nelec
+        total = int(n_trajectories)
+        batch = min(total, int(batch_size), max(1, 262144 // draws_per_trajectory))
+        stream = iter(rng.random, None)
+        uniforms = np.empty(batch * draws_per_trajectory)
+        kept = 0
+        for start in range(0, total, batch):
+            size = min(batch, total - start)
+            required = size * draws_per_trajectory
+            if required > kept:
+                uniforms[kept:required] = np.fromiter(
+                    stream, dtype=float, count=required - kept
+                )
             result = _walk(
-                uniforms,
+                uniforms[:required],
                 size,
                 n_bins,
                 max_charge,
@@ -319,12 +324,11 @@ class CompiledRateTable:
             batch_counts, first_seen, batch_visited, batch_encountered, a, e, used = (
                 result
             )
-            if used < len(uniforms):
-                # Discard no RNG draws between batches: restart at the
-                # exact reference stream position after the consumed prefix.
-                rng.setstate(state)
-                for _ in range(used):
-                    rng.random()
+            # Keep the exact unused suffix for the next batch. A shorter
+            # final batch may already have its entire draw budget in hand.
+            kept = required - used
+            if start + size < total and kept and used:
+                uniforms[:kept] = uniforms[used:required]
             for index in first_seen:
                 if index < 0:
                     break

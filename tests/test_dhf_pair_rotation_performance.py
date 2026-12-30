@@ -45,7 +45,8 @@ def test_pair_rotation_restores_variational_li_energy_with_six_fock_builds(
     assert after == pytest.approx(result.total_energy, abs=1e-7)
 
 
-def test_local_core_hole_rotation_removes_false_sulfur_stationarity(monkeypatch):
+@pytest.mark.parametrize("route", ["standard", "orbital"])
+def test_local_core_hole_rotation_removes_false_sulfur_stationarity(monkeypatch, route):
     import atomx.methods.dirac_fock as module
     from atomx import Atom, Basis
     from atomx.methods.dirac_fock import DiracFock
@@ -63,9 +64,10 @@ def test_local_core_hole_rotation_removes_false_sulfur_stationarity(monkeypatch)
     for start in ('gsz', 'tfda'):
         result = Atom(Z=16, config='1s2 2s2 2p6 3s2 3p3 5p1',
                       engine='bspline', basis=Basis(r_max=75, grid_hmax=1)).solve(
-            DiracFock(starting_potential=start),
+            DiracFock(starting_potential=start, exchange_contraction=route),
             tol=1e-8, max_iter=200).result
         assert result.converged
+        assert result.calculation_spec.numerics["exchange_contraction"] == route
         solver = captured[-1]
         orbitals = result.orbitals_raw
         energies.append(solver._compute_total_energy(orbitals)[0])

@@ -36,7 +36,7 @@ import math
 import numpy as np
 from scipy.linalg import expm
 
-__all__ = ["peierls_hamiltonian", "propagate", "trrixs_amplitudes",
+__all__ = ["peierls_hamiltonian", "propagate", "trrixs_amplitudes", "trrixs_amplitudes_batch",
            "gaussian_probe", "gaussian_probe_ft", "flat_top_envelope"]
 
 
@@ -85,31 +85,76 @@ def flat_top_envelope(t_on, t_ramp, t_flat):
 
 
 def trrixs_amplitudes(Hg_of_t, HI_of_t, D_in, D_out, psi_g0, final_basis,
-                      tgrid, probe, omega_in, Gamma, omega_out):
+                      tgrid, probe, omega_in, Gamma, omega_out, *, block_size=32):
     """A[f, w] for final_basis columns (at T = tgrid[-1]) and w in omega_out.
 
-    The time integrals use the midpoint of each step for the source and the
-    trapezoid rule for the emission Fourier integral.
+    See :func:`trrixs_amplitudes_batch` for the propagation and Fourier rules.
     """
+    return trrixs_amplitudes_batch(
+        Hg_of_t, HI_of_t, D_in, [D_out], psi_g0, final_basis, tgrid, probe,
+        omega_in, Gamma, omega_out, block_size=block_size,
+    )[0]
+
+
+def trrixs_amplitudes_batch(Hg_of_t, HI_of_t, D_in, D_outs, psi_g0, final_basis,
+                            tgrid, probe, omega_in, Gamma, omega_out, *, block_size=32):
+    """Complex A[polarization, final, frequency] for one driven trajectory.
+
+    D_outs[p] has the same [intermediate, ground] axes as D_in. All channels
+    share the initial state, pump, probe, time grid and final basis. The
+    caller chooses how to combine channels after coherent time integration.
+
+    Use a uniform time grid and midpoint sources. Integrate emission by the
+    trapezoid rule at the supplied frequencies, in their original order.
+    At most block_size frequencies share a complex phase buffer at once.
+    """
+    if (isinstance(block_size, bool) or not isinstance(block_size, (int, np.integer))
+            or block_size < 1):
+        raise ValueError("block_size must be a positive integer")
+    block_size = int(block_size)
+    dipoles = np.asarray(D_outs)
+    if (dipoles.ndim != 3 or not len(dipoles) or dipoles.shape[1:] != D_in.shape
+            or not np.isfinite(dipoles).all()):
+        raise ValueError("expected finite D_outs[polarization, intermediate, ground] matching D_in")
+    frequencies = np.asarray(omega_out).ravel()
+    tgrid = np.asarray(tgrid)
     dt = tgrid[1] - tgrid[0]
     nt = len(tgrid)
     psi = propagate(Hg_of_t, psi_g0, tgrid)
     # intermediate amplitude with source (exponential midpoint)
-    dI = D_in.shape[0]
+    dI, dg = D_in.shape
     chi = np.zeros((nt, dI), complex)
+    lifetime = 0.5j * Gamma * np.eye(dI)
     for k in range(nt - 1):
         tm = tgrid[k] + 0.5 * dt
-        H = HI_of_t(tm) - 0.5j * Gamma * np.eye(dI)
+        H = HI_of_t(tm) - lifetime
         Uh = _step(H, 0.5 * dt)
         src = D_in @ (0.5 * (psi[k] + psi[k + 1])) * probe(tm) * np.exp(-1j * omega_in * tm)
         chi[k + 1] = Uh @ (Uh @ chi[k] + dt * src)
-    # final bras propagated backwards: B(t) = <f| U_F(T, t)
-    B = np.empty((nt, final_basis.shape[1], final_basis.shape[0]), complex)
-    B[-1] = final_basis.conj().T
-    for k in range(nt - 1, 0, -1):
-        B[k - 1] = B[k] @ _step(Hg_of_t(tgrid[k] - 0.5 * dt), dt)
-    emit = np.einsum("tfi,ij,tj->tf", B, D_out.conj().T, chi)  # b_f(t)
-    w = np.full(nt, dt)
-    w[0] = w[-1] = 0.5 * dt
-    phase = np.exp(1j * np.outer(omega_out, tgrid))  # (Nw, Nt)
-    return ((phase * w[None, :]) @ emit).T  # (Nf, Nw)
+    del psi
+    # Contract D_out^+ chi, then apply B(t) = <f| U_F(T, t). Only the
+    # current bras are needed. Their complex conjugation is already in B.
+    npol, nf = len(dipoles), final_basis.shape[1]
+    adjoints = dipoles.conj().transpose(0, 2, 1).reshape(npol * dg, dI)
+    emit = np.empty((nt, npol, nf), complex)
+    bras = final_basis.conj().T
+    for k in range(nt - 1, -1, -1):
+        emission = (adjoints @ chi[k]).reshape(npol, dg)
+        emit[k] = emission @ bras.T
+        if k:
+            bras = bras @ _step(Hg_of_t(tgrid[k] - 0.5 * dt), dt)
+    del chi
+    # Absorb the trapezoid weights once for all outgoing frequencies.
+    emit *= dt
+    emit[0] *= 0.5
+    emit[-1] *= 0.5
+    result = np.empty((len(frequencies), npol * nf), complex)
+    phase = np.empty((min(block_size, len(frequencies)), nt), complex)
+    for start in range(0, len(frequencies), block_size):
+        part = frequencies[start:start + block_size]
+        tile = phase[:len(part)]
+        np.multiply(part[:, None], tgrid[None, :], out=tile)
+        tile *= 1j
+        np.exp(tile, out=tile)
+        np.matmul(tile, emit.reshape(nt, npol * nf), out=result[start:start + len(part)])
+    return result.T.reshape(npol, nf, len(frequencies))

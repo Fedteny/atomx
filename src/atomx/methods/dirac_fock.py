@@ -320,7 +320,7 @@ class DFSolver:
                  screening_potential=None,
                  log=None, nuclear_mass_number=None,
                  virtual_orbital_keys=None,
-                 core_hole_stationary=True):
+                 core_hole_stationary=True, exchange_contraction="standard"):
         """
         Parameters
         ----------
@@ -330,6 +330,10 @@ class DFSolver:
             "gu" for Gu's Z- and N-dependent α_xc(Z, N),
             "tfda" for Thomas-Fermi-Dirac-Amaldi (no SCF iteration),
             "gsz" for Green-Sellin-Zachor parametric potential.
+        exchange_contraction : {"standard", "orbital"}, optional
+            Batch HF only. "orbital" contracts separated Coulomb moments
+            before taking source outer products. "standard" retains the
+            original density contraction and its summation order.
         qed_se_method : str
             Self-energy backend, see
             :func:`atomx.corrections.qedmod.available_backends`.
@@ -479,6 +483,11 @@ class DFSolver:
             raise ValueError(
                 f"exchange must be one of 'hf', 'slater', 'gu', "
                 f"'tfda', 'gsz' (got {exchange!r})")
+        if exchange_contraction not in ("standard", "orbital"):
+            raise ValueError("exchange_contraction must be 'standard' or 'orbital'")
+        if exchange_contraction == "orbital" and exchange != "hf":
+            raise ValueError("orbital exchange contraction requires batch HF")
+        self.exchange_contraction = exchange_contraction
         self.exchange = exchange
         self.alpha_x = alpha_x
         self.fac_ihx = fac_ihx
@@ -1151,15 +1160,10 @@ class DFSolver:
             Flat index of target orbital in self.subshells.
         orbitals : dict
             kappa -> [(P, Q, occ), ...]
-        skip_pq_exchange : bool            When True, skip the pqpq exchange contraction and return
-            ``hfm_PQ = 0``.  The batch SCF loop adds ``hfm_PQ`` only to the
-            strictly upper-right (P, Q) block of H, and ``solve_dirac``
-            calls ``scipy.linalg.eigh`` with the default ``lower=True`` —
-            LAPACK then reads only the lower triangle, so that block never
-            influences eigenvalues or eigenvectors.  Skipping it drops one
-            of the four ``_convol_case4`` contractions per (k, block) at
-            bit-identical SCF results.  Callers that consume ``hfm_PQ``
-            (e.g. reference/validation paths) must keep the default False.
+        skip_pq_exchange : bool
+            Batch SCF reads the lower triangle. If true, build QP and
+            restore PQ by transpose. Otherwise evaluate both independently
+            and average for validation. They can differ by roundoff.
 
         Returns
         -------
@@ -1272,25 +1276,29 @@ class DFSolver:
                 if skip_pq_exchange and ii == 1 and jj == 2:
                     continue
                 if np.any(b_exchange):
-                    xx = np.zeros((ns_full, ns_full))
-                    _accumulate_exchange_density_batch(
-                        xx, comp_ii_stack, comp_jj_stack, b_exchange, ns_full)
-                    if ii == jj and ns_full >= SEMISEPARABLE_EXCHANGE_NS:
-                        near, rising, falling = (
-                            self._convol_cache.get_symmetric_exchange_factors(
-                                k, block))
-                        Kk = _convol_case4_semiseparable_t(
-                            near, rising, falling, xx, ns_full, ks_bra)
-                    elif ii != jj and ns_full >= SEMISEPARABLE_MIXED_EXCHANGE_NS:
-                        factors = self._convol_cache.get_coulomb_factors(
-                            k, block)
-                        Kk = _convol_case4_semiseparable_mixed_t(
-                            *factors, xx, ns_full, ks_bra, ks_ket)
+                    if self.exchange_contraction == "orbital":
+                        Kk = self._convol_cache.exchange_from_orbitals(
+                            k, block, comp_ii_stack, comp_jj_stack, b_exchange)
                     else:
-                        rkbT, _, _ = self._convol_cache.get_rkb_t(k, block)
-                        Kk = _convol_case4_t(
-                            rkbT, xx, ns_full, ks_bra, ks_ket,
-                            symmetric_output=(ii == jj))
+                        xx = np.zeros((ns_full, ns_full))
+                        _accumulate_exchange_density_batch(
+                            xx, comp_ii_stack, comp_jj_stack, b_exchange, ns_full)
+                        if ii == jj and ns_full >= SEMISEPARABLE_EXCHANGE_NS:
+                            near, rising, falling = (
+                                self._convol_cache.get_symmetric_exchange_factors(
+                                    k, block))
+                            Kk = _convol_case4_semiseparable_t(
+                                near, rising, falling, xx, ns_full, ks_bra)
+                        elif ii != jj and ns_full >= SEMISEPARABLE_MIXED_EXCHANGE_NS:
+                            factors = self._convol_cache.get_coulomb_factors(
+                                k, block)
+                            Kk = _convol_case4_semiseparable_mixed_t(
+                                *factors, xx, ns_full, ks_bra, ks_ket)
+                        else:
+                            rkbT, _, _ = self._convol_cache.get_rkb_t(k, block)
+                            Kk = _convol_case4_t(
+                                rkbT, xx, ns_full, ks_bra, ks_ket,
+                                symmetric_output=(ii == jj))
                     if ii == 1 and jj == 1:
                         hfm_PP[:ns_full, :ns_full] += Kk[:ns_full, :ns_full]
                     elif ii == 1 and jj == 2:
@@ -1872,14 +1880,16 @@ class DFSolver:
             branches near convergence.
         mode : str
             "batch" (default): DBSR_HF hf_matrix algorithm — for each orbital,
-            accumulate density across ALL sources before convolution (one convol
-            per k per block_type).  Uses doubled self-coefficient for direct,
-            zero self-exchange.  Fastest mode.
+            use all sources for the current target. The exchange_contraction
+            option selects the contraction order within this mode.
 
             "orbital": Per-orbital mode with per-orbital self-interaction
             subtraction and cached exchange convolutions.
         """
+        if self.exchange_contraction == "orbital" and mode != "batch":
+            raise ValueError("orbital exchange contraction requires batch HF")
         self._calculation_controls = dict(max_iter=max_iter, tolerance=tol,
+            exchange_contraction=self.exchange_contraction,
             damping=damping, mode=mode, damping_release_residual=damping_release_residual)
         if max_iter < 1 or not np.isfinite(tol) or tol <= 0:
             raise ValueError('max_iter and tol must be positive; tol must be finite')
@@ -2084,10 +2094,8 @@ class DFSolver:
                     orbitals, orbital_schedule, ns_full) if use_diis else None)
                 for flat_i, (sh, kappa, orb_idx) in enumerate(orbital_schedule):
                     # Build DBSR_HF-style Fock matrix for orbital i.
-                    # skip_pq_exchange: V_PQ lands in the strictly-upper
-                    # (P, Q) block of H, which eigh (lower=True) never reads
-                    # — skipping its contraction is bit-identical and saves
-                    # 1/4 of the exchange convolutions.
+                    # Only QP enters the lower triangle used by eigh.
+                    # Restore PQ by transpose instead of contracting it again.
                     V_PP, V_QQ, V_PQ, V_QP = self._build_hf_matrix_dbsr(
                         flat_i, orbitals, skip_pq_exchange=True)
 
@@ -2621,6 +2629,9 @@ class DiracFock(Method):
         Occupied B-spline orbitals from a calculation on the same radial
         basis. Useful for continuing a difficult HF solve from a converged
         local-exchange state; the HF equations are still solved anew.
+    exchange_contraction : {"standard", "orbital"}
+        Batch HF numerical route. The optional orbital product route keeps
+        the original nonlocal operator and changes the summation order.
     core_hole_stationary : bool
         Local stationary rotations between occupied same-kappa orbitals
         with a vacancy in the lower shell. Defaults to True. False reproduces
@@ -2643,6 +2654,7 @@ class DiracFock(Method):
     include_sms: bool = False
     include_hydrogenic_mass_remainder: bool = False
     core_hole_stationary: bool = True
+    exchange_contraction: str = "standard"
 
     @property
     def theory_level(self) -> TheoryLevel:
@@ -2710,6 +2722,7 @@ class DiracFock(Method):
             starting_potential=starting,
             jj_configs=jj_configs,
             core_hole_stationary=self.core_hole_stationary,
+            exchange_contraction=self.exchange_contraction,
             log=log)
         solver.seed_orbitals = self.seed_orbitals
 
