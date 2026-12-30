@@ -126,6 +126,17 @@ head 49b8d08，2026-07-22；本地 `~/code/exciting/exciting`）。gitlab 已私
   R4_W_SCALE / R4_Q0_MODE / R4_COMP 诊断开关）。
 - **R5（超越增量）**：把团簇多重度/CI 终态接进带 RIXS/R2 芯级 ELNES
   （"多重度+能带 RIXS"，exciting/BRIXS 没有）。
+  **现状（2026-12-30）**：`cluster_band_rixs.py` 模块 + 四内部门已提交——
+  "旁观者带电子 + 局域 d^{n−1} 多重度终态" KH 通道：
+  A(k,μ;ω) = p1_k·Σ_ν ⟨μ|D2|ν_c⟩⟨ν_c|g⟩/(ω−ε_k−E_νc+iΓ)，
+  损失能量 ω−ω' = (E_μ−E_g)+ε_k（多重度谱线骑在带电子反冲上，BRIXS 的
+  BSE 粒子-空穴终态无此物理）。门：①闭包 Σ_μ|⟨μ|d_{iσ}|g⟩|²=⟨n_{iσ}⟩；
+  ②求和规则 ∫I = Σ_k|p1_k|²‖D2 G_k g‖²（G_k 为 KH resolvent，任意 ω_in
+  成立，对解析网格内 Lorentzian 质量核对）；③无多重度极限（U=U'=J=t_c=
+  δ=0）退化为单一带线 ε_k−ε_d；④双态芯孔混合与直接 resolvent 参考
+  逐点一致（<1e-12）。玩具簇为双轨道 Hubbard+Hund，Fock 代数精确构造。
+  生产接线（charge_transfer_multiplet 的 BlockParameters/apply_dipole +
+  ABACUS pmat 的 p1_k）为下一步。
 
 ## 4. 超越锚点（复现基线之上的独有物理）
 
