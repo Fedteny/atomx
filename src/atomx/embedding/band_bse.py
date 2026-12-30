@@ -1,0 +1,136 @@
+"""Transition-space valence BSE (TDA, singlet) for band spectra.
+
+First-principles chain: ABACUS PW bands + static RPA screening -> BSE
+Hamiltonian -> excitonic optical spectrum. Conventions follow the
+exciting `m_setup_bse.f90` / `modbse.f90` source (verified line by line):
+
+* diagonal:  de(t) = eps_c(k) - eps_v(k) + scissor        [modbse de_loc]
+* singlet kernel:  K = 2*V - W  (tevecsv=false)           [buildham]
+* occupation factors ofac = sqrt(occ_v - occ_c) = 1 for
+  full valence -> empty transitions                       [modbse]
+* screening: static RPA chi0 WITHOUT scissor              [dfq.f90]
+
+Transition density (lattice G only; pair momentum q lives in W):
+
+    rho_cv(k, G) = <c,k| e^{iG.r} |v,k> = sum_G' c*_c(G'+G) c_v(G')
+
+evaluated by FFT on the common wavefunction grid. The screened Coulomb
+matrix elements use rho at the SAME k on both sides; q = k'-k appears
+only inside W(G,G';q) and the G-sphere selection |q+G| <= gqmax.
+
+Internal gates (tests): W=0 and V=0 must reduce the excitonic spectrum
+exactly to `band_optics.ip_epsilon2` on the same transitions (length
+gauge), which pins every optical-normalization convention.
+"""
+
+from __future__ import annotations
+
+import numpy as np
+
+FOUR_PI = 4.0 * np.pi
+
+
+def scatter_psi(bands, g_signed, fft_n):
+    """Place plane-wave coefficients on the FFT grid.
+
+    bands: (nb, ng) coefficients; g_signed: (ng, 3) integer G vectors.
+    Returns (nb, n1, n2, n3) complex.
+    """
+    nb = bands.shape[0]
+    psi = np.zeros((nb,) + tuple(fft_n), dtype=np.complex128)
+    idx = [g % n for g, n in zip(g_signed.T, fft_n, strict=True)]
+    flat = np.ravel_multi_index(np.vstack(idx), fft_n)
+    psi.reshape(nb, -1)[:, flat] = bands
+    return psi
+
+
+def transition_density(c_c, c_v, g_signed, fft_n, vol, g_list):
+    """rho[c, v, G] = <c| e^{iG.r} |v> for integer G vectors in g_list.
+
+    c_c/c_v: (nc/nv, ng) plane-wave coefficients (any common normalization,
+    states at the same k); g_signed: (ng, 3) integer G of the coefficients.
+    The transform is done on the FFT grid: scatter -> ifft to real space ->
+    transition density -> ifft back to G space (e^{+iG.r} convention).
+    """
+    ntot = int(np.prod(fft_n))
+    psi_c = scatter_psi(np.asarray(c_c, dtype=np.complex128), g_signed, fft_n)
+    psi_v = scatter_psi(np.asarray(c_v, dtype=np.complex128), g_signed, fft_n)
+    fac = ntot / np.sqrt(vol)
+    psi_c = fac * np.fft.ifftn(psi_c, axes=(-3, -2, -1))
+    psi_v = fac * np.fft.ifftn(psi_v, axes=(-3, -2, -1))
+    nc, nv = psi_c.shape[0], psi_v.shape[0]
+    A = np.einsum("cr,vr->cvr",
+                  np.conj(psi_c.reshape(nc, -1)),
+                  psi_v.reshape(nv, -1)).reshape(nc, nv, *fft_n)
+    ft = np.fft.ifftn(A, axes=(-3, -2, -1))
+    out = np.empty((nc, nv, len(g_list)), dtype=np.complex128)
+    for i, g in enumerate(g_list):
+        out[:, :, i] = ft[(slice(None), slice(None))
+                          + tuple(g % n for g, n in zip(g, fft_n, strict=True))]
+    return out * vol
+
+
+def g_sphere(rec, q_cart, gmax):
+    """Lattice G vectors with |q+G| <= gmax. Returns (nG, 3) int arrays and
+    cartesian (nG,) magnitudes."""
+    b1, b2, b3 = rec
+    gmax_over = int(np.ceil(gmax / min(np.linalg.norm(b) for b in rec))) + 1
+    gs, qgs = [], []
+    for i in range(-gmax_over, gmax_over + 1):
+        for j in range(-gmax_over, gmax_over + 1):
+            for k in range(-gmax_over, gmax_over + 1):
+                g = np.array([i, j, k], dtype=np.int64)
+                gc = i * b1 + j * b2 + k * b3
+                qg = q_cart + gc
+                if np.linalg.norm(qg) <= gmax + 1e-12:
+                    gs.append(g)
+                    qgs.append(qg)
+    return np.array(gs, dtype=np.int64), np.array(qgs)
+
+
+def coulomb(qg_cart):
+    """v(q+G) = 4pi/|q+G|^2; the G=0 divergence is left to the caller
+    (transition densities vanish there for v != c)."""
+    n = np.linalg.norm(qg_cart, axis=-1)
+    return FOUR_PI / n**2
+
+
+def static_chi0(rho, de, vol, spin=2):
+    """Static RPA polarizability on a G-sphere.
+
+    rho: (n_trans, nG) transition densities; de: (n_trans,) with
+    de = eps_v - eps_c < 0. chi0[G,G'] = (spin/V) sum rho*G rho_G'/de.
+    """
+    return (spin / vol) * (np.conj(rho).T * (1.0 / de)) @ rho
+
+
+def screen_w(chi0, v_diag):
+    """W = (1 - v chi0)^{-1} v  with v = diag(v_diag)."""
+    v = np.diag(v_diag)
+    return np.linalg.solve(np.eye(len(v)) - v @ chi0, v)
+
+
+def bse_hamiltonian(de, v_block=None, w_blocks=None):
+    """H = diag(de) + 2V - W. v_block: full (nt, nt) exchange; w_blocks:
+    dict (ik, ikp) -> ((nt_k, ntp_kp) block, sign convention W as stored).
+    """
+    h = np.diag(de.astype(np.complex128))
+    if v_block is not None:
+        h = h + 2.0 * v_block
+    if w_blocks is not None:
+        for (_ik, _ikp), blk in w_blocks.items():
+            h[np.ix_(blk.rows, blk.cols)] -= blk.data
+    return h
+
+
+def exciton_epsilon2(evals, evecs, de_t, r_t, omega_ha, eta_ha, pre):
+    """Excitonic epsilon2 (length gauge) on a frequency grid.
+
+    evals/evecs: exciton eigenpairs (nS), evecs columns over transitions;
+    de_t: transition energies (with scissor) for the length gauge r = v/de;
+    r_t: (nt,) e.r_t = (e.v_t)/de_t; pre: 4*pi^2*spin/V.
+    """
+    r_s = evecs.T @ r_t  # (nS,)
+    x = omega_ha[None, :] - evals[:, None]
+    lorentz = (1.0 / np.pi) * (eta_ha / (x**2 + eta_ha**2))
+    return pre * (np.abs(r_s) ** 2)[None, :] @ lorentz
