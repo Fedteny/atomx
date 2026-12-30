@@ -147,8 +147,20 @@ head 49b8d08，2026-07-22；本地 `~/code/exciting/exciting`）。gitlab 已私
   ④显式 resolvent 解+显式 T⁺ 应用与 spectator_amplitudes 一致 (<1e-10)。
   捕获真 bug 二：spectator_amplitudes 对复 dipole 误取共轭（实 dipole
   玩具下不可见，zeta_p 复本征矢量暴露）；适配器 overlap 漏 conj 同理。
-  下一步：ABACUS pmat 提供 p1_k（band_optics 机械）+ 真实材料
-  （NiO d⁸→d⁷ dd RIXS 带反冲）演示。
+  **真实材料演示（2026-12-30，/data/runs/r5_nio/demo.py + nio_medge_rixs.npz）**：
+  NiO M 边（3p→3d）dd RIXS + 带反冲。选 M 边因 Ni_ONCV_PBE-1.0 为 18 电子
+  PP（3s/3p 半芯显式），3p→3d 偶极在 LCAO 基组下免 AE 重建（绕开 P6）。
+  输入全第一性：/data/runs/abacus_l23/NiO_PBEU 的 hs2  dump（LCAO
+  DFT+U U=6.07，nspin=1 PM——带 11/12 跨 k 交叠为 PM 解已知产物，已声明）
+  → lowdin_hk 对角化 → Ni-3d 自然轨道投影给 p1_k（径向积分设 1，强度为
+  相对值，能量物理）与 ε_k；团簇侧离子 d⁸→d⁷（10Dq=1.2、F2=10、F4=6、
+  zeta_p=8、F0pd=6 演示值；CT 混合为后续）。结果：3p 共振在 −123.5 eV
+  （pd 直移后），共振轮廓 I(−119)=0.17≫I(−127/−111)=0.04/0.02；主导
+  dd 多重度 2.81/2.88 eV；**同一多重度线骑在带反冲 1.12–2.41 eV 上散成
+  4.0–5.3 eV 系列，且损失峰随入射能在共振间移动**（Raman 行为）——
+  "多重度+能带 RIXS"物理成立，BRIXS 的 BSE 终态无此通道。
+  待续：CT 混合（mlft_setup 接配体带）、AFM（spin_field）、m 分辨吸收
+  偶极（Gaunt×C_3d 而非 d-char 总量）、L 边 AE 重建（P6 决策后）。
 
 ## 4. 超越锚点（复现基线之上的独有物理）
 
