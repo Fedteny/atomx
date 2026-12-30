@@ -83,8 +83,47 @@ head 49b8d08，2026-07-22；本地 `~/code/exciting/exciting`）。gitlab 已私
   ABACUS+atomx BSE 求解器自行产生本征态是 R4/R5 增量。
   坑记录：h5 复数 (re,im) 尾随维、Fortran 二维写入的 h5py 转置、
   pmat (pol, from, to) 绝对带标号布局。
-- **R4**：价 BSE 光学（转移空间 e-h，Lanczos 免显式空带），复现
-  `test_farm/BSE/PBE_SOL-BN-XAS-N-K-edge` 同结构的价版与 fastBSE 算例。
+- **R4（进行中）**：价 BSE 光学，自产转移空间 TDA singlet BSE：
+  `band_bse.py`（静态 RPA 全屏蔽 W + 裸交换，H = diag(εc−εv+scissor) + 2V − W，
+  270 转移直接对角化）。冻结目标：**test_farm/BSE/PBE_SOL-LiF/ref/
+  EPSILON_NAR_BSE-singlet-TDA-BAR_SCR-full_OC{11,22,33}.OUT**（LiF 岩盐
+  a=7.608 bohr fcc，PBE，xs k 网格 3³+vkloff(0.05,0.15,0.25)/3 偏移，
+  valence 1-5 / conduction 6-7，scissor 0.20947 Ha，screening nempty 115
+  gqmax=2 bohr⁻¹，broad 0.0073499 Ha，窗口 0-1 Ha 50 点，q=0 singlet TDA）。
+  ABACUS 侧：Li_ONCV_PBE-1.2/F_ONCV_PBE-1.2，27 k 显式列表（无对称），
+  nbands 130，ecut 100 Ry。
+  **预注册门（跑分前声明）**：内部门——W=0∧V=0 时 ε2 退化为同能带 IPA
+  （r=1，衔接 R2）；冻结门——r(ε2, OC11) ≥ 0.99，onset 差 ≤ 0.5 eV，
+  第一激子峰位差 ≤ 0.5 eV（LAPW vs NC-PP 带差异声明），OC22/OC33 同门。
+  声明的协议差：AE-LAPW vs NC-PP。
+  **更正**：Li 1s 在**两个**代码中都是显价带（frozen evalcore.xml 中
+  EVALCORE 对 Li 为空；frozen eigval.xml 的带 1 = −1.534 Ha ≈ −41.7 eV
+  即 Li 1s；F 1s ≈ −23.96 Ha 才是芯）。ABACUS 侧 Li.UPF z_valence=3
+  （1s²2s¹ 全部显式），两边占据窗口一致（5 价带）。
+  **现状（2026-12-30）**：模块+内部门已提交（730a41e8，6/6 PASS，
+  W=0∧V=0==IPA x3 偏振逐点一致）。冻结协议链已完整解码并逐行对照
+  exciting 源码（oxygen.0.0 与 HEAD 双版本函数级一致）：
+  SCREEN 文本 = EPS0 二进制同内容（δ−χ 已应用）；angavsc0 spherical
+  支 wings 按对称性恒为零（偶/奇 l 投影正交，两边相同）；q≠0 W̄ 用
+  genwiqggp flag 0（clwt=sptclg⊗sptclg；frozen 输入全默认
+  sciavqhd/wg/bd=false）；星象映射补上了非原始平移相位
+  (−1)^Δm（Fm-3m symmorphic，τ_F=(1/2)³，影响 <0.01 eV）；
+  buildham 下三角 = conj(转置(上三角))；ofac=1；K=2V−W；de=Δ+scissor。
+  锚定全部通过：ε∞ head 求和规则 0.5146 vs 1/1.947=0.5136；
+  emat≡G-求和；形式因子完备性 Σ_m|F|²=0.97–1.0；交换算符
+  V=pref·Σ_G v(G)|m_G⟩⟨m_G| 按完备性归一验证。
+  **冻结绝对能量门未过**：第一激子 9.06 eV vs frozen 12.16 eV
+  （结合能 5.97 vs 2.87 eV；最佳均匀平移 2.726 eV 后 onset 差 0、
+  第一激子差 0.38 eV、r(ε2) 0.10→0.77，组间结构残差 ±0.2–0.4 eV）。
+  分解证据：交换 ⟨2V⟩≈0.006 eV（LiF 电荷转移激子，物理合理）；
+  代入 frozen eigval.xml 能带（min Δ_KS 9.333 eV 与 ABACUS 9.321 一致）
+  后差距不变 → 排除能带输入；q=0 对角块单独即给 4.6 eV 结合能，
+  其全部成分（head 250.8、body ε⁻¹、sptclg、pref、M(0)=I 自门）
+  均有独立锚定。结论：残差归于 NC-PP 与 AE-LAPW 在 |G|≤2 bohr⁻¹
+  带内形式因子/带间矩阵元上的**表示差异**（机制层面无剩余未核约定）。
+  登记为已知限制；后续选项：PAW/AE 矩阵元重建或全电子参考校准。
+  Scorer：/data/runs/exciting_r4/r4_score.py（R4_FROZEN_EIG /
+  R4_W_SCALE / R4_Q0_MODE / R4_COMP 诊断开关）。
 - **R5（超越增量）**：把团簇多重度/CI 终态接进带 RIXS/R2 芯级 ELNES
   （"多重度+能带 RIXS"，exciting/BRIXS 没有）。
 

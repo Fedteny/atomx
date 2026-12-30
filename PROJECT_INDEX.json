@@ -87,7 +87,7 @@
 {"kind":"doc","path":"docs/ELASTIC_SCATTERING_ATOMX_CHARGENET_zh.md","sha256":"2a1f58eb1cb2e2a71a9f062f48ec1af8a249af54025eaf3aab7a1f5ac4cdaa65","summary":"atomx × 电荷-势能预测网络：电子弹性散射（含成键修正与声子效应）"},
 {"kind":"doc","path":"docs/EUV_SOURCE_MODEL.md","sha256":"eaf0d6c45b0c6687e12688599f0dc04cd804e9b25167d35656c95e3723d6d0a7","summary":"Laser-to-EUV source models and experimental alignment"},
 {"kind":"doc","path":"docs/EXCITED_STATE_SPECTRA_SOTA_AND_AGENT_PATH_zh.md","sha256":"62ee7e675b1e5393d198504d1df769a2c4d81be15b6cc3edf6df80d781d731bf","summary":"激发态谱学 SOTA 全景与 atomx 全面超越路径"},
-{"kind":"doc","path":"docs/EXCITING_REPRODUCTION_PLAN_zh.md","sha256":"5ce6d1575fe303eed3c4971a901bf41c5a29854bd15316008ab38190698bb1b8","summary":"exciting 全面复现与超越计划"},
+{"kind":"doc","path":"docs/EXCITING_REPRODUCTION_PLAN_zh.md","sha256":"f3dbab8cf4a9512820fd48c10c880d14e9ba3a9201d17476f70df10bf0edc0cf","summary":"exciting 全面复现与超越计划"},
 {"kind":"doc","path":"docs/FP_XAS_L23_zh.md","sha256":"a0c54ee80078604548b7b593d897d461a64d4bb1333cdfc2f8a945e9b50bdc48","summary":"3d 氧化物 L2,3 XAS 的第一性计算：atomx vs FEFF10 / OCEAN vs 实验（2026-12）"},
 {"kind":"doc","path":"docs/FP_XAS_first_principles_alignment_zh.md","sha256":"be227abf637fce53cd8c1641047fcd69241a3a2cf215ce0838644acb7a80172a","summary":"走向第一性原理的 XAS 理论–实验对齐：L₂,₃ 边多重态计算与 FEFF/OCEAN 的系统对比"},
 {"kind":"doc","path":"docs/HPC_NUMERICS_RESEARCH_2026-09-27.md","sha256":"f4001187683a13f1e09719d9c3e294b3f137f2292dce0672e8aaf2fe3587a878","summary":"High-Performance Numerics: B-spline / Shooting / Spectrum"},
