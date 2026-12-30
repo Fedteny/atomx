@@ -72,6 +72,22 @@ head 49b8d08，2026-07-22；本地 `~/code/exciting/exciting`）。gitlab 已私
   q 依赖 loss / 芯级 ELNES 尚缺）。
 - **R2b（可选增强）**：EELS q 依赖 loss 函数 + 芯级 ELNES（exciting 无）——
   band_optics 机制直接扩展。
+  已有有限 q 密度矩阵元 `⟨m,k'|exp(+i(q+G)·r)|n,k⟩`，其中
+  `k'=k[p]=k+q-u`。分数坐标的完整均匀 k 网格可平移、折返或乱序，q 须与网格相容。
+  两端用各自单位归一的标量系数 `(nb, npw)` 和同一倒格基下的整数向量
+  `(npw, 3)`；输出 `(nb_kq, nb_k, nG)`，不含自旋或体积因子。例如：
+
+  ```python
+  from atomx.embedding.density_vertices import q_partners, transition_density_q
+
+  p, u = q_partners([[0, 0, 0], [0.5, 0, 0]], (2, 1, 1), [0.5, 0, 0])
+  rho = transition_density_q([[1j]], [[1]], [[1, 0, 0]], [[0, 0, 0]],
+                             [[0, 0, 0]], wrap=u[1])
+  assert p[1] == 0 and rho[0, 0, 0] == -1j
+  ```
+
+  `tests/test_density_vertices.py` 对照实空间积分和 q=0 的 FFT；
+  该接口不计算屏蔽、loss 或芯级 ELNES。
 - **R3（✅ 已完成 2026-12-30）**：带 RIXS 平面：`band_rixs.py`（34973286）——
   Kramers-Heisenberg 转移空间机制（t1 吸收顶点 / t2 芯孔收缩+窗口对齐 /
   oscstr 能量分母，字面 27.211 常数，BRIXS 共轭与转置约定逐行对齐）。
