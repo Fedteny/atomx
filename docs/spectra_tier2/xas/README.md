@@ -126,7 +126,7 @@ SPring-8 L₃ / L₂ 对应本地 NIMS 记录的原始 PID 为
 `spring8.2171749d-3c25-4561-8744-3111eafd05ba`。
 L₂ 导出的远端点 6706.211441 eV 有重复，冻结窗口外的行不参加处理。
 APS 从 5673 eV 才开始，边前窗口中有 5 个点。以各文件 SHA-256 校验输入。
-本地 NIMS 元数据仅注明 open，逐记录再分发许可未核实，不附原始扫描。
+后续逐条核对了 NIMS [L₃](https://doi.org/10.48505/nims.1685) 与 [L₂](https://doi.org/10.48505/nims.1658) 的 CC BY 4.0 标注。[实验谱库](../../experimental_spectra/README.md)收录了透射数据，L₂ 最后一个重复端点只保留一次。此处的原评分协议不变。
 
 在仓库根目录运行 [脚本](../../../scripts/tier2_xas_ce.py)。
 默认读取 `~/code/hyper-xas/xas-database/nims_raw_data` 及其同级的 `xaslib`。

@@ -1,0 +1,62 @@
+"""Check K-edge imports against experimental columns on the native grids."""
+
+import hashlib
+import zipfile
+
+import numpy as np
+import pytest
+
+from scripts.experimental_sources import xafs
+
+
+def test_xdi_preserves_existing_absorption_and_temperature(tmp_path):
+    scans = xafs.iter_records(tmp_path)
+    for path, col, number in [(xafs.nsls.XDI, 1, 91), (xafs.rt.XDI, 3, 92)]:
+        meta, x, y = next(scans)
+        np.testing.assert_array_equal([x, y], np.loadtxt(path, usecols=(0, col)).T)
+        assert meta["sha256"] == hashlib.sha256(path.read_bytes()).hexdigest()
+        assert meta["url"].endswith(f"/spectrum/{number}/")
+        assert meta.get("temperature_K") == (10 if number == 91 else None)
+    with pytest.raises(FileNotFoundError, match="89_Cu"):
+        next(scans)
+
+
+def test_nio_excludes_the_fit_and_keeps_the_entire_signal(tmp_path, monkeypatch):
+    archive = tmp_path / "nio.zip"
+    raw = "# k chi_fit chi_exp\n" + "".join(
+        f"{i / 20} forbidden {-i}\n" for i in range(1, 401)
+    )
+    with zipfile.ZipFile(archive, "w") as z:
+        for t in xafs.nio.TEMPERATURES:
+            z.writestr(f"NiO_green_{t}K_Ni_K_EXAFS_aver_EXAFS_best_fit.dat", raw)
+    monkeypatch.setattr(
+        xafs.nio, "DIGEST", hashlib.sha256(archive.read_bytes()).hexdigest()
+    )
+    records = list(xafs._nio_series(archive))
+    assert len(records) == 11
+    for meta, k, y in records:
+        assert meta["y_unit"] == "unknown"
+        np.testing.assert_array_equal(k, np.arange(1, 401) / 20)
+        np.testing.assert_array_equal(y, -np.arange(1, 401))
+    with archive.open("ab") as stream:
+        stream.write(b"changed")
+    with pytest.raises(ValueError, match="changed input"):
+        next(xafs._nio_series(archive))
+
+
+def test_cu_native_grid_already_weighted_and_pinned(tmp_path, monkeypatch):
+    archive = tmp_path / "cu.zip"
+    raw = b"# E0 = 8981.0\n# Energy shift = 0\n# k power = 2.0\n1 -1\n5 2\n12 3\n"
+    with zipfile.ZipFile(archive, "w") as z:
+        for member in xafs.cu.MEMBERS:
+            z.writestr(member, raw)
+    with pytest.raises(ValueError, match="changed Cu foil"):
+        next(xafs._cu_series(archive))
+    monkeypatch.setattr(xafs.cu, "DIGESTS", (hashlib.sha256(raw).hexdigest(),) * 10)
+    expected = xafs.cu.targets(archive)
+    for (meta, k, y), row in zip(xafs._cu_series(archive), expected, strict=True):
+        assert meta["conditions"]["k_power"] == 2
+        assert meta["y_unit"] == "Å⁻²"
+        np.testing.assert_array_equal(k, [1, 5, 12])
+        np.testing.assert_array_equal(y, [-1, 2, 3])
+        np.testing.assert_array_equal(xafs.foil.on_grid(k, y), row)

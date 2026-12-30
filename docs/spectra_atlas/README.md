@@ -1,6 +1,6 @@
 # atomx 全谱实验与领域基准对照
 
-[打开交互看板](index.html) · [选样与判据](protocol.md) · [L 边与 XPS 配对数据](matched.json) · [激发态谱学路线](../EXCITED_STATE_SPECTRA_SOTA_AND_AGENT_PATH_zh.md)
+[打开交互看板](index.html) · [实验谱库与数据来源](../experimental_spectra/README.md) · [选样与判据](protocol.md) · [L 边与 XPS 配对数据](matched.json) · [激发态谱学路线](../EXCITED_STATE_SPECTRA_SOTA_AND_AGENT_PATH_zh.md)
 
 **最有把握的优势是特定材料的 L 边相对谱形、Cu 箔高 k 振荡和小分子 1s 线位。** 换成 Cu 全窗、NiO K 边或高精度原子线，并没有一致优势。以下是以 `d84ce140` 为起点的回顾，比较对象为表列论文或代码在特定设置下的结果。没有跨量纲总分，也没有将任一实现称为全球精度上限。
 

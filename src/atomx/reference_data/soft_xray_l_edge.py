@@ -1,8 +1,8 @@
 """Measured 3d transition-metal L2,3 absorption: reader and edge normalisation.
 
 Reads the Ritsumeikan SR Center BL-11 scan files distributed by the NIMS
-Materials Data Repository (XAFS spectra, deposited 2021; licence CC-BY-NC-SA,
-so the data are read from the caller's copy and never vendored).  Each file
+Materials Data Repository (XAFS spectra, deposited 2021). The caller supplies
+the files. Check the individual MDR record for attribution and licence. Each file
 holds the raw counts of three detectors -- sample current (TEY), MCP partial
 electron yield (PEY), SDD fluorescence (PFY) -- the Au-mesh I0 and the
 encoder-calibrated photon energy ("Real eV").

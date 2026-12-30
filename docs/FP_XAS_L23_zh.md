@@ -7,7 +7,7 @@
 **实验数据**：NIMS XAS 数据库，立命馆 SR 中心 BL-11，2021 年测量。
 - 采用 PEY 通道；PFY 有自吸收畸变，不用。
 - 四个样品：rutile-TiO2（d0）、α-Fe2O3（d5）、NiO（d8）、CuO（d9）。
-- 许可为 CC-BY-NC-SA，原始数据不入库。脚本从 `XAS_DB` 路径读取，本文只引用导出的特征数。
+- 更正许可记录。本组四份 BL-11 数据的 MDR 条目为 CC BY 4.0，见 [NiO](https://doi.org/10.48505/nims.3341) 等。九州的六份 TEY 则为 CC BY-NC-SA 4.0，见 [NiO](https://doi.org/10.48505/nims.4191) 等。逐条 DOI、通道和能量校准状态见[实验谱库](experimental_spectra/README.md)。L 边原始数据仍从本机读取。
 
 **扩展基准集（2026-12-25，`scripts/fp_xas_experiment_features_ext.py`）**：
 同一套提取约定从 `~/code/hyper-xas` 再取 11 个实验 L 边参考：

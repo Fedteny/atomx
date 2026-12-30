@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>atomx · 实验谱库</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf2f4;color:#173549;font:15px/1.55 system-ui,"Noto Sans CJK SC",sans-serif}
+header,main,footer{width:min(1400px,96%);margin:auto}header,.flex{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{padding:23px 0 18px}h1,h2,h3,p{margin:0}h1{font-size:23px}h1 b{color:#067a70;letter-spacing:-1px}h2{font-size:24px;margin:5px 0}h3{font-size:16px}small,.note,footer{color:#516d7e;font-size:13px}
+main{display:grid;grid-template-columns:320px minmax(0,1fr);align-items:start;gap:16px}
+aside,article{background:white;border:1px solid #d7e3e8;border-radius:14px;min-width:0;overflow:hidden}
+article{padding:22px 26px}aside{padding:14px}input,select,button,.link{font:inherit;color:inherit;background:white;border:1px solid #cddbe2;border-radius:7px;padding:8px 11px;min-width:0}
+button,.link,select{cursor:pointer}button:hover,.link:hover{background:#e9f7f5}input{width:100%}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:9px 0}
+#list{overflow-y:auto;height:clamp(420px,calc(100vh - 300px),870px);margin-top:8px}
+#list button{display:block;width:100%;text-align:left;margin:3px 0;border-color:transparent;overflow-wrap:anywhere}
+#list button[aria-pressed=true]{background:#def3ef;color:#006f64;border-color:#afdbd4}
+#list small{display:block}#list span{font-size:13px;float:right}
+#tag,#count{font-weight:650;color:#00776b;font-size:14px}#kind{font-size:13px;color:#99501d}
+#chart{margin:14px 0 8px;min-height:165px;display:flex;align-items:center;justify-content:center;background:#fbfcfd;border:1px solid #e4ecf1;border-radius:8px;padding:4px}
+#chart svg{width:100%;display:block;font:14px system-ui;user-select:none}#chart strong{font-size:32px}#readout{font-variant-numeric:tabular-nums}
+#chart p{text-align:center;padding:24px}.source{border-top:1px solid #dfe9ed;margin-top:16px;padding-top:14px;overflow-wrap:anywhere}
+a{color:#056e68;text-decoration:none}.link,button{font-size:14px}#origin{margin:8px 0 4px;font-weight:550}
+dl{margin:13px 0 0;display:grid;grid-template-columns:96px minmax(0,1fr);font-size:14px;row-gap:6px}dt{color:#516d7e}dd{margin:0;overflow-wrap:anywhere}
+details{margin-top:14px}summary{cursor:pointer;font-size:14px;color:#276585}pre{font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+footer{padding:14px 0 20px}#download{background:#006e67;color:white}#download:disabled{background:#8495a0;cursor:default}
+@media(max-width:820px){main{grid-template-columns:1fr}#list{height:153px}header{padding:14px 0}article{padding:15px}h2{font-size:20px}#chart svg{font-size:20px}dl{grid-template-columns:78px 1fr}.filters{grid-template-columns:1fr 1fr}footer{padding:15px}}
+</style></head>
+<body>
+<header><h1><b>atomx</b>　实验谱库</h1><div id="stats"></div></header>
+<main>
+<aside>
+<input id="q" type="search" placeholder="材料、元素、论文、DOI…" aria-label="搜索来源和样品">
+<div class="filters">
+<select id="method" aria-label="谱种"><option value="">全部谱种</option></select>
+<select id="category" aria-label="记录类型"><option value="">全部类型</option></select>
+<select id="availability" aria-label="数据状态"><option value="">全部记录</option><option value="1">有数据</option><option value="0">仅目录</option></select>
+<button id="reset">清除筛选</button>
+</div>
+<div class="flex"><span id="count"></span><span class="note">按谱种排列</span></div>
+<div id="list"></div>
+</aside>
+<article id="detail">
+<div class="flex"><span id="tag"></span><span id="kind"></span></div>
+<h2 id="sample"></h2><div id="range" class="note"></div>
+<div id="chart"></div>
+<div class="flex"><span class="note" id="readout"></span><div><button id="meta">来源 JSON</button> <button id="download">数据 CSV</button></div></div>
+<div class="source">
+<div class="flex"><h3>数据与出处</h3><div><a class="link" target="_blank" rel="noopener noreferrer" id="url">原始记录 ↗</a> <a class="link" target="_blank" rel="noopener noreferrer" id="paper">关联论文 ↗</a></div></div>
+<p id="origin"></p><p id="citation"></p>
+<dl id="fields"></dl>
+<details><summary>扫描编号、条件与 SHA-256 校验值</summary><pre id="identity"></pre></details>
+</div>
+</article>
+</main>
+<footer>保留原数据的单位、符号及已注明的处理。多通道可能来自同一扫描，记录数不代表独立实验数。含本机数据的页面仅供本地使用，引用或分发前请核对各条原始许可。</footer>
+<script type="application/json" id="data">@@SPECTRA@@</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), set=(id,s)=>{$(id).textContent=s};
+const data=JSON.parse($('data').textContent);
+const kind={curve:'测量曲线',proxy:'代理谱',line:'实验线位'};
+const axis={photon_energy:'光子能量',k:'波数 k',energy_loss:'能量损失',binding_energy:'结合能',emission_energy:'发射能量',wavelength:'波长'};
+const label=r=>[r.material,(r.element===r.material?'':r.element+' ')+r.edge,r.temperature_K!=null?r.temperature_K+' K':''].filter(Boolean).join('  ·  ');
+const note=r=>[r.channel,r.conditions?.series,r.conditions?.sample,r.conditions?.beamline,r.atlas_label].filter(Boolean).join(' · ');
+const short=x=>Number(x.toPrecision(7)).toString();
+const values=key=>new Set(data.map(r=>r[key]));
+const index=new Map();
+for(const {x,y,...r} of data)index.set(r.id,JSON.stringify(r).toLowerCase());
+for(const name of [...values('technique')].sort())$('method').add(new Option(name,name));
+for(const [k,v] of Object.entries(kind))$('category').add(new Option(v,k));
+data.sort((a,b)=>a.technique.localeCompare(b.technique)||a.material.localeCompare(b.material)||(a.temperature_K??0)-(b.temperature_K??0)||a.id.localeCompare(b.id));
+set('stats',data.length+' 条记录　·　'+values('url').size+' 个来源链接　·　'+data.filter(r=>r.available).length+' 条含数据');
+function save(r,ext,str){
+ const a=document.createElement('a');
+ const url=URL.createObjectURL(new Blob([str],{type:'text/plain;charset=utf-8'}));
+ a.href=url;a.download=r.id+'.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function plot(r){
+ const box=$('chart');box.replaceChildren();set('readout','');
+ if(!r.available||r.kind==='line'){
+   const el=document.createElement('p');
+   if(r.available){
+     const t=document.createElement('strong');t.textContent=r.x[0]+' '+r.x_unit;
+     el.append(t,document.createElement('br'),'离散实验线位，未提供强度或峰宽');
+   }else el.textContent='此副本只有目录。请通过原始记录获取实验文件。';
+   box.append(el);return;
+ }
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ const tight=window.innerWidth<820,W=tight?588:880,H=tight?345:297,L=tight?108:89,R=W-46,T=42,B=H-56;
+ svg.setAttribute('viewBox',[0,0,W,H].join(' '));svg.setAttribute('role','img');svg.setAttribute('aria-label',label(r));
+ const {x,y}=r,lo=r.x_min,hi=r.x_max;
+ let min=Infinity,max=-Infinity;
+ for(const v of y){min=Math.min(min,v);max=Math.max(max,v)}
+ const pad=(max-min)*.06||1;min-=pad;max+=pad;
+ const X=u=>L+(u-lo)/(hi-lo)*(R-L),Y=v=>B-(v-min)/(max-min)*(B-T);
+ function draw(name,attrs,text){
+  const el=document.createElementNS(svg.namespaceURI,name);
+  for(const [k,v]of Object.entries(attrs))el.setAttribute(k,v);
+  if(text!=null)el.textContent=text;svg.append(el);return el;
+ }
+ const txt=(x,y,s,anchor='middle')=>draw('text',{x,y,fill:'#466375','text-anchor':anchor},s);
+ for(let i=0;i<=4;i++){
+   const v=min+(max-min)*i/4;
+   draw('line',{x1:L,x2:R,y1:Y(v),y2:Y(v),stroke:'#dce6eb'});
+   txt(L-10,Y(v)+5,Number(v.toPrecision(3)),'end');
+ }
+ const ticks=tight?3:6;
+ for(let i=0;i<=ticks;i++){
+   const u=lo+(hi-lo)*i/ticks;
+   txt(X(u),B+23,Number(u.toPrecision(6)));
+ }
+ txt(L,23,r.signal+'  ('+r.y_unit+')','start');txt((L+R)/2,H-7,(axis[r.axis]||r.axis)+'  ('+r.x_unit+')');
+ draw('polyline',{points:x.map((u,i)=>X(u)+','+Y(y[i])).join(' '),fill:'none',stroke:'#007a71','stroke-width':2,'stroke-linejoin':'round'});
+ const marker=draw('circle',{r:5,fill:'#cb562b',visibility:'hidden'});
+ const clear=()=>{marker.setAttribute('visibility','hidden');set('readout','移动指针查看最近的实测点')};
+ svg.onpointermove=e=>{
+   const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+   const u=lo+(p.x-L)*(hi-lo)/(R-L);
+   let a=0,b=x.length-1;
+   while(b-a>1){const i=(a+b)>>1;if(x[i]<u)a=i;else b=i}
+   const i=Math.abs(u-x[a])<Math.abs(u-x[b])?a:b;
+   marker.setAttribute('cx',X(x[i]));marker.setAttribute('cy',Y(y[i]));marker.setAttribute('visibility','visible');
+   set('readout',short(x[i])+' '+r.x_unit+'　·　'+short(y[i])+' '+r.y_unit);
+ };
+ svg.onpointerleave=clear;clear();box.append(svg);
+}
+let active=location.hash.slice(1)||'zenodo-15127434-293k';
+function choose(r){
+ active=r.id;
+ for(const b of $('list').children)b.setAttribute('aria-pressed',String(b.dataset.id===active));
+ set('tag',r.technique+'　/　'+kind[r.kind]);
+ set('kind',!r.available?'仅目录':r.access==='local'?'本机载入':'随库提供');
+ set('sample',label(r));
+ set('range',[note(r),r.n+' 点',r.kind==='line'?'':short(r.x_min)+' – '+short(r.x_max)+' '+r.x_unit].filter(Boolean).join('　|　'));
+ plot(r);
+ set('origin',r.source+'　·　'+r.license);set('citation',r.citation);
+ $('url').href=r.url;$('paper').hidden=!r.paper_url;if(r.paper_url)$('paper').href=r.paper_url;
+ $('fields').replaceChildren();
+ for(const [title,s] of [['来源定位',r.locator],['数据处理',r.processing],['记录编号',r.id]]){
+    const dt=document.createElement('dt'),dd=document.createElement('dd');
+    dt.textContent=title;dd.textContent=s;$('fields').append(dt,dd);
+ }
+ set('identity',JSON.stringify({scan_id:r.scan_id,conditions:r.conditions,source_sha256:r.sha256,data_sha256:r.data_sha256},null,2));
+ const {x,y,...meta}=r;
+ $('meta').onclick=()=>save(r,'json',JSON.stringify(meta,null,2)+'\n');
+ $('download').disabled=!r.available;
+ $('download').onclick=()=>save(r,'csv',(y?'x,y':'x')+'\n'+x.map((v,i)=>y?v+','+y[i]:v).join('\n')+'\n');
+}
+function show(){
+ const words=$('q').value.toLowerCase().trim().split(/\s+/);
+ const rows=data.filter(r=>(!$('method').value||$('method').value===r.technique)&&(!$('category').value||$('category').value===r.kind)&&(!$('availability').value||$('availability').value===String(r.available))&&words.every(w=>index.get(r.id).includes(w)));
+ set('count',rows.length+' 条记录');$('list').replaceChildren();$('detail').hidden=!rows.length;
+ for(const r of rows){
+  const b=document.createElement('button'),sub=document.createElement('small'),method=document.createElement('span');
+  b.dataset.id=r.id;method.textContent=r.technique;sub.textContent=(!r.available?'仅目录 · ':'')+(note(r)||r.id);
+  b.append(method,label(r),sub);b.onclick=()=>{choose(r);location.hash=r.id};$('list').append(b);
+ }
+ if(rows.length){choose(rows.find(r=>r.id===active)||rows[0]);const b=$('list').querySelector('[aria-pressed=true]');$('list').scrollTop=Math.max(0,b.offsetTop-$('list').offsetTop-($('list').clientHeight-b.offsetHeight)/2)}
+}
+for(const id of ['method','category','availability','q'])$(id).oninput=show;
+$('reset').onclick=()=>{for(const id of ['method','category','availability','q'])$(id).value='';active='zenodo-15127434-293k';show()};
+window.onhashchange=()=>{if(location.hash.slice(1)!==active){active=location.hash.slice(1);show()}};
+show();
+</script></body></html>

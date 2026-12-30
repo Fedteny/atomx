@@ -6,7 +6,7 @@
     "scripts/fp_xas_experiment_features_ext.py": "a7d6d44c58ed53dae355dccfa03a2933c58275387f4373296ae51da005653c39",
     "scripts/fp_xas_experiment_features.py": "8612b98a247b9cd296e96455d56e5bf71cb7b36ebe4be3f252c03645667e998e",
     "scripts/fp_xas_score.py": "1aa805cbbcfe3d9f5e760dba341d995803efe496867ada00afcf4c4c0c484f44",
-    "src/atomx/reference_data/soft_xray_l_edge.py": "3c6ec895a472dd86fafbefa37ba820b1456cbd541fbac4967cac4d21606836d7",
+    "src/atomx/reference_data/soft_xray_l_edge.py": "31870fb8d550089c1e2803c45546a8f43f3c3c0ec8aad9356d7ca0930ed8116b",
     "docs/spectra_tier2/xps/core65.json": "e153c6f91fb0e64a3180bfdf8e58922290e9b37157e2fe2b4a7a79ae44bd2356",
     "docs/spectra_tier2/xps/basis.json": "d85d3d42bccd06631b1fb4ee38f1e50609f659ae82c61fae380c8dd81feb05f8"
   },

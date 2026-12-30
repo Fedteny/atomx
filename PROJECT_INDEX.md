@@ -47,7 +47,7 @@ python scripts/build_project_index.py --tests src/atomx/atom.py --limit 10
 | [src/atomx/potentials/](src/atomx/potentials/) | 8 |
 | [src/atomx/properties/](src/atomx/properties/) | 31 |
 | [src/atomx/providers/](src/atomx/providers/) | 8 |
-| [src/atomx/reference_data/](src/atomx/reference_data/) | 11 |
+| [src/atomx/reference_data/](src/atomx/reference_data/) | 12 |
 | [src/atomx/scattering/](src/atomx/scattering/) | 61 |
 | [src/atomx/spectrum/](src/atomx/spectrum/) | 7 |
 | [src/atomx/uta/](src/atomx/uta/) | 2 |
@@ -57,7 +57,7 @@ python scripts/build_project_index.py --tests src/atomx/atom.py --limit 10
 
 ## 其他上下文
 
-- 测试 502，工具/示例 205，文档 632，配置 4 个文件。
+- 测试 507，工具/示例 212，文档 633，配置 4 个文件。
 - 详细路径、AST 定义/类方法、静态内部导入和内容 SHA 存在 PROJECT_INDEX.json（schema 2）。
 - 不含归档目录、source_* 源码快照和运行输出；保留的专题文档仍须按正文识别适用范围。
 - 名称匹配无结果时直接 rg；只查询源代码结构，不推断实现状态、正确性或性能。
