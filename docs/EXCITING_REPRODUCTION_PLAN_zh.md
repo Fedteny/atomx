@@ -1,91 +1,100 @@
 # exciting 全面复现与超越计划
 
-状态：草案 v0（2026-12-30）。主文档：[EXCITED_STATE_SPECTRA_SOTA_AND_AGENT_PATH_zh.md](EXCITED_STATE_SPECTRA_SOTA_AND_AGENT_PATH_zh.md)。
+状态：草案 v1（2026-12-30，调研代理主源核实回填）。主文档：[EXCITED_STATE_SPECTRA_SOTA_AND_AGENT_PATH_zh.md](EXCITED_STATE_SPECTRA_SOTA_AND_AGENT_PATH_zh.md)。
 
 ## 0. 指令
 
 用户指令（2026-12-30）："先在 atomx 里全面复现 exciting，然后基于物理全面超越"。
 
-- **复现** = 在 atomx 自有机制内实现 exciting 谱学链路的等价物理，并以
-  exciting 的公开基准/发行版算例为冻结复现目标（不是逐行移植代码）。
-- **超越** = 在 exciting 的已知物理缺口上建立独有能力（多重度/CI、动态屏蔽、
-  振动、超快强场、QED），复现为基线、超越为增量。
+- **复现** = 在 atomx 自有机制内实现 exciting 谱学链路的等价物理，以 exciting
+  公开算例/回归数据为冻结复现目标（不是逐行移植代码）。
+- **超越** = 在 exciting 的已知物理缺口上建立独有能力（显式芯孔、多重度/CI、
+  动态屏蔽、振动、超快、QED）。
 - 证据纪律（AGENTS.md §3）：每个复现项 = 冻结输入 + 冻结参考输出 + 明确
   接受判据；先声明近似与算符覆盖；不用调参凑分。
 
-## 1. exciting 能力清单（主源核实）
+**主源**：GitHub 镜像 `github.com/exciting/exciting`（`release` 分支 = magnesium，
+head 49b8d08，2026-07-22；本地 `~/code/exciting/exciting`）。gitlab 已私有。
+文档存档 `~/code/exciting/docs/`（xs/properties reference 文本 + input PDF）。
+注意：**镁版 (magnesium) 比钠 tarball 新**——一律以 git 仓库为准。
 
-主源：exciting-code.org input reference（已存档
-`~/code/exciting/docs/{xs,properties}_reference.txt` + `excitinginput.pdf`）、
-发行版源码 `~/code/exciting/exciting-sodium.tar.gz`（解包中）。
+## 1. exciting 能力清单（主源核实，v1）
 
-| 模块 | exciting 实现（已核实） | 源 |
-|------|------------------------|-----|
-| 基态 | 全电子 FP-LAPW(+lo)，relativistic 选项，DFT-1/2 | input ref |
-| XS 总开关 | `xs` 元素：TDDFT(Casida) / **RT-TDDFT** / BSE / fastBSE | xs ref :63,708 |
-| XAS | `bse` + `xas/xasatom/xasedge/xasspecies`：芯 BSE，nstlxas | xs ref :3867-3874 |
-| XES | `xes` 元素（芯→价发射） | xs ref :3875 |
-| BSE | 转移空间 e–h 对；`bsetype`（singlet/triplet）；`fxcbsesplit`；aresbse 反共振项；storeexcitons | xs ref :3770-3931 |
-| fastBSE | 快速 BSE 变体 | xs ref :81,714 |
-| RIXS | 代码内无独立 rixs 元素；`brixshdf5` 输出供 **BRIXS** 后处理（Kramers-Heisenberg 平面） | xs ref :3954 |
-| EELS/ELNES | `properties/elnes`：`vecql`（q 矢量）、wmin/wmax 窗口、ngrid/wgrid | properties ref :1267-1306 |
-| 介电/光学 | q 依赖介电（含 Q 在 BZ 外的两种处理）、MOKE(AHC)、局域场(gqmax)、anti-resonant 开关 | xs ref :3108-3648 |
-| GW | `gw` 元素（scGW 等） | input ref |
-| 加速 | exciton 分量存取（HDF5/ASCII） | xs ref :726,863 |
+| 模块 | exciting 实现 | 源/证据 |
+|------|--------------|---------|
+| 基态 | 全电子 FP-LAPW(APW+lo)+LO；芯态 = MT 球形势中**径向 Dirac 方程**，每个 SCF 自洽更新（`src/gencore.f90`, `mod_corestate.f90`） | 源码 |
+| XAS | 芯→导带 **BSE 转移空间**；`xasedge`=K/L1/L2/L3/L23/M1–M45/N1–N45；芯态 j、m_j 分辨（`xasinit.f90`, `modxas.f90`）；TDA 默认，`coupling=true` 全 BSE；静态全 RPA 屏蔽；q→0 偶极 | xs ref + 源码 |
+| **芯孔** | **无显式芯孔**：全源码 grep 无 corehole 关键字、无超胞机制；边位靠手工 scissor/能窗对齐（TiO2 教程即剪刀差 Ti 2p） | 源码缺失证据 + 教程流程 |
+| XES | 与 XAS 同机（`xes="true"`），价→芯发射 = Im ε；教程 LiF F K 边 `bsetype='IP'` | xs.xsd L1774 + 教程 |
+| RIXS | **代码内无 rixs**：`brixshdf5` 输出（芯 BSE + 价 BSE + pmat 三个 h5）→ 外部 **BRIXS**（github.com/exciting/BRIXS：`rixs-pathway`, `rixs_oscstr`）+ pyBRIXS。广义 Kramers-Heisenberg：中间传播子 = **全芯 BSE 本征态** t³(ω1)=Σc t²t¹/(ω1−Eᶜ+iη)，终态 = 价 BSE 本征态；TDA、singlet、直接 RIXS；常数 η 寿命；e^{iQr} 动量转移；芯/价 BSE 必须同 k 网格同 vkloff（相位相干）；实测：金刚石 2 原子胞 20,000 个 C-1s 激子、β-Ga2O3 20 原子胞 K 边 | PCCP 2022 (arXiv:2205.05201) + PRR 2, 042003(R) (2020) + 源码 |
+| 泵浦 RIXS | **2026 新增**：RT-TDDFT 非平衡占据 + KH/BRIXS，任意入/出偏振；例：泵浦石墨 K 边（Richter, Maurer, Draxl, JCP 165, 154110 (2026), arXiv:2606.09440）；BSE schema 有 `noneqocc`/`noneqscr` | 论文 |
+| EELS/ELNES | `properties/elnes`：**仅价带带间 IP ε2、单 q、无芯级、无芯孔、无局域场**（`src/src_optics/elnes.f90`）。价 EELS 带局域场走 xs + qpointset（TDDFT/BSE，输出 LOSS/） | 源码 |
+| 介电/光学 | LR-TDDFT Casida（IPA/RPA/ALDA/LRC/BSE 导出的核/bootstrap）；价 BSE；**fastBSE**（ISDF+Lanczos，**仅价、仅 TDA**，`xas=true` 直接 abort，`fastbse.f90:757`）；MOKE、SHG、Raman、谷选择性圆二色（JPCL 2022） | 源码 |
+| GW | `gw` 元素（scGW 等）；BSE 可读 EVALQP.OUT QP 能量 | xs ref |
+| 其他谱 | Mössbauer 接触密度/超精细场（无声子 NRIXS）；`coreoverlap`；EFG | 源码 |
+| **没有** | **XMCD/XNCD 与和规则**（仅光学 MOKE/谷 CD）；**XPS/芯结合能流程**；声子辅助谱；芯级 RT-TDDFT（价级才有）；任何谱中的电子-振动耦合（BSE 屏蔽里有 phonon_screening 修正，非谱学振动结构） | 源码 grep 缺失 |
 
-待源码解包后核实：RIXS/BRIXS 的具体物理（中间态传播子近似、终态 BSE？）、
-elnes 的算符（偶极 vs 四极展开）、芯孔处理方式（supercell full core-hole?）、
-自旋极化芯谱/XMCD 是否存在。
-
-## 2. atomx 现状对照（gap 分析）
+## 2. atomx 现状对照（gap 分析 v1）
 
 | exciting 模块 | atomx 对应 | 状态 |
 |--------------|-----------|------|
-| FP-LAPW 基态 | ABACUS pw 接口（P6 战役） | ✅ 在跑（k2，Kerker 已修） |
-| 芯 BSE XAS | v3 带+芯孔偶极链（G 系数 × DF 2p） | 🔄 P6 进行中，冻结 r≥0.80 门 |
+| 芯 BSE XAS（**无芯孔**+剪刀差） | P6 带链：**显式 3p 芯孔** ocp + v3 偶极 | 🔄 在跑（k2 系）；物理上 atomx 多显式芯孔，少 e-h BSE 激发态效应 |
 | XES | `kedge_xes.py` Kα/Kβ 团簇模块（12 gates） | ✅ 团簇级；带 XES 缺 |
-| RIXS | `core_spectra.rixs`（团簇 Kramers-Heisenberg）+ `td_cluster_rixs`（时域驱动） | ✅ 团簇级；**带 RIXS 缺**（无 k 分辨 e–h BSE 平面） |
-| EELS/ELNES | 无 q 依赖带介电模块 | ❌ 全缺 |
-| 价 BSE 光学 | `d10_spectra`/原子级；带 BSE 缺 | ❌ 带级缺 |
-| RT-TDDFT | `td_cluster_rixs`/`driven.py`（团簇含时驱动） | ⚠ 团簇级有，带级无 |
-| GW | 无 | ❌ |
-| 多重度/CI 芯谱 | 团簇 CI 全链（冻结记分板 10 化合物 9 领先） | ✅ **atomx 领先项（超越支点）** |
-| 动态屏蔽/振动/超快/QED | `dynamic_screening`/`vibronic`/`volkov*`/QED 计划 | ✅ **atomx 领先项（超越支点）** |
-
-**结论**：复现的硬缺口集中在"带结构 BSE 族"——EELS(q)、带 RIXS 平面、价 BSE；
-XAS 带链已在 P6 线上。超越支点（多重度/CI/动态屏蔽/振动/超快）已在 atomx。
+| RIXS（BRIXS：芯 BSE 中间态 + 价 BSE 终态） | `core_spectra.rixs` 团簇 KH（全多重度中间态）+ `td_cluster_rixs` 时域 | ✅ 团簇级机制更全（多重度+含时）；**带 k 分辨 RIXS 平面缺** |
+| 泵浦 RIXS | `driven.py`/`td_driven.py`/`volkov*` 强场驱动族 | ⚠ 团簇级有；带级缺 |
+| ELNES（价 IP 单 q） | 无带介电模块 | ❌ 全缺（复现便宜） |
+| 价 EELS 带局域场（q 依赖 BSE） | 同上 | ❌ 缺 |
+| 价 BSE 光学 | `d10_spectra` 原子级 | ❌ 带级缺 |
+| fastBSE | 无（但 atomx 有 Lanczos 团簇 RIXS 机制可迁移） | ❌ |
+| XMCD/和规则 | `xmcd.py` + 冻结参考矩数据集（0378a362） | ✅ **atomx 领先** |
+| XPS/芯结合能 | 无 | ❌（双方都没有——机会） |
+| 多重度/CI/动态屏蔽/振动/超快/QED | 全链具备 | ✅ **atomx 领先** |
 
 ## 3. 复现实施顺序（最小区分实验优先）
 
-原则：每个增量自带冻结门；能复用 P6 链（ABACUS 带 → G 系数 → 芯轨道）
-的优先。
-
-- **R1（进行中）**：P6 Cu L-edge 带 XAS = exciting 芯 BSE 等价链的 atomx 版。
-  门：冻结 r ≥ 0.80（注册）。完成后带 XAS 复现项闭环。
-- **R2（建议下一项）**：带 EELS/ELNES 模块 `band_eels.py`：
-  IPA 介电 ε(q,ω)（占据→空带动量矩阵元 + 芯→带跃迁含 E1/E2），
-  复现 exciting `properties/elnes`（vecql, 窗口）。冻结目标：exciting 发行版
-  算例（如 TiO2/BN ELNES，待从 examples/ 选定）。这是与 P6 共享带输入、
-  但独立于 SCF 收敛的最小模块。
-- **R3**：带 RIXS 平面（Kramers-Heisenberg，带 e–h 中间态 + 芯孔 BSE 终态），
-  输出对接 BRIXS 格式可比性检查；复现目标 = exciting+BRIXS 公开 RIXS 算例。
-- **R4**：价 BSE 光学（转移空间 e–h，Lanczos 免空带——OCEAN 式），复现
-  exciting XS 介电函数算例。
-- **R5（超越增量，紧随 R3）**：把团簇多重度/CI 终态接到带 RIXS 上
+- **R1（进行中）**：P6 Cu L-edge 带 XAS = exciting 芯 BSE 链的 atomx 等价物
+  （且物理更多：显式芯孔）。门：冻结 r ≥ 0.80（注册）。
+  附属复现目标：exciting `test_farm/BSE/PBE_SOL-XANES-TiO2`（Ti L2,3 XANES）
+  协议头对头（atomx 团簇 L2,3 已有 resolved_l23 机制）。
+- **R2（建议下一项）**：带 EELS/loss 模块 `band_eels.py`：
+  IPA ε2(q,ω) 占据→空带动量矩阵元，复现 `properties/elnes`（vecql 单 q，
+  窗口）+ xs qpointset LOSS。冻结目标：exciting 教程/测试 valence loss 算例。
+  独立于 P6 SCF，可用任意 ABACUS 带输入开发。**超越增量随即挂上**：
+  芯级 q 依赖 ELNES（exciting 没有）。
+- **R3**：带 RIXS 平面：KH 形式，中间态 = 芯 BSE/带+芯孔本征态，终态 = 价
+  激发（atomx 版：全多重度团簇终态或带 e-h）。冻结目标：**BRIXS 仓库
+  `test/data/{lif,diamond}/rixs_ref.h5`**（现成的 RIXS 复现基准，含
+  core/optical/pmat h5 输入）——"RIXS 无头对头基准"空白直接由复现建立。
+- **R4**：价 BSE 光学（转移空间 e-h，Lanczos 免显式空带），复现
+  `test_farm/BSE/PBE_SOL-BN-XAS-N-K-edge` 同结构的价版与 fastBSE 算例。
+- **R5（超越增量）**：把团簇多重度/CI 终态接进带 RIXS/R2 芯级 ELNES
   （"多重度+能带 RIXS"，exciting/BRIXS 没有）。
 
 ## 4. 超越锚点（复现基线之上的独有物理）
 
-1. 局域多重度/CI 终态进带 XAS/RIXS（exciting 的转移空间 BSE 无 3d–3d 多极）。
-2. 动态屏蔽芯孔（`dynamic_screening.py`，shake/边带）。
-3. 振动 RIXS（`vibronic.py` + Duschinsky；exciting 无）。
-4. 超快强场缀饰/泵浦（`volkov*`、`sfa_pump`；XFEL SASE 脚本族）。
-5. QED 芯能级修正（重元素定位，文献空白已核实）。
-6. 相对论 GW-BSE 芯谱（文献空白已核实）。
+1. **显式芯孔 + 动态屏蔽**（exciting 无芯孔、静态 RPA W）：`dynamic_screening.py`。
+2. 局域多重度/CI 终态进带 XAS/RIXS（exciting 转移空间 BSE 无 2p–3d 多极）。
+3. 振动 RIXS（`vibronic.py` + Duschinsky；BRIXS 只有常数 η）。
+4. 超快强场缀饰/泵浦（`volkov*`、`sfa_pump`；exciting 泵浦 RIXS 是占据快照近似）。
+5. QED 芯能级修正（重元素定位，文献空白）。
+6. 相对论 GW-BSE 芯谱（文献空白）。
+7. XPS/芯结合能流程（双方皆无，先建者立标准）。
 
-## 5. 待办（信息缺口）
+## 5. 复现冻结目标登记（从 exciting 仓库直接取得）
 
-- [ ] 源码解包后：RIXS/BRIXS 物理细节、elnes 算符阶数、芯孔方案、
-      XMCD/自旋极化芯谱有无——回填 §1 表格"待核实"行。
-- [ ] 从发行版 examples/tests 选定冻结复现算例（每个谱系 ≥1）。
-- [ ] 调研代理报告交叉核对（后台运行中）。
+- [ ] clone 完成后核对：`test/test_farm/BSE/PBE_SOL-BN-XAS-N-K-edge_LAPACK/ref/`
+      （input.xml + EPSILON/EXCITON 参考输出）
+- [ ] `test/test_farm/BSE/PBE_SOL-XANES-TiO2/ref/`
+- [ ] `test/test_farm/BSE/PBE_SOL-diamond-brixshdf5/ref/bse_output.h5`
+- [ ] `test/test_farm/BSE/PBE_SOL-LiF-q-dep*`、`PBE-MoS2-dichroism`、`fastBSE/` 组
+- [ ] BRIXS 仓库 `test/data/{lif,diamond}/`（rixs_ref.h5 复现基准）→ 需另克隆
+      github.com/exciting/BRIXS
+- [ ] 教程 notebooks：rixs_from_bse、xray_absorption_spectra_using_bse、
+      xray_emission_spectra、rt_tddft pump-probe
+
+## 6. 未决/风险
+
+- L 边 RIXS 在 BRIXS 中未见演示（机制可迁移，未证实）；SOC 在 RIXS 演示中缺席。
+- 自旋极化（共线 AFM）芯 BSE 无 test-farm 案例——XMCD 方向 exciting 全缺。
+- exciting 芯 BSE 的 e-h 激子效应在 L 边白线中的权重 vs atomx 显式芯孔+多重度：
+  两套近似在 Ti L2,3 上的差异本身就是 R1 附属门要量的物理。
