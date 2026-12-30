@@ -1,0 +1,61 @@
+{
+  "source": "d84ce140feca4e40798640ef60d1a2b1452a7395",
+  "python": "3.10.21",
+  "numba": "0.65.0",
+  "scipy": "1.15.3",
+  "numpy": "2.2.6",
+  "n_csf": 37,
+  "iterations": 2,
+  "converged": true,
+  "window": [
+    {
+      "state": "State_26",
+      "f": 2.4714050810319224,
+      "energy_eV": 829.0992427781833,
+      "wavelength_A": 14.954084147809125,
+      "J": 1.0,
+      "parity": -1,
+      "resolution": "ci",
+      "photon": "finite_wavelength",
+      "gauge": "length",
+      "frac_2p5_3d": 0.9935099859015531,
+      "dominant": "1s1/2^2 2s1/2^2 2p1/2^1 2p3/2^4 3d3/2^1 [J=2/2] tree=0:0:0-0:0:0-1:1:0-1:0:0-2:3:0",
+      "dominant_weight": 0.777494075081215
+    },
+    {
+      "state": "State_22",
+      "f": 0.6480796002953533,
+      "energy_eV": 814.9147562238619,
+      "wavelength_A": 15.214376410167569,
+      "J": 1.0,
+      "parity": -1,
+      "resolution": "ci",
+      "photon": "finite_wavelength",
+      "gauge": "length",
+      "frac_2p5_3d": 0.9983546676968702,
+      "dominant": "1s1/2^2 2s1/2^2 2p1/2^2 2p3/2^3 3d5/2^1 [J=2/2] tree=0:0:0-0:0:0-0:0:0-3:3:0-2:5:0",
+      "dominant_weight": 0.5586419966308427
+    },
+    {
+      "state": "State_16",
+      "f": 0.010086337205796053,
+      "energy_eV": 804.6891166102913,
+      "wavelength_A": 15.407714094130467,
+      "J": 1.0,
+      "parity": -1,
+      "resolution": "ci",
+      "photon": "finite_wavelength",
+      "gauge": "length",
+      "frac_2p5_3d": 0.9955022836932574,
+      "dominant": "1s1/2^2 2s1/2^2 2p1/2^2 2p3/2^3 3d3/2^1 [J=2/2] tree=0:0:0-0:0:0-0:0:0-3:3:0-2:3:0",
+      "dominant_weight": 0.7430905020177445
+    }
+  ],
+  "ratio": 3.8134282886016067,
+  "abs_delta_vs_Kuhn_exp": 0.30342828860160687,
+  "abs_delta_vs_Kuhn_theory": 0.26342828860160683,
+  "legacy_3_30_4_10": true,
+  "closer_than_Kuhn_theory": false,
+  "within_stat_sys_quadrature": false,
+  "maxrss_KiB": 560840
+}

@@ -1,0 +1,97 @@
+# atomx 全谱实验与领域基准对照
+
+[打开交互看板](index.html) · [选样与判据](protocol.md) · [L 边与 XPS 配对数据](matched.json) · [激发态谱学路线](../EXCITED_STATE_SPECTRA_SOTA_AND_AGENT_PATH_zh.md)
+
+**最有把握的优势是特定材料的 L 边相对谱形、Cu 箔高 k 振荡和小分子 1s 线位。** 换成 Cu 全窗、NiO K 边或高精度原子线，并没有一致优势。以下是以 `d84ce140` 为起点的回顾，比较对象为表列论文或代码在特定设置下的结果。没有跨量纲总分，也没有将任一实现称为全球精度上限。
+
+![实验与领域参照对照图](summary.png)
+
+## 如何读数字
+
+- **同测**表示 atomx 和外部方法都能对照同一实测量。**实验**表示有实验数据或峰位，尚缺可按相同定义评分的外部结果。**外码**仅核对实现或共用输入。**待验**包含内部检验、模型预言及尚缺数据的方向。
+- r 为 Pearson 相关，越高越好。R 为平方残差和除以实验平方范数，越低越好。MAE 为平均绝对误差。F1 衡量同方向变号位置的匹配，越高越好。不同材料、峰窗及归一化不能直接比数值大小。
+- 同一批实验可用于多种诊断。独立样品数、处理次数、线条数和谱种数分别计数。外部贡献如 PySCF、exciting、实测低损以及已知能量的信息均保留标记。
+
+## 吸收、能损与电子谱
+
+|证据|谱种与样品|实验或观测量|atomx 对实验或计算结果|领域参照|判断与限制|
+|---|---|---|---|---|---|
+|同测|[3d L₂,₃ 谱形](../FP_XAS_L23_zh.md)|19 条配对记录，9 种材料，逐条对齐|平均 r 0.875，分支比 MAE 0.070|[OCEAN](https://github.com/times-software/OCEAN) 0.798 / 0.269，[FEFF10](https://times-software.github.io/feff10/) 0.403 / 0.392|r 分别领先 18、19 条。含开发扫描、未校准 f₂ 和铜谱代理。金属 Cu 的 r 为 0.650，落后于 OCEAN 0.836|
+|同测|[L 边外部复核](matched.json)|Kyushu TEY，NiO 与 TiO₂ 各两条|平均 r 0.895，分支比 MAE 0.052|OCEAN 0.824 / 0.194，FEFF10 0.540 / 0.341|谱形四条均领先。分支比只在两条优于 OCEAN。依赖能量对齐，不能外推绝对边位|
+|实验|[LiCoO₂ Co L₂,₃](../FP_XAS_L23_zh.md)|Kyushu TEY 两条|r 0.915、0.893|这两条没有对应 FEFF10 和 OCEAN 值|未纳入 19 条胜负数|
+|实验|[CeO₂ L₃/L₂ 与 M₄,₅](../spectra_tier2/xas/README.md)|SPring-8 两边、APS L₃，M 边三间距|r 0.894 / 0.876 → APS 0.442；M 间距最大误差 0.981 eV|[Kotani 电荷转移模型](https://doi.org/10.7567/JJAPS.32S2.3)提供参数|L₃ 平移 +18.78 eV 后沿用到其他谱。跨束线迁移失败，M 边只验间距|
+|实验|[NiO K 边 XANES 前峰](../FP_XAS_L23_zh.md)|三条 NIMS 实测|E2 前峰未被数据分辨|尚无同窗 E2 对照|对齐到偶极边的 r 0.77–0.83 不能验证四极前峰。Cu EXAFS 成绩也不能代替 XANES|
+|同测|[Cu K EXAFS 全窗](../spectra_tier2/satellites/feff_control.md)|3–9 Å⁻¹，293 K 带符号 k²χ|R 0.08240，r 0.98217|FEFF10 原生 R 0.15278，附加同核 0.06420|17 项对原生均较低，对同核仅 8 项较低。室温同核落后|
+|同测|[Cu K EXAFS 高 k](../spectra_tier2/kgrid/README.md)|7–9 Å⁻¹，293 K|R 0.03966，r 0.98450|FEFF10 原生 R 0.25717，附加同核 0.04680|对两种比较均 17/17 项 R 较低。温度、差谱和双能零并不独立|
+|同测|[Cu K 独立扫描](../spectra_tier2/heldout/README.md)|NSLS 10 K，全窗，导数峰 / 文件头邻点|R 0.13781 / 0.08591|FEFF10 同核 0.17777 / 0.07931|全窗各胜一次，高 k 两次均领先。文件头邻点下 5–7 Å⁻¹ 振幅不足|
+|同测|[NiO Ni K EXAFS](../spectra_tier2/exafs/nio/loss/README.md)|300 K，115 点，实测变号 8 次|弹性匹配 6 次，寿命加虚部 2 次，完整单极点 0 次|静态 FEFF10 匹配 8 次，F1 0.889|完整模型同号 64/115，FEFF10 为 105/115。固定静态谱对照十一温，主窗联合通过 0/11 与 2/11|
+|实验|[Cu L₂,₃ EELS](../spectra_tier2/eels/README.md)|100 kV，3/3 mrad，930–970 eV|单芯损 r 0.315，加入实测低损后 0.901，R 0.0174|[EELS DB 实测](https://eelsdb.eu/spectra/copper-2/)，无外码同窗排名|932.7 eV 锚定，零损镜像解释约 80% 的 R 降幅，依赖实测响应|
+|实验|[hBN B K ELNES](../spectra_tier2/eels/README.md)|粉末双峰间距 7.0 eV|细网格 singlet 间距 6.526 eV，r 0.831|exciting 提供张量，IP 间距 9.758 eV，r 0.841|间距改善，整谱退步。首峰平移 23.44 eV，只验光学极限与粉末后处理|
+|同测|[分子 1s XPS](../spectra_tier2/xps/README.md)|CORE65 中 9 分子 14 线，真空能零|sf-X2C PBE0 ΔSCF 的 MAE 0.116 eV，去收缩 0.088|[同 14 线表 S1](https://doi.org/10.1021/acs.jpclett.9b03423.s001) 的 ΔSCF 0.247、evGW₀ 0.241、G₀W₀ 0.334 eV|本子集平均误差较低。使用 PySCF，主算最大 0.371 eV，仍超 0.22 eV 挑战值。未覆盖固体、卫星或完整 65 线|
+|实验|[Ne 原子 K 电离](../spectra_tier2/xps/README.md)|系列外推 870.33 eV|DF、Breit、模型 QED 共 869.324 eV|[中性 Ne 实验](https://doi.org/10.3847/1538-4357/836/2/166)|低 1.006 eV。径向收敛仍缺相关与连续态耦合|
+
+## 发射、散射、磁性与光学
+
+|证据|谱种与样品|实验或观测量|atomx 对实验或计算结果|领域参照|判断与限制|
+|---|---|---|---|---|---|
+|实验|[NiO L₃ RIXS](../FP_XAS_L23_zh.md)|文献 d–d 损失约 1.1、1.8、3.0 eV|FP-Aci 加交换场 1.010、1.815、2.990 eV|同模型 XAS L₂ 双峰间距和强度比 1.24 eV / 1.27，实验 1.02 eV / 0.82|按三个锚各 ±0.5 eV 找峰，MAE 约 0.038 eV。浴模型可改善 XAS 却恶化 RIXS，尚无二维实验图排名|
+|外码|[Ni²⁺ RIXS 多偏振](../spectra_tier2/rixs/batched.md)|无实验，4 张 201×171 图|相对 L₂ 差最大 2.604×10⁻¹¹|[EDRIXS](https://arxiv.org/abs/1812.05735) 同参 d⁸|同一哈密顿量实现一致。未运行原生 Quanty|
+|外码|[LiF 带 RIXS](../EXCITING_REPRODUCTION_PLAN_zh.md)|20 个入射能的振子强度|与 BRIXS 差约 10⁻¹⁵|BRIXS / exciting 冻结 BSE 输入|检验转移与收缩，未证明独立屏蔽精度|
+|待验|[Kα、Kβ、L 发射及 VtC](../EXCITED_STATE_SPECTRA_SOTA_AND_AGENT_PATH_zh.md)|缺同一实测发射谱|单孔 Kα 总强 1、分支 2∶1。d² Kβ′ 卫星 17.2%，NiO L 高损卫星 4.1%|Kβ 单极模型 0，NiO 关浴 0.1%|选择定则和消融有效，不能据此判断实验卫星或价带到芯态发射精度|
+|待验|[XMCD、XNLD 与 EMCD](../FP_XAS_L23_zh.md)|缺同几何二色实测谱|NiO 模型 2S_z 绝对值 1.98、L_z 绝对值 0.41|轨道求和规则通过，自旋规则未通过|磁矩量级不等于谱形验证。电子磁二色还需复混合响应与衍射几何|
+|外码|[Si 光学与价激发](../EXCITING_REPRODUCTION_PLAN_zh.md)|Si IPA 介电函数|ε₂ / Re ε 的 r 为 0.9928 / 0.9949|exciting 冻结参考，起峰差 0.0015 Ha|ABACUS 波函数，裸动量 f-sum 6.07/8。未做独立实验或分子 QUEST 排名|
+|待验|[超快 tr-XAS / tr-RIXS](../RIXS_BEYOND_DIPOLE_STRONG_FIELD_zh.md)|缺材料分辨实测时间序列|二聚体长脉冲极限磁振子质心差 0.19 meV|同模型 Floquet 极限|模型内比较，未验收材料瞬态谱|
+|待验|[XEOL](../EXCITED_STATE_SPECTRA_SOTA_AND_AGENT_PATH_zh.md)|X 射线激发光发射|未找到可复核的端到端谱|无配对基准|研究缺口|
+
+## 原子线、连续谱与强场
+
+|证据|谱种与样品|实验或观测量|atomx 对实验或计算结果|领域参照|判断与限制|
+|---|---|---|---|---|---|
+|同测|[Fe XVII 3C/3D](fe17.json)|吸收振子强度比 3.51 ±0.02 统计 ±0.07 系统|本次 37 CSF 实算 3.81343，高 8.64%|[Kühn 等 2022](https://doi.org/10.1103/PhysRevLett.129.245001) 理论 3.55(2)，高 1.14%|旧回归区间涵盖结果，未达到精密理论精度。不能换成等离子体发射线比|
+|同测|[Ne⁷⁺ Kα q/r](../XFEL_GAP_ANALYSIS.md)|908.2019(55) / 908.0796(57) eV|历史 3200 Ha 模型低 8.90 / 13.88 meV|[Togawa 等 2024 表 I](https://arxiv.org/pdf/2408.12219#page=5) 理论低 1.9 / 8.6 meV|两条绝对线位均落后。尾部未收敛到 1 meV，未验证复极点|
+|同测|[Yb⁺ 6s→5d](../atomic_external_benchmark_2026_10_11/experimental_precision.csv)|[NIST](https://physics.nist.gov/PhysRefData/Handbook/Tables/ytterbiumtable6.htm) 22960.8 / 24332.69 cm⁻¹|历史 SD 偏高 951 / 822 cm⁻¹|[Sahoo 等表 I](https://arxiv.org/pdf/2504.01438) Final 附着能相减，偏高约 69 / 3 cm⁻¹|两条名义误差较大。不同哈密顿量，未推断误差协方差|
+|实验|[Yb⁺ 辐射寿命](../rare_earth_yb_spectrum_2026_10_08/README.md)|6p₁/₂ 8.12 ns，5d₃/₂ 54.83 ms|冻结五能级模型 6.230 ns、28.020 ms|[6p 实验](https://doi.org/10.1103/PhysRevA.80.022502) 和 [5d 实验](https://doi.org/10.1103/PhysRevResearch.5.023193)|偏低 23% 和 49%。同位素未匹配；不能拼接另一模型的相关能量|
+|同测|[Sn¹³⁺ 4d 精细分裂](../EUV_SOURCE_MODEL.md)|13179(8) cm⁻¹|CCSD 加模型 QED 得 13143.815|[Windberger 等表 III](https://arxiv.org/pdf/1605.04236) 的 FSCC 为 13144|接近论文理论，均低约 35 cm⁻¹，超出标称 8 cm⁻¹。仅一条分裂|
+|实验|[Sn 等离子体 EUV](../EUV_SOURCE_MODEL.md)|论文图读峰约 13.40–13.65 nm|Sn¹²⁺ 单离子裸 CI 峰 13.1096 nm|[Torretti 等图 4a](https://www.nature.com/articles/s41467-020-15678-y) 对照 ATOMIC 多电荷态|至少偏蓝 0.29 nm。离子混合和仪器未配平，不能判断源效率|
+|外码|[E1 线强与激发能](../atomic_external_benchmark_2026_10_11/fac/README.md)|四离子独立优化，20 条物理 E1 线、两种光子模式|最大能量相对差 0.1243%，Einstein A 最大差 3.785%|FAC 受限组态计算|无同实验排名，不能将 NIST 收录谱线数当验证覆盖率|
+|外码|[光电离截面](../comparison_xraypac_fac_rerun_2026_10_02_113532/README.md)|Ne、Ar 共 10 点，1–12 keV|原生 HF 总截面相对 FAC 低 8.19–20.38%|Gu 冻结场加 FAC 阈值后最大差 0.0182%|独立模型与共享阈值对照要分开|
+|外码|[荧光宽度](../atomic_consistency_2026_10_02/README.md)|六元素 K/L 空穴|Gu 场 K 宽度与 FAC 比 0.985–1.001|同场 FAC|含 L 的非零项比值最低 0.270，K 壳结论不外推到 L 壳|
+|外码|[Auger 速率](../comparison_xraypac_fac_rerun_2026_10_02_113532/README.md)|Ne⁺、Ar⁺ K 孔|总速率 4.102 / 9.009 ×10¹⁴ s⁻¹|XATOM 4.002 / 8.883 ×10¹⁴ s⁻¹|共用电子动能，总量差 2.50% / 1.42%，单通道最大差 48.39%|
+|外码|[双电子复合共振](../VERIFICATION.md)|类 Ne 的 Fe、Pb，各 237 共振、4 温|热平均速率比 0.9849–0.9870 / 0.9968–0.9973|FAC 独立局域轨道|总速率接近，逐能级宽度仍可能偏离|
+|外码|[XFEL 电荷态](../XFEL_GAP_ANALYSIS.md)|Ne，1 keV，1000 photons/a₀²|ΔSCF 蒙特卡洛平均电荷 4.8285|XATOM 5.9322|偏低 18.6%。电荷均值不能代替电荷分布或时间分辨谱|
+|待验|[碰撞辐射与等离子体合成谱](../test_audit/S6_plasma_kinetics.md)|未建立统一实验谱窗|有布居、速率和合成线形检查|部分回归由输入生成|缺同仪器、同等离子体条件的盲测，不能以回归通过数衡量实验精度|
+
+## 复核细节
+
+- [L 边](../FP_XAS_L23_zh.md)以注册表而非旧表头为准。22 条输入共 62 个可用方法组合，从实验扫描和计算谱重新提取的 r、能量平移、实验和理论分支比均与原档一致。配对的 19 条包含 BL-11 的 PEY 及同期 TEY 共 8 条。剔除这 8 条后，11 条 r 均值为 0.8454、0.7743、0.3457，atomx 分别领先 OCEAN 10 条、FEFF10 11 条。仅 Kyushu 的 4 条不含 CGS f₂ 和 Zenodo 铜谱。原评分先按起始能估测位移，再以 0.02 eV 步长在附近 ±5 eV 内最大化相关，含 0.2 eV 高斯。该窗口不限制总位移为 5 eV。未使用原档里以实验 L₃ 为基准的理论 L₂ 位置来代表独立劈裂。
+- [XPS](../spectra_tier2/xps/README.md)由初末态总能量重建绝对结合能，按分子与 1s 位点匹配 [Golze、Keller 和 Rinke 的附件表 S1](https://acs.figshare.com/articles/journal_contribution/Accurate_Absolute_and_Relative_Core-Level_Binding_Energies_from_i_GW_i_/11884080)。主算与去收缩按分子等权的 MAE 为 0.1024 和 0.0793 eV，表列 PBE0 ΔSCF、evGW₀@PBE、G₀W₀@PBEh(0.45) 分别为 0.2550、0.2628、0.3089 eV。用论文另印的误差列复查逐线 MAE，最大差 0.00072 eV，来自表内舍入。不同方法的相对论处理、基组及电子相关不相同。该子集不提供 ΔCCSD(T) 排名，不能排除误差抵消。
+- [Cu](../spectra_tier2/heldout/README.md)对照 10 个温度、1 个冷却差谱、3 条独立来源扫描各 2 个能零。FEFF10 原生与附加同核需分开看。曲线来自 [Matt Newville 上传的 XASLIB #91](https://www.xaslib.xrayabsorption.org/spectrum/91/)，CC0。[NiO](../spectra_tier2/exafs/nio/README.md)基于 [Alexei Kuzmin 和 Pjotrs Žguns 实验](https://doi.org/10.5281/zenodo.19785544)的截窗派生统计，采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。主窗的通过条件是同号率和变号 F1 都至少为 0.80。
+- 本次重算 Fe XVII 并检查两条线的 J、宇称、方向、组态和规范。核对 Sn、Ne 和 Yb 时保留原报告的模型和有限精度，未重算这些上游波函数。表内其他结论来自链接所指项目记录。对没有同条件数据的方向，未将文献最佳值或参考程序的自检结果混入实验列。
+
+## 如何复算
+
+下载或本地打开 [index.html](index.html) 即可离线交互。本页链接均相对仓库，单独复制 HTML 时本地证据链接需完整目录。下列命令从仓库根目录执行，使用现有环境。常规生成读取已提交的汇总，不需要 NIMS 原谱。Fe XVII 复核沿用旧测试的实际输入和规范。
+
+```bash
+export PYTHONPATH=src:. OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 NUMBA_NUM_THREADS=1
+D=docs/spectra_atlas
+.venv/bin/python "$D/build.py"
+.venv/bin/python "$D/fe17.py"
+.venv/bin/python -m pytest -q tests/test_spectra_atlas.py
+```
+
+[页面模板](view.html.in)由 [build.py](build.py) 注入数据。概览图截取自生成页首屏，字体和浏览器版本会影响排版。如需复核，先执行上面的生成命令，再运行
+
+```bash
+out=$(mktemp -d)
+google-chrome --headless --hide-scrollbars --disable-gpu --user-data-dir="$out/browser" \
+  --window-size=1260,758 --screenshot="$out/summary.png" "file://$PWD/$D/index.html"
+```
+
+[重新提取配对数字](collect.py)需要完整本地实验库、`output/fp_xas` 的理论数组和原始 `crosscheck_all.json`、Poppler 的 `pdftotext` 及原始 CORE65 附件 PDF。输入摘要与各曲线指纹保存在 matched.json。未打包受限的原始扫描、几何或论文附件。输出文件与原档比较，避免覆盖参考。
+
+```bash
+out=$(mktemp -d)
+.venv/bin/python "$D/collect.py" "$CORE65_S1_PDF" "$out/matched.json"
+cmp "$out/matched.json" "$D/matched.json"
+```

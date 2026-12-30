@@ -865,9 +865,9 @@ fayalite 上是裸 DF 反优——未校准 f2 线形参考上 κ 筛选无决�
 （元素，材料）对——Fe 系 5 个（a-Fe2O3、fayalite、lepidocrocite、
 金属 Fe、硫酸铁），Cu 系 3 个（CuO、Cu2O、Cu 金属），Ti、Ni 各 1 个。
 FEFF10 与 OCEAN 全部本地重跑（`fp_xas_feff_baseline.py` 扩到 10 结构；
-OCEAN 6 个新 run，`scripts_tmp/ocean2npz.py` 转换）。留一实验谱 n=20
-（CGS2024 f2 ×5、zenodo Cu XAS ×3、Kyushu ×6、BL-11 参见证 ×6），
-同一冻结打分约定，逐化合物均值：
+OCEAN 6 个新 run，`scripts_tmp/ocean2npz.py` 转换）。早期 n=20 的描述已过时。
+下表补齐 LiCoO₂ 等结果后共 11 种材料。当前注册表为 CGS2024 f₂ 5 条、
+Zenodo Cu XAS 3 条、Kyushu 6 条、BL-11 8 条，共 22 条。按原打分约定计算逐化合物均值。
 
 | 化合物 | atomx | OCEAN | FEFF10 |
 |---|---|---|---|
@@ -887,8 +887,8 @@ OCEAN 6 个新 run，`scripts_tmp/ocean2npz.py` 转换）。留一实验谱 n=20
 - **Fe 系内部差异主要由模型覆盖决定**：atomx 在三个氧化物全部领先
   （hematite +0.13、lepidocrocite +0.05、fayalite 大幅领先），金属 Fe
   因巡游 d 带 Wannier 投影奇异只能给自由离子近似（仍 +0.04 领先 OCEAN），
-  硫酸铁无 S 数值轨道，atomx 列整体缺席。FEFF10 在 Fe 系表现最好
-  （hematite 0.834）但对含 H 的 lepidocrocite/fayalite 掉到 0.78/0.18。
+  硫酸铁早期缺 S 数值轨道，补齐后 r 为 0.824。FEFF10 在 hematite 上
+  达到 0.834，在 lepidocrocite 和 fayalite 上分别为 0.78 和 0.18。
 - **Cu 系是 FEFF10 的系统性失败区**（CuO −0.006、Cu2O 0.156、Cu 金属
   −0.080）。**更正（2026-12-29，零参数能量分数实证）**：旧诊断"白线放在
   实验上方 ~44 eV、平移够不着"不成立——直接量测 FEFF 原始 xmu.dat 与
@@ -917,10 +917,17 @@ OCEAN 6 个新 run，`scripts_tmp/ocean2npz.py` 转换）。留一实验谱 n=20
   负场，诚实记录）。已知局限：芯空穴吸引未屏蔽，d¹⁰ 绝对边位模型值
   ~949 eV 离实验 16 eV，超出 ±5 eV 相关窗——形状分仍靠逐化合物锚定。
 
+**复核补记**　[全谱对照](spectra_atlas/README.md)按逐条注册表重放了 22 条记录。
+19 条可配对的 FP-Aci 标签记录含 BL-11 的 8 条开发及同期观测。剔除后 11 条
+平均 r 为 0.845、0.774、0.346（atomx、OCEAN、FEFF10），不能按 22 次独立盲测解释。
+对应的 4 条三方 Kyushu TEY 仅覆盖 NiO 和 TiO₂。原评分器的
+`L2_minus_L3_th` 取理论 L₂ 峰减实验 L₃ 峰，不能将其读作独立的理论双峰间距。
+
 OCEAN 工程记录（复现要点，`scripts_tmp/ocean2npz.py`）：
-- absspct 转换配方经归档 npz 逐位反推确认为 `E = col0 + 参考 L3 常数`
-  （col0 的 Hartree 数直接当 eV 用，不加 27.2 换算；μ 为全通道 Spect
-  求和），与评分板既有四个 OCEAN 基线完全同源（r=1.0 复现）；新 run
+- absspct 转换配方为 `E = col0 + 参考 L3 常数`。更正旧记录的 Hartree 标注，
+  [OCEAN 输出源码](https://github.com/times-software/OCEAN/blob/60892d4b7ae0018c6c20f501fbe61e6973e8f26e/OCEAN2/OCEAN_haydock.f90#L1889-L1892)
+  在写第一列前已换算到 eV。10 组输入、29 个输出均对应 −20 至 80 eV 的 2001 点网格。
+  μ 取全通道 Spect 求和。原计算与评分无需再换算。与评分板既有四个 OCEAN 基线完全同源（r=1.0 复现）；新 run
   经实验验证 Cu2O 0.703 / Cu 金属 0.836 / 金属 Fe 0.831 /
   lepidocrocite 0.752 / 硫酸铁 0.792 / fayalite 0.545（双位点硅酸盐上
   BSE 单一位点近似的已知弱点，诚实记录）。

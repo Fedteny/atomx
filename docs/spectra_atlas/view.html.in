@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>atomx · 全谱实验与领域基准</title>
+<style>
+:root{--ink:#142c40;--dim:#485f70;--line:#d7e2e6;--field:#eff4f6;--a:#007d72;--b:#4166a3;--c:#b95126}
+*{box-sizing:border-box}
+body{margin:0;background:var(--field);color:var(--ink);font:15px/1.58 system-ui,"Noto Sans CJK SC","Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1270px;margin:auto;padding:24px}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;color:var(--dim);font-size:13px;letter-spacing:1px}
+header b{color:var(--ink);font-size:24px;letter-spacing:-1px}header span{display:flex;align-items:center;gap:13px}
+h1,h2,h3,p{margin:0}h1{font-size:33px;letter-spacing:-.7px;line-height:1.42;margin:10px 0 4px}
+h2{font-size:21px;line-height:1.4}h3{font-size:17px;margin-bottom:4px}p{color:var(--dim)}
+a{color:#205d83;text-decoration-thickness:1px;text-underline-offset:3px}
+small,.note{font-size:13px;color:var(--dim)}.note{margin-top:9px}
+section,article,nav{background:white;border:1px solid var(--line);border-radius:13px;padding:20px 23px;min-width:0}
+section,nav{margin:16px 0}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:16px 0}
+.duo article{display:flex;flex-direction:column}
+.flow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.label{font-size:13px;color:var(--a);font-weight:650;letter-spacing:1px;margin-bottom:4px}
+.chart{margin:10px 0}
+.bar{display:grid;grid-template-columns:133px 1fr 62px;gap:9px;align-items:center;font-size:14px;line-height:28px}
+.track{background:var(--field);height:11px;border-radius:2px;overflow:hidden}
+.track i{display:block;height:100%;border-radius:2px;background:var(--a)}
+.right{text-align:right}.teal{color:var(--a)}.muted{color:var(--dim)}
+.badge{font-weight:600;font-size:13px;padding:3px 9px;border-radius:5px;background:#e6f4f0;color:#006a60;white-space:nowrap}
+.warn{color:#97421a;background:#fff0e6}
+nav{display:flex;flex-wrap:wrap;gap:15px;padding:12px 22px;font-size:14px}
+nav a{text-decoration:none}
+button,select,input{font:inherit;font-size:14px;padding:6px 10px;border-radius:6px;color:var(--ink);border:1px solid #bdcdd3;background:white;cursor:pointer}
+input{cursor:text;min-width:0;max-width:100%}
+button:hover,select:hover{background:#ebf6f3}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.controls{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.wrap{overflow-x:auto;margin:12px 0 6px}
+table{width:100%;text-align:right;border-collapse:collapse;font-size:14px}
+td,th{padding:8px;border-bottom:1px solid #e1eaed;vertical-align:top}th{font-size:13px;color:var(--dim);background:#f1f5f7;font-weight:600;white-space:nowrap}
+td:first-child,th:first-child{text-align:left}.matrix td{padding:5px 7px;white-space:nowrap}.matrix th{padding:6px}
+.best{color:#006e63;background:#ebf7f4;font-weight:650}
+hr{border:0;border-top:1px solid var(--line);margin:12px 0}
+#list{text-align:left;min-width:945px}#list td{padding:12px 10px}#list th:nth-child(2){width:16%}#list th:nth-child(3){width:16%}#list th:nth-child(4){width:20%}#list th:nth-child(5){width:19%}
+#list tr.group td{text-align:left;font-size:15px;font-weight:650;background:#e6eff3;padding:8px 10px}
+#list tr:hover{background:#f6fafa}#list td:nth-child(2){font-weight:600}
+details{padding-top:10px}summary{cursor:pointer;color:#285f83}svg{display:block;width:100%;height:auto}
+#summary .duo{margin:12px 0}#summary .note{margin-top:auto;padding-top:5px}
+#summary article{padding:17px 21px}
+#summary .matrix td{font-size:14px}.cap{color:var(--dim);font-size:13px;padding:0 2px;line-height:1.65}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin:12px 0 0;font-size:13px}
+.legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:6px}
+.big{font-weight:700;font-size:22px}
+.unit{font-size:12px;letter-spacing:.5px;color:var(--dim)}
+#meta{font-size:13px}.foot{padding:10px 0 28px;font-size:13px}
+@media(max-width:900px){.duo{grid-template-columns:1fr}main{padding:14px}h1{font-size:27px}section,article,#summary article{padding:15px}header{flex-wrap:wrap}.bar{grid-template-columns:118px 1fr 54px}.matrix td,.matrix th{font-size:13px}header span{gap:8px}#list{min-width:900px}}
+@media print{body{background:white}main{padding:0}nav,.controls,select,input{display:none}article,tr{break-inside:avoid}section{border:none;padding:0}.duo{grid-template-columns:1fr 1fr}.wrap{overflow:visible}#list{min-width:0}body,table,#list td{font-size:11px}#summary{break-after:page}}
+</style>
+<main>
+<div id="summary">
+<header><span><b>atom<span style="display:inline;color:var(--a)">x</span></b> 全谱基准对照</span><span>证据基线　d84ce140</span></header>
+<h1>哪些谱已经接近实验？</h1>
+<p>同一实测样本，逐项对照指定方法。谱形、绝对线位和强度各自判定，不能合并成总分。</p>
+<div class="duo">
+<article>
+<div class="flow"><h2>3d L₂,₃ 吸收谱形</h2><span class="badge">19 条配对记录</span></div>
+<div class="unit">平均 Pearson r　↑ 越高越好</div>
+<div id="xl" class="chart"></div>
+<p class="note">相对 OCEAN 领先 18/19 条，唯一落后在金属 Cu。逐谱对齐，含开发扫描与代理谱。只看 Kyushu 四条仍领先。</p>
+</article>
+<article>
+<div class="flow"><h2>分子 1s 结合能</h2><span class="badge">9 分子 · 14 条线</span></div>
+<div class="unit">对实验的平均绝对误差　eV　↓ 越低越好</div>
+<div id="xp" class="chart"></div>
+<p class="note">主算 MAE 较低，但 CO 的 O 1s 仍偏高 0.371 eV。三种文献方法来自 CORE65 表 S1 的相同子集。</p>
+</article>
+</div>
+<div class="duo">
+<article>
+<div class="flow"><h2>Cu K 边 EXAFS</h2><span class="badge">同核高 k 领先</span></div>
+<div class="unit">293 K　平方残差比 R　↓ 越低越好</div>
+<div class="wrap" id="cuhome"></div>
+<p class="note">同核下 7–9 Å⁻¹ 领先 17/17 项，3–9 Å⁻¹ 只领先 8/17 项。17 项包含冷却差谱及同一扫描的两种能零。</p>
+</article>
+<article>
+<div class="flow"><h2>依然落后的实验量</h2><span class="badge warn">保留反例</span></div>
+<div class="unit">比较相同物理量　各行单位不同</div>
+<div class="wrap"><table class="matrix"><thead><tr><th>对象</th><th>实测</th><th>atomx</th><th>参考</th></tr></thead><tbody>
+<tr><td>NiO 变号匹配</td><td>8 次</td><td>0</td><td class="best">8</td></tr>
+<tr><td>Fe XVII 强度比</td><td>3.51</td><td>3.813</td><td class="best">3.55</td></tr>
+<tr><td>Ne⁷⁺ q 线偏差</td><td>0 meV</td><td>−8.90</td><td class="best">−1.90</td></tr>
+</tbody></table></div>
+<p class="note">NiO 为 300 K 完整单极点与静态 FEFF10。Fe 为 3C/3D 振子强度比。Fe 和 Ne 的理论参考分别取 Kühn 和 Togawa 同文结果。</p>
+</article>
+</div>
+<div class="cap" id="meta"></div>
+</div>
+<nav><a href="#registry">全部证据 ↓</a><a href="#edges">L 边逐谱</a><a href="#foil">Cu 实测曲线</a><a href="#nio">NiO 十一温</a><a href="#core">XPS 逐方法</a><a href="protocol.md">判据与复算</a></nav>
+<section id="registry">
+<div class="flow"><h2>全谱证据表</h2><input type="search" id="find" aria-label="搜索证据" placeholder="搜索材料、谱种或方法"></div>
+<p class="note">同测指外部方法也有相同实验量。实验指缺同条件外部结果。外码只衡量实现差异。待验包含模型消融与缺测方向。</p>
+<div class="flow" style="margin-top:12px"><div id="filters" class="controls"></div><span class="muted" id="found" aria-live="polite"></span></div>
+<div class="wrap"><table id="list"><thead><tr><th>证据</th><th>谱种与样品</th><th>实验或观测量</th><th>atomx</th><th>领域参照</th><th>判断与限制</th></tr></thead><tbody></tbody></table></div>
+</section>
+<section id="edges">
+<div class="flow"><h2>逐条检查 L₂,₃ 谱形和分支比</h2><select id="metric" aria-label="评分指标"><option value="r">Pearson r ↑</option><option value="branching_error">分支比绝对误差 ↓</option></select></div>
+<p class="note">固定 0.2 eV 仪器高斯，各方法在起始差附近 ±5 eV 内独立找最大相关。分支比来自同一对齐。绿色标出较优值。</p>
+<div id="cohorts" class="controls" style="margin-top:12px"></div>
+<div id="edgeinfo" style="margin-top:10px"></div>
+<div class="wrap" id="edgegrid"></div>
+<p class="note">“全部”另含使用 FP-A80 的金属 Fe、没有同行结果的两条 LiCoO₂。Cu₂O 与金属 Cu 使用 d¹⁰ 双重线。BL-11 包含开发观测与同束流第二通道。</p>
+</section>
+<section id="foil">
+<div class="flow"><h2>同一张 10 K 铜箔，能零改变全窗结论</h2><select id="zero" aria-label="Cu 实验能零"><option value="derivative">导数峰 8977.580 eV</option><option value="nearest_header">文件头邻点 8980.009 eV</option></select></div>
+<div id="legend" class="legend"></div><div id="graph"></div><p id="result"></p>
+<p class="note">NSLS X11A，Matt Newville 上传的 <a href="https://www.xaslib.xrayabsorption.org/spectrum/91/">XASLIB #91</a>，CC0。两次处理均保留原有符号与振幅。FEFF10 同核为附加 atomx 损失核的诊断，原生输出单列。</p>
+<details><summary>展开全部 17 项 R 对照</summary><div class="wrap" id="cugrid"></div></details>
+</section>
+<section id="nio">
+<div class="flow"><h2>NiO K 边的变号有没有对上？</h2><select id="temperature" aria-label="NiO 实验温度"></select></div>
+<div class="wrap" id="nigrid"></div><p class="note">每个模型都用同一条静态曲线对照十一份实验。3.30–9.00 Å⁻¹，变号方向一致且位置差不超过 0.10 Å⁻¹ 才算匹配。权重未知，避免振幅排名。原始实验为 <a href="https://doi.org/10.5281/zenodo.19785544">Alexei Kuzmin 与 Pjotrs Žguns</a>，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>，此处为截窗派生统计。</p>
+</section>
+<section id="core"><h2>CORE65 子集的绝对结合能</h2>
+<div id="xpsgrid" class="wrap"></div>
+<p class="note">各列均为 eV，比较真空能零，未平移。主计算为 atomx 与 PySCF 合作的 sf-X2C PBE0 ΔSCF。去收缩只用于基组敏感性。其余为 <a href="https://doi.org/10.1021/acs.jpclett.9b03423.s001">Golze 等表 S1</a> 已发表的数值，按同一 14 条线重新统计。</p>
+</section>
+<p class="foot"><a href="#summary">回到总览 ↑</a>　<a href="README.md">证据来源和复算命令</a>　不同研究使用各自记录的代码与输入。这里没有将历史档案视为当前版本全面重算。</p>
+</main>
+<script type="application/json" id="evidence">@@DATA@@</script>
+<script>
+const $=id=>document.getElementById(id), data=JSON.parse($("evidence").textContent);
+const fmt=(v,n=3)=>Number(v).toFixed(n);
+const colors=['#007d72','#4166a3','#b95126','#776794'];
+function bars(id,names,values,scale){
+  $(id).innerHTML=names.map((name,i)=>'<div class="bar"><span>'+name+'</span><div class="track"><i style="width:'+(values[i]*100/scale)+'%;background:'+colors[i]+'"></i></div><b class="right">'+fmt(values[i])+'</b></div>').join('');
+}
+function matrix(id,head,rows){
+  $(id).innerHTML='<table class="matrix"><thead><tr>'+head.map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(s=>'<td'+(typeof s==='object'?' class="best">'+s.v:'>'+s)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+}
+function rank(v,up=false,n=3){
+  const valid=v.filter(x=>x!=null),best=(up?Math.max:Math.min)(...valid);
+  return v.map(x=>x==null?'—':x===best&&valid.length>1?{v:fmt(x,n)}:fmt(x,n));
+}
+function buttons(id,labels,selected,change){
+  $(id).replaceChildren(...labels.map((name,i)=>{
+    const el=document.createElement('button');
+    el.textContent=name;
+    el.setAttribute('aria-pressed',String(i===selected));
+    el.onclick=()=>change(i);
+    return el;
+  }));
+}
+const methods=['atomx','OCEAN','FEFF10'];
+bars('xl',methods,data.groups[0].r.means,1);
+bars('xp',['atomx 主算','文献 ΔSCF','文献 evGW₀','文献 G₀W₀'],data.xps.filter((x,i)=>i!==1).map(x=>x.mae),0.36);
+const foilNames=['atomx','FEFF10 同核','FEFF10 原生'];
+const windows=['3–9 Å⁻¹','7–9 Å⁻¹'];
+matrix('cuhome',['实测窗口',...foilNames],data.cu.cases['293'].map((r,i)=>[windows[i],...rank(r,false,5)]));
+$('meta').textContent=data.rows.length+' 个证据条目　·　'+Object.entries(data.counts).map(([k,n])=>k+' '+n).join('　/　')+'　·　同一材料的不同窗口可重复出现，数量不代表独立实验数。';
+let category=0;
+function registry(){
+  const categories=['全部',...Object.keys(data.counts)];
+  buttons('filters',categories.map((c,i)=>c+' '+(i?data.counts[c]:data.rows.length)),category,i=>{category=i;registry()});
+  const q=$('find').value.toLowerCase().trim();
+  let previous='',body='',count=0;
+  for(const [sec,kind,...row] of data.rows){
+    if(category&&kind!==categories[category])continue;
+    if(![sec,kind,...row].join(' ').replace(/<[^>]+>/g,'').toLowerCase().includes(q))continue;
+    if(previous!==sec){body+='<tr class="group"><td colspan="6">'+sec+'</td></tr>';previous=sec}
+    body+='<tr><td><span class="badge'+(kind==='待验'?' warn':'')+'">'+kind+'</span></td>'+row.map(s=>'<td>'+s+'</td>').join('')+'</tr>';
+    count++;
+  }
+  $('list').tBodies[0].innerHTML=body||'<tr><td colspan="6">没有匹配的条目，请清除搜索条件。</td></tr>';
+  $('found').textContent='显示 '+count+' 条';
+}
+$('find').oninput=registry;
+registry();
+let selection=0;
+function edges(){
+  const m=$('metric').value,r=m==='r',g=data.groups[selection];
+  buttons('cohorts',[...data.groups.map(x=>x.label+' '+x.count),'全部 22'],selection,i=>{selection=i;edges()});
+  const list=g?g.indices.map(i=>data.edges[i]):data.edges;
+  $('edgeinfo').textContent=g?'均值　'+methods.map((k,i)=>k+' '+fmt(g[m].means[i],4)).join('　')+'　　atomx 领先 OCEAN '+g[m].wins[0]+'/'+g.count+'，领先 FEFF10 '+g[m].wins[1]+'/'+g.count:'方法和样本不同，保留空缺，不计算合并均值。';
+  matrix('edgegrid',['材料','观测',...methods],list.map(x=>[x.name+(x.variant==='FP-A80'?' (A80)':''),x.scan,...rank(methods.map(name=>x.methods[name]?.[r?0:1]),r,4)]));
+}
+$('metric').onchange=edges;
+edges();
+const lines=['实验',...foilNames], inks=['#142c40',...colors.slice(0,3)];
+$('legend').innerHTML=lines.map((k,i)=>'<span><i style="background:'+inks[i]+'"></i>'+k+'</span>').join('');
+function graph(){
+  const name=$('zero').value,[x,...ys]=data.cu.graph[name];
+  const X=x=>60+144*(x-3), Y=y=>160-14.4*y;
+  let draw='<svg role="img" aria-label="Cu 10 K 带符号振荡谱" viewBox="0 0 960 360"><rect x="348" width="288" y="15" height="290" fill="#fcf3ea"/>';
+  for(let k=3;k<=9;k++)draw+='<text x="'+X(k)+'" y="324" text-anchor="middle">'+k+'</text>';
+  for(let y=-10;y<=10;y+=2)draw+='<text x="44" y="'+(Y(y)+5)+'" text-anchor="end">'+y+'</text><path stroke="'+(y?'#dce5e8':'#9eb4c2')+'" d="M60 '+Y(y)+'H924"/>';
+  for(const i of [3,2,1,0]){
+    const points=x.map((k,j)=>X(k)+','+Y(ys[i][j])).join(' ');
+    draw+='<polyline fill="none" points="'+points+'" stroke="'+inks[i]+'" stroke-width="'+(i===3?1.9:2.9)+'" stroke-dasharray="'+(['none','none','8 5','3 4'][i])+'"/>';
+  }
+  $('graph').innerHTML=draw+'<text x="70" y="40">k²χ (Å⁻²)</text><text x="492" y="352" text-anchor="middle">k (Å⁻¹)</text></svg>';
+  const values=data.cu.cases['nsls91_'+name];
+  $('result').textContent='全窗 R　'+foilNames.map((k,i)=>k+' '+fmt(values[0][i],5)).join('　')+'。阴影为 5–7 Å⁻¹。';
+}
+$('zero').onchange=graph;
+graph();
+matrix('cugrid',['观测','窗口',...foilNames],Object.entries(data.cu.cases).flatMap(([key,rows])=>rows.map((row,i)=>[Number(key)?key+' K':key,windows[i],...rank(row,false,5)])));
+const temp=$('temperature');
+temp.innerHTML=Object.keys(data.nio.elastic_full).map(k=>'<option value="'+k+'">'+k+' K</option>').join('');
+function nickel(){
+ const labels=['弹性全阶','寿命 + 虚部','寿命 + 完整自能','FEFF10 静态'];
+ matrix('nigrid',['静态模型','同号点','变号匹配 / 预测','实测变号','F1','联合判据'],Object.values(data.nio).map((model,i)=>{
+    const x=model[temp.value];
+    return [labels[i],x.same+'/'+x.n,x.matched+' / '+x.predicted_crossings,x.measured_crossings,fmt(x.crossing_f1),x.passed?'通过':'未过'];
+ }));
+}
+temp.onchange=nickel;
+nickel();
+matrix('xpsgrid',['方法','逐线 MAE','逐分子等权 MAE','最大绝对误差'],data.xps.map(x=>[x.name,fmt(x.mae,4),fmt(x.molecule_mae,4),fmt(x.max_error,4)]));
+</script>
+</html>
