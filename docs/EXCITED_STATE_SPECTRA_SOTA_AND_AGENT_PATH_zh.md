@@ -1,6 +1,6 @@
 # 激发态谱学 SOTA 全景与 atomx 全面超越路径
 
-最新 P0 见[相对论 GW–BSE 与非吸收谱实算](nist_causal/README.md)。[原子 E1 链](nist_causal/gw.md)已从闭壳层 Dirac–Fock 推进到实频自能与全静态 BSE，固体和辐射耦合仍待验证。[前轮逐线实验验收](nist_poles/README.md)保留原协议。[实验谱库](experimental_spectra/README.md)保留数据来源、单位、版本指纹与可用范围。
+最新 P0 见[动态矩阵 Dyson、相容顶角与周期有限动量屏蔽](gw_dyson/README.md)。类氦 20 线和 18 个推荐振子强度联合改善来自同一双电子空间的投影。GW 屏蔽响应的两频检验与硅有限动量计算已分别完成，尚未贯通周期自洽 GW–BSE。[相对论 GW–BSE 与非吸收谱实算](nist_causal/README.md)保留原子和薄膜基线。[前轮逐线实验验收](nist_poles/README.md)保留原协议。[实验谱库](experimental_spectra/README.md)保留数据来源、单位、版本指纹与可用范围。
 
 状态：2026-12-29 立项，2026-12-30 增补[非局域与多次散射实算](excited_chain/README.md)、[Cu K 边晶体与损失验证](cu_k_solid/README.md)及[第二梯队实验对照](spectra_tier2/README.md)。
 2026-12-31 更新见[非吸收谱实验复核](non_xas/README.md)。新增分子 XPS、原子 Kα 发射、薄膜 RIXS、硅光学、Ne 强场及宽度的实测或外码对照，复验 Cu 和 hBN 的 EELS。各自保留未过门的物理量。后文立项时的缺测判断以这些分项新证据为准。
