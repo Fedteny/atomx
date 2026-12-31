@@ -3,6 +3,8 @@
 import argparse
 import csv
 import json
+import multiprocessing as mp
+from concurrent.futures import ProcessPoolExecutor
 from hashlib import sha256
 from pathlib import Path
 
@@ -179,7 +181,9 @@ def summarize(runs, ref):
             max_eV=np.abs(v).max(),
             split_mae_eV=np.abs(v[:, 1] - v[:, 0]).mean(),
         )
-    radial = max(abs(v) for values in shifts.values() for v in values)
+    # A live line may contain NumPy scalars. Comparing a numpy.float64
+    # returns a numpy.bool_, which standard JSON cannot encode.
+    radial = float(max(abs(v) for values in shifts.values() for v in values))
     wins = sum(
         abs(v[k]) < abs(errors["nist"][name][k])
         for name, v in errors["full"].items()
@@ -228,10 +232,40 @@ def replay(archived):
     return checked
 
 
+def solve_pair(pair):
+    name, ns = pair
+    z, mass, config = PANEL[name]
+    return name, ns, k_alpha_doublet(z, config, mass_number=mass, ns=ns)
+
+
+def compute(workers=1):
+    """Solve distinct element/grid pairs and preserve the original table order."""
+    if type(workers) is not int or not 1 <= workers <= 4:
+        raise ValueError("choose one to four single-thread workers")
+    tasks = [(name, n) for name in PANEL for n in GRIDS]
+    if workers == 1:
+        rows = list(map(solve_pair, tasks))
+    else:
+        # Start expensive high-Z, high-dimension pairs first.
+        tasks.sort(key=lambda t: PANEL[t[0]][0] * t[1] ** 2, reverse=True)
+        with ProcessPoolExecutor(workers, mp_context=mp.get_context("spawn")) as pool:
+            rows = list(pool.map(solve_pair, tasks))
+    by_key = {(name, ns): r for name, ns, r in rows}
+    return {name: {str(n): by_key[name, n] for n in GRIDS} for name in PANEL}
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--tables", type=Path)
-    ap.add_argument("--replay", action="store_true")
+    mode = ap.add_mutually_exclusive_group()
+    mode.add_argument("--replay", action="store_true")
+    mode.add_argument(
+        "--workers",
+        type=int,
+        default=1,
+        choices=range(1, 5),
+        help="live single-thread processes, allow about 2 GiB per process",
+    )
     ap.add_argument("output", type=Path)
     args = ap.parse_args()
     if args.tables and read_table(args.tables) != json.loads(
@@ -241,13 +275,6 @@ if __name__ == "__main__":
     if args.replay:
         result = replay(json.loads((HERE / "xes.json").read_text()))
     else:
-        runs = {
-            name: {
-                str(ns): k_alpha_doublet(z, config, mass_number=a, ns=ns)
-                for ns in GRIDS
-            }
-            for name, (z, a, config) in PANEL.items()
-        }
-        result = report(runs)
+        result = report(compute(args.workers))
     args.output.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
     print(result["summary"])

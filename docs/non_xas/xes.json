@@ -1,6 +1,6 @@
 {
   "sources": {
-    "docs/non_xas/xes.py": "94e15cfb673fa8206f15964c9d99f891ee97c65acf0d58dff12e87a6519dd9f6",
+    "docs/non_xas/xes.py": "70a9fcacd31c8d394d3d47d340ae2a7450ef4bb0e2bca9c49d7f69e3fbec420e",
     "docs/non_xas/nist.json": "e409ed54943cb69aa22f017a7ad1cef25d4ffbf2a7d0d21e2e9304d210892bce",
     "src/atomx/properties/transitions/k_emission.py": "20b9b1fdb4b9473607f64c7117b059833cf120b046439347d1939e2186f4a049",
     "src/atomx/properties/transitions/fluorescence.py": "973d86924943ec5ab5da7f72aa8303c31d7cbe8016789fcefebfa89d97fafb52",

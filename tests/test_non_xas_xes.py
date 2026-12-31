@@ -60,3 +60,37 @@ def test_reject_relabelled_archive():
     data["sources"].clear()
     with pytest.raises(ValueError, match="source drift"):
         replay(data)
+
+
+def test_live_numpy_values_use_json_boolean_gates():
+    import numpy as np
+
+    cases = json.loads((HERE / "xes.json").read_text())["cases"]
+    for runs in cases.values():
+        for data in runs.values():
+            for line in data["lines"].values():
+                line["photon_eV"] = np.float64(line["photon_eV"])
+            data["splitting_eV"] = np.float64(data["splitting_eV"])
+    value = json.loads(json.dumps(report(cases), allow_nan=False))
+    assert value["radial_pass"] is True
+    assert value["passed"] is False
+
+
+def test_default_live_dispatch_matches_every_pair(monkeypatch):
+    from docs.non_xas import xes
+
+    cases = json.loads((HERE / "xes.json").read_text())["cases"]
+    calls = []
+
+    def calculate(z, config, *, mass_number, ns):
+        (name,) = [
+            key for key, model in PANEL.items() if model == (z, mass_number, config)
+        ]
+        calls.append((name, ns))
+        return cases[name][str(ns)]
+
+    monkeypatch.setattr(xes, "k_alpha_doublet", calculate)
+    assert xes.compute() == cases
+    assert calls == [(name, n) for name in PANEL for n in xes.GRIDS]
+    with pytest.raises(ValueError):
+        xes.compute(0)
