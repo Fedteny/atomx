@@ -117,7 +117,7 @@ def test_result_adapter_vp_uses_correlated_density():
                                    (WichmannKrollVPCorrection(method="flambaum_ginges"),
                                     V_wichmann_kroll),
                                    (SelfEnergyCorrection("shabaev_local"),
-                                    lambda r, z: _amplitude_A_kappa(z, -1)*r*np.exp(-C*r))]:
+                                    lambda r, z: _amplitude_A_kappa(z, -1)*np.exp(-C*r))]:
         assert correction.supports(result)
         expected = np.sum(workspace["grw"]*(psi_p**2+psi_q**2)*potential(workspace["gr"], 1))
         assert correction.evaluate(result).energy_shift == pytest.approx(expected, rel=1e-13)

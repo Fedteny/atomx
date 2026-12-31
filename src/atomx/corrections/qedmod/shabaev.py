@@ -1,86 +1,17 @@
-"""Shabaev–Tupitsyn–Yerokhin model QED operator (local part).
+"""Shabaev–Tupitsyn–Yerokhin model SE, PRA 88, 012513 (2013).
 
-Reference
----------
-V. M. Shabaev, I. I. Tupitsyn, V. A. Yerokhin,
-    "Model operator approach to the Lamb shift calculations in
-    relativistic many-electron atoms",
-    *Phys. Rev. A* **88**, 012513 (2013).
-V. M. Shabaev, I. I. Tupitsyn, V. A. Yerokhin,
-    "QEDMOD: Fortran program for calculating the model Lamb-shift
-    operator", *Comput. Phys. Commun.* **189**, 175 (2015) — v7
-    source at ``qedmod_v7/``.
+QEDMOD v7 (doi:10.17632/ct869v4gxn.1) stores r times the local
+potential and r times the nonlocal projectors in potgen/se_pot.f.
+common/integr.f uses sint(c) = <c/r> and tint(-1) = <1/r>.
+potuse/pot_wav.f divides both stored arrays by r when applying the
+operator. Our P and Q are normalized in dr, so both kernels below
+use the physical exponentials directly, including during calibration.
 
-Implementation source
----------------------
-The local-operator form below is derived from QEDMOD v7
-``f/potgen/se_pot.f``, subroutine ``local_se_pot``:
-
-    vloc(i) = dexp(-r(i)*cl) * r(i)           ! line 189
-    de      = sint(vloc, P, Q, P, Q, r, v)    ! overlap integral
-    vloc0   = se_loc(il) / de                 ! amplitude A_κ
-
-That is, the local potential kernel is ``r · exp(−r·c)`` (not just
-``exp(−r·c)``), the overlap integral weighting is the Dirac density
-``P² + Q²`` on an ``(r, dr)`` measure (no extra r factor), and the
-amplitude is calibrated against the tabulated ``se_loc`` value for
-the lowest-n reference of each κ.
-
-Paper eqs. (13–14) define the structure; the explicit factor of r in
-the kernel is a consequence of the Dirac-Coulomb reduction applied
-inside QEDMOD.
-
-Mohr-vs-Shabaev normalisation
------------------------------
-The Fortran ``FSE_dat`` (``f/potgen/fse_dat.f``) stores tabulated
-``F_ik(Zα)`` values with the leading Bethe-logarithm term
-``−(8/3)·ln(Z/c)`` **subtracted off** for smooth interpolation
-(``fse_dat.f`` lines 33–50), then added back after interpolation.
-This explains why Shabaev's raw tabulated ``F`` values differ from
-Mohr's by a factor of ≈ 2.4 for s-states at Z=10; the Mohr
-tabulation keeps the log *inside* ``F``.
-
-Because Mohr's tabulation is what atomx already ships, we calibrate
-``A_κ(Z)`` directly against it.  This is algebraically equivalent
-to going through Shabaev's ``F_ik + log correction`` chain.
-
-What this backend delivers
---------------------------
-The ``"shabaev_local"`` backend implements the LOCAL piece of the
-Shabaev model operator:
-
-    V_{loc,κ}^{SE}(r) = A_κ(Z) · r · exp(−r·c)                       (1)
-
-with ``c = 1/α = 137.036`` (speed of light in atomic units) and
-``A_κ(Z)`` calibrated by
-
-    ⟨ψ_{ref(κ)} | V_{loc,κ}^{SE} | ψ_{ref(κ)}⟩
-                    =  E_SE^Mohr(n_ref, κ, Z)                       (2)
-
-where ``ref(κ)`` is the lowest-n hydrogenic state with that κ
-(1s₁/₂ for κ=−1, 2p₁/₂ for κ=+1, 2p₃/₂ for κ=−2) and
-``E_SE^Mohr`` is the tabulated Mohr (1982/1992) self-energy.
-
-For SCF orbital ``a`` the backend returns
-
-    ⟨a | V_{loc,κ}^{SE} | a⟩
-        = A_κ(Z) · ∫ [P_a²(r) + Q_a²(r)] · r · exp(−r·c) dr         (3)
-
-Compared to the pure Mohr backend this is a systematic improvement
-for any orbital that shares κ with the Mohr reference but differs
-in principal quantum number or screening: the n⁻³ Mohr fallback is
-replaced by the actual short-range density overlap on the SCF
-wavefunction.
-
-Deferred
---------
-* The nonlocal projector term is now implemented in
-  :class:`ShabaevBackend` (``"shabaev"``): a faithful port of QEDMOD v7
-  ``se_pot.f:nonlocal_se_pot`` + ``fse_dat.f`` tables (see
-  :mod:`atomx.corrections.qedmod.fse`).  The notes below document the
-  QEDMOD v7 conventions preserved by that port.
-* κ = ±2 reference integrals for hydrogenic 3d (not yet tabulated
-  analytically here; κ = ±3 falls back to zero for now).
+The local-only backend uses Mohr reference energies. The full backend
+uses QEDMOD point FSE matrix elements with a common inner-lobe phase
+for the hydrogenic functions in each κ channel. No rephasing is
+applied to the caller's orbitals. See docs/nist_spin/qed.md for an
+independent signed test outside the calibration subspace.
 """
 
 from __future__ import annotations
@@ -124,9 +55,8 @@ def _hydrogenic_r_exp_integral(n: int, l: int, Z: int) -> float:
     Computes  I(n, l, Z) = ∫₀^∞ P_{n,l}²(r) · r · exp(−c·r) dr
     with ``c = 1/α``.
 
-    Covers the lowest-n reference for every Mohr-tabulated κ:
-    1s, 2s, 2p.  Relativistic (P, Q) corrections are O((Zα)²) and
-    are absorbed into the semi-empirical calibration against Mohr.
+    Legacy radial moment used only in hydrogenic comparisons.
+    QEDMOD uses the exponential without this extra factor of r.
     """
     c = 1.0 / ALPHA
 
@@ -227,24 +157,19 @@ def _reference_state_for_kappa(kappa: int) -> Tuple[int, int] | None:
 
 
 @lru_cache(maxsize=128)
-def _hydrogenic_r_exp_integral_dirac_cached(n: int, kappa: int, Z: int) -> float:
-    """Cache the Dirac ab-initio reference integral per (n, κ, Z).
+def _hydrogenic_exp_integral_dirac_cached(n: int, kappa: int, Z: int) -> float:
+    """Reference ⟨exp(−cr)⟩. Failed solves must never populate the cache."""
+    from atomx.methods.hydrogenic_reference import hydrogenic_dirac_wavefunction
+    from atomx.numerics.radial_workspace import eval_orbital_pair
 
-    Computes ``∫ [P² + Q²] · r · exp(−r·c) dr`` using a hydrogenic
-    Dirac solve on the B-spline basis (first-principles, includes all
-    (Zα)² relativistic corrections to the reference density).
-
-    A failed solve propagates: silently substituting the non-relativistic
-    analytic formula here would mis-calibrate ``A_κ(Z)`` at O((Zα)²) and
-    the cache would make the degraded value permanent for the session.
-    The explicit ``use_dirac_reference=False`` switch on the
-    :class:`ShabaevLocalBackend` entries (forwarded to
-    :func:`_amplitude_A_kappa`) remains the honest way to select the
-    non-relativistic reference.
-    """
-    from atomx.methods.hydrogenic_reference import hydrogenic_r_exp_integral_dirac
     try:
-        return hydrogenic_r_exp_integral_dirac(n, kappa, Z)
+        p, q, ws, _ = hydrogenic_dirac_wavefunction(n, kappa, Z)
+        large, small = eval_orbital_pair(p, q, ws)
+        weight = ws["grw"] * np.exp(-C * ws["gr"])
+        value = float(np.sum(weight * (large**2 + small**2)))
+        if not 0.0 < value < 1.0:
+            raise ArithmeticError("invalid local SE reference")
+        return value
     except Exception as exc:
         raise RuntimeError(
             f"hydrogenic Dirac reference integral failed for "
@@ -256,26 +181,11 @@ def _amplitude_A_kappa(
     Z: int, kappa: int,
     *, use_dirac_reference: bool = True,
 ) -> float:
-    """Calibrated Shabaev amplitude ``A_κ(Z)`` per eq. (2).
-
-    Implements the Fortran logic of QEDMOD ``local_se_pot``:
-
-        vloc(r) = r · exp(−r·c)
-        de      = ∫ [P_ref² + Q_ref²] · vloc(r) dr
-        A_κ     = E_SE^Mohr(ref) / de
-
-    By default uses the **Dirac ab-initio** reference density, which
-    includes all (Zα)² corrections relative to the non-rel analytic
-    form.  For heavy atoms this can differ from the non-rel value by
-    ~10 % (1s at Z=92) to ~100 % (2p₁/₂ at Z=92).  Set
-    ``use_dirac_reference=False`` to recover the faster non-rel form.
-
-    Returns 0.0 for κ without a reference.
-    """
+    """Set the reference expectation of A_κ exp(−cr) to the Mohr shift."""
     ref = _reference_state_for_kappa(kappa)
     if ref is None:
         return 0.0
-    n_ref, l_ref = ref
+    n_ref, _ = ref
 
     # Mohr SE of the reference, per electron, in Hartree.
     # E_SE = (α/π)(Zα)⁴/n³ · F · mc² = α³ Z⁴ F / (π n³)   (atomic units)
@@ -283,12 +193,13 @@ def _amplitude_A_kappa(
     E_ref = (ALPHA ** 3) * (Z ** 4) * F / (np.pi * n_ref ** 3)
 
     if use_dirac_reference:
-        I_ref = _hydrogenic_r_exp_integral_dirac_cached(n_ref, kappa, Z)
+        I_ref = _hydrogenic_exp_integral_dirac_cached(n_ref, kappa, Z)
     else:
-        I_ref = _hydrogenic_r_exp_integral(n_ref, l_ref, Z)
+        # For n = l+1 the normalized NR density is proportional to
+        # r^(2n) exp(-2Zr/n). The moment is a ratio of gamma integrals.
+        rate = 2.0 * Z / n_ref
+        I_ref = (rate / (rate + C)) ** (2 * n_ref + 1)
 
-    if I_ref <= 0:
-        return 0.0
     return E_ref / I_ref
 
 
@@ -300,18 +211,15 @@ def _amplitude_A_kappa(
 class ShabaevLocalBackend(SEBackend):
     """Local part of the Shabaev-Tupitsyn-Yerokhin model operator.
 
-    Handles orbitals with κ ∈ {−1, +1, −2} (s₁/₂, p₁/₂, p₃/₂).
-    Higher-|κ| orbitals return zero with a quiet skip; callers
-    wanting d-orbital SE should use ``"mohr"`` until the non-local
-    term is ported.
+    Covers the five s, p and d channels. Higher l returns zero.
     """
 
     name = "shabaev_local"
     description = (
         "Shabaev-Tupitsyn-Yerokhin (PRA 88, 012513, 2013) LOCAL model "
-        "operator V_{loc,κ}(r) = A_κ · r · exp(-r/λ_C) with A_κ "
+        "operator V_{loc,κ}(r) = A_κ · exp(-r/λ_C) with A_κ "
         "Mohr-calibrated (via QEDMOD v7 se_pot.f logic).  "
-        "Non-local projector term deferred."
+        "Use shabaev to include nonlocal projectors."
     )
 
     def radial_matrix(self, orbitals, bsp_data, Z, *,
@@ -326,7 +234,7 @@ class ShabaevLocalBackend(SEBackend):
         from atomx.numerics.radial_workspace import eval_orbital_pair, workspace_arrays
 
         gr, grw = workspace_arrays(bsp_data)
-        weights = (grw * gr * np.exp(-C * gr)).ravel()
+        weights = (grw * np.exp(-C * gr)).ravel()
         waves = [eval_orbital_pair(p, q, bsp_data) for p, q, _ in orbitals]
         matrix = np.zeros((len(orbitals), len(orbitals)))
         for kappa in {orbital[2] for orbital in orbitals}:
@@ -349,15 +257,15 @@ class ShabaevLocalBackend(SEBackend):
         if bsp_data is None:
             raise ValueError(
                 "shabaev_local backend requires bsp_data to evaluate "
-                "⟨a|r·exp(-r/λ_C)|a⟩ on the radial grid."
+                "⟨a|exp(-r/λ_C)|a⟩ on the radial grid."
             )
 
         from atomx.numerics.radial_workspace import eval_orbital_pair, workspace_arrays
 
         gr, grw = workspace_arrays(bsp_data)
 
-        # V_loc kernel:  r · exp(−r·c),  c = 1/α
-        r_exp_kernel = gr * np.exp(-C * gr)
+        # V_loc kernel:  exp(−r·c),  c = 1/α
+        exp_kernel = np.exp(-C * gr)
 
         A_cache: Dict[int, float] = {}
         per_orbital: Dict[str, float] = {}
@@ -380,7 +288,7 @@ class ShabaevLocalBackend(SEBackend):
             fP, fQ = eval_orbital_pair(P, Q, bsp_data)
             rho = fP * fP + fQ * fQ
 
-            I_a = float(np.sum(grw * rho * r_exp_kernel))
+            I_a = float(np.sum(grw * rho * exp_kernel))
             E_a = A_kap * I_a
             per_orbital[label] = E_a
             E_SE += occ * E_a
@@ -396,14 +304,14 @@ class ShabaevLocalBackend(SEBackend):
 #
 # Faithful port of QEDMOD v7 f/potgen/se_pot.f:
 #   * ``local_se_pot``    -> semi-local potential  vsemi_loc(r; κ) =
-#                            A_semi_κ · r · e^{−r·c},  c = 1/α,
+#                            A_semi_κ · e^{−r·c},  c = 1/α,
 #                            A_semi_κ calibrated so that the lowest-n
 #                            hydrogenic reference state of κ reproduces
 #                            its FSE-tabulated SE (``se_loc``).
 #   * ``nonlocal_se_pot`` -> V_nloc = Σ_{ab} |u_a⟩ D_ab ⟨u_b| with
 #                            projected functions
-#                              u_a,P = f_p · r·e^{−2Zr} · P_a / dn_a
-#                              u_a,Q = f_q · r·e^{−2Zr} · Q_a / dn_a
+#                              u_a,P = f_p · e^{−2Zr} · P_a / dn_a
+#                              u_a,Q = f_q · e^{−2Zr} · Q_a / dn_a
 #                            f_p = (1 − (−1)^{n−l})/2, f_q = 1 − f_p,
 #                            dn_a = ∫(P_a u_P,a + Q_a u_Q,a) dr,
 #                            S_ab = ⟨ψ_a|u_b⟩,  V_ab = ⟨ψ_a|vsemi(κ)|ψ_b⟩,
@@ -448,6 +356,15 @@ def _manifold_waves(Z: int):
                 raise RuntimeError(
                     f"hydrogenic manifold grid mismatch at (n={n}, κ={kappa}, Z={Z})"
                 )
+        # FSE off-diagonals assume the same sign for the first P lobe.
+        # The solver fixes the largest coefficient, often on an outer
+        # lobe. Sample inside the first node of the n <= 3 manifold,
+        # away from the singular endpoint. Keep the P/Q relative sign.
+        inner = _eval_coeff_pair(P, Q, bsp_data, np.array([0.1 / Z]))[0][0]
+        if not np.isfinite(inner) or inner == 0:
+            raise ArithmeticError("undefined hydrogenic SE phase")
+        if inner < 0:
+            P, Q = -P, -Q
         waves.append((np.asarray(P, dtype=float), np.asarray(Q, dtype=float)))
     return states, waves, workspace
 
@@ -497,23 +414,23 @@ def _projector_set(Z: int, ns: int = 120, ks: int = 9) -> _ProjectorSet:
             qed[j, i] = qed[i, j]
 
     # --- semi-local amplitudes (local_se_pot) --------------------------
-    # lowest-n reference per κ: n_se = l + 1; amplitude = se_loc / ⟨r e^{-cr}⟩
+    # lowest-n reference per κ: n_se = l + 1; amplitude = se_loc / ⟨e^{-cr}⟩
     semi_amplitude: Dict[int, float] = {}
-    r_exp_kernel = gr * np.exp(-C * gr)
+    exp_kernel = np.exp(-C * gr)
     for kappa in _KK_SE:
         n_ref = _l_of_kappa(kappa) + 1
         idx = states.index((n_ref, kappa))
         P, Q = waves[idx]
         fP, fQ = _eval_coeff_pair(P, Q, bsp_data, gr)
-        de = float(np.sum(grw * (fP * fP + fQ * fQ) * r_exp_kernel))
-        if de <= 0.0:
-            continue
+        de = float(np.sum(grw * (fP * fP + fQ * fQ) * exp_kernel))
+        if not 0.0 < de < 1.0:
+            raise ArithmeticError("invalid local SE calibration")
         semi_amplitude[kappa] = qed[idx, idx] / de
 
     # --- projected functions u_a (nonlocal_se_pot) ---------------------
-    # raw u = factor · r·e^{−2Zr} · (P or Q), factor alternates by n−l
+    # raw u = factor · e^{−2Zr} · (P or Q), factor alternates by n−l
     # parity; normalized so ⟨ψ_a|u_a⟩ = 1.  Only the scalar factors are
-    # stored: u is re-evaluated on any grid as factor · r·e^{−2Zr} · ψ_a
+    # stored: u is re-evaluated on any grid as factor · e^{−2Zr} · ψ_a
     # through ψ_a's exact B-spline representation (no interpolation).
     u_factors = []
     u_waves = []
@@ -522,7 +439,7 @@ def _projector_set(Z: int, ns: int = 120, ks: int = 9) -> _ProjectorSet:
         factor_p = (1.0 - (-1.0) ** (n - l)) / 2.0
         factor_q = (1.0 + (-1.0) ** (n - l)) / 2.0
         fP, fQ = _eval_coeff_pair(P, Q, bsp_data, gr)
-        dw = gr * np.exp(-2.0 * Z * gr)
+        dw = np.exp(-2.0 * Z * gr)
         uP = factor_p * dw * fP
         uQ = factor_q * dw * fQ
         dn = float(np.sum(grw * (fP * uP + fQ * uQ)))
@@ -546,7 +463,7 @@ def _projector_set(Z: int, ns: int = 120, ks: int = 9) -> _ProjectorSet:
             S[i, j] = float(np.sum(grw * (Pi * u_waves[j][0] + Qi * u_waves[j][1])))
             A = semi_amplitude.get(k1, 0.0)
             V[i, j] = A * float(np.sum(
-                grw * (Pi * Pj + Qi * Qj) * r_exp_kernel))
+                grw * (Pi * Pj + Qi * Qj) * exp_kernel))
 
     D = np.zeros_like(S)
     for kappa in _KK_SE:
@@ -569,12 +486,12 @@ def _projector_set(Z: int, ns: int = 120, ks: int = 9) -> _ProjectorSet:
 def _u_on_grid(ps: _ProjectorSet, r: np.ndarray):
     """All projected functions on grid ``r``: (n_states, 2, len(r)).
 
-    Exact construction: ``u = factor · r·e^{−2Zr} · (P_a or Q_a)`` with
+    Exact construction: ``u = factor · e^{−2Zr} · (P_a or Q_a)`` with
     the hydrogenic orbital evaluated through its own B-spline expansion
     on ``r`` — no interpolation of tabulated values.
     """
     r = np.asarray(r, dtype=float)
-    dw = r * np.exp(-2.0 * ps.Z * r)
+    dw = np.exp(-2.0 * ps.Z * r)
     out = np.zeros((len(ps.states), 2, r.size))
     for a, ((P, Q), (factor_p, factor_q, dn)) in enumerate(
             zip(ps.waves, ps.u_factors, strict=True)):
@@ -594,7 +511,7 @@ class ShabaevBackend(SEBackend):
     reproduces the tabulated hydrogenic SE matrix elements
     ``⟨n1κ|V|n2κ⟩`` on the projection manifold (n ≤ 3,
     κ ∈ {−1, 1, −2, 2, −3}) exactly (within quadrature); off-manifold
-    and valence physics follows from the model's r·e^{−r/λ} local piece
+    and valence physics follows from the model's e^{−r/λ} local piece
     plus the separable rest.
 
     Point nucleus only (the extended-nucleus FSE correction table is
@@ -605,7 +522,7 @@ class ShabaevBackend(SEBackend):
     name = "shabaev"
     description = (
         "Shabaev-Tupitsyn-Yerokhin model QED operator (PRA 88, 012513, "
-        "2013; QEDMOD CPC 189, 175, 2015) — semi-local r*exp(-r/lam_C) "
+        "2013; QEDMOD CPC 189, 175, 2015) — semi-local exp(-r/lam_C) "
         "potential plus nonlocal separable projector, FSE-table "
         "calibrated (point nucleus, 3 <= Z <= 120)."
     )
@@ -632,7 +549,7 @@ class ShabaevBackend(SEBackend):
         matrix = np.zeros((len(orbitals), len(orbitals)))
 
         # --- semi-local part (κ-diagonal local potential) -------------
-        r_exp_kernel = gr.ravel() * np.exp(-C * gr.ravel())
+        exp_kernel = np.exp(-C * gr.ravel())
         for kappa in {orb[2] for orb in orbitals}:
             idx = [i for i, orb in enumerate(orbitals) if orb[2] == kappa]
             A = ps.semi_amplitude.get(kappa, 0.0)
@@ -641,8 +558,8 @@ class ShabaevBackend(SEBackend):
             p = np.array([waves[i][0].ravel() for i in idx])
             q = np.array([waves[i][1].ravel() for i in idx])
             matrix[np.ix_(idx, idx)] += A * (
-                (p * (weights * r_exp_kernel)) @ p.T
-                + (q * (weights * r_exp_kernel)) @ q.T)
+                (p * (weights * exp_kernel)) @ p.T
+                + (q * (weights * exp_kernel)) @ q.T)
 
         # --- nonlocal separable part ----------------------------------
         u = _u_on_grid(ps, gr.ravel())          # (n_states, 2, n_grid)

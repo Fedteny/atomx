@@ -295,16 +295,9 @@ class TestShabaevFull:
     def test_ne_ground_state_se_characterisation(self):
         """End-to-end Ne ground state through the full operator.
 
-        Characterisation, not a Mohr-tolerance gate: the model operator is
-        calibrated on the HYDROGENIC manifold (identity verified exactly in
-        ``test_manifold_calibration_identity``), and applied to screened SCF
-        orbitals its nonlocal term has large on-manifold cancellations that
-        amplify SCF-vs-hydrogenic differences — a documented model behaviour,
-        not a defect.  Measured 2026-12-25 (Ne, ns=50): total SE
-        shabaev 9.17e-3 Ha vs mohr 1.21e-2 Ha (-24 %); per-orbital 1s
-        semi 5.32e-3 + nl -4.10e-3 = 1.22e-3.  The gate here is that the
-        numbers stay finite, correctly signed on the dominating 1s semi
-        piece, and within an order of magnitude of Mohr."""
+        The previous 24% discrepancy was contaminated by projector
+        phase and radial-measure errors. Signed external checks are
+        in test_nist_spin_qed.py. Keep the original smoke test here."""
         from atomx.methods.dirac_fock import neon_subshells
         solver = DFSolver(Z=10, subshells=neon_subshells(), ns=50, ks=9,
                           exchange="hf")

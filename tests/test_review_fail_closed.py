@@ -7,7 +7,7 @@ import pytest
 
 def test_failed_dirac_reference_is_never_substituted_or_cached(monkeypatch):
     import atomx.methods.hydrogenic_reference as reference
-    from atomx.corrections.qedmod.shabaev import _hydrogenic_r_exp_integral_dirac_cached
+    from atomx.corrections.qedmod.shabaev import _hydrogenic_exp_integral_dirac_cached
 
     calls = []
 
@@ -15,17 +15,17 @@ def test_failed_dirac_reference_is_never_substituted_or_cached(monkeypatch):
         calls.append(args)
         raise ValueError("injected Dirac failure")
 
-    monkeypatch.setattr(reference, "hydrogenic_r_exp_integral_dirac", fail)
-    _hydrogenic_r_exp_integral_dirac_cached.cache_clear()
+    monkeypatch.setattr(reference, "hydrogenic_dirac_wavefunction", fail)
+    _hydrogenic_exp_integral_dirac_cached.cache_clear()
     try:
         for _ in range(2):
             with pytest.raises(RuntimeError, match=r"n=1, kappa=-1, Z=10") as raised:
-                _hydrogenic_r_exp_integral_dirac_cached(1, -1, 10)
+                _hydrogenic_exp_integral_dirac_cached(1, -1, 10)
             assert isinstance(raised.value.__cause__, ValueError)
         assert len(calls) == 2
-        assert _hydrogenic_r_exp_integral_dirac_cached.cache_info().currsize == 0
+        assert _hydrogenic_exp_integral_dirac_cached.cache_info().currsize == 0
     finally:
-        _hydrogenic_r_exp_integral_dirac_cached.cache_clear()
+        _hydrogenic_exp_integral_dirac_cached.cache_clear()
 
 
 def test_bad_mohr_interpolation_propagates(monkeypatch):

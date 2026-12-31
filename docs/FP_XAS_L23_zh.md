@@ -701,10 +701,10 @@ B 0.72）、Cu 氧化态线形阶梯（CuO 0.852 / Cu2O 0.806 / Cu 0.847）。
     - 已知边界：SC 收缩残差使 H_eff 仅近似旋转不变（μeV 级，精细结构 meV 尺度可忽略）；eig_spread_eV 是 stage-1 对角噪声的组内展宽，由组均值对称化；翻转 `qd_stage2` 默认绑定本验收，暂保持 opt-in。
   - 中间立场（stage-1 期间，已可退役）：对称性定义的组内，e_tot_sym 组均值 + SO QDPT 已给出按构造精确的 Oh 简并（Wigner–Eckart：真 H^(2) 在多重态上是标量）；缺失的只是不同多重态之间的关联交叉元对精细结构的二阶贡献。
 - **QED 模型算符：Shabaev 全算符（半局域 + 非局域投影）移植完成（`qed_se_method="shabaev"`，模块 `corrections/qedmod/fse.py` + `data/fse_tables.py`；2026-12-25）**：
-  - 内容：QEDMOD v7（Shabaev–Tupitsyn–Yerokhin, PRA 88, 012513 (2013)）忠实移植。FSE 表从 Fortran 源码 `fse_dat.f` 解析生成（点核 1313 条 Z=3..120 + FNS 605 条），Newton 4 点插值，κ=−1 含 Bethe-log 减除链（acl=137.0359895，1995 CODATA，与 QEDMOD 逐点一致）；投影流形 κ∈{−1,+1,−2,+2,−3}、n≤3（9 个类氢 Dirac 态）。
+  - 2026-12-31 核查 [QEDMOD v7](nist_spin/qed.md) 后修正了积分测度与投影相位。完整模型取点核 FSE 表，在五个 κ 通道上用半局域项和非局域投影再现同 κ 的有符号校准矩阵。有限核 FSE 表尚未接入这一路。
   - 锚点（预先规定）：**流形校准恒等式是严格门**——算符在其校准的类氢流形上必须精确重现 FSE SE 矩阵元：同 κ 到 1e-12 Ha（Z=10 实测 1.7e-14、Z=28 实测 3.1e-13），跨 κ 精确为 0。移植中发现并修复一个真缺陷：原始径向重叠 ⟨χ_κ|u_{κ_a}⟩ 在 κ_a≠κ 时非零，必须置零（旋量球谐函数的正交归一性），否则算符虚假耦合 κ 扇区。
   - 外部锚点：FSE 对角与 Mohr 表在 Z=5..54 一致到 1e-5..7e-4（相对），Z=92 退化到 ~1.3%（预期：不同从头计算方法）。
-  - 已知模型行为（非缺陷，不设 Mohr 容差门）：算符施加到屏蔽 SCF 轨道时非局域项在流形上有大相消，放大 SCF-类氢差异（Ne 实测：总量 9.17e-3 Ha vs Mohr 1.21e-2 Ha，−24%；1s 半局域 5.32e-3 + 非局域 −4.10e-3 = 1.22e-3 vs Mohr 5.54e-3）。Z 范围 3..120，界外求解时抛 ValueError。
+  - **撤回旧归因**。Ne 总自能比 Mohr 低约 24% 的旧结果受半径因子和相位错误影响。相同 ns=50 重算为 0.0111880 Ha，Mohr 为 0.0120864 Ha。用过 `shabaev` 或 `shabaev_local` 的计算须重跑。自动 Mohr 路径未变。本次没有重新求解 XAS。
   - 剩余：**Källén–Sabry 双圈 VP 已完成**（2026-12-25：`corrections/qed.py::_ks_spectral` 按 Karshenboim–Ivanov–Korzinin arXiv:1311.5784 Eqs. (9)–(10) verbatim 实现精确谱核（可约 + 不可约），`V_KS = -(2Zα/3π)(α/π) I_KS(2cr)/r`，大 x 走定义积分直算；锚点：μH 2P−2S irr 1.25298 + red 0.25495 = 1.50814 meV（Laporta–Jentschura arXiv:2403.07127 Eq. (74)），减约质量 μ = m_μm_p/(m_μ+m_p)；核恒等式 F_irr = 3v·g_LJ/(1−v²) 与 LJ2024 ImΠ_R^(2) 交叉验证；FR 拟合仅作回归锚，其 ln²x 小 x 分支为拟合 artifact（x≲1e-4 失效）已在测试中记为负锚）；**Wichmann–Kroll 已从 FG 简化拟合换成 FMN (1990) 解析近似**（2026-12-25：QEDMOD v7 `wk.f` 忠实移植，`V=c²·u_wk(cr)`，系数从 Fortran 源码解析进 `data/wk_coeffs.py`；无 Fortran 编译器，用分段边界连续性 + 排斥号 + 与 FG 拟合的量级表征验证，Ne 端对端 E_WK FMN 6.30e-7 Ha vs FG 5.69e-7 Ha；`wk_method="flambaum_ginges"` 保留旧行为）；FNS 表已移植未接线。
 - **多浴位 ED-DMFT（`atomx.embedding.multibath_ed`，`fp_nio_dmft_rerun.py U J nb`，`fp_nio_dmft_aim.py hyb_nb / jcond_nb / scan_nb3`；浴大小已收敛，结论仍为阴性）**：
   - 求解器：每个 (轨道, 自旋) 配 nb 个浴位。浴从 O 2p 窗口内按等权重分段投影得到（`project_bath_multi`）。由于浴是占据的，n_d ≤ 10 自然限制空穴数，(N, n_d, 空穴) 扇区枚举是严格的，不需截断。

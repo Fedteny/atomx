@@ -116,6 +116,48 @@ def nio():
     return {k: data["scores"][k]["main"] for k in labels}
 
 
+def measured_panels():
+    """Retain the first La prediction and add the expanded TDA on identical counts."""
+    from scipy.integrate import trapezoid
+
+    from docs.non_xas import compare, rixs
+
+    original = read(HERE.parent / "non_xas/comparison.json")["panels"]
+    expanded = read(HERE.parent / "nist_spin/la.json")
+    model = expanded["ns100_100Ha"]["n45_TDA"]["decay"]
+    panels = []
+    for tag, (meta, x, y) in rixs.films(rixs.records()).items():
+        scan = expanded["films"]["scans"][tag]
+        if any(scan[k] != meta[k] for k in ("id", "sha256", "data_sha256")):
+            raise ValueError("RIXS experiment changed")
+        curves = [y]
+        for m in (model, rixs.LIU):
+            curves.append(
+                rixs.profile(x, m["d1_eV"], m["splitting_eV"], m["ratio"], rixs.FWHM)
+            )
+        panel = compare.window(
+            f"La RIXS · {tag.upper()} · n=4,5 孔",
+            x,
+            *(a / trapezoid(a, x) for a in curves),
+            ["实验", "atomx 扩展 TDA", "LaAlO₃ 参照"],
+            "能量损失 (eV)",
+        )
+        np.testing.assert_allclose(
+            panel["R"],
+            [
+                scan["scores"][k]["absolute"]["R"]
+                for k in ("n45_TDA", "LaAlO3_transfer")
+            ],
+            atol=6e-8,
+            rtol=0,
+        )
+        panels.append(panel)
+    prior = original[6:]
+    for panel in prior:
+        panel["label"] = panel["label"].replace("面积归一", "仅 5p 孔")
+    return original[:6] + panels + prior
+
+
 def payload():
     matched = read(HERE / "matched.json")
     edges = matched["edges"]
@@ -151,7 +193,7 @@ def payload():
         xps.append(dict(name=name, **matched["xps"][method]))
     return dict(
         rows=rows,
-        panels=read(HERE.parent / "non_xas/comparison.json")["panels"],
+        panels=measured_panels(),
         counts=counts,
         groups=sub,
         edges=trimmed,

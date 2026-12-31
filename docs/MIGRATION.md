@@ -153,17 +153,19 @@ Z range is 3..120 (the table range); outside it the backend raises
 from the stub and must now expect the `ValueError` (or use `mohr` /
 `shabaev_local`, which cover those Z).
 
-Verification (predeclared): on the hydrogenic projection manifold
-(κ ∈ {−1, +1, −2, +2, −3}, n ≤ 3) the operator reproduces the calibrated
-FSE SE matrix elements exactly — same-κ to 1e-12 Ha, cross-κ exactly zero
-(the strict anchor; a real cross-κ coupling bug found during the port is
-fixed by zeroing the raw radial overlap for κ_a ≠ κ, angular orthonormality
-of the spinor spherical harmonities).  The FSE table diagonal agrees with
-the Mohr table to 1e-5..7e-4 relative for Z = 5..54, degrading to ~1.3 %
-at Z = 92 (expected: different ab-initio methods).  Applied to screened SCF
-orbitals the non-local term has large on-manifold cancellations that amplify
-SCF-vs-hydrogenic differences (measured Ne: total 9.17e-3 Ha vs Mohr
-1.21e-2 Ha) — documented model behaviour, not gated to a Mohr tolerance.
+#### Radial measure and FSE phases corrected on 2026-12-31
+
+Recompute results using either `shabaev` or `shabaev_local`, including
+correction stacks that select the local backend by default. QEDMOD stores
+rV and ru. Both are divided by r in its application routines. The physical
+local kernel in dr is exp(−cr). The full operator now also aligns hydrogenic
+inner lobes with the off-diagonal FSE table, preserving user orbital phases.
+The automatic Mohr and Indelicato choice is unchanged.
+
+The original hydrogenic calibration check could pass with both errors.
+We withdraw the interpretation of the old Ne −24% difference as intrinsic
+model behaviour. See the [outside-manifold verification](nist_spin/qed.md)
+for signed test matrices from QEDMOD, the new Ne result and limitations.
 
 ### Screened SE+VP wired into the L-edge XAS atomic path (2026-12-24)
 

@@ -29,7 +29,7 @@
 |同测|[NiO Ni K EXAFS](../spectra_tier2/exafs/nio/loss/README.md)|300 K，115 点，实测变号 8 次|弹性匹配 6 次，寿命加虚部 2 次，完整单极点 0 次|静态 FEFF10 匹配 8 次，F1 0.889|完整模型同号 64/115，FEFF10 为 105/115。固定静态谱对照十一温，主窗联合通过 0/11 与 2/11|
 |实验|[Cu L₂,₃ EELS](../non_xas/eels.md)|100 kV，3/3 mrad，930–970 eV|单芯损 r 0.315，加入实测低损后 0.901，R 0.0174|[EELS DB 实测](https://eelsdb.eu/spectra/copper-2/)，无外码同窗排名|932.7 eV 锚定，零损镜像解释约 80% 的 R 降幅，依赖实测响应。Lorentz 后 r 升到 0.907，R 恶化到 0.01825|
 |实验|[hBN B K ELNES](../non_xas/eels.md)|实测双峰距 7.0 eV|5×5×2 纵向粉末 singlet 卷积后 7.0 eV，r 0.826，R 0.1268|exciting 张量，IP 10.0 eV，r 0.890，R 0.0880|整窗仍落后 IP。首峰平移约 23 eV，仅验相对谱形|
-|同测|[XPS 新增多位点 1s](../non_xas/scan.md)|另 9 分子、16 条 CORE65|atomx + PySCF 的 PBE0 逐线 MAE 0.14746 eV，最大 0.6384|同组 evGW₀ 0.285，解收缩 SCAN 0.1175 eV|旧三列均值优势未推广到更强参照。臭氧中心氧与乙腈峰序未通过|
+|同测|[XPS 新增多位点 1s](../non_xas/scan.md)|另 9 分子、16 条 CORE65|atomx + PySCF 的 PBE0 逐线 MAE 0.14746 eV，最大 0.6384|同组 evGW₀ 0.285，解收缩 SCAN 0.1175 eV|旧三列均值优势未推广到更强参照。臭氧中心氧与乙腈峰序未通过。[UKS 自旋](../nist_spin/spin.md)超门 8/23|
 |同测|[分子 1s XPS](../spectra_tier2/xps/README.md)|CORE65 中 9 分子 14 线，真空能零|sf-X2C PBE0 ΔSCF 的 MAE 0.116 eV，去收缩 0.088|[同 14 线表 S1](https://doi.org/10.1021/acs.jpclett.9b03423.s001) 的 ΔSCF 0.247、evGW₀ 0.241、G₀W₀ 0.334 eV|本子集平均误差较低。使用 PySCF，主算最大 0.371 eV，仍超 0.22 eV 挑战值。未覆盖固体、卫星或完整 65 线|
 |实验|[Ne 原子 K 电离](../spectra_tier2/xps/README.md)|系列外推 870.33 eV|DF、Breit、模型 QED 共 869.324 eV|[中性 Ne 实验](https://doi.org/10.3847/1538-4357/836/2/166)|低 1.006 eV。径向收敛仍缺相关与连续态耦合|
 
@@ -40,8 +40,8 @@
 |实验|[NiO L₃ RIXS](../FP_XAS_L23_zh.md)|文献 d–d 损失约 1.1、1.8、3.0 eV|FP-Aci 加交换场 1.010、1.815、2.990 eV|同模型 XAS L₂ 双峰间距和强度比 1.24 eV / 1.27，实验 1.02 eV / 0.82|按三个锚各 ±0.5 eV 找峰，MAE 约 0.038 eV。浴模型可改善 XAS 却恶化 RIXS，尚无二维实验图排名|
 |外码|[Ni²⁺ RIXS 多偏振](../spectra_tier2/rixs/batched.md)|无实验，4 张 201×171 图|相对 L₂ 差最大 2.604×10⁻¹¹|[EDRIXS](https://arxiv.org/abs/1812.05735) 同参 d⁸|同一哈密顿量实现一致。未运行原生 Quanty|
 |外码|[LiF 带 RIXS](../EXCITING_REPRODUCTION_PLAN_zh.md)|20 个入射能的振子强度|与 BRIXS 差约 10⁻¹⁵|BRIXS / exciting 冻结 BSE 输入|检验转移与收缩，未证明独立屏蔽精度|
-|实验|[La N₄,₅ RIXS](../non_xas/rixs.md)|101.8 eV 入射，4 膜各 214 点|p/f 平均 r 0.509，R 1.017|LaAlO₃ 跨样品迁移参照 0.661、0.794|整窗落后，³D₁ 表列标签与迁移参照共用拟合假设|
-|同测|[Kα 双线线位](../non_xas/xes.md)|NIST Direct 5 对，Ne 合并峰另存|DF + Breit + 模型 QED 绝对 MAE 1.015 eV，分裂 0.1524|同表理论 0.400 和 0.1278 eV|逐线 2/10 较准。原子发射模型，未检验卫星强度|
+|实验|[La N₄,₅ RIXS](../nist_spin/la.md)|101.8 eV 入射，4 膜各 214 点|n=4,5 孔 TDA 平均 r 0.900，R 0.442|LaAlO₃ 跨样品迁移参照 0.661、0.794|四膜整窗均改善，绝对峰位仍高 52–91 meV。表列标签与迁移参照共用拟合假设|
+|同测|[Kα 双线线位](../nist_spin/README.md)|NIST Direct 5 对，Ne 合并峰另存|非局域自能、WK、频率增量与反冲的绝对 MAE 0.866 eV，分裂 0.1366|同表理论 0.400 和 0.1278 eV|逐线 2/10 较准。未检验卫星强度|
 |待验|[Kα 线形、Kβ、L 发射及 VtC](../EXCITED_STATE_SPECTRA_SOTA_AND_AGENT_PATH_zh.md)|缺同一实测发射谱|单孔 Kα 总强 1、分支 2∶1。d² Kβ′ 卫星 17.2%，NiO L 高损卫星 4.1%|Kβ 单极模型 0，NiO 关浴 0.1%|选择定则和消融有效，不能据此判断实验卫星或价带到芯态发射精度|
 |待验|[XMCD、XNLD 与 EMCD](../FP_XAS_L23_zh.md)|缺同几何二色实测谱|NiO 模型 2S_z 绝对值 1.98、L_z 绝对值 0.41|轨道求和规则通过，自旋规则未通过|磁矩量级不等于谱形验证。电子磁二色还需复混合响应与衍射几何|
 |外码|[Si 光学与价激发](../EXCITING_REPRODUCTION_PLAN_zh.md)|Si IPA 介电函数|ε₂ / Re ε 的 r 为 0.9928 / 0.9949|exciting 冻结参考，起峰差 0.0015 Ha|ABACUS 波函数，裸动量 f-sum 6.07/8。本行仅查外码。独立光学实验见下行，分子 QUEST 未排名|

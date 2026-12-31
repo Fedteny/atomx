@@ -28,11 +28,10 @@ Available backends
     deferred; use ``"shabaev_local"`` for precision on 1s.
 ``"shabaev_local"``
     Local part of the Shabaev–Tupitsyn–Yerokhin (2013) model operator,
-    ``A_κ · r · exp(−r·c)``, with ``A_κ(Z)`` calibrated against Mohr
+    ``A_κ · exp(−r·c)``, with ``A_κ(Z)`` calibrated against Mohr
     F(αZ).  Port of QEDMOD v7 ``se_pot.f:local_se_pot`` keeping
     atomx's Mohr tabulation as the authoritative reference data.
-    Handles κ ∈ {−1, +1, −2}; closes the Ne 1s FG gap (97 % of Mohr
-    vs 30 % for FG electric).
+    Handles the five s, p and d channels. See docs/nist_spin/qed.md.
 ``"shabaev"``
     Full Shabaev–Tupitsyn–Yerokhin (2013) model operator (semi-local +
     non-local projector), faithful port of QEDMOD v7 ``se_pot.f`` +

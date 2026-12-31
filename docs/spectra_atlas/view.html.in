@@ -101,7 +101,7 @@ details{padding-top:10px}summary{cursor:pointer;color:#285f83}svg{display:block;
 <div id="comparisonGraph"></div>
 <p id="comparisonR" aria-live="polite"></p>
 <p class="note" id="attribution"></p>
-<p class="note"><a href="../non_xas/README.md">六方向验收结果</a> · <a href="../non_xas/comparison.json">逐点对照及来源指纹</a>。所有曲线保留原始能量零点。R 越低越好。</p>
+<p class="note"><a href="../non_xas/README.md">六方向验收结果</a> · <a href="../non_xas/comparison.json">首轮逐点对照</a> · <a href="../nist_spin/la.md">La 多重态</a> · <a href="../nist_spin/README.md">Kα 双线与自旋</a>。所有曲线保留原始能量零点。R 越低越好。</p>
 </section>
 <section id="registry">
 <div class="flow"><h2>全谱证据表</h2><input type="search" id="find" aria-label="搜索证据" placeholder="搜索材料、谱种或方法"></div>
