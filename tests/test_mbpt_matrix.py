@@ -153,3 +153,32 @@ def test_matrix_external_space_rejects_nonorthogonal_or_mixed_kappa(core):
         build_mbpt2_matrix_self_energy(core, [target, target], reference_identity="same", virtual_kappas=(-1,))
     with pytest.raises(ValueError, match="same-kappa"):
         build_mbpt2_matrix_self_energy(core, [target, (P, Q, 1, e)], reference_identity="mixed", virtual_kappas=(-1,))
+
+
+def test_matrix_crossed_hole_tables_preserve_multishell_signed_terms():
+    """Distinct b, c and r expose an angular swap or incorrect radial crossing."""
+    from atomx.methods.dirac_fock import neon_subshells
+
+    core = DFSolver(Z=11, subshells=neon_subshells(), ns=40, ks=7,
+                    kinetic_balance=True).solve(tol=1e-8, max_iter=100)
+    assert core.converged
+    _, states = build_virtual_basis(core, -1, e_max=50., orthogonal_to_occupied=True)
+    targets = [(p, q, -1, e) for p, q, e in states[:2]]
+
+    def run(backend):
+        terms = []
+        build_mbpt2_matrix_self_energy(
+            core, targets, reference_identity="Na:VN", virtual_kappas=(-1, 1, -2, 2, -3),
+            n_virt_max=3, radial_backend=backend,
+            term_recorder=lambda p, r, d: terms.append((p, r, d)),
+        )
+        return terms
+
+    rows, reference = run("table"), run("scalar")
+    # Include exactly zero residues. A changed denominator or skipped
+    # diagram must not disappear through filtering in MatrixSelfEnergy.
+    assert len(rows) == 4 * (15 * 16 // 2) + 15 * (4 * 5 // 2)
+    assert any(d == "2h1p" and abs(r[0, 1]) > 1e-10 for _, r, d in rows)
+    for (pole, r, diagram), (p, control, d) in zip(rows, reference, strict=True):
+        assert (pole, diagram) == (p, d)
+        np.testing.assert_allclose(r, control, rtol=1e-11, atol=1e-13)

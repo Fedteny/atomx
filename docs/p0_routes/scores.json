@@ -1,0 +1,211 @@
+{
+  "sources": {
+    "cu_k_satellite_predict.py": "035e0c53e66bbd67464de7e785e4cd77ee1933f32d28bbd4c0dba2606fb6d48e",
+    "low.json": "e1ce732f9e4bbdf2c04cd4ec68133bf0bbd910c89f19c89a07dc8dfbc88be88e",
+    "ip16_32_tf.json": "6b8254686491ceb4a0e925576142ba109d086d69807a8f3bcecc7956bcedcd21",
+    "poles.json": "427fd95edfa2b27038f9907850da02aaaa548e33d47ebabba1d747027c3676a0",
+    "cu_k_satellites.py": "56932876efec7a2e66dba7119db6cbda5d2dec1b745ebb0b9016dfba925f170e",
+    "satellites.py": "f75d19e4daa543760463e6c083103dc183a99845d0f9a565f4f73dee31d143b3",
+    "cu_k_intrinsic.py": "b0ec6aac2bf78047a3cc7f8c6a57e8821996f5e7857f5aca9c91db973383b576",
+    "tier2_cu_predict.py": "4644d6bf3ec6a2ba6b0589e8eed1a0451d61d016bd6ce13189c96afaa13a0fbd",
+    "cu_k_bending.py": "2af55b4d67abcc505bb962241a40492f1305b023184592c3ad12feab8b0d6cee",
+    "closed_paths.py": "922fc968bfe8ce0aa04efe1df7a68d86fef7db6e5e16fe314e1131d077a53d7c",
+    "debye.py": "f357cdb223e87cfea55f7daaea511c84c42a2d361d033200e8d78a060c596d50",
+    "real_space.py": "11fabf1d5db17b5a6664b55852fa7775593abde6c466d65758b23272dbadf847",
+    "reciprocal.py": "93b40d4c619994e8608fa769201e7266f5d401a9bebe8752e29e1e5357aacc3d",
+    "tier2_cu_shells.py": "bb3d5f5d4e6ae98a77a0ee19601847d936f441f5a21d2a93dabd16f8bae1d90a"
+  },
+  "scoring": {
+    "cu_k_validation.py": "b56652f902b3d029c950d3a52e1892ba2931324dcd2b97105e231a9c885eb70a",
+    "tier2_cu_report.py": "fb96744bc7c01149421b3817b4e7e8ff7c4fd54f5cdde454f9e4c5891491d663",
+    "cu_k_temperature.py": "3671900bb521551421d3cf9fa3de6098b08da77f64ba1ca808f97ea2110c6c2f",
+    "cu_k_aps.py": "352db4c4127f4162e148850c0e319d75d3529a6b13db32b9fd214a36e7b6cd7b",
+    "cu_k_transfer_validation.py": "c9a68c9283fd369995d2dea27cb0042457669b10895fdbd6d76f1c63b86252c4",
+    "excited_cu_score.py": "5b45170040310617fb3ab7737071e065db622d8687b23d916086de4654912f33"
+  },
+  "inputs": {
+    "Cu/Cu_foil_011K_Cu_K-edge.dat": "79e547e42c7a12175307970cfb7d908b81ff0147f3459b6a1873bd403a5f5e1d",
+    "Cu/Cu_foil_050K_Cu_K-edge.dat": "2fb1e43339be3fe0ae3382a4b866ebd8c0c16df0e720c149c09f829d1be23c4d",
+    "Cu/Cu_foil_100K_Cu_K-edge.dat": "31628827de19b181b1b8ab9368bd8ef321b5436b33af2714ebe28f1d852b2861",
+    "Cu/Cu_foil_150K_Cu_K-edge.dat": "9cd0803a18d401c060010f25964f5dd0ce6f5a4e8c2dda90835cc7581634c074",
+    "Cu/Cu_foil_175K_Cu_K-edge.dat": "9a6fa43617246b3fe85e74a54b9475662102d3ff932255cb34350eb0e56db8a8",
+    "Cu/Cu_foil_200K_Cu_K-edge.dat": "f57aa3bf0b68a84add83ed935b1760d35921ed7b552b7c154587d1cc4166e086",
+    "Cu/Cu_foil_225K_Cu_K-edge.dat": "fa05e82ecb9c737622eaab2dd181b8a9f8fff2d13e0b801b13cec5ce24516d23",
+    "Cu/Cu_foil_250K_Cu_K-edge.dat": "63574ab3be45e6d47d88b203f85abf69c05d53c7afe49fb49c6991be880e94b7",
+    "Cu/Cu_foil_275K_Cu_K-edge.dat": "063d9d6980ad6cec536dc289cc7eeb8e925b242af856846d8bcb9ab628bd1da9",
+    "Cu/Cu_foil_293K_Cu_K-edge.dat": "c4818dd4af5100a87c26b3f38cf60953a16f25150421426f9f5b7b0016e053d1",
+    "xas-database/xaslib/89_Cu_Foil_rt_2016Foils_13IDE_01.xdi": "d99483b3550716f4f0ca0b4a3ccaa7412d2fe10bf40e70535d48e62ecde16019",
+    "webapp/xasnorm.py": "6d5f24b72e537514db12e37082ef719123fe68c59996efd1c1c96078bb332c3b",
+    "cu_metal_rt.xdi": "17b7076f1c3b5eccfa76dc6a7b3d26ea1fd388fa27f621a058779f70b71351d6",
+    "dispersion/tf32.csv": "04b970f704f99656f1aa4d50246c46c33280f508941322a5b4d1cc483cf04ff3",
+    "exafs/six_temperatures.csv": "118634ce46959cb649560e60afb175bde7d9754f242f7a0fbd59f11837e4a3f9"
+  },
+  "references": {
+    "docs/spectra_tier2/kgrid/score.py": "fb5f5dfa66e42b6eb29ca97cdea7a800ce91550a6e8d827e015cb35a430fdfa9",
+    "scripts/cu_k_heldout.py": "daee956384b0a900f2e3165ad6fc250b3fc380a11398557f808f6695affff92c",
+    "docs/spectra_tier2/satellites/report.json": "b501dd327a1078c899755b06c228a0804f9e23e97947f1c2a1a354e3a42ae0de",
+    "docs/spectra_tier2/satellites/feff_control.json": "e5ed62b839120ffac99e14a3ef32aa181eb0779f3bfac6242a6fb7f043cc24e8",
+    "docs/spectra_tier2/heldout/report.json": "ece84f544cfaa3304c3e56fe6dfc5bb0110cd1c6d61f750b0a47e56fa235e9cc",
+    "docs/spectra_tier2/heldout/frozen.json": "c3b4ed3bff2e9d141fc37b87b9a9ea104a5d99e3cc2a4390df6b3423cb3e7afa"
+  },
+  "ten_max_abs": {
+    "chi_input": 8.835987497235465e-14,
+    "chi": 1.757101408816908e-14,
+    "available": 0.0
+  },
+  "cold_max_abs": {
+    "chi_input": 8.835987497235465e-14,
+    "chi": 1.757101408816908e-14,
+    "available": 0.0
+  },
+  "max_metric_change": {
+    "R": 2.2593038551121936e-14,
+    "high_R": 2.32314167902814e-14,
+    "pearson_r": 7.993605777301127e-15,
+    "high_pearson_r": 7.216449660063518e-15,
+    "amplitude": 2.120525977034049e-14,
+    "high_amplitude": 3.530509218307998e-14
+  },
+  "lower_R_vs_common_kernel": {
+    "R": 8,
+    "high_R": 17
+  },
+  "scores": {
+    "11": {
+      "pearson_r": 0.9763785305217385,
+      "R": 0.10352379293421156,
+      "amplitude": 0.738124562760366,
+      "high_amplitude": 0.8139048938007826,
+      "high_R": 0.07726348029964972,
+      "high_pearson_r": 0.9743139679136876
+    },
+    "50": {
+      "pearson_r": 0.97867403332414,
+      "R": 0.10114439038903142,
+      "amplitude": 0.7360162133994644,
+      "high_amplitude": 0.8124492420780176,
+      "high_R": 0.07187290766173779,
+      "high_pearson_r": 0.9778180334313509
+    },
+    "100": {
+      "pearson_r": 0.9834881859671791,
+      "R": 0.09227487470706623,
+      "amplitude": 0.7395781298104935,
+      "high_amplitude": 0.8223657005769058,
+      "high_R": 0.055715690229195515,
+      "high_pearson_r": 0.9854653656648518
+    },
+    "150": {
+      "pearson_r": 0.98526572557695,
+      "R": 0.0864266908058937,
+      "amplitude": 0.7461897829824822,
+      "high_amplitude": 0.8393568511246354,
+      "high_R": 0.04448330065540031,
+      "high_pearson_r": 0.9889300723485132
+    },
+    "175": {
+      "pearson_r": 0.9853287371716718,
+      "R": 0.0851405891503719,
+      "amplitude": 0.7486735638453776,
+      "high_amplitude": 0.8470166582143478,
+      "high_R": 0.041465465209886095,
+      "high_pearson_r": 0.9893350762514348
+    },
+    "200": {
+      "pearson_r": 0.984937684663784,
+      "R": 0.08425644014675757,
+      "amplitude": 0.7518016255766039,
+      "high_amplitude": 0.8557591968089231,
+      "high_R": 0.039664247038220475,
+      "high_pearson_r": 0.9889731637251087
+    },
+    "225": {
+      "pearson_r": 0.9843282101412751,
+      "R": 0.08352101938329556,
+      "amplitude": 0.755378547510819,
+      "high_amplitude": 0.8648681821156264,
+      "high_R": 0.038935877459436635,
+      "high_pearson_r": 0.9880439965304043
+    },
+    "250": {
+      "pearson_r": 0.9835107410202177,
+      "R": 0.08194883846835756,
+      "amplitude": 0.7616123735277346,
+      "high_amplitude": 0.8785584706707155,
+      "high_R": 0.03794907341703036,
+      "high_pearson_r": 0.9868156035988986
+    },
+    "275": {
+      "pearson_r": 0.9826870829698597,
+      "R": 0.08202558269400964,
+      "amplitude": 0.7642906981392124,
+      "high_amplitude": 0.8861173590398086,
+      "high_R": 0.03863814310089487,
+      "high_pearson_r": 0.9855555129645817
+    },
+    "293": {
+      "pearson_r": 0.9821656989970811,
+      "R": 0.082403763872926,
+      "amplitude": 0.765253359861421,
+      "high_amplitude": 0.8908604456978677,
+      "high_R": 0.03965885567263025,
+      "high_pearson_r": 0.984495536177406
+    },
+    "cooling": {
+      "pearson_r": 0.9365877101026984,
+      "R": 0.19149210191290622,
+      "amplitude": 0.6749270751791315,
+      "high_amplitude": 0.7202683579658183,
+      "high_R": 0.1754526386764773,
+      "high_pearson_r": 0.9335514745290403
+    },
+    "aps89_derivative": {
+      "pearson_r": 0.9005216594167519,
+      "R": 0.20881372407333867,
+      "amplitude": 0.7614890719903792,
+      "high_amplitude": 0.9221385579823499,
+      "high_R": 0.08033027743706295,
+      "high_pearson_r": 0.9684338266873914
+    },
+    "aps89_scan_header": {
+      "pearson_r": 0.8320868415543186,
+      "R": 0.3183860161913308,
+      "amplitude": 0.7324768948494561,
+      "high_amplitude": 0.9041172921017135,
+      "high_R": 0.137300752164972,
+      "high_pearson_r": 0.9447629549613139
+    },
+    "aps92_derivative": {
+      "pearson_r": 0.9346155490377566,
+      "R": 0.14080029601737246,
+      "amplitude": 0.8152535880175831,
+      "high_amplitude": 0.9685295004559364,
+      "high_R": 0.10137428707946078,
+      "high_pearson_r": 0.9589374525670691
+    },
+    "aps92_scan_header": {
+      "pearson_r": 0.9202228366626924,
+      "R": 0.16448031636732746,
+      "amplitude": 0.814662646550966,
+      "high_amplitude": 0.9505409191324069,
+      "high_R": 0.13804699216603603,
+      "high_pearson_r": 0.9395497059090132
+    },
+    "nsls91_derivative": {
+      "pearson_r": 0.9416826430054334,
+      "R": 0.13780756941178474,
+      "amplitude": 0.7850465153135379,
+      "high_amplitude": 0.8724782037177033,
+      "high_R": 0.09871176575840569,
+      "high_pearson_r": 0.9571283824753516
+    },
+    "nsls91_nearest_header": {
+      "pearson_r": 0.9754563627773981,
+      "R": 0.08591094569606778,
+      "amplitude": 0.782100816915758,
+      "high_amplitude": 0.8899834255410465,
+      "high_R": 0.032025200961273856,
+      "high_pearson_r": 0.9897811835247493
+    }
+  }
+}

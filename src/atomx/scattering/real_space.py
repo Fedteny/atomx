@@ -187,11 +187,12 @@ def _translation_blocks(vectors, k_grid, lmax, *, leg_factor=None):
         waves = ang * h[rank]
         if weights is not None:
             waves *= weights[i]
-        unique = np.empty((len(length) * n, n), complex)
+        unique = np.empty((len(length), n * n), complex)
         # Limit sparse × dense temporary storage for extended clusters.
         for start in range(0, len(length), 64):
-            chunk = (coeff @ waves[:, start : start + 64]).T
-            unique[start * n : (start + len(chunk)) * n] = chunk.reshape(-1, n)
+            # Keep the flattened (receiver, emitter) axis until after the
+            # transpose has been written into the contiguous destination.
+            unique[start : start + 64] = (coeff @ waves[:, start : start + 64]).T
         yield unique.reshape(-1, n, n)
         del unique
 

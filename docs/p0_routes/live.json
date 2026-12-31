@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "sources": {
+      "cu_k_satellite_predict.py": "035e0c53e66bbd67464de7e785e4cd77ee1933f32d28bbd4c0dba2606fb6d48e",
+      "low.json": "e1ce732f9e4bbdf2c04cd4ec68133bf0bbd910c89f19c89a07dc8dfbc88be88e",
+      "ip16_32_tf.json": "6b8254686491ceb4a0e925576142ba109d086d69807a8f3bcecc7956bcedcd21",
+      "poles.json": "427fd95edfa2b27038f9907850da02aaaa548e33d47ebabba1d747027c3676a0",
+      "cu_k_satellites.py": "56932876efec7a2e66dba7119db6cbda5d2dec1b745ebb0b9016dfba925f170e",
+      "satellites.py": "f75d19e4daa543760463e6c083103dc183a99845d0f9a565f4f73dee31d143b3",
+      "cu_k_intrinsic.py": "b0ec6aac2bf78047a3cc7f8c6a57e8821996f5e7857f5aca9c91db973383b576",
+      "tier2_cu_predict.py": "4644d6bf3ec6a2ba6b0589e8eed1a0451d61d016bd6ce13189c96afaa13a0fbd",
+      "cu_k_bending.py": "2af55b4d67abcc505bb962241a40492f1305b023184592c3ad12feab8b0d6cee",
+      "closed_paths.py": "922fc968bfe8ce0aa04efe1df7a68d86fef7db6e5e16fe314e1131d077a53d7c",
+      "debye.py": "f357cdb223e87cfea55f7daaea511c84c42a2d361d033200e8d78a060c596d50",
+      "real_space.py": "11fabf1d5db17b5a6664b55852fa7775593abde6c466d65758b23272dbadf847",
+      "reciprocal.py": "93b40d4c619994e8608fa769201e7266f5d401a9bebe8752e29e1e5357aacc3d",
+      "tier2_cu_shells.py": "bb3d5f5d4e6ae98a77a0ee19601847d936f441f5a21d2a93dabd16f8bae1d90a"
+    },
+    "workers": 4,
+    "executor": "process",
+    "refine": true,
+    "model": "Cu TF 32 poles + 60 bends + intrinsic point-hole satellites",
+    "grid": "k in inverse angstroms, T in K, unweighted signed chi",
+    "theta_K": 343,
+    "lmax": 12,
+    "sites": 177,
+    "half_length_A": 8,
+    "shift_eV": 0,
+    "step_eV": 0.01,
+    "mean_count": 0.3903920822401963,
+    "overflow": 0.00026809660075255426
+  },
+  "driver": "0c319e0840f9ff7c1c7b206f9f368d1a5a991981fa8002289aa6b2c87ba9343a",
+  "reference": "5b68d0f3e649563440d6429475b168039c93fed75d4c11152b192ca3b3765a61",
+  "max_abs": {
+    "chi_input": 8.835987497235465e-14,
+    "chi": 1.757101408816908e-14
+  },
+  "max_residual": 9.992852973489635e-14
+}

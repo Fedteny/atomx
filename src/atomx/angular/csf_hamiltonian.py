@@ -1572,6 +1572,30 @@ def verify_csf_span(patterns, j2, csf_mat) -> None:
 # Public entry point
 # ---------------------------------------------------------------------------
 
+def _block_projection(signatures, groups, canonical_patterns, j2, verify):
+    """Shared sparse CSF projection and map back to the caller's order."""
+    # ``block_terms`` and ``csf_block_matrix`` canonicalise the pattern order
+    # (sorted), so the projected matrix comes back with the columns permuted
+    # relative to ``signatures``.  Undo that permutation: callers index H by
+    # the CSF list they passed in.
+    start: dict[tuple, int] = {}
+    col = 0
+    for pattern in canonical_patterns:
+        start[pattern] = col
+        col += len(groups[pattern])
+    seen: dict[tuple, int] = {}
+    perm = []
+    for sig in signatures:
+        stop = seen.get(sig.pattern, 0)
+        seen[sig.pattern] = stop + 1
+        perm.append(start[sig.pattern] + stop)
+    sig_groups = tuple(tuple(groups[p]) for p in canonical_patterns)
+    csf_mat = csf_block_matrix(canonical_patterns, j2, sig_groups, sparse=True)
+    if verify:
+        _verify_cached(canonical_patterns, j2, sig_groups)
+    return csf_mat, perm
+
+
 def exact_block_matrix(signatures, evaluate_integral, *,
                        max_determinants: int = MAX_BLOCK_DETERMINANTS,
                        verify: bool = True,
@@ -1649,25 +1673,7 @@ def exact_block_matrix(signatures, evaluate_integral, *,
         canonical_patterns, slices = structure.patterns, structure.slices
     else:
         canonical_patterns, dets, slices, labels = _block_basis(patterns, j2, max_determinants)
-    # ``block_terms`` and ``csf_block_matrix`` canonicalise the pattern order
-    # (sorted), so the projected matrix comes back with the columns permuted
-    # relative to ``signatures``.  Undo that permutation: callers index H by
-    # the CSF list they passed in.
-    start: dict[tuple, int] = {}
-    col = 0
-    for pattern in canonical_patterns:
-        start[pattern] = col
-        col += len(groups[pattern])
-    seen: dict[tuple, int] = {}
-    perm = []
-    for sig in signatures:
-        stop = seen.get(sig.pattern, 0)
-        seen[sig.pattern] = stop + 1
-        perm.append(start[sig.pattern] + stop)
-    sig_groups = tuple(tuple(groups[p]) for p in canonical_patterns)
-    csf_mat = csf_block_matrix(canonical_patterns, j2, sig_groups, sparse=True)
-    if verify:
-        _verify_cached(canonical_patterns, j2, sig_groups)
+    csf_mat, perm = _block_projection(signatures, groups, canonical_patterns, j2, verify)
     if angular_storage == 'streamed':
         h_det = _streamed_determinant_matrix(
             dets, labels, evaluate_integral, breit_evaluator=breit_evaluator,

@@ -5,7 +5,7 @@ reference.  The correlation energy is
 
     E^(2) = − Σ_{a≤b core} Σ_{r≤s virt}
                 (1+δ_ab)^{-1} (1+δ_rs)^{-1}
-                · Σ_J (2J+1) [V_J(abrs) − V_J(absr)]^2
+                · Σ_J (2J+1) [V_J(abrs) − (−1)^{j_r+j_s−J} V_J(absr)]^2
                 / (ε_r + ε_s − ε_a − ε_b)
 
 with the J-coupled two-particle Coulomb matrix element
@@ -197,6 +197,17 @@ def _build_closed_shell_fock(
     H, S
         Generalised eigenvalue pair, ready for ``solve_dirac``.
     """
+    return _build_closed_shell_focks(
+        scf_result, [kappa], cache=cache, potential_mode=potential_mode
+    )[kappa]
+
+
+def _build_closed_shell_focks(scf_result, kappas, *, cache, potential_mode):
+    """Stream each shell/rank operator once into all compatible κ fields.
+
+    Per-field addition order is unchanged. The output matrices are local to
+    this reference. No source-dependent data enter the shared geometry cache.
+    """
     bsp_data = scf_result._bsp_data
     if bsp_data is None:
         raise ValueError(
@@ -212,12 +223,11 @@ def _build_closed_shell_fock(
         nuclear_potential_func = scf_result.provenance.get("nuclear_potential_func")
 
     # One-electron H₀ + S
-    H, S = build_dirac_matrices(ns_full, kappa, Z, bsp_data, nuclear_potential_func)
+    fields = {ka: build_dirac_matrices(ns_full, ka, Z, bsp_data, nuclear_potential_func)
+              for ka in kappas}
 
     if cache is None:
         cache = ConvolCache(bsp_data)
-
-    tj_kappa = twoj_of_kappa(kappa)
 
     # ── V^{N-1} bookkeeping ─────────────────────────────────────────
     # Subtract one electron from the OUTERMOST occupied subshell to
@@ -265,34 +275,29 @@ def _build_closed_shell_fock(
 
         # ── Direct: k=0 only on closed shell ────────────────────────
         V_PP, V_QQ = compute_direct_potential_cell(Pb, Qb, bsp_data, 0, cache=cache)
-        coef_d = q_b
-        nsp_p = V_PP.shape[0]
-        nsq_q = V_QQ.shape[0]
-        H[:nsp_p, :nsp_p] += coef_d * V_PP
-        H[ns_full:ns_full + nsq_q, ns_full:ns_full + nsq_q] += coef_d * V_QQ
+        by_rank = {}
+        for ka, (H, _) in fields.items():
+            H[:ns_full, :ns_full] += q_b * V_PP
+            H[ns_full:, ns_full:] += q_b * V_QQ
+            tj_ka = twoj_of_kappa(ka)
+            for k in _allowed_k_range(ka, kb):
+                lam = exchange_lambda(ka, kb, k)
+                if abs(lam) < 1e-15:
+                    continue
+                coef = -q_b * lam / ((tj_ka + 1) * (tj_b + 1))
+                by_rank.setdefault(k, []).append((H, coef))
 
-        # ── Exchange: sum over allowed k ────────────────────────────
-        for k in _allowed_k_range(kappa, kb):
-            lam = exchange_lambda(kappa, kb, k)
-            if abs(lam) < 1e-15:
-                continue
-            # Closed-shell exchange coefficient for orbital with κ
-            # from a fully filled subshell with κ_b:
-            #   c^k_x = − q_b · Λ^k / [(2j_κ+1)(2j_b+1)]
-            #         = − Λ^k / (2j_κ+1)   when q_b = 2j_b+1.
-            coef_x = - q_b * lam / ((tj_kappa + 1) * (tj_b + 1))
-
+        for k in sorted(by_rank):
             K_PP, K_QQ, K_PQ, K_QP = compute_exchange_matrix_cell(
                 Pb, Qb, Pb, Qb, bsp_data, k, cache=cache
             )
-            nsp_k = K_PP.shape[0]
-            nsq_k = K_QQ.shape[0]
-            H[:nsp_k, :nsp_k] += coef_x * K_PP
-            H[ns_full:ns_full + nsq_k, ns_full:ns_full + nsq_k] += coef_x * K_QQ
-            H[:ns_full, ns_full:] += coef_x * K_PQ
-            H[ns_full:, :ns_full] += coef_x * K_QP
+            for H, coef in by_rank[k]:
+                H[:ns_full, :ns_full] += coef * K_PP
+                H[ns_full:, ns_full:] += coef * K_QQ
+                H[:ns_full, ns_full:] += coef * K_PQ
+                H[ns_full:, :ns_full] += coef * K_QP
 
-    return H, S
+    return fields
 
 
 # ---------------------------------------------------------------------------
@@ -327,13 +332,17 @@ def build_virtual_basis(
         continuum threshold), sorted by increasing energy.  Includes
         bound + pseudo-continuum positive-energy states.
     """
+    H, S = _build_closed_shell_fock(scf_result, kappa, cache=cache,
+                                     potential_mode=potential_mode)
+    return _virtual_basis_from_fock(scf_result, kappa, H, S, e_max, orthogonal_to_occupied)
+
+
+def _virtual_basis_from_fock(scf_result, kappa, H, S, e_max, orthogonal_to_occupied):
+    """Apply identical generalized eigensolve and root gates to each field."""
     bsp_data = scf_result._bsp_data
     ns_full = bsp_data["ns"]
     nsp = bsp_data.get("nsp", ns_full)
     nsq = bsp_data.get("nsq", ns_full)
-
-    H, S = _build_closed_shell_fock(scf_result, kappa, cache=cache,
-                                     potential_mode=potential_mode)
     stored = [(P, Q, sh) for (P, Q, q), sh in zip(
         scf_result.orbitals_raw.get(kappa, []),
         [s for s in scf_result.subshells if s.kappa == kappa], strict=True)
@@ -497,8 +506,11 @@ def mbpt2_energy(
     ]
 
     occ_basis: Dict[int, List[Tuple[np.ndarray, np.ndarray, float, str]]] = {}
-    virt_basis: Dict[int, List[Tuple[np.ndarray, np.ndarray, float]]] = {}
+    virt_stacks: Dict[int, Tuple[np.ndarray, np.ndarray, np.ndarray]] = {}
+    n_virtuals = {}
 
+    fields = _build_closed_shell_focks(
+        scf_result, kappa_list, cache=cache, potential_mode="VN")
     for kappa in kappa_list:
         # V^N for the virtuals: the MBPT(2) denominators
         # ``ε_a + ε_b − ε_i − ε_j`` must come from ONE one-particle
@@ -509,9 +521,9 @@ def mbpt2_energy(
         # the literature MP2/CBS −0.0372), driving the total 8 mHa *below*
         # the exact ground state.  With V^N, E2 = −0.03722 Ha.
         # See docs/archive/2026-09/PHYSICS_NUMERICS_REVIEW_2026-09-19.md finding H4/M6.
-        occ, virt = build_virtual_basis(scf_result, kappa, cache=cache,
-                                          e_max=e_virt_max,
-                                          potential_mode="VN")
+        occ, virt = _virtual_basis_from_fock(
+            scf_result, kappa, *fields.pop(kappa), e_max=e_virt_max,
+            orthogonal_to_occupied=False)
         # Occupied ε from the converged N-electron SCF, consistent with
         # the virtuals' Hamiltonian (Sapirstein-Johnson-Blundell).
         kappa_subshells = [s for s in scf_result.subshells if s.kappa == kappa]
@@ -529,7 +541,12 @@ def mbpt2_energy(
         if n_virt_max is not None:
             virt = virt[:n_virt_max]
         occ_basis[kappa] = occ_with_labels
-        virt_basis[kappa] = virt
+        n_virtuals[kappa] = len(virt)
+        # Build once per κ, reusing the columns across all occupied pairs.
+        if virt:
+            virt_stacks[kappa] = (np.column_stack([v[0] for v in virt]),
+                                  np.column_stack([v[1] for v in virt]),
+                                  np.array([v[2] for v in virt]))
 
     # ── Two-particle MBPT(2) sum ───────────────────────────────────
     E_corr = 0.0
@@ -553,7 +570,7 @@ def mbpt2_energy(
                     pair_E = _mbpt2_pair_contribution(
                         Pa, Qa, eps_a, kappa_a,
                         Pb, Qb, eps_b, kappa_b,
-                        virt_basis, kappa_list,
+                        virt_stacks, kappa_list,
                         bsp_data, cache,
                         multipole_max=multipole_max,
                         same_ab=same_ab,
@@ -569,7 +586,7 @@ def mbpt2_energy(
     return MBPT2Result(
         correlation_energy=E_corr,
         pair_contributions=pair_contribs,
-        n_virtuals={k: len(v) for k, v in virt_basis.items()},
+        n_virtuals=n_virtuals,
         kappa_max=kappa_max,
         n_max=n_virt_max,
         cpu_seconds=elapsed,
@@ -599,10 +616,20 @@ def _label_recorder(recorder, lab_a: str, lab_b: str):
     return _cb
 
 
+def _recouple_table(tj_a, tj_b, tj_r, tj_s, tJ, multipoles):
+    """One signed J-coupled amplitude over all radial columns in a channel."""
+    value = 0.0
+    for k, X in multipoles.items():
+        sj = _wigner_6j(tj_a, tj_b, tJ, tj_s, tj_r, 2 * k)
+        if abs(sj) >= 1e-15:
+            value = value + sj * X
+    return (-1) ** ((tj_b + tj_r + tJ) // 2) * value
+
+
 def _mbpt2_pair_contribution(
     Pa, Qa, eps_a, kappa_a,
     Pb, Qb, eps_b, kappa_b,
-    virt_basis: Dict[int, List[Tuple[np.ndarray, np.ndarray, float]]],
+    virt_stacks: Dict[int, Tuple[np.ndarray, np.ndarray, np.ndarray]],
     kappa_list: List[int],
     bsp_data,
     cache: ConvolCache,
@@ -630,21 +657,9 @@ def _mbpt2_pair_contribution(
         Mk = M_ab.get(k)
         if Mk is None:
             Mk = build_slater_rk_bilinear(Pa, Qa, Pb, Qb, bsp_data, k,
-                                          cache=cache)
+                                          cache=cache, factored=True)
             M_ab[k] = Mk
         return Mk
-
-    # Stacked virtual coefficient columns per κ (GEMM operands)
-    virt_stacks: Dict[int, Tuple[np.ndarray, np.ndarray]] = {}
-
-    def _stack(kappa):
-        st = virt_stacks.get(kappa)
-        if st is None:
-            vl = virt_basis[kappa]
-            st = (np.column_stack([v[0] for v in vl]),
-                  np.column_stack([v[1] for v in vl]))
-            virt_stacks[kappa] = st
-        return st
 
     for ka_r, kappa_r in enumerate(kappa_list):
         # Triangle on (j_a, k, j_r) for at least one k ⇒ skip if range empty
@@ -695,103 +710,64 @@ def _mbpt2_pair_contribution(
             Ck_as = {k: reduced_C_jj(kappa_a, kappa_s, k) for k in k_e_list}
             Ck_br = {k: reduced_C_jj(kappa_b, kappa_r, k) for k in k_e_list}
 
-            # Loop over virtuals (r in κ_r, s in κ_s)
-            virt_r = virt_basis[kappa_r]
-            virt_s = virt_basis[kappa_s]
-            if not virt_r or not virt_s:
+            if kappa_r not in virt_stacks or kappa_s not in virt_stacks:
                 continue
-            CP_r, CQ_r = _stack(kappa_r)
-            CP_s, CQ_s = _stack(kappa_s)
-            # Whole-channel Slater tables: Rd[k][r, s] = R^k(a r, b s),
-            # Re[k][r, s] = R^k(a s, b r).  Same Ck gates as the scalar path.
-            Rd_tab = {
-                k: compute_slater_rk_table(_M(k), CP_r, CQ_r, CP_s, CQ_s)
+            CP_r, CQ_r, er = virt_stacks[kappa_r]
+            CP_s, CQ_s, es = virt_stacks[kappa_s]
+            # Each multipole table is independent of J. A swap within
+            # one κ block is its transpose, even for distinct bra states.
+            xd = {
+                k: (Ck_ar[k] * Ck_bs[k])
+                * compute_slater_rk_table(_M(k), CP_r, CQ_r, CP_s, CQ_s)
                 for k in k_d_list
                 if abs(Ck_ar[k]) >= 1e-15 and abs(Ck_bs[k]) >= 1e-15
             }
-            Re_tab = {
-                k: compute_slater_rk_table(_M(k), CP_s, CQ_s, CP_r, CQ_r).T
-                for k in k_e_list
-                if abs(Ck_as[k]) >= 1e-15 and abs(Ck_br[k]) >= 1e-15
-            }
-            for orb_r_idx, (_Pr, _Qr, eps_r) in enumerate(virt_r):
-                for orb_s_idx, (_Ps, _Qs, eps_s) in enumerate(virt_s):
-                    # Avoid double counting r↔s when κ_r == κ_s
-                    if kappa_r == kappa_s and orb_r_idx > orb_s_idx:
-                        continue
-                    same_rs = (kappa_r == kappa_s and orb_r_idx == orb_s_idx)
-                    norm_rs = 2.0 if same_rs else 1.0
+            same_block = kappa_r == kappa_s
+            if same_block:
+                xe = {k: block.T for k, block in xd.items()}
+            else:
+                xe = {
+                    k: (Ck_as[k] * Ck_br[k])
+                    * compute_slater_rk_table(_M(k), CP_s, CQ_s, CP_r, CQ_r).T
+                    for k in k_e_list
+                    if abs(Ck_as[k]) >= 1e-15 and abs(Ck_br[k]) >= 1e-15
+                }
+            if not xd and not xe:
+                continue
 
-                    delta_eps = eps_r + eps_s - eps_a - eps_b
-                    if abs(delta_eps) < 1e-10:
-                        continue
+            # The angular factors are constant across each (κ_r,κ_s)
+            # rectangle. Interfere the two signed amplitudes *before*
+            # squaring, just as in the scalar _pair_v_J reference.
+            numerator = np.zeros((len(er), len(es)))
+            for tJ in range(tJ_lo, tJ_hi + 1, 2):
+                vd = _recouple_table(tj_a, tj_b, tj_r, tj_s, tJ, xd)
+                ve = _recouple_table(tj_a, tj_b, tj_s, tj_r, tJ, xe)
+                amp = vd - (-1) ** ((tj_r + tj_s - tJ) // 2) * ve
+                numerator += (tJ + 1) * amp * amp
 
-                    # Direct Slater integrals R^k_d(abrs)
-                    Rd: Dict[int, float] = {
-                        k: tab[orb_r_idx, orb_s_idx]
-                        for k, tab in Rd_tab.items()
-                    }
-                    # Exchange Slater integrals R^k_e(absr)
-                    Re: Dict[int, float] = {
-                        k: tab[orb_r_idx, orb_s_idx]
-                        for k, tab in Re_tab.items()
-                    }
+            delta = er[:, None] + es[None, :] - eps_a - eps_b
+            included = ~(np.abs(delta) < 1e-10)
+            denominator = norm_ab * delta
+            if same_block:
+                included = np.triu(included)
+                np.fill_diagonal(denominator, 2 * denominator.diagonal())
+            terms = np.divide(-numerator, denominator,
+                              out=np.zeros_like(numerator), where=included)
+            pair_E += terms.sum()
 
-                    if not Rd and not Re:
-                        continue
-
-                    # Sum over total J (twice-J integers)
-                    J_sum = 0.0
-                    for tJ in range(tJ_lo, tJ_hi + 1, 2):
-                        # V_J(abrs) = Σ_k (-1)^{j_b+j_r+J} {j_a j_b J; j_s j_r k} X^k(abrs)
-                        VJ_d = 0.0
-                        for k, Rk in Rd.items():
-                            sj = _wigner_6j(tj_a, tj_b, tJ,
-                                           tj_s, tj_r, 2 * k)
-                            if abs(sj) < 1e-15:
-                                continue
-                            X_k = Ck_ar[k] * Ck_bs[k] * Rk
-                            VJ_d += sj * X_k
-                        # Phase (-1)^{j_b+j_r+J}
-                        ph_d = (-1) ** ((tj_b + tj_r + tJ) // 2)
-                        VJ_d *= ph_d
-
-                        # V_J(absr) = Σ_k (-1)^{j_b+j_s+J} {j_a j_b J; j_r j_s k} X^k(absr)
-                        VJ_e = 0.0
-                        for k, Rk in Re.items():
-                            sj = _wigner_6j(tj_a, tj_b, tJ,
-                                           tj_r, tj_s, 2 * k)
-                            if abs(sj) < 1e-15:
-                                continue
-                            X_k = Ck_as[k] * Ck_br[k] * Rk
-                            VJ_e += sj * X_k
-                        ph_e = (-1) ** ((tj_b + tj_s + tJ) // 2)
-                        VJ_e *= ph_e
-
-                        # Antisymmetrised pair amplitude — extra
-                        # phase (-1)^{j_r+j_s-J} on the exchange to
-                        # keep the |VJ_d − (−1)^…·VJ_e|^2 form
-                        # consistent with the antisymmetric two-
-                        # particle ket.
-                        ph_swap = (-1) ** ((tj_r + tj_s - tJ) // 2)
-                        amp = VJ_d - ph_swap * VJ_e
-                        J_sum += (tJ + 1) * amp * amp
-
-                    pair_E += -J_sum / (norm_ab * norm_rs * delta_eps)
-
-                    if term_recorder is not None:
-                        term_recorder({
-                            "kappa_a": kappa_a, "kappa_b": kappa_b,
-                            "kappa_r": kappa_r, "kappa_s": kappa_s,
-                            "i_r": orb_r_idx, "i_s": orb_s_idx,
-                            "eps_a": eps_a, "eps_b": eps_b,
-                            "eps_r": eps_r, "eps_s": eps_s,
-                            "delta_eps": delta_eps,
-                            "numerator": J_sum,
-                            "norm": norm_ab * norm_rs,
-                            "contribution": -J_sum
-                            / (norm_ab * norm_rs * delta_eps),
-                        })
+            if term_recorder is not None:
+                for r, s in zip(*np.nonzero(included), strict=True):
+                    term_recorder({
+                        "kappa_a": kappa_a, "kappa_b": kappa_b,
+                        "kappa_r": kappa_r, "kappa_s": kappa_s,
+                        "i_r": int(r), "i_s": int(s),
+                        "eps_a": eps_a, "eps_b": eps_b,
+                        "eps_r": float(er[r]), "eps_s": float(es[s]),
+                        "delta_eps": float(delta[r, s]),
+                        "numerator": numerator[r, s],
+                        "norm": norm_ab * (2.0 if same_block and r == s else 1.0),
+                        "contribution": terms[r, s],
+                    })
 
     return pair_E
 

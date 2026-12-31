@@ -55,6 +55,10 @@ def plan_ci_blocks(csfs):
     if not csfs:
         raise ValueError('nonempty complete CSF space required')
     signatures = tuple(csf_signature(c) for c in csfs)
+    return _plan_ci_blocks(csfs, signatures)
+
+
+def _plan_ci_blocks(csfs, signatures):
     if len({s.key for s in signatures}) != len(csfs):
         raise ValueError('distinct CSFs required')
     if len({c.n_electrons for c in csfs}) != 1:
@@ -88,23 +92,43 @@ def plan_ci_blocks(csfs):
 def solve_ci_blocks(csfs, orbitals, workspace, Z, ns, *, nuclear_potential=None,
                     max_determinants=2000, memory_bytes=8*1024**3, progress=None,
                     engine='streamed', spinor_reference_keys=None):
-    """Build and solve complete real DC blocks, rejecting resource excess first."""
+    """Build and solve complete real DC blocks, rejecting resource excess first.
+
+    The batched engine contracts all signed spherical spinor pairs once
+    per B-spline snapshot (at most 32 spinors including filled shells).
+    The streamed engine remains the general default. Only the spinor engine
+    consumes a reference for the native frozen-core integral exporter.
+    """
     for name, value in [('max_determinants', max_determinants), ('memory_bytes', memory_bytes)]:
         if isinstance(value, bool) or not isinstance(value, int) or value < 1:
             raise ValueError(f'positive integer {name} required')
     csfs = tuple(csfs)
-    if engine not in ('streamed', 'spinor'):
-        raise ValueError('explicit streamed or spinor CI engine required')
-    plan = plan_ci_blocks(csfs)
+    if engine not in ('streamed', 'spinor', 'batched'):
+        raise ValueError('explicit streamed, spinor or batched CI engine required')
+    if not csfs:
+        raise ValueError('nonempty complete CSF space required')
+    signatures = tuple(csf_signature(c) for c in csfs)
+    plan = _plan_ci_blocks(csfs, signatures)
+    keys = get_shared_orbital_basis(csfs)
+    if engine == 'batched':
+        from atomx.physics.csf.batched_ci import (
+            BatchedCIHamiltonian,
+            spinor_payload_bytes,
+        )
+        if spinor_reference_keys is not None:
+            raise ValueError('batched CI keeps all spinors explicit and requires no reference keys')
+        plan['spinor_payload_bytes'] = spinor_payload_bytes(keys)
+        plan['estimated_peak_bytes'] += plan['spinor_payload_bytes']
     if max(r['raw_determinants'] for r in plan['blocks']) > max_determinants:
         raise ValueError('complete blocked determinant space exceeds cap')
     if plan['estimated_peak_bytes'] > memory_bytes:
         raise MemoryError(f"blocked CI bound {plan['estimated_peak_bytes']} bytes exceeds cap {memory_bytes}")
-    keys = get_shared_orbital_basis(csfs)
     binding = CIReferenceBinding.capture([(*orbitals[k], k[1]) for k in keys], {},
                                          workspace, Z, ns, nuclear_potential)
     if engine == 'streamed':
         radial = CIRadialSnapshot(orbitals, workspace, Z, ns, nuclear_potential=nuclear_potential)
+    elif engine == 'batched':
+        radial = BatchedCIHamiltonian(csfs, keys, orbitals, workspace, Z, ns, nuclear_potential)
     else:
         from atomx.physics.csf.spinor_ci import SpinorCIHamiltonian
         if spinor_reference_keys is None:
@@ -122,6 +146,8 @@ def solve_ci_blocks(csfs, orbitals, workspace, Z, ns, *, nuclear_potential=None,
             h = build_ci_matrix(subset, orbitals, keys, workspace, Z, ns,
                                 nuclear_potential=nuclear_potential, max_determinants=max_determinants,
                                 radial_snapshot=radial, angular_storage='streamed')
+        elif engine == 'batched':
+            h = radial.block_matrix([signatures[i] for i in indices], max_determinants)
         else:
             h = radial.block_matrix(subset, max_determinants=max_determinants)
         origin = float(np.rint(h[0, 0]))
@@ -138,9 +164,13 @@ def solve_ci_blocks(csfs, orbitals, workspace, Z, ns, *, nuclear_potential=None,
         if progress is not None:
             progress('CI_BLOCK_DONE', sector, residual, gram)
     binding.validate(keys, orbitals, workspace, Z, ns, nuclear_potential)
-    diagnostics = (radial.diagnostics() if engine == 'streamed' else
-                   dict(radial.integrals.diagnostics(), engine='shared native h_eff/g/E_frozen',
-                        export_reference_keys=tuple(spinor_reference_keys),
-                        Fock_and_reference_energy_consumed=False))
-    return BlockedCISpectrum(tuple(blocks), binding, tuple(csf_signature(c).key for c in csfs),
+    if engine == 'streamed':
+        diagnostics = radial.diagnostics()
+    elif engine == 'batched':
+        diagnostics = radial.diagnostics
+    else:
+        diagnostics = dict(radial.integrals.diagnostics(), engine='shared native h_eff/g/E_frozen',
+                           export_reference_keys=tuple(spinor_reference_keys),
+                           Fock_and_reference_energy_consumed=False)
+    return BlockedCISpectrum(tuple(blocks), binding, tuple(s.key for s in signatures),
                              plan, diagnostics)

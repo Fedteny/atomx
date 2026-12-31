@@ -103,7 +103,8 @@ def closed_paths_temperatures(
     a separate call. Leg-damped all-orders propagators are still T-dependent.
     Limits: four million site pairs, two million live prefixes, estimated
     output 512 MiB, translations 512 MiB per batch and 256 MiB for the
-    half-path wave and amplitude buffers. These are not process RSS limits.
+    half-path wave and amplitude buffers, plus at most 4 MiB for a group
+    of half-path products. These are not process RSS limits.
     """
     xyz, d, decay = map(np.asarray, (positions_A, phases, kappa_Ainv))
     p = _wave_numbers(p_Ainv)
@@ -191,6 +192,22 @@ def closed_paths_temperatures(
     ]
 
 
+def _wave_groups(tree):
+    """Topological batches sharing a directed leg, with three RHS per node."""
+    depth = np.empty(len(tree), int)
+    groups = {}
+    for (parent, leg, site), child in tree.items():
+        level = 0 if parent < 0 else depth[parent] + 1
+        depth[child] = level
+        groups.setdefault((level, leg), []).append((child, parent, site))
+    # For lmax <= 16 one 64-node complex128 panel uses at most 867 KiB.
+    for level, leg in sorted(groups):
+        nodes = groups[level, leg]
+        for start in range(0, len(nodes), 64):
+            child, parent, site = np.array(nodes[start : start + 64]).T
+            yield leg, child, parent if level else None, site
+
+
 def _amplitudes(xyz, vertices, kind, p, phases, center):
     """Contract directed prefix/suffix trees with no amplitude screening."""
     n = phases.shape[2] ** 2
@@ -217,19 +234,31 @@ def _amplitudes(xyz, vertices, kind, p, phases, center):
     ell = np.repeat(np.arange(phases.shape[2]), 2 * np.arange(phases.shape[2]) + 1)
     incoming = np.empty((len(forward), n, 3), complex)
     outgoing = np.empty((len(backward), 3, n), complex)
+    prefixes = list(_wave_groups(forward))
+    suffixes = list(_wave_groups(backward))
     result = np.empty((len(vertices), len(p)))
     read = slice(1, 4)
     blocks = _translation_blocks(np.array(list(vectors)), p, phases.shape[2] - 1)
     for i in range(len(p)):
         u = next(blocks)
         t = 0.5 * np.expm1(2j * phases[i][:, ell])
-        for j, (prev, leg, site) in enumerate(forward):
-            wave = u[leg, :, read] if prev < 0 else u[leg] @ incoming[prev]
+        for leg, j, prev, site in prefixes:
+            if prev is None:
+                wave = u[leg, :, read]
+            else:
+                panel = incoming[prev].transpose(1, 0, 2).reshape(n, -1)
+                wave = (u[leg] @ panel).reshape(n, -1, 3).transpose(1, 0, 2)
+                del panel
             incoming[j] = t[site, :, None] * wave
-        for j, (prev, leg, site) in enumerate(backward):
-            outgoing[j] = (
-                u[leg, read, :] if prev < 0 else (outgoing[prev] * t[site]) @ u[leg]
-            )
+            del wave
+        for leg, j, prev, site in suffixes:
+            if prev is None:
+                outgoing[j] = u[leg, read, :]
+            else:
+                panel = outgoing[prev]
+                panel *= t[site, None, :]
+                outgoing[j] = (panel.reshape(-1, n) @ u[leg]).reshape(-1, 3, n)
+                del panel
         phase = np.exp(2j * center[i])
         # The trace is bilinear, not a Hermitian inner product. Only after
         # the complex p-channel trace may we retain its real part for chi.
@@ -237,6 +266,5 @@ def _amplitudes(xyz, vertices, kind, p, phases, center):
             sl = slice(start, start + 128)
             trace = np.einsum("pij,pji->p", outgoing[right[sl]], incoming[left[sl]])
             result[sl, i] = (phase * trace).real / 3
-        # The first step can be a view of u. Release it before advancing.
-        del wave, u
+        del u
     return result

@@ -289,11 +289,15 @@ def _capture_attachment_self_energy(
             raise ValueError("resonant second-order self-energy denominator")
         return value / denom
 
+    particle_tables = hole_tables = None
+    if _matrix_radial_factory is not None:
+        particle_tables, hole_tables = _matrix_radial_factory(
+            external, occupied, virtuals, data, cache)
+
     shift = 0.0
     for b in occupied:
         bilinear = {} if _matrix_orbitals is None else [{} for _ in external]
-        evaluators = (None if _matrix_radial_factory is None
-                      else _matrix_radial_factory(external, b, virtuals, data, cache))
+        evaluators = None if particle_tables is None else particle_tables(b)
         for ir, is_ in combinations_with_replacement(range(len(virtuals)), 2):
             r, s = virtuals[ir], virtuals[is_]
             v2 = numerator(a, b, r, s, bilinear, evaluators) / (1 + (ir == is_))
@@ -312,8 +316,7 @@ def _capture_attachment_self_energy(
     occupied_pairs = list(combinations_with_replacement(range(len(occupied)), 2))
     for ir, r in enumerate(virtuals):
         bilinear = {} if _matrix_orbitals is None else [{} for _ in external]
-        evaluators = (None if _matrix_radial_factory is None
-                      else _matrix_radial_factory(external, r, occupied, data, cache))
+        evaluators = None if hole_tables is None else hole_tables(r)
         for ib, ic in occupied_pairs:
             b, c = occupied[ib], occupied[ic]
             v2 = numerator(a, r, b, c, bilinear, evaluators) / (1 + (ib == ic))

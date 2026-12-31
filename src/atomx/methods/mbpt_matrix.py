@@ -23,34 +23,64 @@ from atomx.methods.mbpt_transitions import (
 __all__ = ["MatrixSelfEnergy", "MatrixDysonRoot", "build_mbpt2_matrix_self_energy"]
 
 
-def _radial_table_evaluators(targets, partner, ket_states, data, cache):
-    """One physical bra at a time; reuse the shared full Slater GEMM tables.
+def _radial_table_evaluators(targets, partner, ket_axes, data, cache):
+    """One fixed physical bra partner, two independently packed ket axes.
 
-    Ownership is limited to this capture and this bra. Keep every declared
-    ket coefficient and every requested multipole; selection/antisymmetry
-    remains in the common jj kernel. Old tables are released at the next bra.
+    Keep the partner-level hook for matched-integral reference calculations.
+    Each callable still takes the four actual ket arrays, in radial order.
     """
     from atomx.numerics.bspline.convol import (
         build_slater_rk_bilinear,
         compute_slater_rk_table,
     )
 
-    index = {(id(s[0]), id(s[1])): i for i, s in enumerate(ket_states)}
-    cp = np.array([s[0] for s in ket_states]).T
-    cq = np.array([s[1] for s in ket_states]).T
+    (rows, left), (cols, right) = ket_axes
 
     def evaluator(target):
+        pa, qa = (np.asarray(v, dtype=np.float64) for v in target[:2])
         tables = {}
 
         def radial(k, P2, Q2, P4, Q4):
             if k not in tables:
-                bilinear = build_slater_rk_bilinear(*target[:2], *partner[:2], data, k, cache=cache)
-                tables[k] = compute_slater_rk_table(bilinear, cp, cq, cp, cq)
-            return float(tables[k][index[id(P2), id(Q2)], index[id(P4), id(Q4)]])
+                matrix = build_slater_rk_bilinear(
+                    pa, qa, *partner[:2], data, k, cache=cache, factored=True)
+                tables[k] = compute_slater_rk_table(matrix, *left, *right)
+            return float(tables[k][rows[id(P2), id(Q2)], cols[id(P4), id(Q4)]])
 
         return radial
 
     return [evaluator(target) for target in targets]
+
+
+def _attachment_tables(targets, occupied, virtuals, data, cache):
+    """For real spinors R^k(a b, r c) = R^k(a b, c r).
+
+    In 2h1p fix the occupied c and contract all virtual r at once.
+    Only radial products commute here. Keep the original jj labels.
+    """
+    def stack(states):
+        index = {(id(s[0]), id(s[1])): i for i, s in enumerate(states)}
+        return index, (np.array([s[0] for s in states]).T,
+                       np.array([s[1] for s in states]).T)
+
+    occ, virt = stack(occupied), stack(virtuals)
+
+    def particle_tables(b):
+        # The larger virtual-virtual tables live for one bra partner.
+        return _radial_table_evaluators(targets, b, (virt, virt), data, cache)
+
+    crossed = [_radial_table_evaluators(targets, c, (occ, virt), data, cache)
+               for c in occupied]
+
+    def hole_tables(r):
+        def evaluator(i):
+            def radial(k, P2, Q2, P4, Q4):
+                ic = occ[0][id(P4), id(Q4)]
+                return crossed[ic][i](k, P2, Q2, r[0], r[1])
+            return radial
+        return [evaluator(i) for i in range(len(targets))]
+
+    return particle_tables, hole_tables
 
 
 def _immutable(values):
@@ -237,7 +267,7 @@ def build_mbpt2_matrix_self_energy(
     The complete reference VN virtual field includes bound virtuals; no
     external target is removed from the intermediate sum. Callback arguments
     are ``(pole_Ha, residue_matrix_Ha2, diagram)`` for every physical pair.
-    ``radial_backend="table"`` reuses the shared full Slater GEMM kernel;
+    ``radial_backend="table"`` reuses the exact factored Slater GEMM kernel;
     ``"scalar"`` retains per-pair contractions as a numerical control. Both
     use exactly the same orbitals, multipoles, diagram sums and angular kernel.
     """
@@ -273,7 +303,7 @@ def build_mbpt2_matrix_self_energy(
         virtual_kappas=virtual_kappas, energy_window_au=energy_window_au,
         n_virt_max=n_virt_max, denom_floor=denom_floor,
         _matrix_orbitals=targets, _matrix_recorder=capture,
-        _matrix_radial_factory=_radial_table_evaluators if radial_backend == "table" else None,
+        _matrix_radial_factory=_attachment_tables if radial_backend == "table" else None,
     )
     n = len(targets)
     from atomx.physics.csf.effective_one_body import CIReferenceBinding

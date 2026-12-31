@@ -264,3 +264,104 @@ def test_ci_direct_matches_canonical_kernel(he_anchor):
                                              abs=1e-8), twoJ
         assert A[0, 0] - de == pytest.approx(w[i_ref] - w[0] - de,
                                              abs=1e-6), twoJ
+
+
+@pytest.mark.parametrize("twoJ, parity", [(2, -1), (4, 1)])
+def test_signed_ph_kernels_against_scalar_cells(ne_rpa, twoJ, parity):
+    """Independent cell integrals in the original four contraction orders."""
+    from atomx.methods.rpa import _ph_angular, ph_pairs_for
+    from atomx.numerics.bspline.convol import ConvolCache, compute_slater_rk_cell
+
+    od, bsp, eps, _ = ne_rpa
+    occ = [(2, 1), (1, -1), (2, -2), (2, -1)]
+    # Interleave angular channels and reverse independent occupied/virtual
+    # phases. A hole permutation must not masquerade as a particle transpose.
+    virt = [(4, 1), (3, -1), (3, -2), (3, 2), (3, 1), (4, -2)]
+    orbitals = od.copy()
+    for key in [occ[0], virt[0]]:
+        orbitals[key] = tuple(-c for c in od[key])
+    res = solve_rpa(orbitals, bsp, eps, occ, virt, twoJ, parity)
+    pairs = ph_pairs_for(occ, virt, twoJ, parity)
+    assert res.ph_pairs == pairs
+    cache = ConvolCache(bsp)
+
+    def contract(terms, a, c, b, d):
+        return sum(
+            coef
+            * compute_slater_rk_cell(
+                *orbitals[a], *orbitals[c], *orbitals[b], *orbitals[d], bsp, k, cache
+            )
+            for k, coef in terms
+        )
+
+    a = np.zeros_like(res.A)
+    b = np.zeros_like(res.B)
+    for i, (p, h) in enumerate(pairs):
+        for j, (q, g) in enumerate(pairs):
+            ad, ax, bd, bx = _ph_angular(p[1], h[1], q[1], g[1], twoJ)
+            a[i, j] = contract(ad, p, h, g, q) - contract(ax, p, q, g, h)
+            b[i, j] = contract(bd, p, h, q, g) - contract(bx, p, g, q, h)
+        a[i, i] += eps[p] - eps[h]
+    assert np.max(np.abs(b - np.diag(b.diagonal()))) > 1e-6
+    np.testing.assert_allclose(res.A, a, atol=1e-12, rtol=0)
+    np.testing.assert_allclose(res.B, b, atol=1e-12, rtol=0)
+
+
+def test_repeated_virtual_channels_do_not_rebuild_hole_fields(ne_rpa, monkeypatch):
+    from atomx.methods import rpa
+
+    od, bsp, eps, _ = ne_rpa
+    occ = [(1, -1), (2, -1)]
+    build = rpa.build_slater_rk_bilinear
+    calls = []
+
+    def record(p, q, p2, q2, data, rank, **kwargs):
+        calls.append((id(p), id(p2), rank))
+        return build(p, q, p2, q2, data, rank, **kwargs)
+
+    monkeypatch.setattr(rpa, "build_slater_rk_bilinear", record)
+    solve_rpa(od, bsp, eps, occ, [(3, 1)], 2, -1)
+    first = calls.copy()
+    calls.clear()
+    solve_rpa(od, bsp, eps, occ, [(3, 1), (4, 1), (5, 1)], 2, -1)
+    assert calls == first
+    assert len(calls) == len(set(calls)) == 3  # two holes, unordered pairs, k=1
+
+
+def test_nonorthogonal_virtuals_fail_before_contraction(ne_rpa):
+    od, bsp, eps, _ = ne_rpa
+    with pytest.raises(ValueError, match="orthonormal"):
+        solve_rpa(od, bsp, eps, [(1, -1)], [(3, 1), (3, 1)], 2, -1)
+
+
+def test_dipole_vector_tracks_signed_orbitals_and_uses_scalar_e1(ne_rpa):
+    from atomx.methods.rpa import _dipole_vector, reduced_dipole, trk_sum
+
+    od, bsp, eps, res = ne_rpa
+    pairs = res.ph_pairs
+    expected = np.array([reduced_dipole(od, bsp, p, h) for p, h in pairs])
+    np.testing.assert_allclose(
+        _dipole_vector(pairs, od, bsp), expected, atol=1e-14, rtol=0
+    )
+    de = np.array([eps[p] - eps[h] for p, h in pairs])
+    assert trk_sum(res, od, bsp, eps) == pytest.approx(
+        np.sum(2 / 3 * de * expected**2), abs=1e-13
+    )
+    amplitudes = (res.X + res.Y).T @ expected
+    assert dipole_polarizability(res, od, bsp) == pytest.approx(
+        np.sum(2 / 3 * amplitudes**2 / res.omega_au), abs=1e-12
+    )
+
+    # Changing one spinor must invalidate every affected signed amplitude.
+    trial = od.copy()
+    hole = pairs[np.argmax(abs(expected))][1]
+    trial[hole] = tuple(-c for c in od[hole])
+    signs = np.array([-1 if h == hole else 1 for _, h in pairs])
+    np.testing.assert_allclose(
+        _dipole_vector(pairs, trial, bsp), signs * expected, atol=1e-14, rtol=0
+    )
+
+
+def test_reject_imaginary_poles():
+    with pytest.raises(ValueError, match="unstable or defective"):
+        solve_symmetric_rpa([[0.25]], [[0.5]])

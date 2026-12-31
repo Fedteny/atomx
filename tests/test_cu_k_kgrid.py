@@ -1,5 +1,7 @@
 """Numerical and scheduler controls for acceleration of the Cu K series."""
 
+import warnings
+
 import numpy as np
 import pytest
 from scipy.linalg import lapack
@@ -15,6 +17,10 @@ def test_options_do_not_drop_requested_physics():
             driver.predict([10], workers=workers)
     with pytest.raises(ValueError, match="refine"):
         driver.predict([10], refine="no")
+    with pytest.raises(ValueError, match="process"):
+        driver.predict([10], workers=1, executor="process")
+    with pytest.raises(ValueError, match="thread"):
+        driver.predict([10], workers=2, executor="auto")
     with pytest.raises(ValueError, match="reciprocal"):
         driver.cu.propagate_series(None, [10], "direct", refine=True)
     with pytest.raises(ValueError, match="boolean"):
@@ -61,6 +67,42 @@ def test_k_grid_preserves_repeats_phase_and_temperature_order(monkeypatch):
         np.testing.assert_allclose(out.single, ref.single, atol=1e-12, rtol=0)
         np.testing.assert_allclose(out.full, ref.full, atol=1e-12, rtol=0)
     np.testing.assert_allclose(serial[2], parallel[2], atol=1e-12, rtol=0)
+
+
+def test_spawned_blocks_preserve_wave_number_order_and_all_paths():
+    (xyz, p, d, decay), triplet = driver.inputs()
+    index = [90, 0, 30, 90]
+    data = xyz, p[index], d[index], decay[index]
+    args = data, triplet[index], [293.0, 11.0]
+    with threadpool_limits(limits=1, user_api="blas"):
+        serial = driver._returns(*args, 1, False)
+        spawned = driver._returns(*args, 2, False, executor="process")
+    for a, b in zip(serial[0], spawned[0], strict=True):
+        for key in a:
+            np.testing.assert_allclose(a[key], b[key], atol=1e-12, rtol=0)
+    for a, b in zip(serial[1], spawned[1], strict=True):
+        np.testing.assert_array_equal(b.k, p[index])
+        np.testing.assert_allclose(a.single, b.single, atol=1e-12, rtol=0)
+        np.testing.assert_allclose(a.full, b.full, atol=1e-12, rtol=0)
+        assert b.residual.max() < 1e-13
+    np.testing.assert_allclose(serial[2], spawned[2], atol=1e-12, rtol=0)
+
+
+def test_worker_identity_and_parent_retry_policy():
+    with pytest.raises(RuntimeError, match="source"):
+        driver._init_process({})
+
+    def retried():
+        warnings.warn("refinement failed, retrying", RuntimeWarning, stacklevel=2)
+        return 42
+
+    payload = driver._process_call(retried)
+    with pytest.warns(RuntimeWarning, match="retrying"):
+        assert driver._receive(payload) == 42
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", RuntimeWarning)
+        with pytest.raises(RuntimeWarning, match="retrying"):
+            driver._receive(payload)
 
 
 @pytest.mark.skipif(not hasattr(lapack, "csytrs"), reason="requires LAPACK csytrs")

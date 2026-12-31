@@ -1765,12 +1765,15 @@ class ConvolCache:
                             rising_right, falling_right)
         return self._cache[key]
 
-    def exchange_from_orbitals(self, k, itype, left, right, weights):
+    def exchange_from_orbitals(self, k, itype, left, right, weights, *,
+                               distinct_sources=False):
         """Exchange matrix from a signed sum of real orbital outer products.
 
         Each stack is shaped (n_sources, ns) with the same zero padding
-        as the Coulomb bank. Equal-component blocks supply the same stack.
-        Only geometry is cached. Sources can change at every Fock build.
+        as the Coulomb bank. Equal-component blocks supply the same stack
+        unless ``distinct_sources=True`` requests the full nonsymmetric
+        contraction (e.g. a Slater bilinear form for a != b). Only
+        geometry is cached. Sources can change at every Fock build.
         """
         left, right = np.asarray(left), np.asarray(right)
         weights = np.asarray(weights)
@@ -1785,11 +1788,11 @@ class ConvolCache:
         if not (np.isfinite(weights).all() and np.isfinite(left).all()
                 and (left is right or np.isfinite(right).all())):
             raise ValueError("exchange requires finite sources and weights")
-        symmetric = itype in ("pppp", "qqqq")
+        symmetric = itype in ("pppp", "qqqq") and not distinct_sources
         if symmetric and left is not right and not np.array_equal(left, right):
             raise ValueError("symmetric exchange requires identical source stacks")
         factors = self.get_coulomb_factors(k, itype)
-        key = (k, itype, "exchange_strip")
+        key = (k, itype, "exchange_strip", symmetric)
         if key not in self._cache:
             self._cache[key] = _exchange_output_strip(*factors, symmetric)
         return _exchange_from_orbitals(
@@ -2080,7 +2083,8 @@ def _rkb_bilinear(rkb, wa, wb, n_left, n_right, ks_left, ks_right, ns_out):
     return M
 
 
-def build_slater_rk_bilinear(Pa, Qa, Pb, Qb, bsp_data, k, cache=None):
+def build_slater_rk_bilinear(Pa, Qa, Pb, Qb, bsp_data, k, cache=None, *,
+                             factored=False):
     """Bilinear-form matrices for R^k(a·, b·) with orbitals (a, b) fixed.
 
     R^k(a r, b s) = Prᵀ·M_PP·Ps + Qrᵀ·M_QQ·Qs + Prᵀ·M_PQ·Qs + Qrᵀ·M_QP·Ps
@@ -2092,10 +2096,28 @@ def build_slater_rk_bilinear(Pa, Qa, Pb, Qb, bsp_data, k, cache=None):
     O(ns²) (:func:`eval_slater_rk_bilinear`) or a GEMM over a whole table
     of pairs (:func:`compute_slater_rk_table`) — the R^k(a r, b s) tables
     in MBPT(2) and the pp-ladder come essentially for free.
+
+    ``factored=True`` contracts one real outer product per component with
+    exact separated moments plus overlapping cells. The default retains
+    the original four-index contraction and its summation order.
     """
     bd = bsp_data
     if cache is None:
         cache = ConvolCache(bd)
+    if factored:
+        weights = np.ones(1)
+
+        def block(itype, left, right):
+            return cache.exchange_from_orbitals(
+                k, itype, left[None, :], right[None, :], weights,
+                distinct_sources=left is not right)
+
+        pp = block("pppp", Pa, Pb)
+        qq = block("qqqq", Qa, Qb)
+        pq = block("pqpq", Pa, Qb)
+        qp = block("qpqp", Qa, Pb)
+        return pp, qq, pq, qp
+
     ksp = bd.get("ksp", bd["ks"])
     nsp = bd.get("nsp", bd["ns"])
     ksq = bd.get("ksq", bd["ks"])

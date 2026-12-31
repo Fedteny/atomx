@@ -10,8 +10,10 @@ cutoffs require convergence checks before interpreting absolute response.
 
 from __future__ import annotations
 
+from collections import defaultdict
 from dataclasses import dataclass
 from functools import lru_cache
+from itertools import combinations_with_replacement
 from typing import List, Sequence, Tuple
 
 import numpy as np
@@ -25,8 +27,10 @@ from atomx.angular.csf_hamiltonian import (
 from atomx.angular.recoupling import l_of_kappa
 from atomx.numerics.bspline.convol import (
     ConvolCache,
+    _banded_to_full_add,
+    _density_sym,
     build_slater_rk_bilinear,
-    eval_slater_rk_bilinear,
+    compute_slater_rk_table,
 )
 from atomx.numerics.bspline.dirac_assembly import build_dirac_matrices
 from atomx.properties.transitions.angular import angular_eL
@@ -182,6 +186,97 @@ def _check_ph_metric(orbitals_dict, bsp_data, Z, occupied, virtuals):
             raise ValueError("RPA orbitals must be orthonormal in the radial metric")
 
 
+def _hole_potential(a, b, cache, rank):
+    """Direct field of the *cross* density P_a P_b + Q_a Q_b for A exchange."""
+    from atomx.physics.csf.matrix import _bspline_pair_potential
+
+    data = cache.bsp_data
+    ns = data["ns"]
+    orders = (data.get("ksp", data["ks"]), data.get("ksq", data["ks"]))
+    source = tuple(
+        _density_sym(x, y, ns, order) for x, y, order in zip(a, b, orders, strict=True)
+    )
+    bands = _bspline_pair_potential(cache, ns, orders, rank, source)
+    fields = np.zeros((2, ns, ns))
+    for field, band, order in zip(fields, bands, orders, strict=True):
+        _banded_to_full_add(field, band, ns, order, 1.0)
+    return fields
+
+
+def _ph_requests(h, g, groups, twoJ, A, B):
+    """Group angular terms by radial operator, rank and particle channels."""
+    direct = defaultdict(lambda: defaultdict(list))
+    exchange = defaultdict(lambda: defaultdict(list))
+    orientations = ((h, g),) if h == g else ((h, g), (g, h))
+    for left, right in orientations:
+        for kp, rows in groups[left].items():
+            for kq, cols in groups[right].items():
+                ad, ax, bd, bx = _ph_angular(kp, left[1], kq, right[1], twoJ)
+                # Canonical order fixes h in the first radial slot. For B
+                # exchange h is paired with the opposite particle. A exchange
+                # is symmetric under interchanging the two particles.
+                for terms, jobs, target, flip, sign in (
+                    (ad, direct, A, left != h, 1.0),
+                    (ax, exchange, A, left != h, -1.0),
+                    (bd, direct, B, left != h, 1.0),
+                    (bx, direct, B, right != h, -1.0),
+                ):
+                    if not terms:
+                        continue
+                    channels = (kq, kp) if flip else (kp, kq)
+                    dest = target.T if flip else target
+                    indices = np.ix_(cols, rows) if flip else np.ix_(rows, cols)
+                    for rank, coefficient in terms:
+                        jobs[rank][channels].append((dest, indices, sign * coefficient))
+    return direct, exchange
+
+
+def _ph_kernels(pairs, orbitals, cache, twoJ):
+    """Stream each unordered hole pair and rank into both signed ph kernels.
+
+    At fixed h and g, D[p,q] = R^k(ph,qg) supplies both direct terms.
+    B exchange needs D[q,p], while A exchange needs R^k(pq,hg).
+    Group particles by kappa to project only requested angular channels.
+    The angular coefficients are evaluated in both orders independently.
+    """
+    A = np.zeros((len(pairs), len(pairs)))
+    B = np.zeros_like(A)
+    groups = {}
+    columns = {}
+    for i, (p, h) in enumerate(pairs):
+        groups.setdefault(h, {}).setdefault(p[1], []).append(i)
+    # A channel either admits every particle of that kappa or none, and
+    # ph_pairs_for retains their input order for every admitted hole.
+    for channels in groups.values():
+        for kp, rows in channels.items():
+            if kp not in columns:
+                columns[kp] = tuple(
+                    np.column_stack([orbitals[pairs[i][0]][component] for i in rows])
+                    for component in (0, 1)
+                )
+
+    for h, g in combinations_with_replacement(groups, 2):
+        direct, exchange = _ph_requests(h, g, groups, twoJ, A, B)
+        for rank, requests in direct.items():
+            M = build_slater_rk_bilinear(
+                *orbitals[h], *orbitals[g], cache.bsp_data, rank, cache=cache
+            )
+            for (kp, kq), targets in requests.items():
+                table = compute_slater_rk_table(M, *columns[kp], *columns[kq])
+                for dest, indices, c in targets:
+                    dest[indices] += c * table
+
+        for rank, requests in exchange.items():
+            vp, vq = _hole_potential(orbitals[h], orbitals[g], cache, rank)
+            for (kp, kq), targets in requests.items():
+                pp, qp = columns[kp]
+                pq, qq = columns[kq]
+                table = pp.T @ vp @ pq + qp.T @ vq @ qq
+                for dest, indices, c in targets:
+                    dest[indices] += c * table
+    return A, B
+
+
 def solve_rpa(
     orbitals_dict, bsp_data, eps, occupied, virtuals, twoJ, exc_parity
 ) -> RPAResult:
@@ -198,31 +293,8 @@ def solve_rpa(
     pairs = ph_pairs_for(occupied, virtuals, twoJ, exc_parity)
     if not pairs:
         raise ValueError("empty ph basis")
-    cache = ConvolCache(bsp_data)
-    A = np.zeros((len(pairs), len(pairs)))
-    B = np.zeros_like(A)
-
-    @lru_cache(maxsize=128)
-    def bilinear(a, b, rank):
-        Pa, Qa = orbitals_dict[a]
-        Pb, Qb = orbitals_dict[b]
-        return build_slater_rk_bilinear(Pa, Qa, Pb, Qb, bsp_data, rank, cache=cache)
-
-    @lru_cache(maxsize=None)
-    def radial(a, c, b, d, rank):
-        Pc, Qc = orbitals_dict[c]
-        Pd, Qd = orbitals_dict[d]
-        return eval_slater_rk_bilinear(bilinear(a, b, rank), Pc, Qc, Pd, Qd)
-
+    A, B = _ph_kernels(pairs, orbitals_dict, ConvolCache(bsp_data), twoJ)
     for i, (p, h) in enumerate(pairs):
-        for j, (p2, h2) in enumerate(pairs):
-            ad, ax, bd, bx = _ph_angular(p[1], h[1], p2[1], h2[1], twoJ)
-            A[i, j] = sum(c * radial(p, h, h2, p2, k) for k, c in ad) - sum(
-                c * radial(p, p2, h2, h, k) for k, c in ax
-            )
-            B[i, j] = sum(c * radial(p, h, p2, h2, k) for k, c in bd) - sum(
-                c * radial(p, h2, p2, h, k) for k, c in bx
-            )
         A[i, i] += eps[p] - eps[h]
     w, X, Y = solve_symmetric_rpa(A, B)
     return RPAResult(twoJ=twoJ, omega_au=w, X=X, Y=Y, ph_pairs=pairs, A=A, B=B)
@@ -263,15 +335,34 @@ def reduced_dipole(orbitals_dict, bsp_data, p, h) -> float:
     return angular_eL(h[1], p[1], 1) * radial_eL(Ph, Qh, Pp, Qp, bsp_data, L=1)
 
 
+def _dipole_vector(pairs, orbitals, data):
+    """Evaluate each active spinor once, keeping the shared E1 quadrature."""
+    from atomx.numerics.radial_workspace import (
+        eval_orbital_pair,
+        is_grid_workspace,
+        make_grid_workspace,
+        workspace_arrays,
+    )
+
+    if not is_grid_workspace(data):
+        grid = make_grid_workspace(*(a.ravel() for a in workspace_arrays(data)))
+        sampled = {}
+        for pair in pairs:
+            for key in pair:
+                if key not in sampled:
+                    p, q = eval_orbital_pair(*orbitals[key], data)
+                    sampled[key] = (p.ravel(), q.ravel())
+        orbitals, data = sampled, grid
+    return np.array([reduced_dipole(orbitals, data, p, h) for p, h in pairs])
+
+
 def trk_sum(res: RPAResult, orbitals_dict, bsp_data, eps) -> float:
     """DF-only Thomas-Reiche-Kuhn sum  S = (2/3) sum_ph de |d|^2.
 
     For a complete one-electron basis S = N_electron (length gauge,
     up to relativistic corrections).  A value far below N quantifies
     the basis-completeness deficit of the virtual set."""
-    d = np.array(
-        [reduced_dipole(orbitals_dict, bsp_data, p, h) for p, h in res.ph_pairs]
-    )
+    d = _dipole_vector(res.ph_pairs, orbitals_dict, bsp_data)
     de = np.array([eps[p] - eps[h] for p, h in res.ph_pairs])
     return float(np.sum(2.0 / 3.0 * de * d**2))
 
@@ -282,9 +373,7 @@ def dipole_polarizability(res: RPAResult, orbitals_dict, bsp_data) -> float:
     E1 response only: asserts the block is twoJ = 2 (dipole)."""
     if res.twoJ != 2:
         raise ValueError("dipole polarizability needs the J=1 block")
-    d = np.array(
-        [reduced_dipole(orbitals_dict, bsp_data, p, h) for p, h in res.ph_pairs]
-    )
+    d = _dipole_vector(res.ph_pairs, orbitals_dict, bsp_data)
     alpha = 0.0
     for k in range(len(res.omega_au)):
         amp = float((res.X[:, k] + res.Y[:, k]) @ d)

@@ -115,3 +115,84 @@ def test_mbpt2_open_shell_rejected():
     res = atom._result
     with pytest.raises(ValueError, match="closed-shell"):
         mbpt2_energy(res, kappa_max=1, n_virt_max=5)
+
+
+@pytest.mark.parametrize("balanced,rank", [(False, 0), (True, 2), (True, 6)])
+def test_factored_distinct_sources_against_full_four_blocks(balanced, rank):
+    """Same-component blocks for a != b must not be silently symmetrized."""
+    import numpy as np
+
+    from atomx.numerics.bspline.basis import prepare_bspline_data
+    from atomx.numerics.bspline.convol import ConvolCache, build_slater_rk_bilinear
+    from atomx.numerics.bspline.knots import make_knots
+
+    ns, ks = 32, 7
+    data = prepare_bspline_data(make_knots(ns, ks, .0125, 50.), ns, ks,
+                                kinetic_balance=balanced)
+    cache = ConvolCache(data)
+    rng = np.random.default_rng(7301)
+    a, b = rng.standard_normal((2, 2, ns))
+
+    def matrices(x, y, factored):
+        return build_slater_rk_bilinear(*x, *y, data, rank, cache, factored=factored)
+
+    # Exercise both strip layouts on the same cache, including a source
+    # sign flip after a different source pair has populated the cache.
+    for partner in (a, b, a, -b):
+        got = matrices(a, partner, True)
+        ref = matrices(a, partner, False)
+        for block, control in zip(got, ref, strict=True):
+            np.testing.assert_allclose(block, control, rtol=2e-12, atol=2e-12)
+    assert np.max(abs(got[0] - got[0].T)) > 1e-4
+    with pytest.raises(TypeError, match="real"):
+        matrices(a.astype(complex), b, True)
+
+
+def test_mbpt2_batched_terms_against_scalar_j_pairs():
+    """Two signed p bras, equal and distinct virtual κ and zero denominators."""
+    import numpy as np
+
+    from atomx.methods.mbpt import _mbpt2_pair_contribution, _pair_v_J
+    from atomx.numerics.bspline.basis import prepare_bspline_data
+    from atomx.numerics.bspline.convol import ConvolCache
+    from atomx.numerics.bspline.knots import make_knots
+
+    ns, ks = 24, 7
+    data = prepare_bspline_data(make_knots(ns, ks, .0125, 50.), ns, ks,
+                                kinetic_balance=True)
+    cache = ConvolCache(data)
+    rng = np.random.default_rng(812)
+    a, b = rng.normal(scale=.1, size=(2, 2, ns))
+    ka = kb = -2
+    ea, eb = -.75, -.25
+    energies = {-2: [-.5, .2, .4], 1: [-.5, .6]}
+    stacks = {k: (*rng.normal(scale=.1, size=(2, ns, len(levels))), np.array(levels))
+              for k, levels in energies.items()}
+    rows = []
+    total = _mbpt2_pair_contribution(
+        *a, ea, ka, *b, eb, kb, stacks, list(stacks), data, cache,
+        multipole_max=None, same_ab=False, term_recorder=rows.append,
+    )
+    expected = []
+    for kr, ks in ((-2, -2), (-2, 1), (1, 1)):
+        for r, er in enumerate(energies[kr]):
+            for s, es in enumerate(energies[ks]):
+                delta = er + es - ea - eb
+                if (kr == ks and r > s) or abs(delta) < 1e-10:
+                    continue
+                vr = [v[:, r] for v in stacks[kr][:2]]
+                vs = [v[:, s] for v in stacks[ks][:2]]
+                num = sum((j + 1) * _pair_v_J(
+                    *a, ka, *b, kb, *vr, kr, *vs, ks, j, data, cache
+                ) ** 2 for j in range(0, 7, 2))
+                norm = 1 + (kr == ks and r == s)
+                expected.append((kr, ks, r, s, delta, num, norm, -num / (norm * delta)))
+
+    assert len(rows) == len(expected) == 12
+    for row, ref in zip(rows, expected, strict=True):
+        assert (row["kappa_r"], row["kappa_s"], row["i_r"], row["i_s"]) == ref[:4]
+        np.testing.assert_allclose(
+            [row["delta_eps"], row["numerator"], row["norm"], row["contribution"]],
+            ref[4:], rtol=1e-11, atol=1e-13,
+        )
+    assert total == pytest.approx(sum(e[-1] for e in expected), rel=1e-11, abs=1e-13)
