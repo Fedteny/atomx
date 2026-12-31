@@ -24,13 +24,13 @@ def test_public_release(public):
     with spectra.connect(public) as con:
         spectra.verify(con, catalog=cli.catalog())
         entries = list(spectra.find(con))
-        assert (len(entries), sum(r["available"] for r in entries)) == (231, 205)
-        assert sum(r["n"] for r in entries) == 108334
-        assert con.execute("select count(*) from points").fetchone()[0] == 95006
-        assert Counter(r["kind"] for r in entries) == dict(line=41, curve=182, proxy=8)
-        assert len({r["data_sha256"] for r in entries}) == 231
-        assert len({r["scan_id"] for r in entries}) == 226
-        assert len({r["url"] for r in entries}) == 35
+        assert (len(entries), sum(r["available"] for r in entries)) == (240, 214)
+        assert sum(r["n"] for r in entries) == 110998
+        assert con.execute("select count(*) from points").fetchone()[0] == 97670
+        assert Counter(r["kind"] for r in entries) == dict(line=41, curve=191, proxy=8)
+        assert len({r["data_sha256"] for r in entries}) == 240
+        assert len({r["scan_id"] for r in entries}) == 235
+        assert len({r["url"] for r in entries}) == 44
         assert all(r["available"] == (r["access"] == "bundled") for r in entries)
         assert all(
             r["license"] in ("CC-BY-4.0", "CC0-1.0")
@@ -51,13 +51,40 @@ def test_public_release(public):
             list(spectra.find(con, **{"id or 1": 123}))
 
 
+def test_sulfur_fluorescence_preserves_acquisitions(public):
+    with spectra.connect(public) as con:
+        rows = list(spectra.find(con, technique="XAS", element="S", edge="K"))
+        assert Counter(r["material"] for r in rows) == {"CaS": 4, "MgS": 4, "NiSO4": 1}
+        assert len({r["scan_id"] for r in rows}) == 9
+        assert len({r["conditions"]["start_time"] for r in rows}) == 9
+        for row in rows:
+            assert row["channel"] == "fluorescence"
+            assert row["signal"] == "ifluor/i0"
+            assert row["license"] == "CC0-1.0"
+        _, x, y = spectra.read(con, "xaslib-154")
+        assert (len(x), x[0], x[-1]) == (299, 2446.998, 2543.999)
+        assert y[0] == 784.10 / 9648067.00
+        _, x, y = spectra.read(con, "xaslib-167")
+        assert (len(x), x[0], x[-1]) == (272, 2450.0, 2672.002)
+        assert y[-1] == 12142.4554 / 19409.00
+
+
 def test_original_release_keeps_metadata_and_numerical_digests():
     added = {
         m["id"]
         for factory in (non_xas.iter_xps, non_xas.iter_xes, non_xas.iter_optics)
         for m, _, _ in factory()
     }
-    prior = [r for r in cli.catalog() if r["id"] not in added]
+    sulfur = {f"xaslib-{n}" for n in (154, 155, 156, 157, 162, 163, 164, 165, 167)}
+    previous = [r for r in cli.catalog() if r["id"] not in sulfur]
+    assert len(previous) == 231
+    v1 = json.dumps(
+        dict(version=1, records=previous), indent=2, ensure_ascii=False, sort_keys=True
+    )
+    assert hashlib.sha256((v1 + "\n").encode()).hexdigest() == (
+        "2fa9916320e5664bc9f39d2ee8fd4f465a38220da4695050926f1becb553b7c5"
+    )
+    prior = [r for r in previous if r["id"] not in added]
     assert len(prior) == 202
     content = json.dumps(
         dict(version=1, records=prior), indent=2, ensure_ascii=False, sort_keys=True

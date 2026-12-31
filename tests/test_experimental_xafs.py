@@ -1,7 +1,9 @@
 """Check K-edge imports against experimental columns on the native grids."""
 
 import hashlib
+import os
 import zipfile
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -19,6 +21,30 @@ def test_xdi_preserves_existing_absorption_and_temperature(tmp_path):
         assert meta.get("temperature_K") == (10 if number == 91 else None)
     with pytest.raises(FileNotFoundError, match="89_Cu"):
         next(scans)
+
+
+def test_sulfur_rejects_changed_source(tmp_path):
+    folder = tmp_path / "xaslib"
+    folder.mkdir()
+    (folder / "154_CaS_rt_001.xdi").write_bytes(b"changed")
+    with pytest.raises(ValueError, match="changed input"):
+        next(xafs.sulfur_scans(tmp_path))
+
+
+@pytest.mark.skipif(not os.environ.get("ATOMX_XAS_ROOT"), reason="external XDI files")
+def test_sulfur_matches_all_native_samples():
+    from scripts import experimental_spectra as cli
+
+    root = Path(os.environ["ATOMX_XAS_ROOT"])
+    released = {m["id"]: (x, y) for m, x, y in cli.records() if m["element"] == "S"}
+    scans = list(xafs.sulfur_scans(root))
+    assert len(scans) == 9
+    for meta, x, y in scans:
+        path = root / "xaslib" / meta["locator"].split()[0]
+        energy, counts, monitor = np.loadtxt(path).T
+        np.testing.assert_array_equal(x, energy)
+        np.testing.assert_array_equal(y, counts / monitor)
+        np.testing.assert_array_equal(released[meta["id"]], [x, y])
 
 
 def test_nio_excludes_the_fit_and_keeps_the_entire_signal(tmp_path, monkeypatch):
