@@ -23,6 +23,37 @@ def test_xdi_preserves_existing_absorption_and_temperature(tmp_path):
         next(scans)
 
 
+def test_chromium_rejects_changed_source(tmp_path):
+    folder = tmp_path / "xaslib"
+    folder.mkdir()
+    (folder / "43_cr2o3_100K_001.xdi").write_bytes(b"changed")
+    with pytest.raises(ValueError, match="changed input"):
+        next(xafs.chromium_scans(tmp_path))
+
+
+@pytest.mark.skipif(not os.environ.get("ATOMX_XAS_ROOT"), reason="external XDI files")
+def test_chromium_replays_both_detectors():
+    from scripts import experimental_spectra as cli
+
+    root = Path(os.environ["ATOMX_XAS_ROOT"])
+    released = {m["id"]: (x, y) for m, x, y in cli.records() if m["element"] == "Cr"}
+    scans = list(xafs.chromium_scans(root))
+    assert len(scans) == len(released) == 30
+    for meta, x, y in scans:
+        path = root / "xaslib" / meta["locator"].split()[0]
+        energy, incident, transmitted, reference = np.loadtxt(path).T
+        ratio = (
+            transmitted / reference
+            if meta["id"].endswith("-ref")
+            else incident / transmitted
+        )
+        np.testing.assert_array_equal(x, energy)
+        np.testing.assert_allclose(y, np.log(ratio), rtol=1e-14)
+        stored_x, stored_y = released[meta["id"]]
+        np.testing.assert_array_equal(stored_x, x)
+        np.testing.assert_allclose(stored_y, y, rtol=1e-14, atol=0)
+
+
 def test_sulfur_rejects_changed_source(tmp_path):
     folder = tmp_path / "xaslib"
     folder.mkdir()
