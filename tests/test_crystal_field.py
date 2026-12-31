@@ -294,3 +294,93 @@ def test_g7c_Y_vs_sympy():
                   * assoc_legendre(k, q, x) * exp(1j * q * ph))
             ref = complex(N(yy))
             assert got == pytest.approx(ref, rel=1e-10, abs=1e-12), (k, q)
+
+
+# ---- G8/G9/G10: odd-k (4f<->5d) & complex matrix assembly ----------------
+
+def test_g8_point_charge_odd_k_and_inversion():
+    """Odd-k axial closed form A_k^0 = -q/R^{k+1} and inversion parity."""
+    from atomx.methods.csf.crystal_field import CM_PER_HARTREE, point_charge_bkq
+
+    R = 4.0
+    bkq = point_charge_bkq([(1.0, (0.0, 0.0, R))], (0.0, 0.0, 0.0),
+                           kmax=5, r_inside=1.0, include_odd=True)
+    for k in (1, 2, 3, 4, 5):
+        want = -1.0 / R ** (k + 1) * CM_PER_HARTREE
+        assert bkq[(k, 0)] == pytest.approx(want, rel=1e-12), k
+        for q in range(-k, k + 1):
+            if q != 0:
+                assert abs(bkq[(k, q)]) < 1e-14 * abs(bkq[(k, 0)])
+
+    # Chiral ligand shell vs inverted enantiomer: even k unchanged, odd k flipped
+    chiral = [
+        (-1.0, (2.2, 0.5, 1.3)),
+        (-1.0, (-1.1, 2.0, 1.1)),
+        (-1.0, (-0.8, -1.9, 1.6)),
+        (-0.8, (0.4, -0.7, -2.6)),
+    ]
+    inverted = [(q, (-x, -y, -z)) for q, (x, y, z) in chiral]
+    b_r = point_charge_bkq(chiral, (0.0, 0.0, 0.0), kmax=5,
+                           r_inside=1.0, include_odd=True)
+    b_s = point_charge_bkq(inverted, (0.0, 0.0, 0.0), kmax=5,
+                           r_inside=1.0, include_odd=True)
+    for (k, q), val_r in b_r.items():
+        sign = -1.0 if k % 2 else 1.0
+        assert b_s[(k, q)] == pytest.approx(sign * val_r, rel=1e-12, abs=1e-12)
+
+
+@pytest.mark.parametrize("ka,kb,k,q", [
+    (-4, -3, 1, 0), (-4, -3, 1, 1), (-4, -3, 3, 2), (-4, -3, 5, -3),
+    (3, 2, 1, -1), (3, 2, 3, 1), (3, -3, 1, 0), (-4, 2, 3, -2),
+])
+def test_g9_odd_k_4f_5d_direct_quadrature(ka, kb, k, q):
+    """Opposite-parity 4f<->5d odd-k elements match direct angular quadrature."""
+    from atomx.methods.csf.crystal_field import CM_PER_HARTREE
+
+    keys = [(4, -4), (4, 3), (5, -3), (5, 2)]  # 4f7/2, 4f5/2, 5d5/2, 5d3/2
+    orbitals = {key: (np.array([1.0]), np.array([0.0])) for key in keys}
+    cf = build_cf_operator(orbitals, None, 58, 50, {(k, q): CM_PER_HARTREE},
+                           radial=lambda a, b, kk: 1.0, hermiticity="off")
+    na = 4 if ka in (-4, 3) else 5
+    nb = 4 if kb in (-4, 3) else 5
+    checked = 0
+    for ma in _m2_values(twoj(ka)):
+        for mb in _m2_values(twoj(kb)):
+            if ma - mb != 2 * q:
+                continue
+            got = cf(cf.index[(na, ka, ma)], cf.index[(nb, kb, mb)])
+            want = _direct_Ckq(ka, ma, kb, mb, k, q)
+            assert got == pytest.approx(want, rel=1e-8, abs=1e-10), \
+                (ka, ma, kb, mb, k, q, got, want)
+            checked += 1
+    assert checked > 0
+
+
+def test_g10_crystal_field_matrix_hermitian_and_fail_closed():
+    """Complex 24x24 4f+5d CF matrix is Hermitian and fails closed on missing spinor."""
+    from atomx.methods.csf.crystal_field import (
+        crystal_field_matrix,
+        point_charge_bkq,
+    )
+
+    chiral = [
+        (-1.0, (2.2, 0.5, 1.3)),
+        (-1.0, (-1.1, 2.0, 1.1)),
+        (-1.0, (-0.8, -1.9, 1.6)),
+        (-0.8, (0.4, -0.7, -2.6)),
+    ]
+    bkq = point_charge_bkq(chiral, (0.0, 0.0, 0.0), kmax=5,
+                           r_inside=1.0, include_odd=True)
+    keys = [(4, 3), (4, -4), (5, 2), (5, -3)]
+    orbitals = {key: (np.array([1.0]), np.array([0.0])) for key in keys}
+    cf = build_cf_operator(orbitals, None, 58, 50, bkq,
+                           radial=lambda a, b, kk: 1.0, hermiticity="strict")
+    H_cf = crystal_field_matrix(cf, cf.spinors)
+    assert H_cf.shape == (24, 24)
+    assert np.max(np.abs(H_cf - H_cf.conj().T)) < 1e-14
+    # Must contain nontrivial imaginary off-diagonals and 4f<->5d odd-k coupling
+    assert np.max(np.abs(H_cf.imag)) > 1e-6
+    assert np.max(np.abs(H_cf[:14, 14:])) > 1e-6
+
+    with pytest.raises(KeyError):
+        crystal_field_matrix(cf, [(6, -1, 1)])

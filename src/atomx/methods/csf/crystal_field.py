@@ -44,7 +44,12 @@ from atomx.angular.recoupling import l_of_kappa
 from atomx.angular.wigner import wigner_3j
 from atomx.constants import HARTREE_CM1
 
-__all__ = ["build_cf_operator", "point_charge_bkq", "rpow_grid"]
+__all__ = [
+    "build_cf_operator",
+    "crystal_field_matrix",
+    "point_charge_bkq",
+    "rpow_grid",
+]
 
 CM_PER_HARTREE = HARTREE_CM1
 HARTREE_PER_CM = 1.0 / CM_PER_HARTREE
@@ -222,7 +227,36 @@ def _Y_kq(k, q, theta, phi):
     return norm * pkq * cmath.exp(1j * q * phi)
 
 
-def point_charge_bkq(charges_coords, r_site, kmax=6, r_inside=None):
+def crystal_field_matrix(cf, spinors):
+    """Assemble the complex Hermitian one-body CF matrix on ``spinors``.
+
+    Parameters
+    ----------
+    cf : callable
+        Operator returned by :func:`build_cf_operator`.
+    spinors : sequence of (n, kappa, m2)
+        Ordered spinor basis labels (twice-m convention). Every requested
+        spinor must exist in ``cf.index``; missing spinors raise ``KeyError``
+        rather than silently returning zero.
+
+    Returns
+    -------
+    ndarray of complex128, shape (len(spinors), len(spinors))
+        One-body crystal-field matrix in Hartree.
+    """
+    import numpy as np
+
+    indices = [cf.index[s] for s in spinors]
+    n = len(indices)
+    mat = np.zeros((n, n), dtype=np.complex128)
+    for i, ia in enumerate(indices):
+        for j, ib in enumerate(indices):
+            mat[i, j] = cf(ia, ib)
+    return mat
+
+
+def point_charge_bkq(charges_coords, r_site, kmax=6, r_inside=None, *,
+                     include_odd=False):
     """A^q_k of a point-charge lattice at a site (validation input).
 
     ELECTRON Hamiltonian convention: the crystal-field operator acting
@@ -235,16 +269,23 @@ def point_charge_bkq(charges_coords, r_site, kmax=6, r_inside=None):
 
     charges_coords : list of (q_charge, (x, y, z)) in atomic units;
     r_site : the impurity site position;
+    kmax : int
+        Maximum multipole rank (default 6).
     r_inside : REQUIRED bound on the CF shell radius (bohr).  The
         r^k/R^{k+1} expansion converges only for r < R_min — a charge
         inside the shell silently produces divergent/garbage B, so this
         guard refuses to run without an explicit shell estimate.
+    include_odd : bool, optional
+        When False (default), return only even ranks ``k = 2, 4, ...``
+        (intra-shell crystal field). When True, include odd ranks
+        ``k = 1, 3, 5, ...`` needed for opposite-parity mixing (e.g.
+        ``4f <-> 5d`` in non-centrosymmetric / chiral complexes).
 
     Returns {(k, q): B_kq} with complex values in cm^-1 (the B
     convention of :func:`build_cf_operator`; Hermiticity holds by
     construction for real charges).  Closed-form check (gated in the
     test suite): one axial charge q at distance R gives exactly
-    A_k^0 = -q/R^{k+1} for every even k (because
+    A_k^0 = -q/R^{k+1} for every included k (because
     sqrt(4pi/(2k+1)) Y_k0 = P_k and P_k(1) = 1).
     """
     from math import pi, sqrt
@@ -258,6 +299,7 @@ def point_charge_bkq(charges_coords, r_site, kmax=6, r_inside=None):
             "diverges for charges inside the shell")
 
     ykq = _Y_kq
+    k_values = range(1, kmax + 1) if include_odd else range(2, kmax + 1, 2)
 
     bkq: Dict[Tuple[int, int], complex] = {}
     for (qc, (x, y, z)) in charges_coords:
@@ -271,7 +313,7 @@ def point_charge_bkq(charges_coords, r_site, kmax=6, r_inside=None):
                 "multipole expansion invalid (charge inside the shell)")
         theta = np.arccos(dz / R)
         phi = np.arctan2(dy, dx)
-        for k in range(2, kmax + 1, 2):
+        for k in k_values:
             for q in range(-k, k + 1):
                 val = -(qc * np.conj(ykq(k, q, theta, phi))
                         / R ** (k + 1))
