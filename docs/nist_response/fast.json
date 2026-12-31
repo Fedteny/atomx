@@ -1,0 +1,2370 @@
+{
+  "sources": {
+    "docs/nist_p0/kl.py": "556ca074d5d3aedc140a5fd29271858454b74e1c8567910a72b200cf4aaef1ea",
+    "src/atomx/methods/hole_self_energy.py": "bf1d91a9ba811013034a3c6afcc961e4a588f86a1e1d392164b0a496d6a068a1",
+    "docs/non_xas/xes.py": "70a9fcacd31c8d394d3d47d340ae2a7450ef4bb0e2bca9c49d7f69e3fbec420e",
+    "docs/nist_spin/breit.py": "9bcc83dce37a7a9807b6855bc7aeb14f2d194f3f02df934f7accc8d85042c9ff",
+    "src/atomx/methods/dirac_fock.py": "7f8ae129a4367913e94a4fe7001376797395aa927ec5d5a82d06f45e1f222c75",
+    "src/atomx/methods/mbpt.py": "1bfd2e9a9c5ef20edb6b9b96047de498af52e39e631363cb801edcd142be040c",
+    "src/atomx/numerics/bspline/dirac_assembly.py": "f67dbd7aba4b2c27d6c8110ee2e15b077f47844caf2cb7d22a6e7f51dab75667",
+    "src/atomx/numerics/bspline/convol.py": "ea4a2eb6d8c8422d8e88ddb1b06a9573b18a1da1384c4522f8af6bb7fed050d6",
+    "src/atomx/angular/coefficients.py": "0299bc96e53ddf7f529dae4aeab8caaaaf48687abd02dd9a7ee01e997ee57710",
+    "src/atomx/angular/recoupling.py": "b57a353cbeded0e5c38a63ca40e415aff37bc8e8df19ce552ea3cfbe3661c5ba",
+    "src/atomx/properties/transitions/k_emission.py": "20b9b1fdb4b9473607f64c7117b059833cf120b046439347d1939e2186f4a049",
+    "src/atomx/constants.py": "85e55d5b2f87ac120faf68c66a9e5f945548f35629f8b235a99fc1ae2015ac9d",
+    "docs/nist_spin/qed.py": "d9c294c831e581143462069b262148e3ccfa7afd0ccf53716767830496ae9f11",
+    "docs/nist_spin/oracle.py": "9e103dff040f94762d2631626a5bf7140f1d6a2401c3b6e5b92d5f2a55118485",
+    "docs/nist_spin/oracle.json": "47a3c1904fda26698d7aee981682e79a5fa6a2d9d85a5171f19c85765f0034e8",
+    "docs/non_xas/xes.json": "9dbd713895daaa6ecfd2dfb85d3218b74922297d5d3416578badc56992ed6dac",
+    "src/atomx/properties/transitions/kl_corrections.py": "ddde1382239f851d5018606864c76ab8c1ac2b4855ca592cd22500429de916a6",
+    "src/atomx/methods/hydrogenic_reference.py": "8d0e527f0f0650b3c22586d0a6712c13b17326edc7202d8911ab05138b5d1a2f",
+    "src/atomx/physics/dirac.py": "f71be0f457cc2c859be04edbbc62b8f23113dc186cc5d2e7f69ef5a8fbaf9c1c",
+    "src/atomx/numerics/radial_workspace.py": "fe3cab56781f656f1409c21cea3c18b61e1d49341502a90d4e9fae855694ae21",
+    "src/atomx/corrections/qedmod/fse.py": "99ed2fe5344a14f736afc1eaf2f31f0cf1a67874efa0610ef5849e00ab31157c",
+    "src/atomx/corrections/qedmod/shabaev.py": "e7e2bb1b49c87c4b76b6786ce535fcb666ffca15ae97efe9eeaa3b65cdd5a102",
+    "src/atomx/corrections/qedmod/mohr.py": "6b8132cc91b697bff1e09d1e1cc585df1b930562179e5f314e7c3d11189f09d7",
+    "src/atomx/corrections/qedmod/wk.py": "71f2353257f6e9094a4aa90244b43d19456c6cb5a976bb441701cb6787d2f345",
+    "src/atomx/data/fse_tables.py": "f5a231ca218e4a9631f8e6f8f68042a76c9a0c8242a7667c6a704d934d8c8139",
+    "src/atomx/data/mohr_se.py": "9ace4561a8da9aef7f7851fd6ca520e217319adc706714b3c61e2d96efcc97cc",
+    "src/atomx/radial_state.py": "5fa95f0ccf1f12de952fc3cb3d602b1570985373d49f5a39c24918b2aa8637de",
+    "docs/nist_next/run.py": "e2cb541d18f82461b764156dfe2abaa621b269b834a1a8e9c5b0d03d7e2721e2",
+    "src/atomx/properties/transitions/kl_manybody.py": "2c46fc83d9559c39c8db9e543a9cbe6a5360e60b5e557993a818d474808b86dc",
+    "src/atomx/corrections/qed.py": "c8480258f7c497e32472fc0a08f54839ae691b4cf31ec877733f3a11a4e08084",
+    "src/atomx/corrections/recoil.py": "62761ae5ded8913f3d7c33590021687f67a6cd6efe0c595e58860fafe2c6dda7",
+    "src/atomx/corrections/specific_recoil.py": "31d5b7e6df6d4c690196cbbb8cb88a6697cf453b94c65501db80ea8c3c2916c1",
+    "src/atomx/physics/csf/breit_ci.py": "f9d9dcc1cd170717374762ee0b8c5f3bb1a9b8830f35c7b6fc67f119fb1502d1",
+    "src/atomx/physics/csf/transverse.py": "ba3d72d8f6346b7aba3313147f91ff5e89e0a30cfb25ba0c5b6c6c151d431f41",
+    "src/atomx/potentials/nuclear.py": "d9caa6fb1ac418f40cd27d25e66df6a0bfd3f0377d60eee0fba7bf677c1c3d92",
+    "src/atomx/corrections/stack.py": "207de74926fc44454935d6d011e88facd596b93d843a280c589b2cb6d2edd6cd",
+    "docs/nist_next/speed.py": "1b030ef4df059070cb09fda358416037f02bae03d6f501fb21c79be20e69173f",
+    "src/atomx/numerics/bspline/exchange_reuse.py": "d3f488e20206ab4b3fcff5c9b69baa303f008e636dffe2fb2e15096c8c63651e",
+    "docs/nist_p0/end_to_end.py": "b6b263e82d8c1a0e020a78dc51f27aea85aeec1354b0478dd6d5d9dfa33e1c71",
+    "docs/nist_p0/compare.py": "e1ef3b5440ae9dd446fed6dad06ca224a1e572a26b8b9cd892a5e45e7cbd8679",
+    "docs/nist_response/fast.py": "1da16bbb09afc6b21fbf35265cdd53e37e398a9751700be93dc38d17ac1410f8",
+    "src/atomx/methods/compact_poles.py": "3710e0c22c53bfd7fc494105ac0e2c81315e938b12cc99cdc6219a82642db946",
+    "src/atomx/numerics/bspline/radial_seed.py": "3ac88ecd4b7f2814d0c48092b58495fa54985a3595290123512f721accff0176",
+    "docs/nist_response/seed.py": "1ef55c3fd14f0bca1881d499b49ba3f41c517ea8b5a0f5b926b457d560874180",
+    "docs/nist_p0/complete.json": "09fee0483a2e5a42e19c805797f806592cd17a3bc3f82c49cf80456285218719",
+    "docs/nist_spin/qed.json": "def63a353c4b4e20ac9e73f48b61b84c16eb0b16904994871a0954b6b59ee92b",
+    "docs/nist_spin/breit.json": "355eab0cdf5556fb093cc9bcb2e7b6a9f8fef6a26e8c31ae56389763031ca0bd",
+    "docs/nist_response/timing.py": "2356e60a4c418c76d41fdadd485541a882992774746c52dd45edc213d54acfe5",
+    "docs/nist_next/speed.json": "fc8ae8e6116199befbcd1a4b3a8ccf07b935d44ceaf1372632104d80e2bd2425"
+  },
+  "reference": {
+    "Ne": {
+      "name": "Ne",
+      "prior": "7fc2e13d25c987a013528607558b2c3af06a09540d20d53207f53fc077918c4f",
+      "compact": "62d7bbe461c079c291db70b7bb8198b581917916306ef32ebc95db717652dfc0",
+      "energy_delta_Ha": 2.842170943040401e-14,
+      "orbitals": {
+        "1s1/2": {
+          "distance": 7.716570852261942e-13,
+          "delta_Ha": 2.731823656176857e-10
+        },
+        "2s1/2": {
+          "distance": 1.556897427681828e-11,
+          "delta_Ha": 1.0033662789510345e-10
+        },
+        "2p1/2": {
+          "distance": 5.496084086896985e-11,
+          "delta_Ha": 1.467302945812321e-10
+        },
+        "2p3/2": {
+          "distance": 2.339232613350716e-11,
+          "delta_Ha": 5.485867315968562e-11
+        }
+      }
+    },
+    "Mg": {
+      "name": "Mg",
+      "prior": "e98557219a0b2cbc6e99e7768581af4518c429dd1134d487a59df325acafe8ea",
+      "compact": "ef8349da7e0cdd942bd9d18d9df2e7886b156477524bafedf4e024f71fa2732d",
+      "energy_delta_Ha": 1.1368683772161603e-13,
+      "orbitals": {
+        "1s1/2": {
+          "distance": 5.049918392366402e-14,
+          "delta_Ha": 1.3841372492606752e-11
+        },
+        "2s1/2": {
+          "distance": 9.64640155071779e-13,
+          "delta_Ha": 6.959766096770181e-12
+        },
+        "2p1/2": {
+          "distance": 1.5238968991051873e-12,
+          "delta_Ha": 2.2372770303036305e-11
+        },
+        "2p3/2": {
+          "distance": 5.328851970694215e-13,
+          "delta_Ha": 1.5771828287824974e-11
+        },
+        "3s1/2": {
+          "distance": 7.730733534410393e-12,
+          "delta_Ha": 9.917622278976523e-13
+        }
+      }
+    },
+    "Ar": {
+      "name": "Ar",
+      "prior": "6effa8806af72a05a100086535e126c19669c9972c1ec10fe1329268f33a22a0",
+      "compact": "34b88f025b990c59a0f65c70d0e494977b74879f2e3919d506247380843a132f",
+      "energy_delta_Ha": 0.0,
+      "orbitals": {
+        "1s1/2": {
+          "distance": 5.859762313576233e-14,
+          "delta_Ha": 2.7114310796605423e-11
+        },
+        "2s1/2": {
+          "distance": 6.932987585061178e-13,
+          "delta_Ha": 1.3226753026174265e-11
+        },
+        "2p1/2": {
+          "distance": 9.903702770201967e-13,
+          "delta_Ha": 1.411670780271379e-11
+        },
+        "2p3/2": {
+          "distance": 9.576147320431217e-13,
+          "delta_Ha": 1.460698229038826e-11
+        },
+        "3s1/2": {
+          "distance": 6.4409073779124015e-12,
+          "delta_Ha": 2.432720691558643e-12
+        },
+        "3p1/2": {
+          "distance": 5.423204601741347e-12,
+          "delta_Ha": 2.1355139878664886e-12
+        },
+        "3p3/2": {
+          "distance": 2.098969660847693e-12,
+          "delta_Ha": 3.638866985511413e-12
+        }
+      }
+    },
+    "Ca": {
+      "name": "Ca",
+      "prior": "d8b7de152d17276b7179ad06bde70bff40641aa998c9bdb5ed6bf471917335c8",
+      "compact": "7cb906d02ccd6d7efc3e3c9bdd179029ae2c8b6f5a34fadcbdc36ab0b0602b11",
+      "energy_delta_Ha": 1.1368683772161603e-13,
+      "orbitals": {
+        "1s1/2": {
+          "distance": 7.717871686275776e-14,
+          "delta_Ha": 4.6924242269597016e-11
+        },
+        "2s1/2": {
+          "distance": 7.659557120926065e-13,
+          "delta_Ha": 2.8382629579937202e-11
+        },
+        "2p1/2": {
+          "distance": 9.76194056320645e-13,
+          "delta_Ha": 2.9674041002181184e-11
+        },
+        "2p3/2": {
+          "distance": 8.107421901637358e-13,
+          "delta_Ha": 3.016076277617685e-11
+        },
+        "3s1/2": {
+          "distance": 3.535344820445274e-12,
+          "delta_Ha": 1.1527667709287925e-11
+        },
+        "3p1/2": {
+          "distance": 6.266925744534626e-12,
+          "delta_Ha": 1.0628165014736624e-11
+        },
+        "3p3/2": {
+          "distance": 2.6520612417180523e-12,
+          "delta_Ha": 1.1532552690596276e-11
+        },
+        "4s1/2": {
+          "distance": 1.3362816416372035e-11,
+          "delta_Ha": 1.5802636976758322e-12
+        }
+      }
+    },
+    "Zn": {
+      "name": "Zn",
+      "prior": "5e3c39d67ec8c7c3a40b0276afd92f2178a5225396556a59c6b3ac2d153a2330",
+      "compact": "d59f7cdbd0a84099f5f8ebcce219be173bf006a4db83d7515acbed8ae257e28e",
+      "energy_delta_Ha": 4.547473508864641e-13,
+      "orbitals": {
+        "1s1/2": {
+          "distance": 9.28993170661505e-14,
+          "delta_Ha": 7.84609710535733e-10
+        },
+        "2s1/2": {
+          "distance": 1.5275003374133895e-12,
+          "delta_Ha": 7.393197165583842e-10
+        },
+        "2p1/2": {
+          "distance": 1.8622526821506557e-12,
+          "delta_Ha": 7.458496043000196e-10
+        },
+        "2p3/2": {
+          "distance": 1.5310462830088058e-12,
+          "delta_Ha": 7.47284900626255e-10
+        },
+        "3s1/2": {
+          "distance": 8.586138381894163e-12,
+          "delta_Ha": 3.8476155594935335e-10
+        },
+        "3p1/2": {
+          "distance": 8.909074021986328e-12,
+          "delta_Ha": 3.5928060526657646e-10
+        },
+        "3p3/2": {
+          "distance": 3.6482573193569445e-12,
+          "delta_Ha": 3.5963187983156786e-10
+        },
+        "3d3/2": {
+          "distance": 8.5340791815868e-11,
+          "delta_Ha": 2.861916259533359e-10
+        },
+        "3d5/2": {
+          "distance": 6.380010108564079e-11,
+          "delta_Ha": 2.0967327873933073e-10
+        },
+        "4s1/2": {
+          "distance": 8.378644204451393e-11,
+          "delta_Ha": 2.42985631615511e-11
+        }
+      }
+    },
+    "Kr": {
+      "name": "Kr",
+      "prior": "2c622dc5ccd11e577577b563798292d16997d37fab089e160f0dd8266aaa3670",
+      "compact": "cade7110f097ecf821cbe22604e63610627d7712d3199b6170764dfff7f4a141",
+      "energy_delta_Ha": 1.8189894035458565e-12,
+      "orbitals": {
+        "1s1/2": {
+          "distance": 5.0149354120454784e-14,
+          "delta_Ha": 4.3655745685100555e-11
+        },
+        "2s1/2": {
+          "distance": 5.938457233651094e-13,
+          "delta_Ha": 6.653522177657578e-11
+        },
+        "2p1/2": {
+          "distance": 7.293782529116838e-13,
+          "delta_Ha": 6.589573331439169e-11
+        },
+        "2p3/2": {
+          "distance": 5.652304845759014e-13,
+          "delta_Ha": 6.399858420991222e-11
+        },
+        "3s1/2": {
+          "distance": 3.2595682912790407e-12,
+          "delta_Ha": 4.9254822442890145e-11
+        },
+        "3p1/2": {
+          "distance": 3.3580119954811572e-12,
+          "delta_Ha": 4.89439599959951e-11
+        },
+        "3p3/2": {
+          "distance": 3.1437672373211687e-12,
+          "delta_Ha": 4.795275287960976e-11
+        },
+        "3d3/2": {
+          "distance": 2.6678451187325747e-12,
+          "delta_Ha": 1.0498935054670255e-10
+        },
+        "3d5/2": {
+          "distance": 8.06951202510586e-12,
+          "delta_Ha": 1.6584511541850588e-10
+        },
+        "4s1/2": {
+          "distance": 7.960059782909251e-12,
+          "delta_Ha": 1.273314786942592e-11
+        },
+        "4p1/2": {
+          "distance": 1.372202635918879e-11,
+          "delta_Ha": 9.585443550008677e-12
+        },
+        "4p3/2": {
+          "distance": 3.443730174747057e-12,
+          "delta_Ha": 1.1029843705046005e-11
+        }
+      }
+    }
+  },
+  "pairs": {
+    "action": "pairs",
+    "load1": [
+      6.380859375,
+      4.83349609375
+    ],
+    "pipeline_s": 37.26882477197796,
+    "peak_child_KiB": 0,
+    "result": {
+      "gram": 9.692915359238441e-09,
+      "runs": [
+        {
+          "mode": "prior",
+          "wall_s": 6.858632955991197,
+          "cpu_s": 6.858532696000001,
+          "particle_Ha": {
+            "1s1/2": -0.0628905958393038,
+            "2p1/2": -0.10990617571035353,
+            "2p3/2": -0.10945785376124388
+          }
+        },
+        {
+          "mode": "compact",
+          "wall_s": 4.328080765029881,
+          "cpu_s": 4.3279153029999975,
+          "particle_Ha": {
+            "1s1/2": -0.06289059583930381,
+            "2p1/2": -0.10990617571035351,
+            "2p3/2": -0.10945785376124388
+          }
+        },
+        {
+          "mode": "compact",
+          "wall_s": 4.338150960975327,
+          "cpu_s": 4.337901084000002,
+          "particle_Ha": {
+            "1s1/2": -0.06289059583930381,
+            "2p1/2": -0.10990617571035351,
+            "2p3/2": -0.10945785376124388
+          }
+        },
+        {
+          "mode": "prior",
+          "wall_s": 6.768576597969513,
+          "cpu_s": 6.7666328610000015,
+          "particle_Ha": {
+            "1s1/2": -0.0628905958393038,
+            "2p1/2": -0.10990617571035353,
+            "2p3/2": -0.10945785376124388
+          }
+        }
+      ]
+    },
+    "external": {
+      "wall_s": 37.6,
+      "user_s": 37.08,
+      "system_s": 0.52,
+      "max_rss_KiB": 1447448.0
+    }
+  },
+  "abba": [
+    {
+      "action": "prior",
+      "load1": [
+        4.6865234375,
+        4.5595703125
+      ],
+      "pipeline_s": 47.08410566597013,
+      "peak_child_KiB": 1533056,
+      "result": {
+        "states": {
+          "Ne": {
+            "neutral": {
+              "scf_s": 3.745238312985748,
+              "poles_s": 5.077821853978094,
+              "iterations": 22,
+              "residual": 8.131467979866149e-11,
+              "update": 1.0280820103622263e-10,
+              "wall_s": 8.839298253995366,
+              "max_drift_Ha": 0.0,
+              "spinor_sha256": "7fc2e13d25c987a013528607558b2c3af06a09540d20d53207f53fc077918c4f",
+              "gram": 1.3335277326831374e-09,
+              "terms_Ha": {
+                "K": {
+                  "particle": -0.05394199761198381,
+                  "closed": 1.333538763257906,
+                  "open_pv": -0.0022969196441945004,
+                  "scalar": 1.3163130566524295,
+                  "width": 0.005013214104049997,
+                  "channels": 13
+                },
+                "L2": {
+                  "particle": -0.09182601612265702,
+                  "closed": 0.20564303254970606,
+                  "open_pv": 0.0,
+                  "scalar": 0.1781608953591608,
+                  "width": 0.0,
+                  "channels": 0
+                },
+                "L3": {
+                  "particle": -0.09173416389787296,
+                  "closed": 0.20442014449863943,
+                  "open_pv": 0.0,
+                  "scalar": 0.1768990177896897,
+                  "width": 0.0,
+                  "channels": 0
+                }
+              }
+            },
+            "holes": {
+              "K": {
+                "max_drift_Ha": 4.881428594671888e-12,
+                "spinor_sha256": "acd9eb06588e3cf7603edd9e42029022080d3404b5921d998f7adadfa019a4b2",
+                "wall_s": 1.5443999889539555,
+                "residual": 5.977751570573306e-12,
+                "update": 7.058549324997631e-12
+              },
+              "L2": {
+                "max_drift_Ha": 5.684341886080802e-14,
+                "spinor_sha256": "a83edb71cf70ae538058e5aef21fbccb245e2d37a9c6d6d498fba8b22bf9edb2",
+                "wall_s": 1.3526918130228296,
+                "residual": 6.231209739431309e-11,
+                "update": 7.160048730187219e-11
+              },
+              "L3": {
+                "max_drift_Ha": 4.263256414560601e-14,
+                "spinor_sha256": "320aed02f752222af896c7da0b4cd57b96139ddf6721a10a7a7245ffdca61cab",
+                "wall_s": 1.1581517599988729,
+                "residual": 1.2636529381802632e-10,
+                "update": 1.4971611751880295e-10
+              }
+            },
+            "max_drift_eV": 2.8421709430404007e-12
+          },
+          "Mg": {
+            "neutral": {
+              "scf_s": 3.824028550996445,
+              "poles_s": 5.94960930198431,
+              "iterations": 18,
+              "residual": 3.395083654249371e-11,
+              "update": 4.134627403098378e-11,
+              "wall_s": 9.804771880037151,
+              "max_drift_Ha": 0.0,
+              "spinor_sha256": "e98557219a0b2cbc6e99e7768581af4518c429dd1134d487a59df325acafe8ea",
+              "gram": 5.173590444940146e-10,
+              "terms_Ha": {
+                "K": {
+                  "particle": -0.055921217458462215,
+                  "closed": 1.2303967188572136,
+                  "open_pv": -0.0033653546009473484,
+                  "scalar": 1.210369079213466,
+                  "width": 0.007966769916362904,
+                  "channels": 19
+                },
+                "L2": {
+                  "particle": -0.09365651409833954,
+                  "closed": 0.2707504857779779,
+                  "open_pv": -3.376060448581958e-05,
+                  "scalar": 0.23732824016808557,
+                  "width": 3.7356311649853823e-07,
+                  "channels": 2
+                },
+                "L3": {
+                  "particle": -0.09353479388660492,
+                  "closed": 0.26938399701237103,
+                  "open_pv": -3.510451157861823e-05,
+                  "scalar": 0.23595243732131432,
+                  "width": 4.062101015702673e-07,
+                  "channels": 2
+                }
+              }
+            },
+            "holes": {
+              "K": {
+                "max_drift_Ha": 4.786926410815795e-11,
+                "spinor_sha256": "328b9a0ccf2cd315f5640dd1d74dd9de0238058ec838187bf9cb72903619028c",
+                "wall_s": 1.909802137000952,
+                "residual": 7.091705735018829e-12,
+                "update": 7.717747598576041e-12
+              },
+              "L2": {
+                "max_drift_Ha": 5.684341886080802e-14,
+                "spinor_sha256": "6e710317bc5a2f254745b1e931b91d4457cb431e40f834b79247d3c94294ca7a",
+                "wall_s": 1.456246417015791,
+                "residual": 2.9197173129423034e-11,
+                "update": 3.294994936930293e-11
+              },
+              "L3": {
+                "max_drift_Ha": 5.684341886080802e-14,
+                "spinor_sha256": "f1a6690527a71e912941306c1309239e7e8b49eceb08241c403761124095fa81",
+                "wall_s": 1.3525659349979833,
+                "residual": 2.81638762244048e-11,
+                "update": 3.3266139123877056e-11
+              }
+            },
+            "max_drift_eV": 1.5916157281026244e-12
+          },
+          "Ar": {
+            "neutral": {
+              "scf_s": 7.17501559300581,
+              "poles_s": 7.607367527962197,
+              "iterations": 19,
+              "residual": 3.727966053138288e-11,
+              "update": 4.7881100342533775e-11,
+              "wall_s": 14.80278210999677,
+              "max_drift_Ha": 0.0,
+              "spinor_sha256": "6effa8806af72a05a100086535e126c19669c9972c1ec10fe1329268f33a22a0",
+              "gram": 1.3809674959119889e-08,
+              "terms_Ha": {
+                "K": {
+                  "particle": -0.05937533353808758,
+                  "closed": 1.5678742294076429,
+                  "open_pv": -0.006044462774139018,
+                  "scalar": 1.5421245538560688,
+                  "width": 0.016480581557644255,
+                  "channels": 46
+                },
+                "L2": {
+                  "particle": -0.09880873881098425,
+                  "closed": 0.6302775034000331,
+                  "open_pv": -0.0003967834028572097,
+                  "scalar": 0.5715964995379628,
+                  "width": 0.0032416831708096767,
+                  "channels": 14
+                },
+                "L3": {
+                  "particle": -0.09860684705318655,
+                  "closed": 0.6260831840313019,
+                  "open_pv": -0.0004101930837192512,
+                  "scalar": 0.567728782150318,
+                  "width": 0.0032579551737062368,
+                  "channels": 18
+                }
+              }
+            },
+            "holes": {
+              "K": {
+                "max_drift_Ha": 1.4030998585212728e-12,
+                "spinor_sha256": "27b37fc334630db020dd8b4f7cb9ab39ecdab72727309f6171a9c2811881274a",
+                "wall_s": 2.9067837049951777,
+                "residual": 3.3691017799272574e-11,
+                "update": 3.9485127210506547e-11
+              },
+              "L2": {
+                "max_drift_Ha": 2.5579538487363607e-12,
+                "spinor_sha256": "b2da29e4064e8fdc29a0eba9798bbbc24e74d5f71540d961e63582443c54fb6b",
+                "wall_s": 4.11375457799295,
+                "residual": 4.276096006858295e-11,
+                "update": 4.7779000206277067e-11
+              },
+              "L3": {
+                "max_drift_Ha": 2.1316282072803006e-13,
+                "spinor_sha256": "3acdfc744f9808a100268fba25e4043c53c989746666d8e6af6f7b39b00bcfa8",
+                "wall_s": 3.6150121290120296,
+                "residual": 1.0256808399505601e-10,
+                "update": 1.220738334771734e-10
+              }
+            },
+            "max_drift_eV": 5.9117155615240335e-12
+          },
+          "Ca": {
+            "neutral": {
+              "scf_s": 6.52070267504314,
+              "poles_s": 8.287371507962234,
+              "iterations": 15,
+              "residual": 6.005109840418374e-11,
+              "update": 7.538154275276415e-11,
+              "wall_s": 14.830389201990329,
+              "max_drift_Ha": 0.0,
+              "spinor_sha256": "d8b7de152d17276b7179ad06bde70bff40641aa998c9bdb5ed6bf471917335c8",
+              "gram": 4.372846418299048e-08,
+              "terms_Ha": {
+                "K": {
+                  "particle": -0.0600523668926375,
+                  "closed": 1.5479916235854474,
+                  "open_pv": -0.006777259311107417,
+                  "scalar": 1.520935938676312,
+                  "width": 0.01907883493658694,
+                  "channels": 57
+                },
+                "L2": {
+                  "particle": -0.10044156304139006,
+                  "closed": 0.6364215226311046,
+                  "open_pv": -0.0005262437386266227,
+                  "scalar": 0.5719108040738661,
+                  "width": 0.005204289939867706,
+                  "channels": 23
+                },
+                "L3": {
+                  "particle": -0.10020637158353635,
+                  "closed": 0.631213262420299,
+                  "open_pv": -0.0005470515234578474,
+                  "scalar": 0.5672292885369423,
+                  "width": 0.005240213316118009,
+                  "channels": 28
+                }
+              }
+            },
+            "holes": {
+              "K": {
+                "max_drift_Ha": 9.464429240324534e-12,
+                "spinor_sha256": "ad4acb1e07e2e056cd0fc7f03ab9e9bb2c467dc34ab397191248c8227c8af38e",
+                "wall_s": 4.5725041149999015,
+                "residual": 1.3694615502519193e-11,
+                "update": 1.6425953214167764e-11
+              },
+              "L2": {
+                "max_drift_Ha": 9.094947017729282e-13,
+                "spinor_sha256": "9a19f0e2d95b0f959b10284332601a492f6b5984f68244e5d1a533dec7a8fbd8",
+                "wall_s": 2.391642395989038,
+                "residual": 3.6665874783660813e-10,
+                "update": 4.2652341352289397e-10
+              },
+              "L3": {
+                "max_drift_Ha": 4.2810199829546036e-13,
+                "spinor_sha256": "1e06422a8eba045d638092a6cca30f230c05027468ee74097beb5731729b8ffc",
+                "wall_s": 2.679965878953226,
+                "residual": 4.065122740886022e-11,
+                "update": 5.120572350171469e-11
+              }
+            },
+            "max_drift_eV": 3.183231456205249e-12
+          },
+          "Zn": {
+            "neutral": {
+              "scf_s": 20.960381951008458,
+              "poles_s": 10.267867768008728,
+              "iterations": 38,
+              "residual": 1.3703139929523666e-10,
+              "update": 1.9473125608768175e-10,
+              "wall_s": 31.2487714390154,
+              "max_drift_Ha": 0.0,
+              "spinor_sha256": "5e3c39d67ec8c7c3a40b0276afd92f2178a5225396556a59c6b3ac2d153a2330",
+              "gram": 5.489392940205562e-09,
+              "terms_Ha": {
+                "K": {
+                  "particle": -0.06195855541998607,
+                  "closed": 3.3407541767238316,
+                  "open_pv": -0.00896595354895095,
+                  "scalar": 3.31009950507472,
+                  "width": 0.02684599976686192,
+                  "channels": 111
+                },
+                "L2": {
+                  "particle": -0.1080252987683402,
+                  "closed": 2.2341033982743994,
+                  "open_pv": 0.01800838331283325,
+                  "scalar": 2.150050547517388,
+                  "width": 0.02192119947449171,
+                  "channels": 73
+                },
+                "L3": {
+                  "particle": -0.10771108652318521,
+                  "closed": 2.2290034911265937,
+                  "open_pv": -0.005928809876277401,
+                  "scalar": 2.1307497392839903,
+                  "width": 0.019916164445998988,
+                  "channels": 80
+                }
+              }
+            },
+            "holes": {
+              "K": {
+                "max_drift_Ha": 9.798384326131782e-12,
+                "spinor_sha256": "7e07eb79f0c897445e4c691d39291e509e4aaa5fd44c1919801a62a23eaf40a4",
+                "wall_s": 7.20199254801264,
+                "residual": 8.702591140021098e-11,
+                "update": 1.152832523712237e-10
+              },
+              "L2": {
+                "max_drift_Ha": 3.339550858072471e-13,
+                "spinor_sha256": "486c62f749da2b1977306cab7d4e3b0e9896a20abeed6fe31d41bf9fbefe197c",
+                "wall_s": 7.65710005199071,
+                "residual": 1.2871723639545163e-10,
+                "update": 1.6669772801544125e-10
+              },
+              "L3": {
+                "max_drift_Ha": 8.924416761146858e-12,
+                "spinor_sha256": "4d94ac5354c863a9fb623afb475dfbccf457b2132ae40fa4e6c3ac66279018c3",
+                "wall_s": 6.183779942046385,
+                "residual": 1.4883322115420023e-10,
+                "update": 1.9660656663955473e-10
+              }
+            },
+            "max_drift_eV": 8.913048077374697e-11
+          },
+          "Kr": {
+            "neutral": {
+              "scf_s": 12.923069452983327,
+              "poles_s": 11.942314110987354,
+              "iterations": 18,
+              "residual": 4.9911988930549434e-11,
+              "update": 5.955054915121361e-11,
+              "wall_s": 24.892870920011774,
+              "max_drift_Ha": 0.0,
+              "spinor_sha256": "2c622dc5ccd11e577577b563798292d16997d37fab089e160f0dd8266aaa3670",
+              "gram": 9.692915359238441e-09,
+              "terms_Ha": {
+                "K": {
+                  "particle": -0.0628905958393038,
+                  "closed": 3.001301914415667,
+                  "open_pv": -0.01013416019990156,
+                  "scalar": 2.969071630293061,
+                  "width": 0.03111676506330069,
+                  "channels": 167
+                },
+                "L2": {
+                  "particle": -0.10990617571035353,
+                  "closed": 1.9039307032734092,
+                  "open_pv": -0.007439333970504701,
+                  "scalar": 1.7892962929147376,
+                  "width": 0.03704614829212052,
+                  "channels": 109
+                },
+                "L3": {
+                  "particle": -0.10945785376124388,
+                  "closed": 1.871361883922952,
+                  "open_pv": -0.009886206912334045,
+                  "scalar": 1.7619762614860786,
+                  "width": 0.03655363158720718,
+                  "channels": 135
+                }
+              }
+            },
+            "holes": {
+              "K": {
+                "max_drift_Ha": 5.822187176818261e-11,
+                "spinor_sha256": "a6ae890054001ca6a9da511a1c7b2a56abb8d455d988ae9a3d411c315f6e5e2d",
+                "wall_s": 7.141529695014469,
+                "residual": 2.2709744250610956e-10,
+                "update": 2.7278381368762347e-10
+              },
+              "L2": {
+                "max_drift_Ha": 5.9827698351000436e-12,
+                "spinor_sha256": "1bbd24beaa6a5d93061eb3e3dbae6eae9c523c85a8470f0dea4c2ee58b0bfbd6",
+                "wall_s": 6.72111245902488,
+                "residual": 6.554194933358424e-10,
+                "update": 8.237884186143085e-10
+              },
+              "L3": {
+                "max_drift_Ha": 1.7314505385002121e-10,
+                "spinor_sha256": "1dedafe38ca72ff2c732430c64374348f959515d25e3844601c67837011a6cb0",
+                "wall_s": 6.159305082983337,
+                "residual": 5.846045476628017e-11,
+                "update": 4.7993682210841986e-11
+              }
+            },
+            "max_drift_eV": 4.656612873077393e-10
+          }
+        },
+        "predictions_eV": {
+          "Ne": {
+            "KL2": 848.7453652479401,
+            "KL3": 848.841910476551,
+            "centroid": 848.8097287336808,
+            "splitting": 0.09654522861092119
+          },
+          "Mg": {
+            "KL2": 1253.686685875804,
+            "KL3": 1253.959083881497,
+            "centroid": 1253.868284546266,
+            "splitting": 0.2723980056930486
+          },
+          "Ar": {
+            "KL2": 2955.476275690749,
+            "KL3": 2957.61345633562,
+            "centroid": 2956.90106278733,
+            "splitting": 2.137180644871023
+          },
+          "Ca": {
+            "KL2": 3687.1123366710253,
+            "KL3": 3690.667076584121,
+            "centroid": 3689.4821632797557,
+            "splitting": 3.5547399130955455
+          },
+          "Zn": {
+            "KL2": 8615.656625637212,
+            "KL3": 8638.784806824578,
+            "centroid": 8631.075413095457,
+            "splitting": 23.128181187366863
+          },
+          "Kr": {
+            "KL2": 12594.928330443036,
+            "KL3": 12647.619817174646,
+            "centroid": 12630.05598826411,
+            "splitting": 52.691486731609984
+          }
+        },
+        "errors_eV": {
+          "Mg": {
+            "KL2": 0.24968587580406165,
+            "KL3": 0.27108388149690654,
+            "centroid": 0.2639512129326249,
+            "splitting": 0.02139800569284489
+          },
+          "Ar": {
+            "KL2": -0.08972430925086883,
+            "KL3": -0.06854366437983117,
+            "centroid": -0.07560387933684372,
+            "splitting": 0.021180644871037657
+          },
+          "Ca": {
+            "KL2": -1.0156633289748243,
+            "KL3": -1.0519234158791733,
+            "centroid": -1.0398367202443903,
+            "splitting": -0.03626008690434901
+          },
+          "Zn": {
+            "KL2": -0.16637436278870155,
+            "KL3": -0.12119317542237695,
+            "centroid": -0.1362535712111518,
+            "splitting": 0.04518118736632459
+          },
+          "Kr": {
+            "KL2": -0.4956695569653675,
+            "KL3": -0.3821828253549029,
+            "centroid": -0.4200117358917244,
+            "splitting": 0.11348673161046463
+          }
+        },
+        "metrics": {
+          "mae_eV": 0.3912044396317015,
+          "max_eV": 1.0519234158791733,
+          "split_mae_eV": 0.047501331289004155,
+          "centroid_mae_eV": 0.38713142392334704,
+          "centroid_fraction_weighted_mse": 0.997189599332067,
+          "fixed_centroid_mae_floor_eV": 0.2903485679425103,
+          "fixed_splitting_mae_floor_eV": 0.023750665644502077
+        }
+      },
+      "external": {
+        "wall_s": 47.33,
+        "user_s": 174.71,
+        "system_s": 1.52,
+        "max_rss_KiB": 1533056.0
+      }
+    },
+    {
+      "action": "compact",
+      "load1": [
+        4.5595703125,
+        5.365234375
+      ],
+      "pipeline_s": 35.557332060998306,
+      "peak_child_KiB": 1561224,
+      "result": {
+        "states": {
+          "Ne": {
+            "neutral": {
+              "seed_ns": 80,
+              "seed_iterations": 22,
+              "seed_s": 1.1541147230309434,
+              "elapsed_s": 1.8435247870511375,
+              "iterations": 2,
+              "residual": 2.1162304476953203e-10,
+              "update": 8.906488789475435e-11,
+              "max_overlap": 4.683753385137379e-17,
+              "spinor_sha256": "62d7bbe461c079c291db70b7bb8198b581917916306ef32ebc95db717652dfc0",
+              "scf_s": 1.8436368179973215,
+              "poles_s": 3.899215599987656,
+              "wall_s": 5.753434808983002,
+              "max_drift_Ha": 1.1432632618380012e-10,
+              "gram": 3.5209546389580737e-10,
+              "terms_Ha": {
+                "K": {
+                  "particle": -0.0539419976117759,
+                  "closed": 1.3335387633721998,
+                  "open_pv": -0.002296919643939789,
+                  "scalar": 1.3163130567667558,
+                  "width": 0.005013214103399789,
+                  "channels": 13
+                },
+                "L2": {
+                  "particle": -0.09182601612766926,
+                  "closed": 0.20564303255090802,
+                  "open_pv": 0.0,
+                  "scalar": 0.17816089536128388,
+                  "width": 0.0,
+                  "channels": 0
+                },
+                "L3": {
+                  "particle": -0.09173416390111895,
+                  "closed": 0.20442014451726942,
+                  "open_pv": 0.0,
+                  "scalar": 0.17689901780875816,
+                  "width": 0.0,
+                  "channels": 0
+                }
+              }
+            },
+            "holes": {
+              "K": {
+                "max_drift_Ha": 4.881428594671888e-12,
+                "spinor_sha256": "acd9eb06588e3cf7603edd9e42029022080d3404b5921d998f7adadfa019a4b2",
+                "wall_s": 1.531177083030343,
+                "residual": 5.977751570573306e-12,
+                "update": 7.058549324997631e-12
+              },
+              "L2": {
+                "max_drift_Ha": 5.684341886080802e-14,
+                "spinor_sha256": "a83edb71cf70ae538058e5aef21fbccb245e2d37a9c6d6d498fba8b22bf9edb2",
+                "wall_s": 1.3013969050371088,
+                "residual": 6.231209739431309e-11,
+                "update": 7.160048730187219e-11
+              },
+              "L3": {
+                "max_drift_Ha": 4.263256414560601e-14,
+                "spinor_sha256": "320aed02f752222af896c7da0b4cd57b96139ddf6721a10a7a7245ffdca61cab",
+                "wall_s": 1.1079322090372443,
+                "residual": 1.2636529381802632e-10,
+                "update": 1.4971611751880295e-10
+              }
+            },
+            "max_drift_eV": 1.703028829069808e-10
+          },
+          "Mg": {
+            "neutral": {
+              "seed_ns": 80,
+              "seed_iterations": 18,
+              "seed_s": 1.0645412039593793,
+              "elapsed_s": 1.8631886609946378,
+              "iterations": 2,
+              "residual": 3.517569058922133e-10,
+              "update": 1.4837773884052441e-10,
+              "max_overlap": 4.450649918052996e-17,
+              "spinor_sha256": "ef8349da7e0cdd942bd9d18d9df2e7886b156477524bafedf4e024f71fa2732d",
+              "scf_s": 1.8633201280026697,
+              "poles_s": 4.544563806033693,
+              "wall_s": 6.42382250900846,
+              "max_drift_Ha": 2.65933941534513e-11,
+              "gram": 1.2124895309995054e-08,
+              "terms_Ha": {
+                "K": {
+                  "particle": -0.055921217458445395,
+                  "closed": 1.2303967188306202,
+                  "open_pv": -0.0033653546009181374,
+                  "scalar": 1.210369079187095,
+                  "width": 0.007966769916398594,
+                  "channels": 19
+                },
+                "L2": {
+                  "particle": -0.09365651409738947,
+                  "closed": 0.27075048576895494,
+                  "open_pv": -3.376060449107184e-05,
+                  "scalar": 0.23732824015944975,
+                  "width": 3.735631169577099e-07,
+                  "channels": 2
+                },
+                "L3": {
+                  "particle": -0.09353479388667466,
+                  "closed": 0.2693839970025174,
+                  "open_pv": -3.510451157796794e-05,
+                  "scalar": 0.23595243731167062,
+                  "width": 4.06210101692944e-07,
+                  "channels": 2
+                }
+              }
+            },
+            "holes": {
+              "K": {
+                "max_drift_Ha": 4.786926410815795e-11,
+                "spinor_sha256": "328b9a0ccf2cd315f5640dd1d74dd9de0238058ec838187bf9cb72903619028c",
+                "wall_s": 1.870782500016503,
+                "residual": 7.091705735018829e-12,
+                "update": 7.717747598576041e-12
+              },
+              "L2": {
+                "max_drift_Ha": 5.684341886080802e-14,
+                "spinor_sha256": "6e710317bc5a2f254745b1e931b91d4457cb431e40f834b79247d3c94294ca7a",
+                "wall_s": 1.3854157169698738,
+                "residual": 2.9197173129423034e-11,
+                "update": 3.294994936930293e-11
+              },
+              "L3": {
+                "max_drift_Ha": 5.684341886080802e-14,
+                "spinor_sha256": "f1a6690527a71e912941306c1309239e7e8b49eceb08241c403761124095fa81",
+                "wall_s": 1.2658358460175805,
+                "residual": 2.81638762244048e-11,
+                "update": 3.3266139123877056e-11
+              }
+            },
+            "max_drift_eV": 2.2737367544323206e-11
+          },
+          "Ar": {
+            "neutral": {
+              "seed_ns": 80,
+              "seed_iterations": 19,
+              "seed_s": 2.4245628990465775,
+              "elapsed_s": 3.9820672619971447,
+              "iterations": 3,
+              "residual": 1.3068153240749691e-12,
+              "update": 7.234551527620889e-13,
+              "max_overlap": 1.4246416546459528e-16,
+              "spinor_sha256": "34b88f025b990c59a0f65c70d0e494977b74879f2e3919d506247380843a132f",
+              "scf_s": 3.982221884012688,
+              "poles_s": 5.729127444967162,
+              "wall_s": 9.73397441295674,
+              "max_drift_Ha": 5.062883445816624e-11,
+              "gram": 2.4620712135714484e-09,
+              "terms_Ha": {
+                "K": {
+                  "particle": -0.059375333538139265,
+                  "closed": 1.5678742294582717,
+                  "open_pv": -0.006044462774142908,
+                  "scalar": 1.5421245539063315,
+                  "width": 0.016480581557842534,
+                  "channels": 46
+                },
+                "L2": {
+                  "particle": -0.09880873881101435,
+                  "closed": 0.6302775034226308,
+                  "open_pv": -0.00039678340295833467,
+                  "scalar": 0.571596499559727,
+                  "width": 0.0032416831709216635,
+                  "channels": 14
+                },
+                "L3": {
+                  "particle": -0.09860684705325298,
+                  "closed": 0.6260831840556098,
+                  "open_pv": -0.0004101930838307038,
+                  "scalar": 0.5677287821740957,
+                  "width": 0.0032579551737867323,
+                  "channels": 18
+                }
+              }
+            },
+            "holes": {
+              "K": {
+                "max_drift_Ha": 1.4030998585212728e-12,
+                "spinor_sha256": "27b37fc334630db020dd8b4f7cb9ab39ecdab72727309f6171a9c2811881274a",
+                "wall_s": 2.8870806579943746,
+                "residual": 3.3691017799272574e-11,
+                "update": 3.9485127210506547e-11
+              },
+              "L2": {
+                "max_drift_Ha": 2.5579538487363607e-12,
+                "spinor_sha256": "b2da29e4064e8fdc29a0eba9798bbbc24e74d5f71540d961e63582443c54fb6b",
+                "wall_s": 4.039863450976554,
+                "residual": 4.276096006858295e-11,
+                "update": 4.7779000206277067e-11
+              },
+              "L3": {
+                "max_drift_Ha": 2.1316282072803006e-13,
+                "spinor_sha256": "3acdfc744f9808a100268fba25e4043c53c989746666d8e6af6f7b39b00bcfa8",
+                "wall_s": 3.495999877981376,
+                "residual": 1.0256808399505601e-10,
+                "update": 1.220738334771734e-10
+              }
+            },
+            "max_drift_eV": 1.0459189070388675e-11
+          },
+          "Ca": {
+            "neutral": {
+              "seed_ns": 80,
+              "seed_iterations": 15,
+              "seed_s": 2.060697757988237,
+              "elapsed_s": 3.754636151017621,
+              "iterations": 3,
+              "residual": 1.412148264921161e-12,
+              "update": 7.426590061148739e-13,
+              "max_overlap": 6.735063895479954e-16,
+              "spinor_sha256": "7cb906d02ccd6d7efc3e3c9bdd179029ae2c8b6f5a34fadcbdc36ab0b0602b11",
+              "scf_s": 3.754801122006029,
+              "poles_s": 6.242160713009071,
+              "wall_s": 10.011850680049974,
+              "max_drift_Ha": 7.003286839335487e-11,
+              "gram": 2.1616319512141047e-08,
+              "terms_Ha": {
+                "K": {
+                  "particle": -0.060052366892613854,
+                  "closed": 1.5479916235154145,
+                  "open_pv": -0.006777259311246844,
+                  "scalar": 1.52093593860642,
+                  "width": 0.019078834936704796,
+                  "channels": 57
+                },
+                "L2": {
+                  "particle": -0.10044156304119656,
+                  "closed": 0.6364215225895348,
+                  "open_pv": -0.0005262437388093912,
+                  "scalar": 0.5719108040332521,
+                  "width": 0.005204289939721757,
+                  "channels": 23
+                },
+                "L3": {
+                  "particle": -0.1002063715833928,
+                  "closed": 0.631213262382135,
+                  "open_pv": -0.0005470515236644392,
+                  "scalar": 0.5672292884998916,
+                  "width": 0.005240213315894703,
+                  "channels": 28
+                }
+              }
+            },
+            "holes": {
+              "K": {
+                "max_drift_Ha": 9.464429240324534e-12,
+                "spinor_sha256": "ad4acb1e07e2e056cd0fc7f03ab9e9bb2c467dc34ab397191248c8227c8af38e",
+                "wall_s": 3.1724899010150693,
+                "residual": 1.3694615502519193e-11,
+                "update": 1.6425953214167764e-11
+              },
+              "L2": {
+                "max_drift_Ha": 9.094947017729282e-13,
+                "spinor_sha256": "9a19f0e2d95b0f959b10284332601a492f6b5984f68244e5d1a533dec7a8fbd8",
+                "wall_s": 2.438515070010908,
+                "residual": 3.6665874783660813e-10,
+                "update": 4.2652341352289397e-10
+              },
+              "L3": {
+                "max_drift_Ha": 4.2810199829546036e-13,
+                "spinor_sha256": "1e06422a8eba045d638092a6cca30f230c05027468ee74097beb5731729b8ffc",
+                "wall_s": 2.7197695139911957,
+                "residual": 4.065122740886022e-11,
+                "update": 5.120572350171469e-11
+              }
+            },
+            "max_drift_eV": 2.2282620193436742e-11
+          },
+          "Zn": {
+            "neutral": {
+              "seed_ns": 80,
+              "seed_iterations": 39,
+              "seed_s": 6.698072803032119,
+              "elapsed_s": 9.01737936201971,
+              "iterations": 3,
+              "residual": 1.1807158658410836e-11,
+              "update": 1.674997095833161e-11,
+              "max_overlap": 2.1412992906588713e-16,
+              "spinor_sha256": "d59f7cdbd0a84099f5f8ebcce219be173bf006a4db83d7515acbed8ae257e28e",
+              "scf_s": 9.017550515010953,
+              "poles_s": 7.3425468119676225,
+              "wall_s": 16.3860475270194,
+              "max_drift_Ha": 3.755258326521016e-10,
+              "gram": 8.287267205808746e-09,
+              "terms_Ha": {
+                "K": {
+                  "particle": -0.06195855541996954,
+                  "closed": 3.3407541770992477,
+                  "open_pv": -0.008965953548878702,
+                  "scalar": 3.310099505450246,
+                  "width": 0.026845999766866434,
+                  "channels": 111
+                },
+                "L2": {
+                  "particle": -0.10802529876799224,
+                  "closed": 2.234103398636447,
+                  "open_pv": 0.018008383320048473,
+                  "scalar": 2.1500505478805962,
+                  "width": 0.021921199489791834,
+                  "channels": 73
+                },
+                "L3": {
+                  "particle": -0.10771108652271014,
+                  "closed": 2.2290034914920933,
+                  "open_pv": -0.00592880987561793,
+                  "scalar": 2.130749739650048,
+                  "width": 0.01991616444315076,
+                  "channels": 80
+                }
+              }
+            },
+            "holes": {
+              "K": {
+                "max_drift_Ha": 9.798384326131782e-12,
+                "spinor_sha256": "7e07eb79f0c897445e4c691d39291e509e4aaa5fd44c1919801a62a23eaf40a4",
+                "wall_s": 8.788787013967521,
+                "residual": 8.702591140021098e-11,
+                "update": 1.152832523712237e-10
+              },
+              "L2": {
+                "max_drift_Ha": 3.339550858072471e-13,
+                "spinor_sha256": "486c62f749da2b1977306cab7d4e3b0e9896a20abeed6fe31d41bf9fbefe197c",
+                "wall_s": 7.694979409978259,
+                "residual": 1.2871723639545163e-10,
+                "update": 1.6669772801544125e-10
+              },
+              "L3": {
+                "max_drift_Ha": 8.924416761146858e-12,
+                "spinor_sha256": "4d94ac5354c863a9fb623afb475dfbccf457b2132ae40fa4e6c3ac66279018c3",
+                "wall_s": 6.182712010049727,
+                "residual": 1.4883322115420023e-10,
+                "update": 1.9660656663955473e-10
+              }
+            },
+            "max_drift_eV": 1.7462298274040222e-10
+          },
+          "Kr": {
+            "neutral": {
+              "seed_ns": 80,
+              "seed_iterations": 18,
+              "seed_s": 4.658631350030191,
+              "elapsed_s": 7.308474998048041,
+              "iterations": 3,
+              "residual": 3.3588159767601516e-12,
+              "update": 1.737778998784875e-12,
+              "max_overlap": 2.3418766925686896e-16,
+              "spinor_sha256": "cade7110f097ecf821cbe22604e63610627d7712d3199b6170764dfff7f4a141",
+              "scf_s": 7.308655678993091,
+              "poles_s": 8.493209649983328,
+              "wall_s": 15.8310926539707,
+              "max_drift_Ha": 7.085976250209569e-11,
+              "gram": 1.3195420756062504e-08,
+              "terms_Ha": {
+                "K": {
+                  "particle": -0.06289059583924896,
+                  "closed": 3.001301914344807,
+                  "open_pv": -0.010134160199885535,
+                  "scalar": 2.969071630222401,
+                  "width": 0.031116765063210317,
+                  "channels": 167
+                },
+                "L2": {
+                  "particle": -0.1099061757104164,
+                  "closed": 1.9039307032157207,
+                  "open_pv": -0.0074393339708602076,
+                  "scalar": 1.789296292857183,
+                  "width": 0.03704614829298438,
+                  "channels": 109
+                },
+                "L3": {
+                  "particle": -0.10945785376131145,
+                  "closed": 1.871361883866051,
+                  "open_pv": -0.009886206912560898,
+                  "scalar": 1.7619762614291672,
+                  "width": 0.03655363158742336,
+                  "channels": 135
+                }
+              }
+            },
+            "holes": {
+              "K": {
+                "max_drift_Ha": 5.822187176818261e-11,
+                "spinor_sha256": "a6ae890054001ca6a9da511a1c7b2a56abb8d455d988ae9a3d411c315f6e5e2d",
+                "wall_s": 7.697634393000044,
+                "residual": 2.2709744250610956e-10,
+                "update": 2.7278381368762347e-10
+              },
+              "L2": {
+                "max_drift_Ha": 5.9827698351000436e-12,
+                "spinor_sha256": "1bbd24beaa6a5d93061eb3e3dbae6eae9c523c85a8470f0dea4c2ee58b0bfbd6",
+                "wall_s": 7.318948725005612,
+                "residual": 6.554194933358424e-10,
+                "update": 8.237884186143085e-10
+              },
+              "L3": {
+                "max_drift_Ha": 1.7314505385002121e-10,
+                "spinor_sha256": "1dedafe38ca72ff2c732430c64374348f959515d25e3844601c67837011a6cb0",
+                "wall_s": 6.171874938998371,
+                "residual": 5.846045476628017e-11,
+                "update": 4.7993682210841986e-11
+              }
+            },
+            "max_drift_eV": 4.5292836148291826e-10
+          }
+        },
+        "predictions_eV": {
+          "Ne": {
+            "KL2": 848.7453652477669,
+            "KL3": 848.841910476439,
+            "centroid": 848.8097287335482,
+            "splitting": 0.0965452286720847
+          },
+          "Mg": {
+            "KL2": 1253.686685875824,
+            "KL3": 1253.9590838814943,
+            "centroid": 1253.8682845462708,
+            "splitting": 0.27239800567031125
+          },
+          "Ar": {
+            "KL2": 2955.4762756907594,
+            "KL3": 2957.613456335621,
+            "centroid": 2956.9010627873336,
+            "splitting": 2.1371806448614734
+          },
+          "Ca": {
+            "KL2": 3687.1123366710067,
+            "KL3": 3690.6670765840954,
+            "centroid": 3689.4821632797325,
+            "splitting": 3.5547399130887243
+          },
+          "Zn": {
+            "KL2": 8615.656625637386,
+            "KL3": 8638.784806824595,
+            "centroid": 8631.075413095525,
+            "splitting": 23.12818118720861
+          },
+          "Kr": {
+            "KL2": 12594.928330443023,
+            "KL3": 12647.619817174642,
+            "centroid": 12630.055988264103,
+            "splitting": 52.69148673161908
+          }
+        },
+        "errors_eV": {
+          "Mg": {
+            "KL2": 0.24968587582407054,
+            "KL3": 0.27108388149417806,
+            "centroid": 0.26395121293747553,
+            "splitting": 0.021398005670107523
+          },
+          "Ar": {
+            "KL2": -0.08972430924040964,
+            "KL3": -0.06854366437892168,
+            "centroid": -0.07560387933275099,
+            "splitting": 0.021180644861487963
+          },
+          "Ca": {
+            "KL2": -1.015663328993469,
+            "KL3": -1.0519234159046391,
+            "centroid": -1.0398367202675824,
+            "splitting": -0.03626008691117022
+          },
+          "Zn": {
+            "KL2": -0.16637436261407856,
+            "KL3": -0.12119317540600605,
+            "centroid": -0.1362535711420302,
+            "splitting": 0.045181187208072515
+          },
+          "Kr": {
+            "KL2": -0.49566955697810045,
+            "KL3": -0.38218282535854087,
+            "centroid": -0.4200117358983941,
+            "splitting": 0.11348673161955958
+          }
+        },
+        "metrics": {
+          "mae_eV": 0.3912044396192414,
+          "max_eV": 1.0519234159046391,
+          "split_mae_eV": 0.04750133125407956,
+          "centroid_mae_eV": 0.3871314239156467,
+          "centroid_fraction_weighted_mse": 0.9971895993342882,
+          "fixed_centroid_mae_floor_eV": 0.290348567936735,
+          "fixed_splitting_mae_floor_eV": 0.02375066562703978
+        }
+      },
+      "external": {
+        "wall_s": 35.8,
+        "user_s": 135.12,
+        "system_s": 1.77,
+        "max_rss_KiB": 1561224.0
+      }
+    },
+    {
+      "action": "compact",
+      "load1": [
+        5.365234375,
+        4.759765625
+      ],
+      "pipeline_s": 35.42894602596061,
+      "peak_child_KiB": 1558472,
+      "result": {
+        "states": {
+          "Ne": {
+            "neutral": {
+              "seed_ns": 80,
+              "seed_iterations": 22,
+              "seed_s": 1.1464914979878813,
+              "elapsed_s": 1.862262886017561,
+              "iterations": 2,
+              "residual": 2.1162304476953203e-10,
+              "update": 8.906488789475435e-11,
+              "max_overlap": 4.683753385137379e-17,
+              "spinor_sha256": "62d7bbe461c079c291db70b7bb8198b581917916306ef32ebc95db717652dfc0",
+              "scf_s": 1.862370158021804,
+              "poles_s": 4.026781098975334,
+              "wall_s": 5.9038115330040455,
+              "max_drift_Ha": 1.1432632618380012e-10,
+              "gram": 3.5209546389580737e-10,
+              "terms_Ha": {
+                "K": {
+                  "particle": -0.0539419976117759,
+                  "closed": 1.3335387633721998,
+                  "open_pv": -0.002296919643939789,
+                  "scalar": 1.3163130567667558,
+                  "width": 0.005013214103399789,
+                  "channels": 13
+                },
+                "L2": {
+                  "particle": -0.09182601612766926,
+                  "closed": 0.20564303255090802,
+                  "open_pv": 0.0,
+                  "scalar": 0.17816089536128388,
+                  "width": 0.0,
+                  "channels": 0
+                },
+                "L3": {
+                  "particle": -0.09173416390111895,
+                  "closed": 0.20442014451726942,
+                  "open_pv": 0.0,
+                  "scalar": 0.17689901780875816,
+                  "width": 0.0,
+                  "channels": 0
+                }
+              }
+            },
+            "holes": {
+              "K": {
+                "max_drift_Ha": 4.881428594671888e-12,
+                "spinor_sha256": "acd9eb06588e3cf7603edd9e42029022080d3404b5921d998f7adadfa019a4b2",
+                "wall_s": 1.4735758009483106,
+                "residual": 5.977751570573306e-12,
+                "update": 7.058549324997631e-12
+              },
+              "L2": {
+                "max_drift_Ha": 5.684341886080802e-14,
+                "spinor_sha256": "a83edb71cf70ae538058e5aef21fbccb245e2d37a9c6d6d498fba8b22bf9edb2",
+                "wall_s": 1.330195571994409,
+                "residual": 6.231209739431309e-11,
+                "update": 7.160048730187219e-11
+              },
+              "L3": {
+                "max_drift_Ha": 4.263256414560601e-14,
+                "spinor_sha256": "320aed02f752222af896c7da0b4cd57b96139ddf6721a10a7a7245ffdca61cab",
+                "wall_s": 1.1010978400008753,
+                "residual": 1.2636529381802632e-10,
+                "update": 1.4971611751880295e-10
+              }
+            },
+            "max_drift_eV": 1.703028829069808e-10
+          },
+          "Mg": {
+            "neutral": {
+              "seed_ns": 80,
+              "seed_iterations": 18,
+              "seed_s": 1.18098285299493,
+              "elapsed_s": 1.9769212040118873,
+              "iterations": 2,
+              "residual": 3.517569058922133e-10,
+              "update": 1.4837773884052441e-10,
+              "max_overlap": 4.450649918052996e-17,
+              "spinor_sha256": "ef8349da7e0cdd942bd9d18d9df2e7886b156477524bafedf4e024f71fa2732d",
+              "scf_s": 1.97705240000505,
+              "poles_s": 4.5308376209577546,
+              "wall_s": 6.531481836980674,
+              "max_drift_Ha": 2.65933941534513e-11,
+              "gram": 1.2124895309995054e-08,
+              "terms_Ha": {
+                "K": {
+                  "particle": -0.055921217458445395,
+                  "closed": 1.2303967188306202,
+                  "open_pv": -0.0033653546009181374,
+                  "scalar": 1.210369079187095,
+                  "width": 0.007966769916398594,
+                  "channels": 19
+                },
+                "L2": {
+                  "particle": -0.09365651409738947,
+                  "closed": 0.27075048576895494,
+                  "open_pv": -3.376060449107184e-05,
+                  "scalar": 0.23732824015944975,
+                  "width": 3.735631169577099e-07,
+                  "channels": 2
+                },
+                "L3": {
+                  "particle": -0.09353479388667466,
+                  "closed": 0.2693839970025174,
+                  "open_pv": -3.510451157796794e-05,
+                  "scalar": 0.23595243731167062,
+                  "width": 4.06210101692944e-07,
+                  "channels": 2
+                }
+              }
+            },
+            "holes": {
+              "K": {
+                "max_drift_Ha": 4.786926410815795e-11,
+                "spinor_sha256": "328b9a0ccf2cd315f5640dd1d74dd9de0238058ec838187bf9cb72903619028c",
+                "wall_s": 1.8575978260487318,
+                "residual": 7.091705735018829e-12,
+                "update": 7.717747598576041e-12
+              },
+              "L2": {
+                "max_drift_Ha": 5.684341886080802e-14,
+                "spinor_sha256": "6e710317bc5a2f254745b1e931b91d4457cb431e40f834b79247d3c94294ca7a",
+                "wall_s": 1.2687486039940268,
+                "residual": 2.9197173129423034e-11,
+                "update": 3.294994936930293e-11
+              },
+              "L3": {
+                "max_drift_Ha": 5.684341886080802e-14,
+                "spinor_sha256": "f1a6690527a71e912941306c1309239e7e8b49eceb08241c403761124095fa81",
+                "wall_s": 1.2767996250186116,
+                "residual": 2.81638762244048e-11,
+                "update": 3.3266139123877056e-11
+              }
+            },
+            "max_drift_eV": 2.2737367544323206e-11
+          },
+          "Ar": {
+            "neutral": {
+              "seed_ns": 80,
+              "seed_iterations": 19,
+              "seed_s": 2.175540413009003,
+              "elapsed_s": 3.6580889020115137,
+              "iterations": 3,
+              "residual": 1.3068153240749691e-12,
+              "update": 7.234551527620889e-13,
+              "max_overlap": 1.4246416546459528e-16,
+              "spinor_sha256": "34b88f025b990c59a0f65c70d0e494977b74879f2e3919d506247380843a132f",
+              "scf_s": 3.658274802030064,
+              "poles_s": 5.572156415961217,
+              "wall_s": 9.256957684003282,
+              "max_drift_Ha": 5.062883445816624e-11,
+              "gram": 2.4620712135714484e-09,
+              "terms_Ha": {
+                "K": {
+                  "particle": -0.059375333538139265,
+                  "closed": 1.5678742294582717,
+                  "open_pv": -0.006044462774142908,
+                  "scalar": 1.5421245539063315,
+                  "width": 0.016480581557842534,
+                  "channels": 46
+                },
+                "L2": {
+                  "particle": -0.09880873881101435,
+                  "closed": 0.6302775034226308,
+                  "open_pv": -0.00039678340295833467,
+                  "scalar": 0.571596499559727,
+                  "width": 0.0032416831709216635,
+                  "channels": 14
+                },
+                "L3": {
+                  "particle": -0.09860684705325298,
+                  "closed": 0.6260831840556098,
+                  "open_pv": -0.0004101930838307038,
+                  "scalar": 0.5677287821740957,
+                  "width": 0.0032579551737867323,
+                  "channels": 18
+                }
+              }
+            },
+            "holes": {
+              "K": {
+                "max_drift_Ha": 1.4030998585212728e-12,
+                "spinor_sha256": "27b37fc334630db020dd8b4f7cb9ab39ecdab72727309f6171a9c2811881274a",
+                "wall_s": 2.8704579540062696,
+                "residual": 3.3691017799272574e-11,
+                "update": 3.9485127210506547e-11
+              },
+              "L2": {
+                "max_drift_Ha": 2.5579538487363607e-12,
+                "spinor_sha256": "b2da29e4064e8fdc29a0eba9798bbbc24e74d5f71540d961e63582443c54fb6b",
+                "wall_s": 3.9426259510219097,
+                "residual": 4.276096006858295e-11,
+                "update": 4.7779000206277067e-11
+              },
+              "L3": {
+                "max_drift_Ha": 2.1316282072803006e-13,
+                "spinor_sha256": "3acdfc744f9808a100268fba25e4043c53c989746666d8e6af6f7b39b00bcfa8",
+                "wall_s": 3.429022509022616,
+                "residual": 1.0256808399505601e-10,
+                "update": 1.220738334771734e-10
+              }
+            },
+            "max_drift_eV": 1.0459189070388675e-11
+          },
+          "Ca": {
+            "neutral": {
+              "seed_ns": 80,
+              "seed_iterations": 15,
+              "seed_s": 2.072316862992011,
+              "elapsed_s": 3.7655719079775736,
+              "iterations": 3,
+              "residual": 1.412148264921161e-12,
+              "update": 7.426590061148739e-13,
+              "max_overlap": 6.735063895479954e-16,
+              "spinor_sha256": "7cb906d02ccd6d7efc3e3c9bdd179029ae2c8b6f5a34fadcbdc36ab0b0602b11",
+              "scf_s": 3.765753871004563,
+              "poles_s": 6.213368027005345,
+              "wall_s": 10.005383313982747,
+              "max_drift_Ha": 7.003286839335487e-11,
+              "gram": 2.1616319512141047e-08,
+              "terms_Ha": {
+                "K": {
+                  "particle": -0.060052366892613854,
+                  "closed": 1.5479916235154145,
+                  "open_pv": -0.006777259311246844,
+                  "scalar": 1.52093593860642,
+                  "width": 0.019078834936704796,
+                  "channels": 57
+                },
+                "L2": {
+                  "particle": -0.10044156304119656,
+                  "closed": 0.6364215225895348,
+                  "open_pv": -0.0005262437388093912,
+                  "scalar": 0.5719108040332521,
+                  "width": 0.005204289939721757,
+                  "channels": 23
+                },
+                "L3": {
+                  "particle": -0.1002063715833928,
+                  "closed": 0.631213262382135,
+                  "open_pv": -0.0005470515236644392,
+                  "scalar": 0.5672292884998916,
+                  "width": 0.005240213315894703,
+                  "channels": 28
+                }
+              }
+            },
+            "holes": {
+              "K": {
+                "max_drift_Ha": 9.464429240324534e-12,
+                "spinor_sha256": "ad4acb1e07e2e056cd0fc7f03ab9e9bb2c467dc34ab397191248c8227c8af38e",
+                "wall_s": 4.522804002976045,
+                "residual": 1.3694615502519193e-11,
+                "update": 1.6425953214167764e-11
+              },
+              "L2": {
+                "max_drift_Ha": 9.094947017729282e-13,
+                "spinor_sha256": "9a19f0e2d95b0f959b10284332601a492f6b5984f68244e5d1a533dec7a8fbd8",
+                "wall_s": 2.4252113410038874,
+                "residual": 3.6665874783660813e-10,
+                "update": 4.2652341352289397e-10
+              },
+              "L3": {
+                "max_drift_Ha": 4.2810199829546036e-13,
+                "spinor_sha256": "1e06422a8eba045d638092a6cca30f230c05027468ee74097beb5731729b8ffc",
+                "wall_s": 2.747636584972497,
+                "residual": 4.065122740886022e-11,
+                "update": 5.120572350171469e-11
+              }
+            },
+            "max_drift_eV": 2.2282620193436742e-11
+          },
+          "Zn": {
+            "neutral": {
+              "seed_ns": 80,
+              "seed_iterations": 39,
+              "seed_s": 7.426050833018962,
+              "elapsed_s": 9.624617244990077,
+              "iterations": 3,
+              "residual": 1.1807158658410836e-11,
+              "update": 1.674997095833161e-11,
+              "max_overlap": 2.1412992906588713e-16,
+              "spinor_sha256": "d59f7cdbd0a84099f5f8ebcce219be173bf006a4db83d7515acbed8ae257e28e",
+              "scf_s": 9.624783759005368,
+              "poles_s": 7.254745253012516,
+              "wall_s": 16.905900634999853,
+              "max_drift_Ha": 3.755258326521016e-10,
+              "gram": 8.287267205808746e-09,
+              "terms_Ha": {
+                "K": {
+                  "particle": -0.06195855541996954,
+                  "closed": 3.3407541770992477,
+                  "open_pv": -0.008965953548878702,
+                  "scalar": 3.310099505450246,
+                  "width": 0.026845999766866434,
+                  "channels": 111
+                },
+                "L2": {
+                  "particle": -0.10802529876799224,
+                  "closed": 2.234103398636447,
+                  "open_pv": 0.018008383320048473,
+                  "scalar": 2.1500505478805962,
+                  "width": 0.021921199489791834,
+                  "channels": 73
+                },
+                "L3": {
+                  "particle": -0.10771108652271014,
+                  "closed": 2.2290034914920933,
+                  "open_pv": -0.00592880987561793,
+                  "scalar": 2.130749739650048,
+                  "width": 0.01991616444315076,
+                  "channels": 80
+                }
+              }
+            },
+            "holes": {
+              "K": {
+                "max_drift_Ha": 9.798384326131782e-12,
+                "spinor_sha256": "7e07eb79f0c897445e4c691d39291e509e4aaa5fd44c1919801a62a23eaf40a4",
+                "wall_s": 7.253656922024675,
+                "residual": 8.702591140021098e-11,
+                "update": 1.152832523712237e-10
+              },
+              "L2": {
+                "max_drift_Ha": 3.339550858072471e-13,
+                "spinor_sha256": "486c62f749da2b1977306cab7d4e3b0e9896a20abeed6fe31d41bf9fbefe197c",
+                "wall_s": 7.7055656790034845,
+                "residual": 1.2871723639545163e-10,
+                "update": 1.6669772801544125e-10
+              },
+              "L3": {
+                "max_drift_Ha": 8.924416761146858e-12,
+                "spinor_sha256": "4d94ac5354c863a9fb623afb475dfbccf457b2132ae40fa4e6c3ac66279018c3",
+                "wall_s": 6.163736012997106,
+                "residual": 1.4883322115420023e-10,
+                "update": 1.9660656663955473e-10
+              }
+            },
+            "max_drift_eV": 1.7462298274040222e-10
+          },
+          "Kr": {
+            "neutral": {
+              "seed_ns": 80,
+              "seed_iterations": 18,
+              "seed_s": 3.842271316971164,
+              "elapsed_s": 6.425270918000024,
+              "iterations": 3,
+              "residual": 3.3588159767601516e-12,
+              "update": 1.737778998784875e-12,
+              "max_overlap": 2.3418766925686896e-16,
+              "spinor_sha256": "cade7110f097ecf821cbe22604e63610627d7712d3199b6170764dfff7f4a141",
+              "scf_s": 6.425448060967028,
+              "poles_s": 8.156829892017413,
+              "wall_s": 14.612367130990606,
+              "max_drift_Ha": 7.085976250209569e-11,
+              "gram": 1.3195420756062504e-08,
+              "terms_Ha": {
+                "K": {
+                  "particle": -0.06289059583924896,
+                  "closed": 3.001301914344807,
+                  "open_pv": -0.010134160199885535,
+                  "scalar": 2.969071630222401,
+                  "width": 0.031116765063210317,
+                  "channels": 167
+                },
+                "L2": {
+                  "particle": -0.1099061757104164,
+                  "closed": 1.9039307032157207,
+                  "open_pv": -0.0074393339708602076,
+                  "scalar": 1.789296292857183,
+                  "width": 0.03704614829298438,
+                  "channels": 109
+                },
+                "L3": {
+                  "particle": -0.10945785376131145,
+                  "closed": 1.871361883866051,
+                  "open_pv": -0.009886206912560898,
+                  "scalar": 1.7619762614291672,
+                  "width": 0.03655363158742336,
+                  "channels": 135
+                }
+              }
+            },
+            "holes": {
+              "K": {
+                "max_drift_Ha": 5.822187176818261e-11,
+                "spinor_sha256": "a6ae890054001ca6a9da511a1c7b2a56abb8d455d988ae9a3d411c315f6e5e2d",
+                "wall_s": 8.945122966018971,
+                "residual": 2.2709744250610956e-10,
+                "update": 2.7278381368762347e-10
+              },
+              "L2": {
+                "max_drift_Ha": 5.9827698351000436e-12,
+                "spinor_sha256": "1bbd24beaa6a5d93061eb3e3dbae6eae9c523c85a8470f0dea4c2ee58b0bfbd6",
+                "wall_s": 9.998562451044563,
+                "residual": 6.554194933358424e-10,
+                "update": 8.237884186143085e-10
+              },
+              "L3": {
+                "max_drift_Ha": 1.7314505385002121e-10,
+                "spinor_sha256": "1dedafe38ca72ff2c732430c64374348f959515d25e3844601c67837011a6cb0",
+                "wall_s": 5.937462011992466,
+                "residual": 5.846045476628017e-11,
+                "update": 4.7993682210841986e-11
+              }
+            },
+            "max_drift_eV": 4.5292836148291826e-10
+          }
+        },
+        "predictions_eV": {
+          "Ne": {
+            "KL2": 848.7453652477669,
+            "KL3": 848.841910476439,
+            "centroid": 848.8097287335482,
+            "splitting": 0.0965452286720847
+          },
+          "Mg": {
+            "KL2": 1253.686685875824,
+            "KL3": 1253.9590838814943,
+            "centroid": 1253.8682845462708,
+            "splitting": 0.27239800567031125
+          },
+          "Ar": {
+            "KL2": 2955.4762756907594,
+            "KL3": 2957.613456335621,
+            "centroid": 2956.9010627873336,
+            "splitting": 2.1371806448614734
+          },
+          "Ca": {
+            "KL2": 3687.1123366710067,
+            "KL3": 3690.6670765840954,
+            "centroid": 3689.4821632797325,
+            "splitting": 3.5547399130887243
+          },
+          "Zn": {
+            "KL2": 8615.656625637386,
+            "KL3": 8638.784806824595,
+            "centroid": 8631.075413095525,
+            "splitting": 23.12818118720861
+          },
+          "Kr": {
+            "KL2": 12594.928330443023,
+            "KL3": 12647.619817174642,
+            "centroid": 12630.055988264103,
+            "splitting": 52.69148673161908
+          }
+        },
+        "errors_eV": {
+          "Mg": {
+            "KL2": 0.24968587582407054,
+            "KL3": 0.27108388149417806,
+            "centroid": 0.26395121293747553,
+            "splitting": 0.021398005670107523
+          },
+          "Ar": {
+            "KL2": -0.08972430924040964,
+            "KL3": -0.06854366437892168,
+            "centroid": -0.07560387933275099,
+            "splitting": 0.021180644861487963
+          },
+          "Ca": {
+            "KL2": -1.015663328993469,
+            "KL3": -1.0519234159046391,
+            "centroid": -1.0398367202675824,
+            "splitting": -0.03626008691117022
+          },
+          "Zn": {
+            "KL2": -0.16637436261407856,
+            "KL3": -0.12119317540600605,
+            "centroid": -0.1362535711420302,
+            "splitting": 0.045181187208072515
+          },
+          "Kr": {
+            "KL2": -0.49566955697810045,
+            "KL3": -0.38218282535854087,
+            "centroid": -0.4200117358983941,
+            "splitting": 0.11348673161955958
+          }
+        },
+        "metrics": {
+          "mae_eV": 0.3912044396192414,
+          "max_eV": 1.0519234159046391,
+          "split_mae_eV": 0.04750133125407956,
+          "centroid_mae_eV": 0.3871314239156467,
+          "centroid_fraction_weighted_mse": 0.9971895993342882,
+          "fixed_centroid_mae_floor_eV": 0.290348567936735,
+          "fixed_splitting_mae_floor_eV": 0.02375066562703978
+        }
+      },
+      "external": {
+        "wall_s": 35.67,
+        "user_s": 130.92,
+        "system_s": 1.71,
+        "max_rss_KiB": 1558472.0
+      }
+    },
+    {
+      "action": "prior",
+      "load1": [
+        4.759765625,
+        4.3955078125
+      ],
+      "pipeline_s": 46.75468243402429,
+      "peak_child_KiB": 1552888,
+      "result": {
+        "states": {
+          "Ne": {
+            "neutral": {
+              "scf_s": 3.61377379699843,
+              "poles_s": 4.98302331904415,
+              "iterations": 22,
+              "residual": 8.131467979866149e-11,
+              "update": 1.0280820103622263e-10,
+              "wall_s": 8.61228265601676,
+              "max_drift_Ha": 0.0,
+              "spinor_sha256": "7fc2e13d25c987a013528607558b2c3af06a09540d20d53207f53fc077918c4f",
+              "gram": 1.3335277326831374e-09,
+              "terms_Ha": {
+                "K": {
+                  "particle": -0.05394199761198381,
+                  "closed": 1.333538763257906,
+                  "open_pv": -0.0022969196441945004,
+                  "scalar": 1.3163130566524295,
+                  "width": 0.005013214104049997,
+                  "channels": 13
+                },
+                "L2": {
+                  "particle": -0.09182601612265702,
+                  "closed": 0.20564303254970606,
+                  "open_pv": 0.0,
+                  "scalar": 0.1781608953591608,
+                  "width": 0.0,
+                  "channels": 0
+                },
+                "L3": {
+                  "particle": -0.09173416389787296,
+                  "closed": 0.20442014449863943,
+                  "open_pv": 0.0,
+                  "scalar": 0.1768990177896897,
+                  "width": 0.0,
+                  "channels": 0
+                }
+              }
+            },
+            "holes": {
+              "K": {
+                "max_drift_Ha": 4.881428594671888e-12,
+                "spinor_sha256": "acd9eb06588e3cf7603edd9e42029022080d3404b5921d998f7adadfa019a4b2",
+                "wall_s": 1.4837324400432408,
+                "residual": 5.977751570573306e-12,
+                "update": 7.058549324997631e-12
+              },
+              "L2": {
+                "max_drift_Ha": 5.684341886080802e-14,
+                "spinor_sha256": "a83edb71cf70ae538058e5aef21fbccb245e2d37a9c6d6d498fba8b22bf9edb2",
+                "wall_s": 1.3220353049691767,
+                "residual": 6.231209739431309e-11,
+                "update": 7.160048730187219e-11
+              },
+              "L3": {
+                "max_drift_Ha": 4.263256414560601e-14,
+                "spinor_sha256": "320aed02f752222af896c7da0b4cd57b96139ddf6721a10a7a7245ffdca61cab",
+                "wall_s": 1.1475177019601688,
+                "residual": 1.2636529381802632e-10,
+                "update": 1.4971611751880295e-10
+              }
+            },
+            "max_drift_eV": 2.8421709430404007e-12
+          },
+          "Mg": {
+            "neutral": {
+              "scf_s": 3.8097489830106497,
+              "poles_s": 5.866022716043517,
+              "iterations": 18,
+              "residual": 3.395083654249371e-11,
+              "update": 4.134627403098378e-11,
+              "wall_s": 9.705612528021447,
+              "max_drift_Ha": 0.0,
+              "spinor_sha256": "e98557219a0b2cbc6e99e7768581af4518c429dd1134d487a59df325acafe8ea",
+              "gram": 5.173590444940146e-10,
+              "terms_Ha": {
+                "K": {
+                  "particle": -0.055921217458462215,
+                  "closed": 1.2303967188572136,
+                  "open_pv": -0.0033653546009473484,
+                  "scalar": 1.210369079213466,
+                  "width": 0.007966769916362904,
+                  "channels": 19
+                },
+                "L2": {
+                  "particle": -0.09365651409833954,
+                  "closed": 0.2707504857779779,
+                  "open_pv": -3.376060448581958e-05,
+                  "scalar": 0.23732824016808557,
+                  "width": 3.7356311649853823e-07,
+                  "channels": 2
+                },
+                "L3": {
+                  "particle": -0.09353479388660492,
+                  "closed": 0.26938399701237103,
+                  "open_pv": -3.510451157861823e-05,
+                  "scalar": 0.23595243732131432,
+                  "width": 4.062101015702673e-07,
+                  "channels": 2
+                }
+              }
+            },
+            "holes": {
+              "K": {
+                "max_drift_Ha": 4.786926410815795e-11,
+                "spinor_sha256": "328b9a0ccf2cd315f5640dd1d74dd9de0238058ec838187bf9cb72903619028c",
+                "wall_s": 1.847170285996981,
+                "residual": 7.091705735018829e-12,
+                "update": 7.717747598576041e-12
+              },
+              "L2": {
+                "max_drift_Ha": 5.684341886080802e-14,
+                "spinor_sha256": "6e710317bc5a2f254745b1e931b91d4457cb431e40f834b79247d3c94294ca7a",
+                "wall_s": 1.4397684969590046,
+                "residual": 2.9197173129423034e-11,
+                "update": 3.294994936930293e-11
+              },
+              "L3": {
+                "max_drift_Ha": 5.684341886080802e-14,
+                "spinor_sha256": "f1a6690527a71e912941306c1309239e7e8b49eceb08241c403761124095fa81",
+                "wall_s": 1.3070358709665015,
+                "residual": 2.81638762244048e-11,
+                "update": 3.3266139123877056e-11
+              }
+            },
+            "max_drift_eV": 1.5916157281026244e-12
+          },
+          "Ar": {
+            "neutral": {
+              "scf_s": 7.143977747007739,
+              "poles_s": 7.535781594982836,
+              "iterations": 19,
+              "residual": 3.727966053138288e-11,
+              "update": 4.7881100342533775e-11,
+              "wall_s": 14.699921285035089,
+              "max_drift_Ha": 0.0,
+              "spinor_sha256": "6effa8806af72a05a100086535e126c19669c9972c1ec10fe1329268f33a22a0",
+              "gram": 1.3809674959119889e-08,
+              "terms_Ha": {
+                "K": {
+                  "particle": -0.05937533353808758,
+                  "closed": 1.5678742294076429,
+                  "open_pv": -0.006044462774139018,
+                  "scalar": 1.5421245538560688,
+                  "width": 0.016480581557644255,
+                  "channels": 46
+                },
+                "L2": {
+                  "particle": -0.09880873881098425,
+                  "closed": 0.6302775034000331,
+                  "open_pv": -0.0003967834028572097,
+                  "scalar": 0.5715964995379628,
+                  "width": 0.0032416831708096767,
+                  "channels": 14
+                },
+                "L3": {
+                  "particle": -0.09860684705318655,
+                  "closed": 0.6260831840313019,
+                  "open_pv": -0.0004101930837192512,
+                  "scalar": 0.567728782150318,
+                  "width": 0.0032579551737062368,
+                  "channels": 18
+                }
+              }
+            },
+            "holes": {
+              "K": {
+                "max_drift_Ha": 1.4030998585212728e-12,
+                "spinor_sha256": "27b37fc334630db020dd8b4f7cb9ab39ecdab72727309f6171a9c2811881274a",
+                "wall_s": 2.861501557053998,
+                "residual": 3.3691017799272574e-11,
+                "update": 3.9485127210506547e-11
+              },
+              "L2": {
+                "max_drift_Ha": 2.5579538487363607e-12,
+                "spinor_sha256": "b2da29e4064e8fdc29a0eba9798bbbc24e74d5f71540d961e63582443c54fb6b",
+                "wall_s": 4.030380991986021,
+                "residual": 4.276096006858295e-11,
+                "update": 4.7779000206277067e-11
+              },
+              "L3": {
+                "max_drift_Ha": 2.1316282072803006e-13,
+                "spinor_sha256": "3acdfc744f9808a100268fba25e4043c53c989746666d8e6af6f7b39b00bcfa8",
+                "wall_s": 3.467273007030599,
+                "residual": 1.0256808399505601e-10,
+                "update": 1.220738334771734e-10
+              }
+            },
+            "max_drift_eV": 5.9117155615240335e-12
+          },
+          "Ca": {
+            "neutral": {
+              "scf_s": 6.417611154029146,
+              "poles_s": 8.26793936098693,
+              "iterations": 15,
+              "residual": 6.005109840418374e-11,
+              "update": 7.538154275276415e-11,
+              "wall_s": 14.709754773997702,
+              "max_drift_Ha": 0.0,
+              "spinor_sha256": "d8b7de152d17276b7179ad06bde70bff40641aa998c9bdb5ed6bf471917335c8",
+              "gram": 4.372846418299048e-08,
+              "terms_Ha": {
+                "K": {
+                  "particle": -0.0600523668926375,
+                  "closed": 1.5479916235854474,
+                  "open_pv": -0.006777259311107417,
+                  "scalar": 1.520935938676312,
+                  "width": 0.01907883493658694,
+                  "channels": 57
+                },
+                "L2": {
+                  "particle": -0.10044156304139006,
+                  "closed": 0.6364215226311046,
+                  "open_pv": -0.0005262437386266227,
+                  "scalar": 0.5719108040738661,
+                  "width": 0.005204289939867706,
+                  "channels": 23
+                },
+                "L3": {
+                  "particle": -0.10020637158353635,
+                  "closed": 0.631213262420299,
+                  "open_pv": -0.0005470515234578474,
+                  "scalar": 0.5672292885369423,
+                  "width": 0.005240213316118009,
+                  "channels": 28
+                }
+              }
+            },
+            "holes": {
+              "K": {
+                "max_drift_Ha": 9.464429240324534e-12,
+                "spinor_sha256": "ad4acb1e07e2e056cd0fc7f03ab9e9bb2c467dc34ab397191248c8227c8af38e",
+                "wall_s": 4.611287336971145,
+                "residual": 1.3694615502519193e-11,
+                "update": 1.6425953214167764e-11
+              },
+              "L2": {
+                "max_drift_Ha": 9.094947017729282e-13,
+                "spinor_sha256": "9a19f0e2d95b0f959b10284332601a492f6b5984f68244e5d1a533dec7a8fbd8",
+                "wall_s": 2.4194064129842445,
+                "residual": 3.6665874783660813e-10,
+                "update": 4.2652341352289397e-10
+              },
+              "L3": {
+                "max_drift_Ha": 4.2810199829546036e-13,
+                "spinor_sha256": "1e06422a8eba045d638092a6cca30f230c05027468ee74097beb5731729b8ffc",
+                "wall_s": 2.667302487010602,
+                "residual": 4.065122740886022e-11,
+                "update": 5.120572350171469e-11
+              }
+            },
+            "max_drift_eV": 3.183231456205249e-12
+          },
+          "Zn": {
+            "neutral": {
+              "scf_s": 20.989349626004696,
+              "poles_s": 10.335099777032156,
+              "iterations": 38,
+              "residual": 1.3703139929523666e-10,
+              "update": 1.9473125608768175e-10,
+              "wall_s": 31.34460890002083,
+              "max_drift_Ha": 0.0,
+              "spinor_sha256": "5e3c39d67ec8c7c3a40b0276afd92f2178a5225396556a59c6b3ac2d153a2330",
+              "gram": 5.489392940205562e-09,
+              "terms_Ha": {
+                "K": {
+                  "particle": -0.06195855541998607,
+                  "closed": 3.3407541767238316,
+                  "open_pv": -0.00896595354895095,
+                  "scalar": 3.31009950507472,
+                  "width": 0.02684599976686192,
+                  "channels": 111
+                },
+                "L2": {
+                  "particle": -0.1080252987683402,
+                  "closed": 2.2341033982743994,
+                  "open_pv": 0.01800838331283325,
+                  "scalar": 2.150050547517388,
+                  "width": 0.02192119947449171,
+                  "channels": 73
+                },
+                "L3": {
+                  "particle": -0.10771108652318521,
+                  "closed": 2.2290034911265937,
+                  "open_pv": -0.005928809876277401,
+                  "scalar": 2.1307497392839903,
+                  "width": 0.019916164445998988,
+                  "channels": 80
+                }
+              }
+            },
+            "holes": {
+              "K": {
+                "max_drift_Ha": 9.798384326131782e-12,
+                "spinor_sha256": "7e07eb79f0c897445e4c691d39291e509e4aaa5fd44c1919801a62a23eaf40a4",
+                "wall_s": 7.249619673995767,
+                "residual": 8.702591140021098e-11,
+                "update": 1.152832523712237e-10
+              },
+              "L2": {
+                "max_drift_Ha": 3.339550858072471e-13,
+                "spinor_sha256": "486c62f749da2b1977306cab7d4e3b0e9896a20abeed6fe31d41bf9fbefe197c",
+                "wall_s": 7.709598227986135,
+                "residual": 1.2871723639545163e-10,
+                "update": 1.6669772801544125e-10
+              },
+              "L3": {
+                "max_drift_Ha": 8.924416761146858e-12,
+                "spinor_sha256": "4d94ac5354c863a9fb623afb475dfbccf457b2132ae40fa4e6c3ac66279018c3",
+                "wall_s": 6.118428087036591,
+                "residual": 1.4883322115420023e-10,
+                "update": 1.9660656663955473e-10
+              }
+            },
+            "max_drift_eV": 8.913048077374697e-11
+          },
+          "Kr": {
+            "neutral": {
+              "scf_s": 12.763805172988214,
+              "poles_s": 11.975988644990139,
+              "iterations": 18,
+              "residual": 4.9911988930549434e-11,
+              "update": 5.955054915121361e-11,
+              "wall_s": 24.768630947975907,
+              "max_drift_Ha": 0.0,
+              "spinor_sha256": "2c622dc5ccd11e577577b563798292d16997d37fab089e160f0dd8266aaa3670",
+              "gram": 9.692915359238441e-09,
+              "terms_Ha": {
+                "K": {
+                  "particle": -0.0628905958393038,
+                  "closed": 3.001301914415667,
+                  "open_pv": -0.01013416019990156,
+                  "scalar": 2.969071630293061,
+                  "width": 0.03111676506330069,
+                  "channels": 167
+                },
+                "L2": {
+                  "particle": -0.10990617571035353,
+                  "closed": 1.9039307032734092,
+                  "open_pv": -0.007439333970504701,
+                  "scalar": 1.7892962929147376,
+                  "width": 0.03704614829212052,
+                  "channels": 109
+                },
+                "L3": {
+                  "particle": -0.10945785376124388,
+                  "closed": 1.871361883922952,
+                  "open_pv": -0.009886206912334045,
+                  "scalar": 1.7619762614860786,
+                  "width": 0.03655363158720718,
+                  "channels": 135
+                }
+              }
+            },
+            "holes": {
+              "K": {
+                "max_drift_Ha": 5.822187176818261e-11,
+                "spinor_sha256": "a6ae890054001ca6a9da511a1c7b2a56abb8d455d988ae9a3d411c315f6e5e2d",
+                "wall_s": 7.371713001979515,
+                "residual": 2.2709744250610956e-10,
+                "update": 2.7278381368762347e-10
+              },
+              "L2": {
+                "max_drift_Ha": 5.9827698351000436e-12,
+                "spinor_sha256": "1bbd24beaa6a5d93061eb3e3dbae6eae9c523c85a8470f0dea4c2ee58b0bfbd6",
+                "wall_s": 6.8436241340241395,
+                "residual": 6.554194933358424e-10,
+                "update": 8.237884186143085e-10
+              },
+              "L3": {
+                "max_drift_Ha": 1.7314505385002121e-10,
+                "spinor_sha256": "1dedafe38ca72ff2c732430c64374348f959515d25e3844601c67837011a6cb0",
+                "wall_s": 6.025096706987824,
+                "residual": 5.846045476628017e-11,
+                "update": 4.7993682210841986e-11
+              }
+            },
+            "max_drift_eV": 4.656612873077393e-10
+          }
+        },
+        "predictions_eV": {
+          "Ne": {
+            "KL2": 848.7453652479401,
+            "KL3": 848.841910476551,
+            "centroid": 848.8097287336808,
+            "splitting": 0.09654522861092119
+          },
+          "Mg": {
+            "KL2": 1253.686685875804,
+            "KL3": 1253.959083881497,
+            "centroid": 1253.868284546266,
+            "splitting": 0.2723980056930486
+          },
+          "Ar": {
+            "KL2": 2955.476275690749,
+            "KL3": 2957.61345633562,
+            "centroid": 2956.90106278733,
+            "splitting": 2.137180644871023
+          },
+          "Ca": {
+            "KL2": 3687.1123366710253,
+            "KL3": 3690.667076584121,
+            "centroid": 3689.4821632797557,
+            "splitting": 3.5547399130955455
+          },
+          "Zn": {
+            "KL2": 8615.656625637212,
+            "KL3": 8638.784806824578,
+            "centroid": 8631.075413095457,
+            "splitting": 23.128181187366863
+          },
+          "Kr": {
+            "KL2": 12594.928330443036,
+            "KL3": 12647.619817174646,
+            "centroid": 12630.05598826411,
+            "splitting": 52.691486731609984
+          }
+        },
+        "errors_eV": {
+          "Mg": {
+            "KL2": 0.24968587580406165,
+            "KL3": 0.27108388149690654,
+            "centroid": 0.2639512129326249,
+            "splitting": 0.02139800569284489
+          },
+          "Ar": {
+            "KL2": -0.08972430925086883,
+            "KL3": -0.06854366437983117,
+            "centroid": -0.07560387933684372,
+            "splitting": 0.021180644871037657
+          },
+          "Ca": {
+            "KL2": -1.0156633289748243,
+            "KL3": -1.0519234158791733,
+            "centroid": -1.0398367202443903,
+            "splitting": -0.03626008690434901
+          },
+          "Zn": {
+            "KL2": -0.16637436278870155,
+            "KL3": -0.12119317542237695,
+            "centroid": -0.1362535712111518,
+            "splitting": 0.04518118736632459
+          },
+          "Kr": {
+            "KL2": -0.4956695569653675,
+            "KL3": -0.3821828253549029,
+            "centroid": -0.4200117358917244,
+            "splitting": 0.11348673161046463
+          }
+        },
+        "metrics": {
+          "mae_eV": 0.3912044396317015,
+          "max_eV": 1.0519234158791733,
+          "split_mae_eV": 0.047501331289004155,
+          "centroid_mae_eV": 0.38713142392334704,
+          "centroid_fraction_weighted_mse": 0.997189599332067,
+          "fixed_centroid_mae_floor_eV": 0.2903485679425103,
+          "fixed_splitting_mae_floor_eV": 0.023750665644502077
+        }
+      },
+      "external": {
+        "wall_s": 46.99,
+        "user_s": 173.27,
+        "system_s": 1.58,
+        "max_rss_KiB": 1552888.0
+      }
+    }
+  ],
+  "report": {
+    "end_to_end": {
+      "seconds": [
+        47.33,
+        35.8,
+        35.67,
+        46.99
+      ],
+      "forward": 1.3220670391061453,
+      "reverse": 1.3173535183627698,
+      "paired": 1.3197145655519797
+    },
+    "cpu": {
+      "seconds": [
+        176.23000000000002,
+        136.89000000000001,
+        132.63,
+        174.85000000000002
+      ],
+      "forward": 1.2873840309737745,
+      "reverse": 1.3183291864585691,
+      "paired": 1.3026120510537254
+    },
+    "scf_worker_sum": {
+      "seconds": [
+        55.14843653602293,
+        27.770186146022752,
+        27.313683051033877,
+        54.738266480038874
+      ],
+      "forward": 1.9858864555692326,
+      "reverse": 2.004060249866849,
+      "paired": 1.9948980457954746
+    },
+    "poles_worker_sum": {
+      "seconds": [
+        49.13235207088292,
+        36.25082402594853,
+        35.75471830792958,
+        48.96385541307973
+      ],
+      "forward": 1.3553444201906615,
+      "reverse": 1.3694375939810066,
+      "paired": 1.362342457322331
+    },
+    "kr_particle": {
+      "seconds": [
+        6.858632955991197,
+        4.328080765029881,
+        4.338150960975327,
+        6.768576597969513
+      ],
+      "forward": 1.5846822941493435,
+      "reverse": 1.560244597031673,
+      "paired": 1.5724492472395863
+    }
+  }
+}
