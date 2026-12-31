@@ -47,3 +47,5 @@ export PYTHONPATH=src:. MPLBACKEND=Agg OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 
 .venv/bin/python -m docs.nist_continuum.lines
 .venv/bin/python -m docs.nist_continuum.plot
 ```
+
+下一轮见[双孔传播、两电子辐射分项、周期电子浴与共享 SCF](../nist_dynamics/README.md)，含四膜体心平移修复、带电场检查及端到端配对复测。
