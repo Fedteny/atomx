@@ -514,7 +514,7 @@ python -m ruff check --no-cache src tests scripts benchmarks
 pre-commit install
 ```
 
-CI runs the essential suite on Python 3.10 and 3.13, including two fresh-process
+CI runs the essential suite on Python 3.10, including two fresh-process
 determinism repeats, with a target of about three minutes. Plain `pytest -q`
 uses the same reviewed selection in `pyproject.toml`. The
 [test](.github/workflows/test.yml) and [lint](.github/workflows/lint.yml) workflows
