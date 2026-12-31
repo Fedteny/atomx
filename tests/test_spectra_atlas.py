@@ -80,7 +80,9 @@ def test_xps_subset(atlas):
 
 
 def test_publishable_snapshot_and_chart(atlas):
-    assert dict(atlas["counts"]) == {"同测": 11, "实验": 9, "外码": 9, "待验": 5}
+    assert dict(atlas["counts"]) == {"同测": 14, "实验": 11, "外码": 9, "待验": 5}
+    assert len(atlas["panels"]) == 10
+    assert [len(row["series"][0]) for row in atlas["panels"]] == [46] * 6 + [214] * 4
     matched = build.read(build.HERE / "matched.json")
     for path, sha in matched["sources"].items():
         assert (

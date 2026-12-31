@@ -45,12 +45,12 @@ _OPTIONAL = ["temperature_K", "paper_url", "conditions", "atlas_label"]
 _STATS = ["n", "x_min", "x_max", "data_sha256"]
 _COLUMNS = _REQUIRED + _OPTIONAL + _STATS + ["available"]
 _UNITS = {
-    "photon_energy": "eV",
-    "binding_energy": "eV",
-    "energy_loss": "eV",
-    "emission_energy": "eV",
-    "k": "Å⁻¹",
-    "wavelength": "nm",
+    "photon_energy": ("eV",),
+    "binding_energy": ("eV",),
+    "energy_loss": ("eV",),
+    "emission_energy": ("eV",),
+    "k": ("Å⁻¹",),
+    "wavelength": ("nm", "μm"),
 }
 _SCHEME = f"""
 PRAGMA user_version=1;
@@ -90,7 +90,7 @@ def _validate(meta):
         "line",
     ):
         raise ValueError("invalid access or kind")
-    if _UNITS.get(meta["axis"]) != meta["x_unit"]:
+    if meta["x_unit"] not in _UNITS.get(meta["axis"], ()):
         raise ValueError("axis and unit disagree")
     if (meta["kind"] == "line") != (meta["y_unit"] == "none"):
         raise ValueError("a line position must have y_unit=none")

@@ -234,3 +234,13 @@ independent Atomx discretizations support a reference orbital-error
 diagnosis, but do not prove that every residual arises from that recurrence.
 The FAC weak-M1 values have not reached the common-spinor operator precision.
 Recorded process timings include different work and are not speed ratios.
+
+## Resolved K emission from closed-shell parents
+
+For neutral parents with full subshells and 10 ≤ Z ≤ 36,
+[`k_alpha_doublet`](../src/atomx/properties/transitions/k_emission.py) subtracts
+separately optimized +1 ion energies for KL₂ and KL₃. It reports a diagnostic
+ratio of long-wavelength E1 rates using only the initial K-vacancy radial field.
+The two-line denominator excludes Auger decay and satellites. See the
+[experimental check](non_xas/xes.md) for the finite nucleus, post-SCF corrections,
+numerical controls, and limitations of the atomic comparison.

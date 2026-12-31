@@ -37,7 +37,7 @@ python scripts/build_project_index.py --tests src/atomx/atom.py --limit 10
 | [src/atomx/config/](src/atomx/config/) | 5 |
 | [src/atomx/corrections/](src/atomx/corrections/) | 20 |
 | [src/atomx/data/](src/atomx/data/) | 9 |
-| [src/atomx/embedding/](src/atomx/embedding/) | 40 |
+| [src/atomx/embedding/](src/atomx/embedding/) | 41 |
 | [src/atomx/fitting/](src/atomx/fitting/) | 2 |
 | [src/atomx/io/](src/atomx/io/) | 3 |
 | [src/atomx/lineshapes/](src/atomx/lineshapes/) | 3 |
@@ -46,7 +46,7 @@ python scripts/build_project_index.py --tests src/atomx/atom.py --limit 10
 | [src/atomx/physics/](src/atomx/physics/) | 35 |
 | [src/atomx/plasma/](src/atomx/plasma/) | 13 |
 | [src/atomx/potentials/](src/atomx/potentials/) | 8 |
-| [src/atomx/properties/](src/atomx/properties/) | 31 |
+| [src/atomx/properties/](src/atomx/properties/) | 32 |
 | [src/atomx/providers/](src/atomx/providers/) | 8 |
 | [src/atomx/reference_data/](src/atomx/reference_data/) | 12 |
 | [src/atomx/scattering/](src/atomx/scattering/) | 61 |
@@ -58,7 +58,7 @@ python scripts/build_project_index.py --tests src/atomx/atom.py --limit 10
 
 ## 其他上下文
 
-- 测试 511，工具/示例 213，文档 646，配置 4 个文件。
+- 测试 520，工具/示例 214，文档 655，配置 4 个文件。
 - 详细路径、AST 定义/类方法、静态内部导入和内容 SHA 存在 PROJECT_INDEX.json（schema 2）。
 - 不含归档目录、source_* 源码快照和运行输出；保留的专题文档仍须按正文识别适用范围。
 - 名称匹配无结果时直接 rg；只查询源代码结构，不推断实现状态、正确性或性能。

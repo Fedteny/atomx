@@ -151,6 +151,7 @@ def payload():
         xps.append(dict(name=name, **matched["xps"][method]))
     return dict(
         rows=rows,
+        panels=read(HERE.parent / "non_xas/comparison.json")["panels"],
         counts=counts,
         groups=sub,
         edges=trimmed,

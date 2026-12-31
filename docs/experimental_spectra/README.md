@@ -8,7 +8,7 @@
 
 ## 现有覆盖
 
-v1 共有 202 条记录，指向 28 个不同的数据或附件链接。其中 180 条实验曲线、8 条代理谱、14 个实验结合能，共 108,215 个采样点或线位。上游已归一化、已扣背景或由透射强度转换的曲线保留处理说明。数量不能解释为独立实验数，也不表示已经完成 atomx 验证。
+v1 共有 231 条记录，指向 35 个不同的数据或附件链接。其中 182 条实验曲线、8 条代理谱、30 个结合能及 11 个发射能，共 108,334 个采样点或线位。扫描键有 226 个，四组 PEY/TEY 和一组 Si 光学常数各共享一条扫描。离散线位各有独立的记录键，不推断其采集次数。上游已归一化、已扣背景或由透射强度转换的曲线保留处理说明。数量不能解释为独立实验数，也不表示已经完成 atomx 验证。
 
 |谱种|实测曲线|其他记录|原始出处与处理边界|
 |---|---:|---:|---|
@@ -16,14 +16,16 @@ v1 共有 202 条记录，指向 28 个不同的数据或附件链接。其中 1
 |XANES|22|—|[Wibowo 等实验集](https://doi.org/10.5281/zenodo.7837362)和[对应论文](https://doi.org/10.1021/acs.jpcc.3c04704)。九种固体各含 P K 与 L₂,₃ 边，另有四条水溶液 K 边。沿用发布的归一化|
 |EXAFS|21|—|[Kuzmin 铜箔十温](https://doi.org/10.5281/zenodo.15127434)为 k²χ。[Kuzmin 与 Žguns 的 NiO 十一温](https://doi.org/10.5281/zenodo.19785544)仅保留第 1 列 k 和第 3 列 chi_exp。k 权重未说明，禁止据此作绝对振幅比较|
 |EELS|4|—|EELS DB 的 [Cu](https://eelsdb.eu/spectra/copper-2/) 与 [hBN](https://eelsdb.eu/spectra/hexagonal-boron-nitride-2/) 各有芯损和低损。保留原始 EMSA 横轴、带符号信号和配对编号。hBN 芯损一条覆盖 B 与 N|
-|XPS|109|14 个线位|[Píš 的 Li 掺杂 MoS₂](https://doi.org/10.5281/zenodo.7709466)和[论文](https://doi.org/10.1021/acs.chemmater.3c00669)。采用三个 ZIP 中各自配对的 DAT、元数据，未重复导入 VAMAS。另有 [CORE65 表 S1](https://doi.org/10.1021/acs.jpclett.9b03423.s001) 中 9 分子 14 个绝对结合能，表内参考编号逐项记录|
+|XPS|109|30 个线位|[Píš 的 Li 掺杂 MoS₂](https://doi.org/10.5281/zenodo.7709466)和[论文](https://doi.org/10.1021/acs.chemmater.3c00669)。采用三个 ZIP 中各自配对的 DAT、元数据，未重复导入 VAMAS。另有 [CORE65 表 S1](https://doi.org/10.1021/acs.jpclett.9b03423.s001) 中 18 分子 30 个绝对结合能，表内参考编号逐项记录。甲酸、臭氧及乙腈的不等价位点分别保存|
+|XES|0|11 个线位|[NIST X 射线跃迁能数据库](https://physics.nist.gov/PhysRefData/XrayTrans/)的 Direct 列。Mg、Ar、Ca、Zn、Kr 各有 KL₂ 和 KL₃ 两条，Ne 两行指向同一条未分辨的 KL₂,₃ 线，合计一次。保留原不确定度和参考编号|
+|Optics|2|—|[Aspnes 与 Studna](https://doi.org/10.1103/PhysRevB.27.985) 的 Si(111)，室温，n 型 2.3×10¹⁴ cm⁻³。取 [refractiveindex.info 数据表](https://raw.githubusercontent.com/polyanskiy/refractiveindex.info-database/master/database/data/main/Si/nk/Aspnes.yml)全部 46 个波长，保留 0.2066–0.8266 μm 原坐标及无量纲折射率 n、消光系数 k|
 |RIXS|4|—|[Siewierska 等数据集](https://doi.org/10.5281/zenodo.17701942)与[Kusch 等图 1B](https://www.nature.com/articles/s41598-026-74863-z#Fig1)。四种薄膜各取 214 点 La N₄,₅ 能损切片，入射能 101.8 ± 0.1 eV，排除拟合列。尚未收录二维图|
 
-**数据边界**　仓库含 176 条数值记录，合计 94,887 点，包括 162 条公开曲线及 14 个已在项目内逐项核对的实验线位。其余 26 条只分发目录、摘要与指纹，配齐本地数据后可全部载入。原始文件和含本机数据的 SQLite、HTML 不进入 Git。此版本尚无 XES、XMCD 和时间分辨实测谱。
+**数据边界**　仓库含 205 条数值记录，合计 95,006 点，包括 164 条公开曲线及 41 个已逐项核对的实验线位。其余 26 条只分发目录、摘要与指纹，配齐本地数据后可全部载入。原始文件和含本机数据的 SQLite、HTML 不进入 Git。此版本尚无 XES 整条谱形、XMCD 和时间分辨实测谱。
 
-- 公开曲线中 158 条标有 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，包括 NIMS 的 [Ce L₃](https://doi.org/10.48505/nims.1685) 和 [Ce L₂](https://doi.org/10.48505/nims.1658)。另有 4 条 [XASLIB CC0](https://docs.xrayabsorption.org/xaslib/license.html)。再使用时保留作者、原始链接、许可与改动说明。具体归属与处理见每条记录的 `citation`、`url`、`paper_url`、`license`、`processing`。
+- 公开曲线中 158 条标有 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，包括 NIMS 的 [Ce L₃](https://doi.org/10.48505/nims.1685) 和 [Ce L₂](https://doi.org/10.48505/nims.1658)。另有 4 条 [XASLIB CC0](https://docs.xrayabsorption.org/xaslib/license.html) 和 2 条 [refractiveindex.info CC0](https://github.com/polyanskiy/refractiveindex.info-database)。再使用时保留作者、原始链接、许可与改动说明。具体归属与处理见每条记录的 `citation`、`url`、`paper_url`、`license`、`processing`。
 - 本机载入 22 条旧看板 L 边记录，包括 [BL-11](https://doi.org/10.48505/nims.3338) 四次扫描的 PEY 和 TEY、[SAGA-LS](https://doi.org/10.48505/nims.4191) 六条未校准 TEY 以及八条代理。两组 NIMS 条目分别标有 CC BY 4.0 和 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)，沿用原 L 边评测本机读取的做法。`atlas_label` 和材料名对应[评测档](../spectra_atlas/matched.json)，22 条与评分输入的数值指纹完全相同。
-- 四份 EELS 的再分发许可未确认，保留本机。CORE65 仅引用已有的真空线位事实，不附论文或附件。`unverified` 表示未确认原作品的分发许可。`access` 表示本项目的打包选择，不能代替原条款。
+- 四份 EELS 的再分发许可未确认，保留本机。CORE65 和 NIST 只引用已核对的实验线位事实，不附论文或原始表格。打包时逐项比对元数据和数值摘要。`unverified` 表示未确认原作品的分发许可。`access` 表示本项目的打包选择，不能代替原条款。
 
 ## 从仓库离线建库
 
@@ -38,6 +40,8 @@ db="$out/measurements.sqlite"
 .venv/bin/python -m scripts.experimental_spectra --db "$db" browse "$out/index.html"
 .venv/bin/python -m scripts.experimental_spectra --db "$db" list --technique EXAFS --material Cu
 .venv/bin/python -m scripts.experimental_spectra --db "$db" export zenodo-15127434-293k > "$out/cu.csv"
+.venv/bin/python -m scripts.experimental_spectra --db "$db" list --technique XES --material Ne
+.venv/bin/python -m scripts.experimental_spectra --db "$db" export si-aspnes-studna-1983-k > "$out/si-k.csv"
 ```
 
 默认路径为 `output/experimental_spectra/spectra.sqlite`。目录与坐标通过主键关联，SQLite 可直接查询。
@@ -76,10 +80,19 @@ with spectra.connect("output/experimental_spectra/spectra.sqlite") as con:
 ```bash
 .venv/bin/python -m scripts.experimental_sources.freeze "$XAS_ROOT" "$EELS_DIR" "$RIXS_DIR" "$out/review"
 diff -u data/experimental_spectra/catalog.json "$out/review/catalog.json"
+cmp data/experimental_spectra/points.npz "$out/review/points.npz"
 ATOMX_XAS_ROOT="$XAS_ROOT" .venv/bin/python -m pytest -q tests/test_experimental_*.py tests/test_spectra_atlas.py
 ```
 
-`sha256` 指向导入所读文件或压缩包内成员的字节。CORE65 指向现有 [core65.json](../spectra_tier2/xps/core65.json)，附件哈希另存于 `conditions.table_sha256`。MoS₂ 的 DAT 和对应元数据分别核验。`data_sha256` 为小端 float64，按全 x 后全 y 计算，线位仅 x，数值零统一为 +0。保留输入的离散网格，例如 NiO 300 K 的 k 与理想步长网格相差最多约 4×10⁻¹² Å⁻¹。L₂ 的 CeO₂ 文件只删除了完全重复的 237 个末行。更新 BL-11 读取器的许可说明后重放原评测，只有读取器源码指纹改变。
+`sha256` 指向 `locator` 所列文件或压缩包内成员。原 202 条记录保持原有来源、访问权限及数值指纹。CORE65 原 14 条来自 [core65.json](../spectra_tier2/xps/core65.json)，原附件的哈希存于 `conditions.table_sha256`。MoS₂ 的 DAT 和对应元数据分别核验。
+
+[新增导入器](../../scripts/experimental_sources/non_xas.py)的 29 条记录均以实验原件为准。`sha256` 与 `conditions.table_sha256` 指向原附件、NIST 元素表或 Aspnes.yml，`locator` 给出相应行列。
+
+- [xps.json](../non_xas/xps.json) 中仅取 16 个实验值。核对 CORE65 附件和坐标文件的摘要，再按 CAS、位点、`experiment_eV`、`reference` 四元组排序，用无多余空白的 UTF-8 JSON 计算 SHA-256。计算软件版本和理论线位不参与实验身份。
+- [nist.json](../non_xas/nist.json) 中仅取 `direct_eV`，Ne 两行的能量、不确定度及出处均须一致。NIST 的 `conditions.direct_unc_eV`、`conditions.ref` 与 `conditions.blend` 保留原表含义。
+- [si.npz](../non_xas/si.npz) 只使用 `nk` 三列和 Aspnes.yml 的摘要，未打包计算得到的介电函数。
+
+`data_sha256` 为小端 float64，按全 x 后全 y 计算，线位仅 x，数值零统一为 +0。保留输入的离散网格，例如 NiO 300 K 的 k 与理想步长网格相差最多约 4×10⁻¹² Å⁻¹。L₂ 的 CeO₂ 文件只删除了完全重复的 237 个末行。更新 BL-11 读取器的许可说明后重放原评测，只有读取器源码指纹改变。
 
 ## 新增本地实测
 
@@ -89,7 +102,7 @@ ATOMX_XAS_ROOT="$XAS_ROOT" .venv/bin/python -m pytest -q tests/test_experimental
 |---|---|
 |`id`、`scan_id`|稳定的小写记录号，字符限 a–z、0–9、连字符。不同通道用不同 id，共用 scan_id。缺省 scan_id 取 id|
 |`technique`、`material`、`element`、`edge`、`channel`|谱种、样品、元素、边或芯态及测量通道|
-|`kind`、`axis`、`x_unit`|curve、proxy 或 line。光子能量 photon_energy、结合能 binding_energy、损失 energy_loss、发射能 emission_energy 用 eV，k 用 Å⁻¹，wavelength 用 nm|
+|`kind`、`axis`、`x_unit`|curve、proxy 或 line。光子能量 photon_energy、结合能 binding_energy、损失 energy_loss、发射能 emission_energy 用 eV，k 用 Å⁻¹，wavelength 用 nm 或 μm。读取时检查单位，接口不自动换算|
 |`signal`、`y_unit`|实际物理量与单位。离散位置用 position 与 none|
 |`source`、`url`、`citation`、`locator`|数据库或论文、具体记录的 HTTPS 链接、作者与出处、原文件及列或图表位置|
 |`license`、`processing`|原件许可及所有预处理说明。许可待核用 unverified|

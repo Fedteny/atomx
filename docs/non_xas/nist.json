@@ -1,0 +1,134 @@
+{
+  "Ne": {
+    "url": "https://physics.nist.gov/cgi-bin/XrayTrans/search.pl?download=tab&element=Ne&lower=&units=eV&upper=",
+    "sha256": "8d16bd22e076fcfc0076e633fb45a88418068b2ebc62bf5951833056dab715fa",
+    "lines": {
+      "KL2": {
+        "theory_eV": 849.09,
+        "theory_unc_eV": 0.54,
+        "direct_eV": 848.61,
+        "direct_unc_eV": 0.26,
+        "blend": "KL2,3",
+        "ref": "1d"
+      },
+      "KL3": {
+        "theory_eV": 849.17,
+        "theory_unc_eV": 0.54,
+        "direct_eV": 848.61,
+        "direct_unc_eV": 0.26,
+        "blend": "KL2,3",
+        "ref": "1d"
+      }
+    }
+  },
+  "Mg": {
+    "url": "https://physics.nist.gov/cgi-bin/XrayTrans/search.pl?download=tab&element=Mg&lower=&units=eV&upper=",
+    "sha256": "5b7ab0e056503e44af7606547c6ffa220c561ef1f55f44e82fa03b16620bb750",
+    "lines": {
+      "KL2": {
+        "theory_eV": 1254.14,
+        "theory_unc_eV": 0.49,
+        "direct_eV": 1253.437,
+        "direct_unc_eV": 0.013,
+        "blend": "",
+        "ref": "2d"
+      },
+      "KL3": {
+        "theory_eV": 1254.39,
+        "theory_unc_eV": 0.49,
+        "direct_eV": 1253.688,
+        "direct_unc_eV": 0.011,
+        "blend": "",
+        "ref": "2d"
+      }
+    }
+  },
+  "Ar": {
+    "url": "https://physics.nist.gov/cgi-bin/XrayTrans/search.pl?download=tab&element=Ar&lower=&units=eV&upper=",
+    "sha256": "1fb25ed6dedf762d9a1f50a07a6b23fa4f184c7d04c4d6145a38dc1431b627f3",
+    "lines": {
+      "KL2": {
+        "theory_eV": 2955.89,
+        "theory_unc_eV": 0.43,
+        "direct_eV": 2955.566,
+        "direct_unc_eV": 0.016,
+        "blend": "",
+        "ref": "4d"
+      },
+      "KL3": {
+        "theory_eV": 2957.9,
+        "theory_unc_eV": 0.42,
+        "direct_eV": 2957.682,
+        "direct_unc_eV": 0.016,
+        "blend": "",
+        "ref": "4d"
+      }
+    }
+  },
+  "Ca": {
+    "url": "https://physics.nist.gov/cgi-bin/XrayTrans/search.pl?download=tab&element=Ca&lower=&units=eV&upper=",
+    "sha256": "ab68f8989493dd7fdabd6dcd6dbb5973a0ae9e6672dcbed7b5eecaa29c824c2e",
+    "lines": {
+      "KL2": {
+        "theory_eV": 3687.56,
+        "theory_unc_eV": 0.43,
+        "direct_eV": 3688.128,
+        "direct_unc_eV": 0.049,
+        "blend": "",
+        "ref": "1d"
+      },
+      "KL3": {
+        "theory_eV": 3690.98,
+        "theory_unc_eV": 0.41,
+        "direct_eV": 3691.719,
+        "direct_unc_eV": 0.049,
+        "blend": "",
+        "ref": "1d"
+      }
+    }
+  },
+  "Zn": {
+    "url": "https://physics.nist.gov/cgi-bin/XrayTrans/search.pl?download=tab&element=Zn&lower=&units=eV&upper=",
+    "sha256": "8b9716200de6c8c77ebc8b5dad6ebe897a6d553c102ff7dc8753875f47de43fe",
+    "lines": {
+      "KL2": {
+        "theory_eV": 8616.22,
+        "theory_unc_eV": 0.5,
+        "direct_eV": 8615.823,
+        "direct_unc_eV": 0.073,
+        "blend": "",
+        "ref": "1,6d"
+      },
+      "KL3": {
+        "theory_eV": 8639.1,
+        "theory_unc_eV": 0.45,
+        "direct_eV": 8638.906,
+        "direct_unc_eV": 0.073,
+        "blend": "",
+        "ref": "1,6d"
+      }
+    }
+  },
+  "Kr": {
+    "url": "https://physics.nist.gov/cgi-bin/XrayTrans/search.pl?download=tab&element=Kr&lower=&units=eV&upper=",
+    "sha256": "6561ec2a01596fb721063d4752fa1c808bfaec1577cb4c526244097fed03e595",
+    "lines": {
+      "KL2": {
+        "theory_eV": 12595.58,
+        "theory_unc_eV": 0.54,
+        "direct_eV": 12595.424,
+        "direct_unc_eV": 0.056,
+        "blend": "",
+        "ref": "3d"
+      },
+      "KL3": {
+        "theory_eV": 12648.0,
+        "theory_unc_eV": 0.49,
+        "direct_eV": 12648.002,
+        "direct_unc_eV": 0.052,
+        "blend": "",
+        "ref": "3d"
+      }
+    }
+  }
+}

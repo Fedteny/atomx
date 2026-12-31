@@ -1,0 +1,524 @@
+{
+  "sources": {
+    "metrics.json": "36b7a79369f17f074725079714b4b2b9f7b612fbfcf918ccb1c2123ba47cc6e5",
+    "eels.py": "edc983edb1b1eaca40b2c493894d230d4e538ec6ef184626efc91e4d07236149",
+    "tier2_eels.py": "76da7fc67308446e7b03b55da17bb9aa22f9d0c538c6b66c54bcf4ed3ca713c3",
+    "tier2_hbn.py": "6f14211616e9735a579b89372e14d89fe04afa08abc836791bbf184afafeb99a",
+    "constants.py": "85e55d5b2f87ac120faf68c66a9e5f945548f35629f8b235a99fc1ae2015ac9d",
+    "profiles.py": "921a9f058dab84b82075c23156f7fd0527d1f42b0eabc7f055997db151b409f2",
+    "excited_cu_transport.py": "e5835089e672710b3cc991a125895a1611f41013a2f4e38a137728740f465eaf",
+    "elnes_aperture.py": "798e85fcabf87e703052b5e5e53e70c0db3c357e264c6190334c2e05b0b4cd17",
+    "elnes_transport.py": "c1ae3f8ef867ab60dd729a708600dd173a85b3d2f5bf18e581cb2fb0480dd29e",
+    "powder_loss.py": "37d39e95fc779da524b51f239042834fd963c7c3e1832000ce2c163f862edf5e"
+  },
+  "experiment_sha256": {
+    "21634": "63cf0e8e6d5fb3850b0b0c2639b109ab9ee1900493076609682dc5da5fa0e684",
+    "21635": "6abef418d8c53f4b71e26c1bdbb8d0c5ac63d77fa7c2911c58cdfb86095d9fff",
+    "21611": "94084d257508735ee9bfb2338628dbcc191225d885a633f3e606fcbeaf7e7736",
+    "21614": "27e5898add81ae9036010ef2eeb3987fd2394cb037e0f7f52cc791100a95f12e"
+  },
+  "cu": {
+    "scores": {
+      "all": {
+        "gaussian": {
+          "r": 0.9010084196884519,
+          "R": 0.017392197351251238
+        },
+        "lorentz": {
+          "r": 0.9069117698827212,
+          "R": 0.018253422327365414
+        }
+      },
+      "before_L2": {
+        "gaussian": {
+          "r": 0.9307365427590195,
+          "R": 0.00931313715833234
+        },
+        "lorentz": {
+          "r": 0.9471545352500838,
+          "R": 0.005970362401600422
+        }
+      },
+      "from_L2": {
+        "gaussian": {
+          "r": 0.38708234226163746,
+          "R": 0.008489547367706657
+        },
+        "lorentz": {
+          "r": 0.5626613878848307,
+          "R": 0.005270623069644065
+        }
+      }
+    },
+    "residual_parts": {
+      "gaussian": {
+        "observed_before": 0.4430966942112474,
+        "predicted_before": 0.49001119456279396,
+        "terms": {
+          "shape": 0.008758733113231906,
+          "area": 0.008508635920082153,
+          "cross": 0.0001248283179371769
+        }
+      },
+      "lorentz": {
+        "observed_before": 0.4430966942112474,
+        "predicted_before": 0.501008825716762,
+        "terms": {
+          "shape": 0.005499328981118408,
+          "area": 0.012889077709521201,
+          "cross": -0.00013498436327419235
+        }
+      }
+    },
+    "split_eV": 20.49348598703989,
+    "powder_sha256": "d62597737df1ae9a1f3a6322f1dab0a1fa2aef7020bbe27aad51f05ad6d351ba",
+    "lorentz_tails": [
+      0.0013335959585454994,
+      0.0013315853660409974
+    ],
+    "folded_outside": {
+      "gaussian": 0.0,
+      "lorentz": 0.00017299738227550456
+    },
+    "passed": false
+  },
+  "hbn": {
+    "3": {
+      "models": {
+        "IP": {
+          "z_peak_eV": 175.4774936627809,
+          "xy_minus_z_eV": 11.933386326612407,
+          "shift_eV": 19.522506337219113,
+          "scores": {
+            "origin": {
+              "r": 0.7832102880515067,
+              "R": 0.15475807587990228
+            },
+            "bins": {
+              "r": 0.7833850676118588,
+              "R": 0.15458964769639796
+            },
+            "axis_loss": {
+              "r": 0.7817626906958393,
+              "R": 0.15576351102336106
+            },
+            "longitudinal": {
+              "r": 0.7820580285197661,
+              "R": 0.15557262315166273
+            }
+          },
+          "peaks": {
+            "origin": {
+              "maxima_eV": [
+                196.5,
+                206.0
+              ],
+              "spacing_eV": null
+            },
+            "bins": {
+              "maxima_eV": [
+                196.5,
+                206.0
+              ],
+              "spacing_eV": null
+            },
+            "axis_loss": {
+              "maxima_eV": [
+                196.5,
+                206.0
+              ],
+              "spacing_eV": null
+            },
+            "longitudinal": {
+              "maxima_eV": [
+                196.5,
+                206.0
+              ],
+              "spacing_eV": null
+            }
+          },
+          "refinement_L1": 2.628991803638187e-14,
+          "max_axis_error": 2.0816681711721685e-17
+        },
+        "singlet": {
+          "z_peak_eV": 171.6861573819301,
+          "xy_minus_z_eV": 6.215305378443901,
+          "shift_eV": 23.313842618069913,
+          "scores": {
+            "origin": {
+              "r": 0.8256002063507848,
+              "R": 0.1292964028063027
+            },
+            "bins": {
+              "r": 0.8298029306514033,
+              "R": 0.12706952744060337
+            },
+            "axis_loss": {
+              "r": 0.8300217893024181,
+              "R": 0.1268942326531279
+            },
+            "longitudinal": {
+              "r": 0.8311236256080715,
+              "R": 0.12623673259066737
+            }
+          },
+          "peaks": {
+            "origin": {
+              "maxima_eV": [
+                195.0,
+                201.5
+              ],
+              "spacing_eV": 6.5
+            },
+            "bins": {
+              "maxima_eV": [
+                195.0,
+                201.5
+              ],
+              "spacing_eV": 6.5
+            },
+            "axis_loss": {
+              "maxima_eV": [
+                195.0,
+                201.5
+              ],
+              "spacing_eV": 6.5
+            },
+            "longitudinal": {
+              "maxima_eV": [
+                195.0,
+                201.5
+              ],
+              "spacing_eV": 6.5
+            }
+          },
+          "refinement_L1": 2.775595386932226e-14,
+          "max_axis_error": 4.85722573273506e-17
+        }
+      },
+      "observed_peaks": {
+        "maxima_eV": [
+          195.0,
+          202.0
+        ],
+        "spacing_eV": 7.0
+      },
+      "files": {
+        "input.xml": "de4af29a08491f456fb65e36084e58fa219cf885a8e08dd81cec444f0e292006",
+        "B.xml": "ef873f1711d3f067f23722e4a64053190d92f640385de536f8ad1e5f64bbbd98",
+        "N.xml": "3ea7d252bbbf125dc41894165f2026dfb3e6cdba1386c20021506ef1237b1ff7",
+        "EPSILON_BSE-IP_SCR-full_OC11.OUT": "4132626878df5b675641fe384c700286be3c8e9f6ceb2b943aaef4b947f389cd",
+        "LOSS_BSE-IP_SCR-full_OC11.OUT": "9826c3ba69cc6d14720e5de0aa3cf920af58d1b9f355697629ea9b26104ac0bb",
+        "EPSILON_BSE-IP_SCR-full_OC22.OUT": "f1ab6292c43f038bf3da948f9eed61368c5544d29d0492c764b570ba612db979",
+        "LOSS_BSE-IP_SCR-full_OC22.OUT": "ca8a3c18fe7eaa3b5dad67289c20a9f2cd4a00ac211524ef91db0fb3ffe32d76",
+        "EPSILON_BSE-IP_SCR-full_OC33.OUT": "4c3f88c8d07c835ea6e3e6a31000c559c44e6ccd54cbe76609cb7986bea3c19a",
+        "LOSS_BSE-IP_SCR-full_OC33.OUT": "aab4a3b0925f84ffd8eb366fa9e9bee065e59e5d450b38315d315f115a7bd094",
+        "EPSILON_BSE-singlet-TDA-BAR_SCR-full_OC11.OUT": "3944b33fd76efcef96a4e71cd391efd47d7626c979801427d9cd4e0db618c0a5",
+        "LOSS_BSE-singlet-TDA-BAR_SCR-full_OC11.OUT": "a7cfaa53e831935b11b233b8c027587c3bd8da5a6ea7efdfd9c34e2a3c93467b",
+        "EPSILON_BSE-singlet-TDA-BAR_SCR-full_OC22.OUT": "eb8393f5881dc657213a8d3c57e91a0ff65bfbce732d988b36e10a997362dd04",
+        "LOSS_BSE-singlet-TDA-BAR_SCR-full_OC22.OUT": "d520f297c85091612b3e210d3d9a6d3741bb087efb4c8fefbe35766e35c93eb0",
+        "EPSILON_BSE-singlet-TDA-BAR_SCR-full_OC33.OUT": "8547f97d9325a12018b8fe5fb3b762ae20c231fe56209dfe5e18a941678b814c",
+        "LOSS_BSE-singlet-TDA-BAR_SCR-full_OC33.OUT": "dff23ca7afcf235bc975e685e9ae11d9bfbf282bbdfe3abf5ef32b8221f25af2"
+      },
+      "beats_original": {
+        "IP": true,
+        "singlet": true
+      },
+      "beats_longitudinal_ip": true,
+      "paired": true,
+      "spacing_ok": true
+    },
+    "4": {
+      "models": {
+        "IP": {
+          "z_peak_eV": 176.0368711468408,
+          "xy_minus_z_eV": 9.758029444157103,
+          "shift_eV": 18.96312885315919,
+          "scores": {
+            "origin": {
+              "r": 0.8411711948069451,
+              "R": 0.11954813013036107
+            },
+            "bins": {
+              "r": 0.8415910501217858,
+              "R": 0.11937926090312612
+            },
+            "axis_loss": {
+              "r": 0.8413822461253179,
+              "R": 0.11936207229184007
+            },
+            "longitudinal": {
+              "r": 0.8416122026068622,
+              "R": 0.11922897741192498
+            }
+          },
+          "peaks": {
+            "origin": {
+              "maxima_eV": [
+                195.0,
+                205.5
+              ],
+              "spacing_eV": 10.5
+            },
+            "bins": {
+              "maxima_eV": [
+                195.0,
+                205.5
+              ],
+              "spacing_eV": 10.5
+            },
+            "axis_loss": {
+              "maxima_eV": [
+                195.0,
+                205.5
+              ],
+              "spacing_eV": 10.5
+            },
+            "longitudinal": {
+              "maxima_eV": [
+                195.0,
+                205.5
+              ],
+              "spacing_eV": 10.5
+            }
+          },
+          "refinement_L1": 2.4789489921740522e-14,
+          "max_axis_error": 2.0816681711721685e-17
+        },
+        "singlet": {
+          "z_peak_eV": 171.5618512743612,
+          "xy_minus_z_eV": 6.526070647366083,
+          "shift_eV": 23.438148725638797,
+          "scores": {
+            "origin": {
+              "r": 0.8313135308879755,
+              "R": 0.12424375069345596
+            },
+            "bins": {
+              "r": 0.8344625444845922,
+              "R": 0.12251655857603973
+            },
+            "axis_loss": {
+              "r": 0.8351208172240061,
+              "R": 0.12210587670367588
+            },
+            "longitudinal": {
+              "r": 0.8361181481543483,
+              "R": 0.12149110403948223
+            }
+          },
+          "peaks": {
+            "origin": {
+              "maxima_eV": [
+                195.0,
+                202.0
+              ],
+              "spacing_eV": 7.0
+            },
+            "bins": {
+              "maxima_eV": [
+                195.0,
+                202.0
+              ],
+              "spacing_eV": 7.0
+            },
+            "axis_loss": {
+              "maxima_eV": [
+                195.0,
+                202.0
+              ],
+              "spacing_eV": 7.0
+            },
+            "longitudinal": {
+              "maxima_eV": [
+                195.0,
+                202.0
+              ],
+              "spacing_eV": 7.0
+            }
+          },
+          "refinement_L1": 2.6398861600994138e-14,
+          "max_axis_error": 5.551115123125783e-17
+        }
+      },
+      "observed_peaks": {
+        "maxima_eV": [
+          195.0,
+          202.0
+        ],
+        "spacing_eV": 7.0
+      },
+      "files": {
+        "input.xml": "82e72891d3519e0e55500245049b366ddc89eb4f816ce197e51ea8243f73b442",
+        "B.xml": "ef873f1711d3f067f23722e4a64053190d92f640385de536f8ad1e5f64bbbd98",
+        "N.xml": "3ea7d252bbbf125dc41894165f2026dfb3e6cdba1386c20021506ef1237b1ff7",
+        "EPSILON_BSE-IP_SCR-full_OC11.OUT": "240ef83a853d2667dad580e2d4b333c2d02f34906d451835f4c4dcf903e86a85",
+        "LOSS_BSE-IP_SCR-full_OC11.OUT": "22732a8279af0433bec8f08ce9c1d792acf54a13ad659dda02d43917dd868a85",
+        "EPSILON_BSE-IP_SCR-full_OC22.OUT": "81fe3eaf40eff172da3cda8e50f9068179d92c4499da54aa4ea782c13f10bbc0",
+        "LOSS_BSE-IP_SCR-full_OC22.OUT": "41f7c70a378833a81875e47aac97e62c1bdcdf6ea105f0fc50811e059ef473a4",
+        "EPSILON_BSE-IP_SCR-full_OC33.OUT": "a76a1357849ccaff3e947ff344c08c171e7bf23466fd38332e9364a15678276c",
+        "LOSS_BSE-IP_SCR-full_OC33.OUT": "e60f748bb99a54e6acb8c428d93557dd2cbf3bc570f2375a70072101b6c09afa",
+        "EPSILON_BSE-singlet-TDA-BAR_SCR-full_OC11.OUT": "adf03eede482e175773ff9fb610dc99c67c3ad77f02da7a273bfed052a79fddd",
+        "LOSS_BSE-singlet-TDA-BAR_SCR-full_OC11.OUT": "49b1d1584062e2a904dd039a920e9532111b17ae27f3105bf0eb8496bd325420",
+        "EPSILON_BSE-singlet-TDA-BAR_SCR-full_OC22.OUT": "b17d50dd08275a581890f11e1b974354379ec7db0b81336e8f3f15f2365428c7",
+        "LOSS_BSE-singlet-TDA-BAR_SCR-full_OC22.OUT": "6f52e7096bbc4dd1d660305c637d5adb4e90c63919ecae2aa63faf5e3750585f",
+        "EPSILON_BSE-singlet-TDA-BAR_SCR-full_OC33.OUT": "86287786420fd153114ba04b772f576f8a61fbd5e4beeec9e632222c4b379cec",
+        "LOSS_BSE-singlet-TDA-BAR_SCR-full_OC33.OUT": "b9a7ac193335a95cc5ce23da7c73a1ecea983f954ad8251b5fcc2c5d055fc146"
+      },
+      "beats_original": {
+        "IP": false,
+        "singlet": true
+      },
+      "beats_longitudinal_ip": false,
+      "paired": false,
+      "spacing_ok": true
+    },
+    "5": {
+      "models": {
+        "IP": {
+          "z_peak_eV": 175.5396467165653,
+          "xy_minus_z_eV": 15.476110392325495,
+          "shift_eV": 19.4603532834347,
+          "scores": {
+            "origin": {
+              "r": 0.890909087694676,
+              "R": 0.0876231141729376
+            },
+            "bins": {
+              "r": 0.8911267069026583,
+              "R": 0.08757074437729467
+            },
+            "axis_loss": {
+              "r": 0.8899081389292222,
+              "R": 0.0881454285414519
+            },
+            "longitudinal": {
+              "r": 0.89022151597247,
+              "R": 0.08795689599121809
+            }
+          },
+          "peaks": {
+            "origin": {
+              "maxima_eV": [
+                195.5,
+                205.5
+              ],
+              "spacing_eV": 10.0
+            },
+            "bins": {
+              "maxima_eV": [
+                195.5,
+                205.5
+              ],
+              "spacing_eV": 10.0
+            },
+            "axis_loss": {
+              "maxima_eV": [
+                195.5,
+                205.5
+              ],
+              "spacing_eV": 10.0
+            },
+            "longitudinal": {
+              "maxima_eV": [
+                195.5,
+                205.5
+              ],
+              "spacing_eV": 10.0
+            }
+          },
+          "refinement_L1": 2.533693046749685e-14,
+          "max_axis_error": 1.734723475976807e-17
+        },
+        "singlet": {
+          "z_peak_eV": 171.6861573819301,
+          "xy_minus_z_eV": 6.526070647366112,
+          "shift_eV": 23.313842618069913,
+          "scores": {
+            "origin": {
+              "r": 0.8217519296893538,
+              "R": 0.12943763588599047
+            },
+            "bins": {
+              "r": 0.8246423091928878,
+              "R": 0.12766663494065641
+            },
+            "axis_loss": {
+              "r": 0.8249560650530561,
+              "R": 0.12746617734579008
+            },
+            "longitudinal": {
+              "r": 0.8259698804441907,
+              "R": 0.12681745955717186
+            }
+          },
+          "peaks": {
+            "origin": {
+              "maxima_eV": [
+                195.0,
+                202.0
+              ],
+              "spacing_eV": 7.0
+            },
+            "bins": {
+              "maxima_eV": [
+                195.0,
+                202.0
+              ],
+              "spacing_eV": 7.0
+            },
+            "axis_loss": {
+              "maxima_eV": [
+                195.0,
+                202.0
+              ],
+              "spacing_eV": 7.0
+            },
+            "longitudinal": {
+              "maxima_eV": [
+                195.0,
+                202.0
+              ],
+              "spacing_eV": 7.0
+            }
+          },
+          "refinement_L1": 2.6750222286892212e-14,
+          "max_axis_error": 4.163336342344337e-17
+        }
+      },
+      "observed_peaks": {
+        "maxima_eV": [
+          195.0,
+          202.0
+        ],
+        "spacing_eV": 7.0
+      },
+      "files": {
+        "input.xml": "825cf54769ac28d921a5c396d95018800a5c037132b69bf1876780e483e77c54",
+        "B.xml": "ef873f1711d3f067f23722e4a64053190d92f640385de536f8ad1e5f64bbbd98",
+        "N.xml": "3ea7d252bbbf125dc41894165f2026dfb3e6cdba1386c20021506ef1237b1ff7",
+        "EPSILON_BSE-IP_SCR-full_OC11.OUT": "765f33626ba475474cf7c7e194db426e50299013dd46ed8e4f9280a27f3f73a8",
+        "LOSS_BSE-IP_SCR-full_OC11.OUT": "3e403d7d1fbed12b893abea2873f0fa70a0083f5284479d8b191a87cb1ebe289",
+        "EPSILON_BSE-IP_SCR-full_OC22.OUT": "c489232472b58506802af44241ddff78f670f24c6226a55eddea85444df05883",
+        "LOSS_BSE-IP_SCR-full_OC22.OUT": "8e1b41dab6cdf098c0301b71e7a98b9a567581a80f1df938d821ba7ab4e9ac66",
+        "EPSILON_BSE-IP_SCR-full_OC33.OUT": "aa11d284b338bf618cb9d37f222731b438c579045fe4a9f52c60e7466469b5a8",
+        "LOSS_BSE-IP_SCR-full_OC33.OUT": "23ba1e0a0ef7fadb398a6bcb075fa7f44fd4878f7a7c65ea5dd35f13e29b2010",
+        "EPSILON_BSE-singlet-TDA-BAR_SCR-full_OC11.OUT": "c22b93b5cd6ac3afa6cfe4f7e77eb3a1e9eda37a7f15ed82cc7e28dfe6e95250",
+        "LOSS_BSE-singlet-TDA-BAR_SCR-full_OC11.OUT": "76ce542b039b3053565943622fd41f64c3db2d1b2d5fd3ca37699c64c01647d9",
+        "EPSILON_BSE-singlet-TDA-BAR_SCR-full_OC22.OUT": "5db5b7c3e38342c4e1550320e58eaf0978d2d7e327541232a3c3af3ea64a0de2",
+        "LOSS_BSE-singlet-TDA-BAR_SCR-full_OC22.OUT": "4de80425467536b689273302b32b1c38778b79c95c24a11361fb3fc0b3cb86db",
+        "EPSILON_BSE-singlet-TDA-BAR_SCR-full_OC33.OUT": "b0f951f204abec8d44333127191e1683dde61d2c8c3bf349fa3891e3ad5ca8f4",
+        "LOSS_BSE-singlet-TDA-BAR_SCR-full_OC33.OUT": "0d57e33c1f6f1a02177e5508a841712813d9402d979e8dbbadbf407b4436614e"
+      },
+      "beats_original": {
+        "IP": false,
+        "singlet": true
+      },
+      "beats_longitudinal_ip": false,
+      "paired": false,
+      "spacing_ok": true
+    }
+  },
+  "layer_peak_change_eV": 0.12430610756888427,
+  "hbn_passed": false
+}

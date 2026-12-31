@@ -1,0 +1,91 @@
+{
+  "source": {
+    "xps.py": "e979bda9589a34f6c82d06153b99d750333735a69a3f32084485bb17936b73a9",
+    "tier2_xps_core65.py": "856f5a73886e7d315f50587a77b7114da2cc3677b978409442cd28a4d2c6fe39",
+    "tier2_xps_basis.py": "b5a8bfaf2625b764f3163d4005da7ff700ef115719c914eff8f58f024e869f1f",
+    "constants.py": "85e55d5b2f87ac120faf68c66a9e5f945548f35629f8b235a99fc1ae2015ac9d",
+    "pyscf_adapter.py": "95365bd5839b54183d2b3c3ed09d2e233a6db6b4b7cc4e34745a359c8d21f179",
+    "nitrogen.py": "79df0c0e5b3cf4536c2dba6b0f637e416d77eb1e81dbf75211b2aa3613b7bb28"
+  },
+  "coordinates_sha256": "6a3c1b39cb30dab0cd4160df2978fa4faa8e5225fc89c8e02c42f8025489add9",
+  "cas": "7727-37-9",
+  "atom_index": 0,
+  "pyscf": "2.14.0",
+  "HARTREE_EV": 27.211386245981167,
+  "model": "Gaussian nuclei sfX2C-1e SCAN grid 3, fully uncontracted def2-TZVP",
+  "initial": {
+    "n_electrons": 14,
+    "trace_DS": 14.0,
+    "energy_Ha": -109.58698907219002,
+    "occupation": [
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0
+    ],
+    "gradient_Ha": 1.8436674740938186e-07,
+    "orthogonality": 5.685452109105427e-13,
+    "cycles": 8,
+    "nao": 92
+  },
+  "initial_weight": 0.9999992900126249,
+  "gap": 0.9005095973993159,
+  "ROKS": {
+    "energy_Ha": -94.51115366034924,
+    "binding_eV": 410.23438037244017,
+    "frozen_energy_Ha": -93.89975361339314,
+    "gradient_Ha": 4.748829701874831e-08,
+    "cycles": 13,
+    "traces": [
+      6.999999999999999,
+      5.999999999999997
+    ],
+    "channels": {
+      "alpha": {
+        "index": 0,
+        "overlap": 0.9993147623350813,
+        "weight": 0.9999916575281683,
+        "orthogonality": 4.2580807567793856e-13
+      },
+      "beta": {
+        "index": 0,
+        "overlap": 0.9993147623350813,
+        "weight": 0.9999916575281683,
+        "orthogonality": 4.2580807567793856e-13
+      }
+    },
+    "s2": 0.7500000000000009,
+    "s2_near_doublet": true
+  },
+  "UKS": {
+    "energy_Ha": -94.52151644571136,
+    "binding_eV": 409.95239461736736,
+    "frozen_energy_Ha": -93.89975361339314,
+    "gradient_Ha": 2.808528010024377e-08,
+    "cycles": 14,
+    "traces": [
+      7.000000000000002,
+      6.000000000000005
+    ],
+    "channels": {
+      "alpha": {
+        "index": 0,
+        "overlap": 0.9990375077701606,
+        "weight": 0.9999998122487133,
+        "orthogonality": 7.80042697101635e-13
+      },
+      "beta": {
+        "index": 0,
+        "overlap": 0.999949582903754,
+        "weight": 0.9999978824650907,
+        "orthogonality": 4.4356045457206265e-13
+      }
+    },
+    "s2": 0.814183000611381,
+    "s2_near_doublet": false
+  },
+  "UKS_minus_ROKS_eV": -0.2819857550728102
+}

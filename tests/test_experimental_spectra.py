@@ -10,7 +10,7 @@ import pytest
 
 from atomx.reference_data import spectra
 from scripts import experimental_spectra as cli
-from scripts.experimental_sources import freeze
+from scripts.experimental_sources import freeze, non_xas
 
 
 @pytest.fixture(scope="module")
@@ -24,12 +24,13 @@ def test_public_release(public):
     with spectra.connect(public) as con:
         spectra.verify(con, catalog=cli.catalog())
         entries = list(spectra.find(con))
-        assert (len(entries), sum(r["available"] for r in entries)) == (202, 176)
-        assert sum(r["n"] for r in entries) == 108215
-        assert con.execute("select count(*) from points").fetchone()[0] == 94887
-        assert Counter(r["kind"] for r in entries) == dict(line=14, curve=180, proxy=8)
-        assert len({r["data_sha256"] for r in entries}) == 202
-        assert len({r["scan_id"] for r in entries}) == 198
+        assert (len(entries), sum(r["available"] for r in entries)) == (231, 205)
+        assert sum(r["n"] for r in entries) == 108334
+        assert con.execute("select count(*) from points").fetchone()[0] == 95006
+        assert Counter(r["kind"] for r in entries) == dict(line=41, curve=182, proxy=8)
+        assert len({r["data_sha256"] for r in entries}) == 231
+        assert len({r["scan_id"] for r in entries}) == 226
+        assert len({r["url"] for r in entries}) == 35
         assert all(r["available"] == (r["access"] == "bundled") for r in entries)
         assert all(
             r["license"] in ("CC-BY-4.0", "CC0-1.0")
@@ -48,6 +49,133 @@ def test_public_release(public):
             con.execute("delete from spectra")
         with pytest.raises(ValueError, match="unknown filter"):
             list(spectra.find(con, **{"id or 1": 123}))
+
+
+def test_original_release_keeps_metadata_and_numerical_digests():
+    added = {
+        m["id"]
+        for factory in (non_xas.iter_xps, non_xas.iter_xes, non_xas.iter_optics)
+        for m, _, _ in factory()
+    }
+    prior = [r for r in cli.catalog() if r["id"] not in added]
+    assert len(prior) == 202
+    content = json.dumps(
+        dict(version=1, records=prior), indent=2, ensure_ascii=False, sort_keys=True
+    )
+    assert hashlib.sha256((content + "\n").encode()).hexdigest() == (
+        "86e254228c8b1fb55a2e69ab8484da352da62b11e283fc171f1a2968ed2161b0"
+    )
+
+
+def test_core65_inequivalent_sites(public):
+    archive = json.loads((cli.ROOT / "docs/non_xas/xps.json").read_bytes())
+    with spectra.connect(public) as con:
+        rows = list(spectra.find(con, technique="XPS", kind="line"))
+        assert len(rows) == 30 and len({r["material"] for r in rows}) == 18
+        found = set()
+        for row in rows:
+            if row["material"] not in archive["molecules"]:
+                continue
+            m, x, y = spectra.read(con, row["id"])
+            site = m["conditions"]["site"]
+            found.add((m["material"], site))
+            source = archive["molecules"][m["material"]]["lines"][site]
+            assert x.tolist() == [source["experiment_eV"]] and y is None
+            assert m["conditions"]["table_S1_refs"] == source["reference"]
+            assert (
+                m["sha256"]
+                == m["conditions"]["table_sha256"]
+                == archive["table_sha256"]
+            )
+        assert len(found) == 16
+
+
+def test_xes_keeps_direct_values_uncertainties_and_ne_blend(public):
+    source = json.loads((cli.ROOT / "docs/non_xas/nist.json").read_bytes())
+    with spectra.connect(public) as con:
+        lines = list(spectra.find(con, technique="XES"))
+        assert Counter(row["edge"] for row in lines) == {"KL2": 5, "KL3": 5, "KL2,3": 1}
+        for row in lines:
+            m, x, y = spectra.read(con, row["id"])
+            assert m["axis"] == "emission_energy" and y is None
+            data = source[m["element"]]
+            assert m["url"] == data["url"]
+            c = m["conditions"]
+            assert m["sha256"] == c["table_sha256"] == data["sha256"]
+            assert (m["edge"] == "KL2,3") == (m["element"] == "Ne")
+            for key in ("KL2", "KL3") if c["blend"] else [m["edge"]]:
+                line = data["lines"][key]
+                assert x.tolist() == [line["direct_eV"]]
+                assert all(c[k] == line[k] for k in ("direct_unc_eV", "ref", "blend"))
+
+
+def test_optical_channels_share_the_published_wavelength_grid(public):
+    with (
+        np.load(cli.ROOT / "docs/non_xas/si.npz") as archive,
+        spectra.connect(public) as con,
+    ):
+        rows = list(spectra.find(con, scan_id="si-aspnes-studna-1983"))
+        assert {row["channel"] for row in rows} == {"n", "k"}
+        for row in rows:
+            m, x, y = spectra.read(con, row["id"])
+            assert (m["axis"], m["x_unit"], m["y_unit"]) == ("wavelength", "μm", "1")
+            assert m["license"] == "CC0-1.0"
+            assert m["sha256"] == m["conditions"]["table_sha256"]
+            assert (
+                m["conditions"]["table_sha256"]
+                == json.loads(archive["sources"].item())["Aspnes.yml"]
+            )
+            np.testing.assert_array_equal(x, archive["nk"][:, 0])
+            np.testing.assert_array_equal(
+                y, archive["nk"][:, {"n": 1, "k": 2}[m["channel"]]]
+            )
+
+
+def test_refuse_ambiguous_or_unreviewed_positions(tmp_path, monkeypatch):
+    source = json.loads((cli.ROOT / "docs/non_xas/nist.json").read_bytes())
+    pair = source["Ne"]["lines"]
+    pair["KL3"]["direct_unc_eV"] += 0.1
+    with pytest.raises(ValueError, match="Ne blend"):
+        list(non_xas._transitions("Ne", pair))
+    for factory in [non_xas.iter_xps, non_xas.iter_xes]:
+        m, x, y = next(factory())
+        with pytest.raises(ValueError, match="redistribution"):
+            freeze.freeze([(m, x + 0.1, y)], tmp_path / "altered")
+        with pytest.raises(ValueError, match="redistribution"):
+            freeze.freeze(
+                [(dict(m, citation="other"), x, y)], tmp_path / "wrong-source"
+            )
+    monkeypatch.setattr(non_xas, "_ROOT", tmp_path)
+    (tmp_path / "nist.json").write_text(json.dumps(source))
+    with pytest.raises(ValueError, match="changed experimental source"):
+        list(non_xas.iter_xes())
+
+
+def test_core65_identity_ignores_theory_but_protects_facts(tmp_path, monkeypatch):
+    def records():
+        return [spectra.describe(*row)[0] for row in non_xas.iter_xps()]
+
+    baseline = records()
+    data = json.loads((non_xas._ROOT / "xps.json").read_bytes())
+    monkeypatch.setattr(non_xas, "_ROOT", tmp_path)
+    path = tmp_path / "xps.json"
+    data["source_sha256"] = {}
+    site = data["molecules"]["ethane"]["lines"]["C1s"]
+    site["binding_eV"] += 0.3
+    path.write_text(json.dumps(data))
+    assert records() == baseline
+    for obj, key in (
+        (site, "experiment_eV"),
+        (site, "reference"),
+        (data, "table_sha256"),
+        (data, "coordinates_sha256"),
+    ):
+        value = obj[key]
+        obj[key] = 0.0 if key == "experiment_eV" else "changed"
+        path.write_text(json.dumps(data))
+        with pytest.raises(ValueError, match="CORE65"):
+            records()
+        obj[key] = value
 
 
 def test_scans_match_atlas_and_channels(public):
@@ -116,6 +244,7 @@ def _sample(**changes):
         (dict(citation=""), [1, 2], [0, 1]),
         (dict(url="javascript:alert(1)"), [1, 2], [0, 1]),
         (dict(x_unit="Å⁻¹"), [1, 2], [0, 1]),
+        (dict(axis="wavelength", x_unit="m"), [1, 2], [0, 1]),
         (dict(temperature_K=-1), [1, 2], [0, 1]),
         (dict(kind="line", y_unit="none"), [1], [1]),
         (dict(kind="line", y_unit="none"), [1, 2], None),

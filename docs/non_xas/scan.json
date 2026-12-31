@@ -1,0 +1,236 @@
+{
+  "script_sha256": "2f0b218e4ca12873929369b7b7626c3af373b37e794850d7dc541a02a3869510",
+  "input_sha256": {
+    "xps": "416b6e95c9e57bc667a479d35db72592cb43b888776bc14a3332bafa00801f2a",
+    "scan3": "400d4943eba555870c0f2f17dbc26c60e1c707df7d495300dea5d65355ec89a5",
+    "scan4": "274b9167b394255a679c415e97984a0a80ccf09e640bdf1a621c2c04ba3fef94"
+  },
+  "geometry_sha256": "6a3c1b39cb30dab0cd4160df2978fa4faa8e5225fc89c8e02c42f8025489add9",
+  "primary_sha256": "510c19ce1ea75876e16251875b0f325da39d382dc70aa2da47de24a965ccec7a",
+  "scan_sha256": "ae2ff958ff17913c62e47f6ab985fdaa42581325e9c8a5b8697ba18e15a47036",
+  "cc_sha256": "62563e344bbe2bc832a151c5c18f8d2920a151aa2af64ef656efad15d2c90d4a",
+  "pyscf": "2.14.0",
+  "methods": {
+    "xps": [
+      "PBE0",
+      3
+    ],
+    "scan3": [
+      "SCAN",
+      3
+    ],
+    "scan4": [
+      "SCAN",
+      4
+    ]
+  },
+  "reference_dois": {
+    "primary": "10.1021/acs.jpclett.9b03423.s001",
+    "scan": "10.1063/5.0134459",
+    "cc": "10.1021/acs.jctc.6c00015.s001"
+  },
+  "failures": {},
+  "lines": 16,
+  "molecules": 9,
+  "pairs": 4,
+  "metrics": {
+    "QZVP": {
+      "mae_eV": 0.14499999999998536,
+      "molecule_mae_eV": 0.13814814814814041,
+      "max_abs_eV": 0.6499999999999773,
+      "pair_mae_eV": 0.3424999999999443
+    },
+    "QZVP_uncontracted": {
+      "mae_eV": 0.11937499999998025,
+      "molecule_mae_eV": 0.10333333333331514,
+      "max_abs_eV": 0.4799999999999045,
+      "pair_mae_eV": 0.3074999999999477
+    },
+    "TZVP": {
+      "mae_eV": 0.5374999999999801,
+      "molecule_mae_eV": 0.5324074074073905,
+      "max_abs_eV": 1.1099999999999,
+      "pair_mae_eV": 0.3624999999999119
+    },
+    "TZVP_uncontracted": {
+      "mae_eV": 0.11749999999998906,
+      "molecule_mae_eV": 0.10166666666666158,
+      "max_abs_eV": 0.5099999999999909,
+      "pair_mae_eV": 0.31249999999995737
+    },
+    "IP-CVS-EOM-CCSD*": {
+      "mae_eV": 0.3762499999999882,
+      "molecule_mae_eV": 0.36259259259258486,
+      "max_abs_eV": 0.8799999999999955,
+      "pair_mae_eV": 0.3025000000000091
+    },
+    "xps": {
+      "mae_eV": 0.14745791606992142,
+      "molecule_mae_eV": 0.12876969512283223,
+      "max_abs_eV": 0.638401536837705,
+      "pair_mae_eV": 0.3565223743567998
+    },
+    "scan3": {
+      "mae_eV": 0.4974912015670725,
+      "molecule_mae_eV": 0.5016776518110804,
+      "max_abs_eV": 1.0005006618256402,
+      "pair_mae_eV": 0.3120412743090668
+    },
+    "scan4": {
+      "mae_eV": 0.5017177837832136,
+      "molecule_mae_eV": 0.5051431202046618,
+      "max_abs_eV": 1.016836421107996,
+      "pair_mae_eV": 0.31755544997859886
+    }
+  },
+  "comparison": {
+    "xps": {
+      "QZVP": {
+        "lines_better": 8,
+        "lower": {
+          "mae_eV": false,
+          "molecule_mae_eV": true,
+          "max_abs_eV": true,
+          "pair_mae_eV": false
+        }
+      },
+      "QZVP_uncontracted": {
+        "lines_better": 5,
+        "lower": {
+          "mae_eV": false,
+          "molecule_mae_eV": false,
+          "max_abs_eV": false,
+          "pair_mae_eV": false
+        }
+      },
+      "TZVP": {
+        "lines_better": 16,
+        "lower": {
+          "mae_eV": true,
+          "molecule_mae_eV": true,
+          "max_abs_eV": true,
+          "pair_mae_eV": true
+        }
+      },
+      "TZVP_uncontracted": {
+        "lines_better": 5,
+        "lower": {
+          "mae_eV": false,
+          "molecule_mae_eV": false,
+          "max_abs_eV": false,
+          "pair_mae_eV": false
+        }
+      },
+      "IP-CVS-EOM-CCSD*": {
+        "lines_better": 14,
+        "lower": {
+          "mae_eV": true,
+          "molecule_mae_eV": true,
+          "max_abs_eV": true,
+          "pair_mae_eV": false
+        }
+      }
+    },
+    "scan3": {
+      "QZVP": {
+        "lines_better": 0,
+        "lower": {
+          "mae_eV": false,
+          "molecule_mae_eV": false,
+          "max_abs_eV": false,
+          "pair_mae_eV": true
+        }
+      },
+      "QZVP_uncontracted": {
+        "lines_better": 0,
+        "lower": {
+          "mae_eV": false,
+          "molecule_mae_eV": false,
+          "max_abs_eV": false,
+          "pair_mae_eV": false
+        }
+      },
+      "TZVP": {
+        "lines_better": 12,
+        "lower": {
+          "mae_eV": true,
+          "molecule_mae_eV": true,
+          "max_abs_eV": true,
+          "pair_mae_eV": true
+        }
+      },
+      "TZVP_uncontracted": {
+        "lines_better": 0,
+        "lower": {
+          "mae_eV": false,
+          "molecule_mae_eV": false,
+          "max_abs_eV": false,
+          "pair_mae_eV": true
+        }
+      },
+      "IP-CVS-EOM-CCSD*": {
+        "lines_better": 3,
+        "lower": {
+          "mae_eV": false,
+          "molecule_mae_eV": false,
+          "max_abs_eV": false,
+          "pair_mae_eV": false
+        }
+      }
+    },
+    "scan4": {
+      "QZVP": {
+        "lines_better": 0,
+        "lower": {
+          "mae_eV": false,
+          "molecule_mae_eV": false,
+          "max_abs_eV": false,
+          "pair_mae_eV": true
+        }
+      },
+      "QZVP_uncontracted": {
+        "lines_better": 0,
+        "lower": {
+          "mae_eV": false,
+          "molecule_mae_eV": false,
+          "max_abs_eV": false,
+          "pair_mae_eV": false
+        }
+      },
+      "TZVP": {
+        "lines_better": 12,
+        "lower": {
+          "mae_eV": true,
+          "molecule_mae_eV": true,
+          "max_abs_eV": true,
+          "pair_mae_eV": true
+        }
+      },
+      "TZVP_uncontracted": {
+        "lines_better": 0,
+        "lower": {
+          "mae_eV": false,
+          "molecule_mae_eV": false,
+          "max_abs_eV": false,
+          "pair_mae_eV": false
+        }
+      },
+      "IP-CVS-EOM-CCSD*": {
+        "lines_better": 3,
+        "lower": {
+          "mae_eV": false,
+          "molecule_mae_eV": false,
+          "max_abs_eV": false,
+          "pair_mae_eV": false
+        }
+      }
+    }
+  },
+  "max_grid_change_eV": 0.019539305368198256,
+  "max_grid_change_site": [
+    "carbon dioxide",
+    "O1s"
+  ],
+  "grid_pass": false,
+  "scan4_leads_all_four_SCAN_columns": false
+}

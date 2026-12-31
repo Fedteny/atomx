@@ -94,7 +94,15 @@ details{padding-top:10px}summary{cursor:pointer;color:#285f83}svg{display:block;
 </div>
 <div class="cap" id="meta"></div>
 </div>
-<nav><a href="#registry">全部证据 ↓</a><a href="#edges">L 边逐谱</a><a href="#foil">Cu 实测曲线</a><a href="#nio">NiO 十一温</a><a href="#core">XPS 逐方法</a><a href="protocol.md">判据与复算</a></nav>
+<nav><a href="#non-xas">Si 与 La 实测曲线</a><a href="#registry">全部证据 ↓</a><a href="#edges">L 边逐谱</a><a href="#foil">Cu 实测曲线</a><a href="#nio">NiO 十一温</a><a href="#core">XPS 逐方法</a><a href="protocol.md">判据与复算</a></nav>
+<section id="non-xas">
+<div class="flow"><h2>硅介电谱与 La 薄膜能损谱</h2><select id="observable" aria-label="能量窗和样品"></select></div>
+<div id="comparisonLegend" class="legend"></div>
+<div id="comparisonGraph"></div>
+<p id="comparisonR" aria-live="polite"></p>
+<p class="note" id="attribution"></p>
+<p class="note"><a href="../non_xas/README.md">六方向验收结果</a> · <a href="../non_xas/comparison.json">逐点对照及来源指纹</a>。所有曲线保留原始能量零点。R 越低越好。</p>
+</section>
 <section id="registry">
 <div class="flow"><h2>全谱证据表</h2><input type="search" id="find" aria-label="搜索证据" placeholder="搜索材料、谱种或方法"></div>
 <p class="note">同测指外部方法也有相同实验量。实验指缺同条件外部结果。外码只衡量实现差异。待验包含模型消融与缺测方向。</p>
@@ -130,6 +138,40 @@ details{padding-top:10px}summary{cursor:pointer;color:#285f83}svg{display:block;
 const $=id=>document.getElementById(id), data=JSON.parse($("evidence").textContent);
 const fmt=(v,n=3)=>Number(v).toFixed(n);
 const colors=['#007d72','#4166a3','#b95126','#776794'];
+const variable=$("observable");
+data.panels.forEach(({label},i)=>variable.add(new Option(label,i)));
+function plotMeasured(){
+ const panel=data.panels[variable.selectedIndex], [x,exp,a,b]=panel.series;
+ const left=50, width=Math.max(258,Math.floor($("comparisonGraph").clientWidth)), right=width-19;
+ const bottom=281, top=20, min=Math.min(...exp,...a,...b,0), max=Math.max(...exp,...a,...b);
+ const X=v=>left+(right-left)*(v-x[0])/(x[x.length-1]-x[0]);
+ const Y=v=>bottom-(bottom-top)*(v-min)/(max-min);
+ const ticks=width<480?3:6;
+ const ink=['#36444d',colors[0],colors[2]];
+ let svg='<svg role="img" aria-label="'+panel.label+'" viewBox="0 0 '+width+' 341" style="font-size:12px">';
+ for(let j=0;j<=ticks;j++){
+   const v=x[0]+(x[x.length-1]-x[0])*j/ticks;
+   svg+='<text x="'+X(v)+'" y="303" text-anchor="middle">'+fmt(v,2)+'</text>';
+ }
+ for(let j=0;j<=5;j++){
+   const v=min+(max-min)*j/5;
+   svg+='<text x="43" y="'+(Y(v)+4)+'" text-anchor="end">'+fmt(v,2)+'</text><path stroke="#dce5e8" d="M50 '+Y(v)+' H'+right+'"/>';
+ }
+ [b,a].forEach((ys,i)=>{
+   const pts=x.map((v,j)=>X(v)+','+Y(ys[j])).join(' ');
+   svg+='<polyline points="'+pts+'" fill="none" stroke="'+ink[2-i]+'" stroke-width="2.25" stroke-dasharray="'+(i?'none':'7 4')+'"/>';
+ });
+ exp.forEach((v,i)=>{svg+='<circle cx="'+X(x[i])+'" cy="'+Y(v)+'" r="'+(x.length===46?2.9:1.8)+'" fill="'+ink[0]+'"/>'});
+ $("comparisonGraph").innerHTML=svg+'<text x="'+((left+right)/2)+'" y="333" text-anchor="middle">'+panel.axis+'</text></svg>';
+ $("comparisonLegend").innerHTML=panel.names.map((n,i)=>'<span style="color:'+ink[i]+'">'+['● ','━━ ','┄┄ '][i]+n+'</span>').join('');
+ $("comparisonR").textContent=panel.names.slice(1).map((n,i)=>n+'  R = '+fmt(panel.R[i],5)).join('　·　');
+ $("attribution").innerHTML=x.length===46 ?
+   '室温硅 · 46 个实测点 · 纵轴为相对介电函数分量 · <a href="https://doi.org/10.1103/PhysRevB.27.985">Aspnes 与 Studna</a>，refractiveindex.info，CC0。两种计算的 k 网格均未收敛。' :
+   '101.8 eV 入射 · 214 个计数点 · 纵轴为面积归一强度 (1/eV) · <a href="https://doi.org/10.5281/zenodo.17701942">K. Siewierska 等</a>，CC BY 4.0，按全窗积分归一。<a href="https://doi.org/10.1021/acs.jpcc.3c02011">LaAlO₃ 迁移参照</a>与被测材料不同。';
+}
+variable.onchange=plotMeasured;
+window.addEventListener('resize',plotMeasured);
+plotMeasured();
 function bars(id,names,values,scale){
   $(id).innerHTML=names.map((name,i)=>'<div class="bar"><span>'+name+'</span><div class="track"><i style="width:'+(values[i]*100/scale)+'%;background:'+colors[i]+'"></i></div><b class="right">'+fmt(values[i])+'</b></div>').join('');
 }

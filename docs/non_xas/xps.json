@@ -1,0 +1,1203 @@
+{
+  "source_sha256": {
+    "xps.py": "e979bda9589a34f6c82d06153b99d750333735a69a3f32084485bb17936b73a9",
+    "tier2_xps_core65.py": "856f5a73886e7d315f50587a77b7114da2cc3677b978409442cd28a4d2c6fe39",
+    "tier2_xps_basis.py": "b5a8bfaf2625b764f3163d4005da7ff700ef115719c914eff8f58f024e869f1f",
+    "constants.py": "85e55d5b2f87ac120faf68c66a9e5f945548f35629f8b235a99fc1ae2015ac9d",
+    "pyscf_adapter.py": "95365bd5839b54183d2b3c3ed09d2e233a6db6b4b7cc4e34745a359c8d21f179"
+  },
+  "xc": "PBE0",
+  "grid": 3,
+  "molecules": {
+    "ethane": {
+      "cas": "74-84-0",
+      "initial": {
+        "n_electrons": 18,
+        "trace_DS": 18.00000000000002,
+        "energy_Ha": -79.78161753881382,
+        "occupation": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "gradient_Ha": 8.32003379326278e-08,
+        "orthogonality": 2.0867912014504906e-13,
+        "cycles": 8,
+        "nao": 110
+      },
+      "lines": {
+        "C1s": {
+          "holes": [
+            {
+              "n_electrons": 17,
+              "trace_DS": 17.000000000000018,
+              "energy_Ha": -69.10149047966961,
+              "occupation": [
+                1.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0
+              ],
+              "gradient_Ha": 4.803863174853735e-08,
+              "orthogonality": 2.611038796471322e-13,
+              "cycles": 12,
+              "nao": 110,
+              "atom_index": 0,
+              "core_dim": 2,
+              "initial_weight": 0.9999987642350394,
+              "gap": 0.9540843643778523,
+              "final_index": 0,
+              "overlap": 0.9989377928358735,
+              "final_weight": 0.9999883644649676,
+              "frozen_energy_Ha": -68.57411782360178,
+              "binding_eV": 290.6210625625281
+            },
+            {
+              "n_electrons": 17,
+              "trace_DS": 17.00000000000001,
+              "energy_Ha": -69.10149047800488,
+              "occupation": [
+                1.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0
+              ],
+              "gradient_Ha": 4.803994348917497e-08,
+              "orthogonality": 1.854599103591966e-13,
+              "cycles": 12,
+              "nao": 110,
+              "atom_index": 1,
+              "core_dim": 2,
+              "initial_weight": 0.9999987642350209,
+              "gap": 0.9540843644071353,
+              "final_index": 0,
+              "overlap": 0.9989377928347477,
+              "final_weight": 0.9999883644665556,
+              "frozen_energy_Ha": -68.57411782151692,
+              "binding_eV": 290.62106260782775
+            }
+          ],
+          "binding_eV": 290.6210625851779,
+          "spread_eV": 4.529965735855512e-08,
+          "experiment_eV": 290.71,
+          "reference": "2",
+          "error_eV": -0.08893741482205542
+        }
+      }
+    },
+    "ethene": {
+      "cas": "74-85-1",
+      "initial": {
+        "n_electrons": 16,
+        "trace_DS": 16.000000000000004,
+        "energy_Ha": -78.5437330624261,
+        "occupation": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "gradient_Ha": 2.3728338284443167e-08,
+        "orthogonality": 1.9235606128179063e-13,
+        "cycles": 8,
+        "nao": 98
+      },
+      "lines": {
+        "C1s": {
+          "holes": [
+            {
+              "n_electrons": 15,
+              "trace_DS": 15.000000000000002,
+              "energy_Ha": -67.85901261112622,
+              "occupation": [
+                1.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0
+              ],
+              "gradient_Ha": 4.1655537378411364e-09,
+              "orthogonality": 1.8999169774591983e-13,
+              "cycles": 13,
+              "nao": 98,
+              "atom_index": 0,
+              "core_dim": 2,
+              "initial_weight": 0.9999990990508258,
+              "gap": 0.9134216307903967,
+              "final_index": 0,
+              "overlap": 0.9989421206234986,
+              "final_weight": 0.9999883021389565,
+              "frozen_energy_Ha": -67.32111907303882,
+              "binding_eV": 290.7460551306553
+            },
+            {
+              "n_electrons": 15,
+              "trace_DS": 15.000000000000007,
+              "energy_Ha": -67.85901261112411,
+              "occupation": [
+                1.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0
+              ],
+              "gradient_Ha": 4.165964531489149e-09,
+              "orthogonality": 2.706850073685207e-13,
+              "cycles": 13,
+              "nao": 98,
+              "atom_index": 1,
+              "core_dim": 2,
+              "initial_weight": 0.9999990990508187,
+              "gap": 0.9134216307913559,
+              "final_index": 0,
+              "overlap": 0.9989421206234396,
+              "final_weight": 0.9999883021389491,
+              "frozen_energy_Ha": -67.32111907256595,
+              "binding_eV": 290.74605513071253
+            }
+          ],
+          "binding_eV": 290.7460551306839,
+          "spread_eV": 5.724132279283367e-11,
+          "experiment_eV": 290.82,
+          "reference": "2",
+          "error_eV": -0.073944869316108
+        }
+      }
+    },
+    "ethyne": {
+      "cas": "74-86-2",
+      "initial": {
+        "n_electrons": 14,
+        "trace_DS": 14.000000000000004,
+        "energy_Ha": -77.2876782278918,
+        "occupation": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "gradient_Ha": 1.4513813361754769e-08,
+        "orthogonality": 2.4132147035575344e-12,
+        "cycles": 8,
+        "nao": 86
+      },
+      "lines": {
+        "C1s": {
+          "holes": [
+            {
+              "n_electrons": 13,
+              "trace_DS": 13.000000000000002,
+              "energy_Ha": -66.5812967389231,
+              "occupation": [
+                1.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0
+              ],
+              "gradient_Ha": 1.2681139200489955e-08,
+              "orthogonality": 1.7755299997489252e-12,
+              "cycles": 13,
+              "nao": 86,
+              "atom_index": 0,
+              "core_dim": 2,
+              "initial_weight": 0.9999991320285759,
+              "gap": 0.876422837187266,
+              "final_index": 0,
+              "overlap": 0.9989464879301995,
+              "final_weight": 0.9999837653880173,
+              "frozen_energy_Ha": -66.05512590441978,
+              "binding_eV": 291.3354819931503
+            },
+            {
+              "n_electrons": 13,
+              "trace_DS": 12.999999999999995,
+              "energy_Ha": -66.58129673891688,
+              "occupation": [
+                1.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0
+              ],
+              "gradient_Ha": 1.2679666125300137e-08,
+              "orthogonality": 2.3835378115677486e-12,
+              "cycles": 13,
+              "nao": 86,
+              "atom_index": 1,
+              "core_dim": 2,
+              "initial_weight": 0.9999991320285815,
+              "gap": 0.8764228371893069,
+              "final_index": 0,
+              "overlap": 0.9989464879301062,
+              "final_weight": 0.9999837653880262,
+              "frozen_energy_Ha": -66.05512590321337,
+              "binding_eV": 291.33548199331966
+            }
+          ],
+          "binding_eV": 291.335481993235,
+          "spread_eV": 1.6933654478634708e-10,
+          "experiment_eV": 291.25,
+          "reference": "2",
+          "error_eV": 0.08548199323502104
+        }
+      }
+    },
+    "carbon dioxide": {
+      "cas": "124-38-9",
+      "initial": {
+        "n_electrons": 22,
+        "trace_DS": 22.000000000000004,
+        "energy_Ha": -188.58946713833825,
+        "occupation": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "gradient_Ha": 2.7776179945867608e-08,
+        "orthogonality": 8.711591001105092e-14,
+        "cycles": 9,
+        "nao": 111
+      },
+      "lines": {
+        "O1s": {
+          "holes": [
+            {
+              "n_electrons": 21,
+              "trace_DS": 21.00000000000001,
+              "energy_Ha": -168.69911510111407,
+              "occupation": [
+                1.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0
+              ],
+              "gradient_Ha": 5.328798490226792e-08,
+              "orthogonality": 8.336012021996229e-14,
+              "cycles": 14,
+              "nao": 111,
+              "atom_index": 0,
+              "core_dim": 3,
+              "initial_weight": 0.99999868745404,
+              "gap": 0.9244864576224574,
+              "final_index": 0,
+              "overlap": 0.9994543434161789,
+              "final_weight": 0.9999975901655582,
+              "frozen_energy_Ha": -167.92764933151534,
+              "binding_eV": 541.2440518534454
+            },
+            {
+              "n_electrons": 21,
+              "trace_DS": 20.999999999999993,
+              "energy_Ha": -168.69911510106928,
+              "occupation": [
+                1.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0
+              ],
+              "gradient_Ha": 5.328551649582126e-08,
+              "orthogonality": 1.3244960683778118e-13,
+              "cycles": 14,
+              "nao": 111,
+              "atom_index": 2,
+              "core_dim": 3,
+              "initial_weight": 0.9999986874540494,
+              "gap": 0.9244864576205132,
+              "final_index": 0,
+              "overlap": 0.9994543434164965,
+              "final_weight": 0.9999975901655659,
+              "frozen_energy_Ha": -167.92764934277338,
+              "binding_eV": 541.2440518546643
+            }
+          ],
+          "binding_eV": 541.2440518540549,
+          "spread_eV": 1.218950274051167e-09,
+          "experiment_eV": 541.32,
+          "reference": "4",
+          "error_eV": -0.07594814594517629
+        },
+        "C1s": {
+          "holes": [
+            {
+              "n_electrons": 21,
+              "trace_DS": 21.000000000000004,
+              "energy_Ha": -177.65051308546055,
+              "occupation": [
+                2.0,
+                2.0,
+                1.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0
+              ],
+              "gradient_Ha": 6.779356608161721e-08,
+              "orthogonality": 9.087208772641347e-14,
+              "cycles": 11,
+              "nao": 111,
+              "atom_index": 1,
+              "core_dim": 3,
+              "initial_weight": 0.9999989929400853,
+              "gap": 0.9336919372473953,
+              "final_index": 2,
+              "overlap": 0.9989451219908225,
+              "final_weight": 0.9999329465097919,
+              "frozen_energy_Ha": -177.17649800292705,
+              "binding_eV": 297.66410385989633
+            }
+          ],
+          "binding_eV": 297.66410385989633,
+          "spread_eV": 0.0,
+          "experiment_eV": 297.7,
+          "reference": "2",
+          "error_eV": -0.03589614010365949
+        }
+      }
+    },
+    "dimethyl ether": {
+      "cas": "115-10-6",
+      "initial": {
+        "n_electrons": 26,
+        "trace_DS": 26.000000000000007,
+        "energy_Ha": -154.98783163797674,
+        "occupation": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "gradient_Ha": 1.1269825465583397e-08,
+        "orthogonality": 5.92970097972258e-13,
+        "cycles": 11,
+        "nao": 147
+      },
+      "lines": {
+        "O1s": {
+          "holes": [
+            {
+              "n_electrons": 25,
+              "trace_DS": 25.000000000000014,
+              "energy_Ha": -135.1997316051038,
+              "occupation": [
+                1.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0
+              ],
+              "gradient_Ha": 2.855361752268466e-08,
+              "orthogonality": 1.365475887350513e-13,
+              "cycles": 12,
+              "nao": 147,
+              "atom_index": 0,
+              "core_dim": 3,
+              "initial_weight": 0.9999989129948574,
+              "gap": 0.9640278512322087,
+              "final_index": 0,
+              "overlap": 0.9994500984812812,
+              "final_weight": 0.9999931527459264,
+              "frozen_energy_Ha": -134.4089683367581,
+              "binding_eV": 538.461633068618
+            }
+          ],
+          "binding_eV": 538.461633068618,
+          "spread_eV": 0.0,
+          "experiment_eV": 538.36,
+          "reference": "7 (8,9)",
+          "error_eV": 0.10163306861795718
+        },
+        "C1s": {
+          "holes": [
+            {
+              "n_electrons": 25,
+              "trace_DS": 25.00000000000001,
+              "energy_Ha": -144.25360836673275,
+              "occupation": [
+                2.0,
+                1.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0
+              ],
+              "gradient_Ha": 6.293349468022849e-08,
+              "orthogonality": 1.783977667907341e-13,
+              "cycles": 14,
+              "nao": 147,
+              "atom_index": 1,
+              "core_dim": 3,
+              "initial_weight": 0.9999987750391077,
+              "gap": 0.9705811446875311,
+              "final_index": 1,
+              "overlap": 0.9989395123210868,
+              "final_weight": 0.9999809215818783,
+              "frozen_energy_Ha": -143.7285596531895,
+              "binding_eV": 292.0930954844197
+            },
+            {
+              "n_electrons": 25,
+              "trace_DS": 25.000000000000007,
+              "energy_Ha": -144.25360606957543,
+              "occupation": [
+                2.0,
+                1.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0
+              ],
+              "gradient_Ha": 6.29170190856994e-08,
+              "orthogonality": 2.0358977554219277e-13,
+              "cycles": 14,
+              "nao": 147,
+              "atom_index": 2,
+              "core_dim": 3,
+              "initial_weight": 0.9999987750327735,
+              "gap": 0.9705812351020069,
+              "final_index": 1,
+              "overlap": 0.9989395121242537,
+              "final_weight": 0.9999809215117091,
+              "frozen_energy_Ha": -143.72855732498647,
+              "binding_eV": 292.09315799325486
+            }
+          ],
+          "binding_eV": 292.09312673883727,
+          "spread_eV": 6.250883518532646e-05,
+          "experiment_eV": 292.17,
+          "reference": "10",
+          "error_eV": -0.07687326116274562
+        }
+      }
+    },
+    "formic acid": {
+      "cas": "64-18-6",
+      "initial": {
+        "n_electrons": 24,
+        "trace_DS": 24.000000000000025,
+        "energy_Ha": -189.76301840510314,
+        "occupation": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "gradient_Ha": 1.585090818848991e-07,
+        "orthogonality": 1.2168044349891716e-13,
+        "cycles": 12,
+        "nao": 123
+      },
+      "lines": {
+        "O1s(OH)": {
+          "holes": [
+            {
+              "n_electrons": 23,
+              "trace_DS": 23.000000000000014,
+              "energy_Ha": -169.8962050612697,
+              "occupation": [
+                1.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0
+              ],
+              "gradient_Ha": 1.2817581936379838e-07,
+              "orthogonality": 1.6762064127976787e-13,
+              "cycles": 14,
+              "nao": 123,
+              "atom_index": 3,
+              "core_dim": 3,
+              "initial_weight": 0.9999991544024673,
+              "gap": 0.9594292164213745,
+              "final_index": 0,
+              "overlap": 0.9994525250287642,
+              "final_weight": 0.9999941271744174,
+              "frozen_energy_Ha": -169.12079705787244,
+              "binding_eV": 540.603531375864
+            }
+          ],
+          "binding_eV": 540.603531375864,
+          "spread_eV": 0.0,
+          "experiment_eV": 540.69,
+          "reference": "11",
+          "error_eV": -0.08646862413604595
+        },
+        "O1s(C=O)": {
+          "holes": [
+            {
+              "n_electrons": 23,
+              "trace_DS": 23.00000000000002,
+              "energy_Ha": -169.96531251177254,
+              "occupation": [
+                1.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0
+              ],
+              "gradient_Ha": 2.008021246896555e-08,
+              "orthogonality": 2.0906541269520298e-13,
+              "cycles": 15,
+              "nao": 123,
+              "atom_index": 0,
+              "core_dim": 3,
+              "initial_weight": 0.9999990046925287,
+              "gap": 0.934761946905605,
+              "final_index": 0,
+              "overlap": 0.9994534743548421,
+              "final_weight": 0.9999964924177626,
+              "frozen_energy_Ha": -169.1781537522258,
+              "binding_eV": 538.7230218477566
+            }
+          ],
+          "binding_eV": 538.7230218477566,
+          "spread_eV": 0.0,
+          "experiment_eV": 539.02,
+          "reference": "11",
+          "error_eV": -0.296978152243355
+        },
+        "C1s": {
+          "holes": [
+            {
+              "n_electrons": 23,
+              "trace_DS": 23.00000000000001,
+              "energy_Ha": -178.89856629102349,
+              "occupation": [
+                2.0,
+                2.0,
+                1.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0
+              ],
+              "gradient_Ha": 5.566242876271531e-08,
+              "orthogonality": 2.584399157898664e-13,
+              "cycles": 14,
+              "nao": 123,
+              "atom_index": 2,
+              "core_dim": 3,
+              "initial_weight": 0.9999989023008303,
+              "gap": 0.942566629759521,
+              "final_index": 2,
+              "overlap": 0.998945777431346,
+              "final_weight": 0.9999602987418466,
+              "frozen_energy_Ha": -178.39801565524556,
+              "binding_eV": 295.6368028271881
+            }
+          ],
+          "binding_eV": 295.6368028271881,
+          "spread_eV": 0.0,
+          "experiment_eV": 295.75,
+          "reference": "11",
+          "error_eV": -0.11319717281190833
+        }
+      }
+    },
+    "ozone": {
+      "cas": "10028-15-6",
+      "initial": {
+        "n_electrons": 24,
+        "trace_DS": 24.000000000000014,
+        "energy_Ha": -225.4383266647568,
+        "occupation": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "gradient_Ha": 9.145990021021244e-08,
+        "orthogonality": 2.950235293853929e-13,
+        "cycles": 12,
+        "nao": 111
+      },
+      "lines": {
+        "O1smiddle": {
+          "holes": [
+            {
+              "n_electrons": 23,
+              "trace_DS": 23.00000000000001,
+              "energy_Ha": -205.33356623133216,
+              "occupation": [
+                1.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0
+              ],
+              "gradient_Ha": 1.5067288496041374e-08,
+              "orthogonality": 1.8039591044511625e-13,
+              "cycles": 15,
+              "nao": 111,
+              "atom_index": 0,
+              "core_dim": 3,
+              "initial_weight": 0.999999086047931,
+              "gap": 0.9766250300928268,
+              "final_index": 0,
+              "overlap": 0.9994601935861043,
+              "final_weight": 0.9999879201120826,
+              "frozen_energy_Ha": -204.55537547416122,
+              "binding_eV": 547.0784015368378
+            }
+          ],
+          "binding_eV": 547.0784015368378,
+          "spread_eV": 0.0,
+          "experiment_eV": 546.44,
+          "reference": "12",
+          "error_eV": 0.638401536837705
+        },
+        "O1sterminal": {
+          "holes": [
+            {
+              "n_electrons": 23,
+              "trace_DS": 23.000000000000014,
+              "energy_Ha": -205.5363591930785,
+              "occupation": [
+                1.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0
+              ],
+              "gradient_Ha": 6.907161876238897e-08,
+              "orthogonality": 2.2993746866591246e-13,
+              "cycles": 18,
+              "nao": 111,
+              "atom_index": 1,
+              "core_dim": 3,
+              "initial_weight": 0.9999993201926175,
+              "gap": 0.977959127275552,
+              "final_index": 0,
+              "overlap": 0.9994609052554245,
+              "final_weight": 0.9999958143360047,
+              "frozen_energy_Ha": -204.7376429064576,
+              "binding_eV": 541.5601239267912
+            },
+            {
+              "n_electrons": 23,
+              "trace_DS": 23.000000000000018,
+              "energy_Ha": -205.5363591930759,
+              "occupation": [
+                1.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0
+              ],
+              "gradient_Ha": 6.908017094356986e-08,
+              "orthogonality": 3.657998487968649e-13,
+              "cycles": 18,
+              "nao": 111,
+              "atom_index": 2,
+              "core_dim": 3,
+              "initial_weight": 0.9999993201926147,
+              "gap": 0.9779591272761294,
+              "final_index": 0,
+              "overlap": 0.9994609052545914,
+              "final_weight": 0.9999958143360048,
+              "frozen_energy_Ha": -204.73764284411504,
+              "binding_eV": 541.5601239268624
+            }
+          ],
+          "binding_eV": 541.5601239268268,
+          "spread_eV": 7.116796041373163e-11,
+          "experiment_eV": 541.75,
+          "reference": "12",
+          "error_eV": -0.18987607317319544
+        }
+      }
+    },
+    "nitrogen": {
+      "cas": "7727-37-9",
+      "initial": {
+        "n_electrons": 14,
+        "trace_DS": 14.000000000000009,
+        "energy_Ha": -109.50722411831859,
+        "occupation": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "gradient_Ha": 2.3690982174735745e-08,
+        "orthogonality": 9.974243653232406e-13,
+        "cycles": 8,
+        "nao": 74
+      },
+      "lines": {
+        "N1s": {
+          "holes": [
+            {
+              "n_electrons": 13,
+              "trace_DS": 13.000000000000007,
+              "energy_Ha": -94.44144604600505,
+              "occupation": [
+                1.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0
+              ],
+              "gradient_Ha": 8.41375619848527e-08,
+              "orthogonality": 7.494005416219807e-13,
+              "cycles": 12,
+              "nao": 74,
+              "atom_index": 0,
+              "core_dim": 2,
+              "initial_weight": 0.9999994261618702,
+              "gap": 0.907577473099786,
+              "final_index": 0,
+              "overlap": 0.9992826219354083,
+              "final_weight": 0.9999907048919366,
+              "frozen_energy_Ha": -93.83903478660946,
+              "binding_eV": 409.9607062219572
+            },
+            {
+              "n_electrons": 13,
+              "trace_DS": 13.000000000000004,
+              "energy_Ha": -94.44144604601914,
+              "occupation": [
+                1.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0
+              ],
+              "gradient_Ha": 8.414035051205702e-08,
+              "orthogonality": 7.37632177560954e-13,
+              "cycles": 12,
+              "nao": 74,
+              "atom_index": 1,
+              "core_dim": 2,
+              "initial_weight": 0.9999994261618781,
+              "gap": 0.9075774730827989,
+              "final_index": 0,
+              "overlap": 0.9992826219364123,
+              "final_weight": 0.9999907048919385,
+              "frozen_energy_Ha": -93.83903480706073,
+              "binding_eV": 409.96070622157396
+            }
+          ],
+          "binding_eV": 409.9607062217656,
+          "spread_eV": 3.8323832995956764e-10,
+          "experiment_eV": 409.93,
+          "reference": "4",
+          "error_eV": 0.030706221765569808
+        }
+      }
+    },
+    "acetonitrile": {
+      "cas": "75-05-8",
+      "initial": {
+        "n_electrons": 22,
+        "trace_DS": 22.00000000000001,
+        "energy_Ha": -132.70320159106257,
+        "occupation": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "gradient_Ha": 1.0135565882488865e-07,
+        "orthogonality": 7.593925488436071e-13,
+        "cycles": 11,
+        "nao": 129
+      },
+      "lines": {
+        "N1s": {
+          "holes": [
+            {
+              "n_electrons": 21,
+              "trace_DS": 21.000000000000004,
+              "energy_Ha": -117.80273813413737,
+              "occupation": [
+                1.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0
+              ],
+              "gradient_Ha": 1.8252828055147066e-07,
+              "orthogonality": 9.048317650695026e-13,
+              "cycles": 13,
+              "nao": 129,
+              "atom_index": 1,
+              "core_dim": 3,
+              "initial_weight": 0.9999987628995048,
+              "gap": 0.8891413636460953,
+              "final_index": 0,
+              "overlap": 0.999277567539264,
+              "final_weight": 0.9999951217416124,
+              "frozen_energy_Ha": -117.13764811202606,
+              "binding_eV": 405.4622663705192
+            }
+          ],
+          "binding_eV": 405.4622663705192,
+          "spread_eV": 0.0,
+          "experiment_eV": 405.58,
+          "reference": "14",
+          "error_eV": -0.11773362948076738
+        },
+        "C1s(CH3)": {
+          "holes": [
+            {
+              "n_electrons": 21,
+              "trace_DS": 21.00000000000001,
+              "energy_Ha": -121.94789056520432,
+              "occupation": [
+                2.0,
+                1.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0
+              ],
+              "gradient_Ha": 8.88750792600701e-08,
+              "orthogonality": 6.847855615887966e-13,
+              "cycles": 12,
+              "nao": 129,
+              "atom_index": 2,
+              "core_dim": 3,
+              "initial_weight": 0.9999986197311741,
+              "gap": 0.9409620486052112,
+              "final_index": 1,
+              "overlap": 0.9989352053742404,
+              "final_weight": 0.9999900524646623,
+              "frozen_energy_Ha": -121.42686942668081,
+              "binding_eV": 292.6669225202887
+            }
+          ],
+          "binding_eV": 292.6669225202887,
+          "spread_eV": 0.0,
+          "experiment_eV": 292.88,
+          "reference": "14",
+          "error_eV": -0.21307747971127355
+        },
+        "C1s(CN)": {
+          "holes": [
+            {
+              "n_electrons": 21,
+              "trace_DS": 21.000000000000014,
+              "energy_Ha": -121.94541916029831,
+              "occupation": [
+                2.0,
+                1.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0
+              ],
+              "gradient_Ha": 1.4251995563359979e-07,
+              "orthogonality": 7.496501798036261e-13,
+              "cycles": 14,
+              "nao": 129,
+              "atom_index": 0,
+              "core_dim": 3,
+              "initial_weight": 0.9999985034684364,
+              "gap": 0.9035658990917619,
+              "final_index": 1,
+              "overlap": 0.9989607210248859,
+              "final_weight": 0.9999551493889601,
+              "frozen_energy_Ha": -121.43678768131588,
+              "binding_eV": 292.7341728737562
+            }
+          ],
+          "binding_eV": 292.7341728737562,
+          "spread_eV": 0.0,
+          "experiment_eV": 292.6,
+          "reference": "14",
+          "error_eV": 0.13417287375619935
+        }
+      }
+    }
+  },
+  "failures": {},
+  "pyscf": "2.14.0",
+  "coordinates_sha256": "6a3c1b39cb30dab0cd4160df2978fa4faa8e5225fc89c8e02c42f8025489add9",
+  "HARTREE_EV": 27.211386245981167,
+  "benchmark_doi": "10.1021/acs.jpclett.9b03423",
+  "model": "Gaussian nuclei sfX2C-1e PBE0 RKS/ROKS MOM grid 3, heavy-s decontracted def2-TZVP",
+  "table_sha256": "510c19ce1ea75876e16251875b0f325da39d382dc70aa2da47de24a965ccec7a",
+  "score": {
+    "molecules": 9,
+    "lines": 16,
+    "methods": {
+      "atomx": {
+        "mae_eV": 0.14745791606992142,
+        "max_abs_eV": 0.638401536837705,
+        "molecule_mae_eV": 0.12876969512283223,
+        "lines_lower_than_atomx": 0,
+        "lines_higher_than_atomx": 0
+      },
+      "PBE0_dSCF": {
+        "mae_eV": 0.35375000000000867,
+        "max_abs_eV": 0.5800000000000409,
+        "molecule_mae_eV": 0.34555555555556133,
+        "lines_lower_than_atomx": 1,
+        "lines_higher_than_atomx": 15
+      },
+      "evGW0_PBE": {
+        "mae_eV": 0.28500000000000014,
+        "max_abs_eV": 0.6599999999999682,
+        "molecule_mae_eV": 0.23925925925925956,
+        "lines_lower_than_atomx": 2,
+        "lines_higher_than_atomx": 14
+      },
+      "G0W0_PBEh_045": {
+        "mae_eV": 0.316874999999996,
+        "max_abs_eV": 0.849999999999909,
+        "molecule_mae_eV": 0.27222222222222203,
+        "lines_lower_than_atomx": 3,
+        "lines_higher_than_atomx": 13
+      }
+    },
+    "shifts": {
+      "carbon dioxide": {
+        "pair": [
+          "C1s",
+          "O1s"
+        ],
+        "experiment_eV": -243.62000000000006,
+        "atomx_eV": -243.57994799415854
+      },
+      "acetonitrile": {
+        "pair": [
+          "C1s(CH3)",
+          "C1s(CN)"
+        ],
+        "experiment_eV": 0.2799999999999727,
+        "atomx_eV": -0.06725035346750019
+      },
+      "formic acid": {
+        "pair": [
+          "O1s(OH)",
+          "O1s(C=O)"
+        ],
+        "experiment_eV": 1.6700000000000728,
+        "atomx_eV": 1.8805095281073818
+      },
+      "ozone": {
+        "pair": [
+          "O1smiddle",
+          "O1sterminal"
+        ],
+        "experiment_eV": 4.690000000000055,
+        "atomx_eV": 5.518277610010955
+      }
+    },
+    "shift_summary": {
+      "atomx": {
+        "mae_eV": 0.3565223743567998,
+        "max_abs_eV": 0.8282776100109004,
+        "molecule_mae_eV": 0.3565223743567998,
+        "lines_lower_than_atomx": 0,
+        "lines_higher_than_atomx": 0
+      },
+      "PBE0_dSCF": {
+        "mae_eV": 0.39000000000000057,
+        "max_abs_eV": 1.0299999999999727,
+        "molecule_mae_eV": 0.39000000000000057,
+        "lines_lower_than_atomx": 3,
+        "lines_higher_than_atomx": 1
+      },
+      "evGW0_PBE": {
+        "mae_eV": 0.28249999999999886,
+        "max_abs_eV": 0.5099999999999909,
+        "molecule_mae_eV": 0.28249999999999886,
+        "lines_lower_than_atomx": 3,
+        "lines_higher_than_atomx": 1
+      },
+      "G0W0_PBEh_045": {
+        "mae_eV": 0.6699999999999875,
+        "max_abs_eV": 1.3999999999998636,
+        "molecule_mae_eV": 0.6699999999999875,
+        "lines_lower_than_atomx": 1,
+        "lines_higher_than_atomx": 3
+      }
+    },
+    "printed_delta_mae_eV": {
+      "atomx": 0.14745791606992142,
+      "PBE0_dSCF": 0.35500000000000004,
+      "evGW0_PBE": 0.28500000000000003,
+      "G0W0_PBEh_045": 0.316875
+    },
+    "lower_mae_both": true,
+    "accuracy_pass": false
+  }
+}

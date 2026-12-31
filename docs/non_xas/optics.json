@@ -1,0 +1,197 @@
+{
+  "doi": "10.1103/PhysRevB.27.985",
+  "url": "https://raw.githubusercontent.com/polyanskiy/refractiveindex.info-database/master/database/data/main/Si/nk/Aspnes.yml",
+  "input_sha256": "a7ec3234503831b08b50ab5867449685e95338c79994d7e206d5e54a8fa8d2d0",
+  "raw": {
+    "Aspnes.yml": "766489862d0d4dc6011e9f078e556a4a24fe79622bec0b1f1a80b297c84ce00d",
+    "EPSILON_11.OUT": "9cb9f091e8135bb480ef88f7ba9362f630ab76f1ff3aa4f20131c35773567c61",
+    "si_pw/INPUT": "c0823f21cbf47d9b3a8974ff1d094d7b115dc1e15f28bf921cead435caeee376",
+    "si_pw/KPT": "1ad281c0f88e2f4269b222db91fc59e3365188569a96e8629b57c8f65b0613e7",
+    "si_pw/OUT.ABACUS/eig_occ.txt": "f69ddd108dc61784c1b024b670a704c2ffc2322d13ef3dd5a22fb36f943ee9f8",
+    "si_pw/OUT.ABACUS/wfk1_pw.dat": "ee245f3082c0acd68bea7faab9cb70d14c1218c7e3e16a6caf2d5989e60ccf50",
+    "si_pw/OUT.ABACUS/wfk2_pw.dat": "948abda11b4800ac739a52a9149a0cb3025f475d09e58bcbc3bcf852f5ebad3b",
+    "si_pw/OUT.ABACUS/wfk3_pw.dat": "9c656d5f1387557cb8b90591d0745810245c2a815496505e3da3c5413f37cefd",
+    "si_pw/OUT.ABACUS/wfk4_pw.dat": "8f6d279db66060e8cda91384fffc3a7f78454ec07009463c734c7982a57fbc45",
+    "si_pw/OUT.ABACUS/wfk5_pw.dat": "5efc83e071590cffd479dbfd05e6de3a5bc5b0b8426bc9fa05a6c74f447c6e60",
+    "si_pw/OUT.ABACUS/wfk6_pw.dat": "725f34ab0f66479d36095268bb6207e49c8da145b87b09c3c1143248f33c3bec",
+    "si_pw/OUT.ABACUS/wfk7_pw.dat": "ca236d857fed4bf0d29ae8c5ea911b6c57dbbb429a3d073aab5da044c64012cf",
+    "si_pw/OUT.ABACUS/wfk8_pw.dat": "27a6893d8ee6fbf95feb2f5c83222e5932ec0a33cf4221c2db02867e3c0ad63b",
+    "si_pw/STRU": "cae6c159732485c35ab520e8ace5302c4053c0b27d4981c61a574aefa23a3e4b",
+    "si_pw/Si.UPF": "6ab22ac0f3309ea597fc4a0c634d11b9c81e1c3a99d9d504eebee2b79a5d699b",
+    "si_pw/run.log": "b4e54d26ec18acec90e3a93f69744595b5c8e102420ec4cd0565676db73ddcdf",
+    "si_pw150/INPUT": "2ca35023404e3bb99823ca02f2e60d4bbb778719ad0eae93849bd6e9042a178c",
+    "si_pw150/KPT": "1ad281c0f88e2f4269b222db91fc59e3365188569a96e8629b57c8f65b0613e7",
+    "si_pw150/OUT.ABACUS/eig_occ.txt": "b1327af173c48e2d33ada2550bd8e2d14b39defb81f84567eb23d60429d8c9e0",
+    "si_pw150/OUT.ABACUS/wfk1_pw.dat": "49010fd967b2d511011e2715e64c9043d431266ec0e25cb747535b31529c8d27",
+    "si_pw150/OUT.ABACUS/wfk2_pw.dat": "b121142562801f0626772081d7c8540fe5922da0ce19568e9367977d09914743",
+    "si_pw150/OUT.ABACUS/wfk3_pw.dat": "18c8250946928b05495d912b1a0089e3cf88011f59b1c17e24a4b1d60cc60a5a",
+    "si_pw150/OUT.ABACUS/wfk4_pw.dat": "2bc48673d9c0e39aff3d8dfec089666c2e8f3fde95c04066e96ec89249d02327",
+    "si_pw150/OUT.ABACUS/wfk5_pw.dat": "6f72f6ccf90fabf343c6c6d94089a2a825a18e0c74935ae5dfae4f90f3bad1b6",
+    "si_pw150/OUT.ABACUS/wfk6_pw.dat": "41385fb48935114f0b217900685c9f21339dbdd028335edf65e0a9c29430aa13",
+    "si_pw150/OUT.ABACUS/wfk7_pw.dat": "230ca41390fd4159f35a699fcf7216b885d109e2cbd87239dcfea38d225c66d8",
+    "si_pw150/OUT.ABACUS/wfk8_pw.dat": "031a34c9a188f6232e087a4122d29b2c0276ae3cc41d96fb34fd066bd0b7a4db",
+    "si_pw150/STRU": "cae6c159732485c35ab520e8ace5302c4053c0b27d4981c61a574aefa23a3e4b",
+    "si_pw150/Si.UPF": "6ab22ac0f3309ea597fc4a0c634d11b9c81e1c3a99d9d504eebee2b79a5d699b",
+    "si_pw150/run.log": "3d9e30993368b89fca92bddb1dff9e26cd04dd937e2acba95ec6631e54ae62e2"
+  },
+  "samples": 46,
+  "sources": {
+    "optics.py": "21b8c8d6bbf230515c6db51e2ba69d77188d94aa7e1c8aed5bd9a5c0d7143c22",
+    "band_optics.py": "94fb0a5158b2000bf649fc09cc5814f5fc6732dcbcc27aee1a1703f226fdc1c5"
+  },
+  "eta_Ha": 0.01,
+  "volume_bohr3": 269.9579585685291,
+  "exciting": {
+    "real": {
+      "R": 1.364514846309904,
+      "MAE": 17.24009909287578,
+      "r": 0.605838392861314
+    },
+    "imag": {
+      "R": 1.4104002876877464,
+      "MAE": 16.54450718488473,
+      "r": 0.2979317694698841
+    }
+  },
+  "runs": {
+    "100": {
+      "positive_x": {
+        "real": {
+          "R": 2.020546977763644,
+          "MAE": 21.7461015030561,
+          "r": 0.6198966102209527
+        },
+        "imag": {
+          "R": 2.2323707190951367,
+          "MAE": 19.660198534896335,
+          "r": 0.32922502431385275
+        }
+      },
+      "causal_x": {
+        "real": {
+          "R": 2.0409800778336376,
+          "MAE": 21.516692955045922,
+          "r": 0.6174931858667888
+        },
+        "imag": {
+          "R": 2.199595200858546,
+          "MAE": 19.466466658933133,
+          "r": 0.33169583809602426
+        }
+      },
+      "causal_trace": {
+        "real": {
+          "R": 1.6409078992605703,
+          "MAE": 19.32455403354123,
+          "r": 0.6410513661557917
+        },
+        "imag": {
+          "R": 1.7505303142375954,
+          "MAE": 17.59670418011798,
+          "r": 0.3645360985078352
+        }
+      }
+    },
+    "150": {
+      "positive_x": {
+        "real": {
+          "R": 2.0205721992661787,
+          "MAE": 21.746232387279093,
+          "r": 0.6198938299220482
+        },
+        "imag": {
+          "R": 2.2323990058147736,
+          "MAE": 19.660321203044383,
+          "r": 0.3292201023076009
+        }
+      },
+      "causal_x": {
+        "real": {
+          "R": 2.0410021933263702,
+          "MAE": 21.516637377868875,
+          "r": 0.6174904077599853
+        },
+        "imag": {
+          "R": 2.1996230015745386,
+          "MAE": 19.46658784189061,
+          "r": 0.3316909246841341
+        }
+      },
+      "causal_trace": {
+        "real": {
+          "R": 1.6409219395111947,
+          "MAE": 19.32448199586107,
+          "r": 0.6410490475744474
+        },
+        "imag": {
+          "R": 1.7505508379780126,
+          "MAE": 17.596815450290983,
+          "r": 0.3645318465599785
+        }
+      }
+    }
+  },
+  "beats_positive_x": true,
+  "beats_exciting": false,
+  "timing": {
+    "loads": [
+      3.40966796875,
+      3.40966796875
+    ],
+    "samples": [
+      {
+        "method": "A",
+        "wall_s": 0.002672437985893339,
+        "cpu_ratio": 1.0010237895588618
+      },
+      {
+        "method": "B",
+        "wall_s": 0.00033881899435073137,
+        "cpu_ratio": 1.0013547223059385
+      },
+      {
+        "method": "B",
+        "wall_s": 0.000330723007209599,
+        "cpu_ratio": 1.0009373184921502
+      },
+      {
+        "method": "A",
+        "wall_s": 0.0025312320212833583,
+        "cpu_ratio": 1.0004238958371388
+      },
+      {
+        "method": "A",
+        "wall_s": 0.0023501910036429763,
+        "cpu_ratio": 1.000205513660944
+      },
+      {
+        "method": "B",
+        "wall_s": 0.00033564300974830985,
+        "cpu_ratio": 1.0007716241487745
+      },
+      {
+        "method": "B",
+        "wall_s": 0.00031620595837011933,
+        "cpu_ratio": 1.0007243431814665
+      },
+      {
+        "method": "A",
+        "wall_s": 0.002397580014076084,
+        "cpu_ratio": 1.0002264724934133
+      }
+    ],
+    "speed": [
+      7.887509349983318,
+      7.653631486481872,
+      7.002055563157191,
+      7.582336608817834
+    ],
+    "valid": true,
+    "passed": true,
+    "source_sha256": {
+      "optics.py": "7b83388d19b053aa5f61edadd3e771e589e1ea533685b7ea00e92d1acdd86a93",
+      "band_optics.py": "94fb0a5158b2000bf649fc09cc5814f5fc6732dcbcc27aee1a1703f226fdc1c5"
+    },
+    "note": "Before the import-only sorting of optics.py. Paired and direct kernels unchanged."
+  }
+}

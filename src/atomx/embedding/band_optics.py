@@ -28,6 +28,7 @@ from __future__ import annotations
 import struct
 
 import numpy as np
+from numba import njit
 
 EV_PER_HA = 27.211386245988
 BOHR = 0.529177210903
@@ -205,3 +206,48 @@ def loss_function(eps1, eps2):
 def cell_volume(latvec_bohr):
     """Volume of the simulation cell from 3x3 lattice vectors (bohr)."""
     return abs(float(np.linalg.det(np.asarray(latvec_bohr))))
+
+
+@njit(cache=True, nogil=True)
+def _paired_poles(de, strength, omega, eta, volume):
+    """Fuse resonant and antiresonant terms with O(nw) output storage."""
+    eps = np.empty(omega.size, np.complex128)
+    scale = 8 * np.pi / volume
+    for i, w in enumerate(omega):
+        re = im = 0.0
+        b = 2 * eta * w
+        for j, gap in enumerate(de):
+            # Factor the difference of squares near resonance.
+            a = (gap - w) * (gap + w) + eta * eta
+            c = strength[j] * gap / (a * a + b * b)
+            re += a * c
+            im += b * c
+        eps[i] = 1 + scale * complex(re, im)
+    return eps
+
+
+def causal_dielectric(transition_ha, strength, omega_ha, eta_ha, volume):
+    """Retarded interband dielectric function for one linear polarization.
+
+    Supply positive gaps d (Ha) and nonnegative dipole weights in bohr^2,
+    including k weights, spin and occupation differences exactly once.
+    For a cubic star average, use the sum of the three Cartesian weights
+    divided by three. All arrays are real 1D. For z = omega + i eta the
+    response is 1 + (4 pi / volume) sum strength * [1/(d-z) + 1/(d+z)].
+    Volume is in bohr^3. No Drude term, local fields or exciton kernel.
+    """
+    vectors = []
+    for raw in (transition_ha, strength, omega_ha):
+        a = np.asarray(raw)
+        if (a.ndim != 1 or a.size == 0 or a.dtype.kind not in "iuf"
+                or not np.isfinite(a).all()):
+            raise ValueError("expected finite real nonempty vectors")
+        vectors.append(np.ascontiguousarray(a, dtype=np.float64))
+    de, weights, omega = vectors
+    if de.size != weights.size or np.any(de <= 0) or np.any(weights < 0):
+        raise ValueError("require a nonnegative weight for each positive gap")
+    for x in (eta_ha, volume):
+        if (not np.isscalar(x) or np.asarray(x).dtype.kind not in "iuf"
+                or not 0 < x < np.inf):
+            raise ValueError("require finite positive broadening and volume")
+    return _paired_poles(de, weights, omega, float(eta_ha), float(volume))

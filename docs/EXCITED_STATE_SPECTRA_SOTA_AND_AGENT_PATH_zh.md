@@ -1,6 +1,7 @@
 # 激发态谱学 SOTA 全景与 atomx 全面超越路径
 
 状态：2026-12-29 立项，2026-12-30 增补[非局域与多次散射实算](excited_chain/README.md)、[Cu K 边晶体与损失验证](cu_k_solid/README.md)及[第二梯队实验对照](spectra_tier2/README.md)。
+2026-12-31 更新见[非吸收谱实验复核](non_xas/README.md)。新增分子 XPS、原子 Kα 发射、薄膜 RIXS、硅光学、Ne 强场及宽度的实测或外码对照，复验 Cu 和 hBN 的 EELS。各自保留未过门的物理量。后文立项时的缺测判断以这些分项新证据为准。
 上位目标：在**所有涉及激发态的谱学**上超过领域权威方法。本文 = 深度调研（权威代码全景）
 + 物理优先超越设计 + 证据门路线图。与《RIXS 全链路路线图》
 （仪器/闭环线，`RIXS_ROADMAP_hyperx_atomx_zh.md` 未随本仓库发布）
