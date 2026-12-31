@@ -1,0 +1,1920 @@
+[
+  {
+    "runs": [
+      {
+        "mode": "standard",
+        "workers": 4,
+        "sources": {
+          "docs/nist_p0/kl.py": "556ca074d5d3aedc140a5fd29271858454b74e1c8567910a72b200cf4aaef1ea",
+          "src/atomx/methods/hole_self_energy.py": "bf1d91a9ba811013034a3c6afcc961e4a588f86a1e1d392164b0a496d6a068a1",
+          "docs/non_xas/xes.py": "70a9fcacd31c8d394d3d47d340ae2a7450ef4bb0e2bca9c49d7f69e3fbec420e",
+          "docs/nist_spin/breit.py": "9bcc83dce37a7a9807b6855bc7aeb14f2d194f3f02df934f7accc8d85042c9ff",
+          "src/atomx/methods/dirac_fock.py": "7f8ae129a4367913e94a4fe7001376797395aa927ec5d5a82d06f45e1f222c75",
+          "src/atomx/methods/mbpt.py": "1bfd2e9a9c5ef20edb6b9b96047de498af52e39e631363cb801edcd142be040c",
+          "src/atomx/numerics/bspline/dirac_assembly.py": "f67dbd7aba4b2c27d6c8110ee2e15b077f47844caf2cb7d22a6e7f51dab75667",
+          "src/atomx/numerics/bspline/convol.py": "ea4a2eb6d8c8422d8e88ddb1b06a9573b18a1da1384c4522f8af6bb7fed050d6",
+          "src/atomx/angular/coefficients.py": "0299bc96e53ddf7f529dae4aeab8caaaaf48687abd02dd9a7ee01e997ee57710",
+          "src/atomx/angular/recoupling.py": "b57a353cbeded0e5c38a63ca40e415aff37bc8e8df19ce552ea3cfbe3661c5ba",
+          "src/atomx/properties/transitions/k_emission.py": "20b9b1fdb4b9473607f64c7117b059833cf120b046439347d1939e2186f4a049",
+          "src/atomx/constants.py": "85e55d5b2f87ac120faf68c66a9e5f945548f35629f8b235a99fc1ae2015ac9d",
+          "docs/nist_spin/qed.py": "d9c294c831e581143462069b262148e3ccfa7afd0ccf53716767830496ae9f11",
+          "docs/nist_spin/oracle.py": "9e103dff040f94762d2631626a5bf7140f1d6a2401c3b6e5b92d5f2a55118485",
+          "docs/nist_spin/oracle.json": "47a3c1904fda26698d7aee981682e79a5fa6a2d9d85a5171f19c85765f0034e8",
+          "docs/non_xas/xes.json": "9dbd713895daaa6ecfd2dfb85d3218b74922297d5d3416578badc56992ed6dac",
+          "src/atomx/properties/transitions/kl_corrections.py": "ddde1382239f851d5018606864c76ab8c1ac2b4855ca592cd22500429de916a6",
+          "src/atomx/methods/hydrogenic_reference.py": "8d0e527f0f0650b3c22586d0a6712c13b17326edc7202d8911ab05138b5d1a2f",
+          "src/atomx/physics/dirac.py": "f71be0f457cc2c859be04edbbc62b8f23113dc186cc5d2e7f69ef5a8fbaf9c1c",
+          "src/atomx/numerics/radial_workspace.py": "fe3cab56781f656f1409c21cea3c18b61e1d49341502a90d4e9fae855694ae21",
+          "src/atomx/corrections/qedmod/fse.py": "99ed2fe5344a14f736afc1eaf2f31f0cf1a67874efa0610ef5849e00ab31157c",
+          "src/atomx/corrections/qedmod/shabaev.py": "e7e2bb1b49c87c4b76b6786ce535fcb666ffca15ae97efe9eeaa3b65cdd5a102",
+          "src/atomx/corrections/qedmod/mohr.py": "6b8132cc91b697bff1e09d1e1cc585df1b930562179e5f314e7c3d11189f09d7",
+          "src/atomx/corrections/qedmod/wk.py": "71f2353257f6e9094a4aa90244b43d19456c6cb5a976bb441701cb6787d2f345",
+          "src/atomx/data/fse_tables.py": "f5a231ca218e4a9631f8e6f8f68042a76c9a0c8242a7667c6a704d934d8c8139",
+          "src/atomx/data/mohr_se.py": "9ace4561a8da9aef7f7851fd6ca520e217319adc706714b3c61e2d96efcc97cc",
+          "src/atomx/radial_state.py": "5fa95f0ccf1f12de952fc3cb3d602b1570985373d49f5a39c24918b2aa8637de",
+          "docs/nist_next/run.py": "e2cb541d18f82461b764156dfe2abaa621b269b834a1a8e9c5b0d03d7e2721e2",
+          "src/atomx/properties/transitions/kl_manybody.py": "2c46fc83d9559c39c8db9e543a9cbe6a5360e60b5e557993a818d474808b86dc",
+          "src/atomx/corrections/qed.py": "c8480258f7c497e32472fc0a08f54839ae691b4cf31ec877733f3a11a4e08084",
+          "src/atomx/corrections/recoil.py": "62761ae5ded8913f3d7c33590021687f67a6cd6efe0c595e58860fafe2c6dda7",
+          "src/atomx/corrections/specific_recoil.py": "31d5b7e6df6d4c690196cbbb8cb88a6697cf453b94c65501db80ea8c3c2916c1",
+          "src/atomx/physics/csf/breit_ci.py": "f9d9dcc1cd170717374762ee0b8c5f3bb1a9b8830f35c7b6fc67f119fb1502d1",
+          "src/atomx/physics/csf/transverse.py": "ba3d72d8f6346b7aba3313147f91ff5e89e0a30cfb25ba0c5b6c6c151d431f41",
+          "src/atomx/potentials/nuclear.py": "d9caa6fb1ac418f40cd27d25e66df6a0bfd3f0377d60eee0fba7bf677c1c3d92",
+          "src/atomx/corrections/stack.py": "207de74926fc44454935d6d011e88facd596b93d843a280c589b2cb6d2edd6cd",
+          "docs/nist_next/speed.py": "1b030ef4df059070cb09fda358416037f02bae03d6f501fb21c79be20e69173f",
+          "src/atomx/numerics/bspline/exchange_reuse.py": "d3f488e20206ab4b3fcff5c9b69baa303f008e636dffe2fb2e15096c8c63651e",
+          "docs/nist_p0/end_to_end.py": "b6b263e82d8c1a0e020a78dc51f27aea85aeec1354b0478dd6d5d9dfa33e1c71",
+          "docs/nist_p0/compare.py": "e1ef3b5440ae9dd446fed6dad06ca224a1e572a26b8b9cd892a5e45e7cbd8679"
+        },
+        "load1": [
+          7.01416015625,
+          13.3642578125
+        ],
+        "pipeline_s": 62.32608110102592,
+        "result": {
+          "energies_eV": {
+            "Ne": {
+              "KL2": 848.7453652479373,
+              "KL3": 848.841910476551,
+              "centroid": 848.8097287336799,
+              "splitting": 0.09654522861364967
+            },
+            "Mg": {
+              "KL2": 1253.6866858758056,
+              "KL3": 1253.959083881498,
+              "centroid": 1253.8682845462672,
+              "splitting": 0.2723980056923665
+            },
+            "Ar": {
+              "KL2": 2955.4762756907567,
+              "KL3": 2957.613456335625,
+              "centroid": 2956.901062787336,
+              "splitting": 2.1371806448682946
+            },
+            "Ca": {
+              "KL2": 3687.1123366710253,
+              "KL3": 3690.6670765841177,
+              "centroid": 3689.482163279754,
+              "splitting": 3.5547399130923623
+            },
+            "Zn": {
+              "KL2": 8615.656625637292,
+              "KL3": 8638.784806824666,
+              "centroid": 8631.075413095541,
+              "splitting": 23.12818118737414
+            },
+            "Kr": {
+              "KL2": 12594.928330442564,
+              "KL3": 12647.619817174285,
+              "centroid": 12630.055988263712,
+              "splitting": 52.69148673172094
+            }
+          },
+          "direct_error_eV": {
+            "Mg": {
+              "KL2": 0.24968587580565327,
+              "KL3": 0.27108388149781604,
+              "centroid": 0.2639512129337618,
+              "splitting": 0.02139800569216277
+            },
+            "Ar": {
+              "KL2": -0.08972430924313812,
+              "KL3": -0.06854366437482895,
+              "centroid": -0.075603879330932,
+              "splitting": 0.021180644868309173
+            },
+            "Ca": {
+              "KL2": -1.0156633289748243,
+              "KL3": -1.0519234158823565,
+              "centroid": -1.0398367202465124,
+              "splitting": -0.03626008690753224
+            },
+            "Zn": {
+              "KL2": -0.166374362708666,
+              "KL3": -0.12119317533506546,
+              "centroid": -0.13625357112626565,
+              "splitting": 0.04518118737360055
+            },
+            "Kr": {
+              "KL2": -0.4956695574364858,
+              "KL3": -0.3821828257150628,
+              "centroid": -0.42001173628887045,
+              "splitting": 0.11348673172142298
+            }
+          },
+          "metrics": {
+            "mae_eV": 0.3912044396973897,
+            "max_eV": 1.0519234158823565,
+            "split_mae_eV": 0.047501331312605546,
+            "centroid_mae_eV": 0.38713142398526845,
+            "centroid_fraction_weighted_mse": 0.99718959932848,
+            "fixed_centroid_mae_floor_eV": 0.29034856798895137,
+            "fixed_splitting_mae_floor_eV": 0.023750665656302773
+          }
+        },
+        "elapsed_s": 62.61,
+        "user_s": 240.68,
+        "system_s": 2.02,
+        "peak_KiB": 1856140
+      },
+      {
+        "mode": "reuse",
+        "workers": 4,
+        "sources": {
+          "docs/nist_p0/kl.py": "556ca074d5d3aedc140a5fd29271858454b74e1c8567910a72b200cf4aaef1ea",
+          "src/atomx/methods/hole_self_energy.py": "bf1d91a9ba811013034a3c6afcc961e4a588f86a1e1d392164b0a496d6a068a1",
+          "docs/non_xas/xes.py": "70a9fcacd31c8d394d3d47d340ae2a7450ef4bb0e2bca9c49d7f69e3fbec420e",
+          "docs/nist_spin/breit.py": "9bcc83dce37a7a9807b6855bc7aeb14f2d194f3f02df934f7accc8d85042c9ff",
+          "src/atomx/methods/dirac_fock.py": "7f8ae129a4367913e94a4fe7001376797395aa927ec5d5a82d06f45e1f222c75",
+          "src/atomx/methods/mbpt.py": "1bfd2e9a9c5ef20edb6b9b96047de498af52e39e631363cb801edcd142be040c",
+          "src/atomx/numerics/bspline/dirac_assembly.py": "f67dbd7aba4b2c27d6c8110ee2e15b077f47844caf2cb7d22a6e7f51dab75667",
+          "src/atomx/numerics/bspline/convol.py": "ea4a2eb6d8c8422d8e88ddb1b06a9573b18a1da1384c4522f8af6bb7fed050d6",
+          "src/atomx/angular/coefficients.py": "0299bc96e53ddf7f529dae4aeab8caaaaf48687abd02dd9a7ee01e997ee57710",
+          "src/atomx/angular/recoupling.py": "b57a353cbeded0e5c38a63ca40e415aff37bc8e8df19ce552ea3cfbe3661c5ba",
+          "src/atomx/properties/transitions/k_emission.py": "20b9b1fdb4b9473607f64c7117b059833cf120b046439347d1939e2186f4a049",
+          "src/atomx/constants.py": "85e55d5b2f87ac120faf68c66a9e5f945548f35629f8b235a99fc1ae2015ac9d",
+          "docs/nist_spin/qed.py": "d9c294c831e581143462069b262148e3ccfa7afd0ccf53716767830496ae9f11",
+          "docs/nist_spin/oracle.py": "9e103dff040f94762d2631626a5bf7140f1d6a2401c3b6e5b92d5f2a55118485",
+          "docs/nist_spin/oracle.json": "47a3c1904fda26698d7aee981682e79a5fa6a2d9d85a5171f19c85765f0034e8",
+          "docs/non_xas/xes.json": "9dbd713895daaa6ecfd2dfb85d3218b74922297d5d3416578badc56992ed6dac",
+          "src/atomx/properties/transitions/kl_corrections.py": "ddde1382239f851d5018606864c76ab8c1ac2b4855ca592cd22500429de916a6",
+          "src/atomx/methods/hydrogenic_reference.py": "8d0e527f0f0650b3c22586d0a6712c13b17326edc7202d8911ab05138b5d1a2f",
+          "src/atomx/physics/dirac.py": "f71be0f457cc2c859be04edbbc62b8f23113dc186cc5d2e7f69ef5a8fbaf9c1c",
+          "src/atomx/numerics/radial_workspace.py": "fe3cab56781f656f1409c21cea3c18b61e1d49341502a90d4e9fae855694ae21",
+          "src/atomx/corrections/qedmod/fse.py": "99ed2fe5344a14f736afc1eaf2f31f0cf1a67874efa0610ef5849e00ab31157c",
+          "src/atomx/corrections/qedmod/shabaev.py": "e7e2bb1b49c87c4b76b6786ce535fcb666ffca15ae97efe9eeaa3b65cdd5a102",
+          "src/atomx/corrections/qedmod/mohr.py": "6b8132cc91b697bff1e09d1e1cc585df1b930562179e5f314e7c3d11189f09d7",
+          "src/atomx/corrections/qedmod/wk.py": "71f2353257f6e9094a4aa90244b43d19456c6cb5a976bb441701cb6787d2f345",
+          "src/atomx/data/fse_tables.py": "f5a231ca218e4a9631f8e6f8f68042a76c9a0c8242a7667c6a704d934d8c8139",
+          "src/atomx/data/mohr_se.py": "9ace4561a8da9aef7f7851fd6ca520e217319adc706714b3c61e2d96efcc97cc",
+          "src/atomx/radial_state.py": "5fa95f0ccf1f12de952fc3cb3d602b1570985373d49f5a39c24918b2aa8637de",
+          "docs/nist_next/run.py": "e2cb541d18f82461b764156dfe2abaa621b269b834a1a8e9c5b0d03d7e2721e2",
+          "src/atomx/properties/transitions/kl_manybody.py": "2c46fc83d9559c39c8db9e543a9cbe6a5360e60b5e557993a818d474808b86dc",
+          "src/atomx/corrections/qed.py": "c8480258f7c497e32472fc0a08f54839ae691b4cf31ec877733f3a11a4e08084",
+          "src/atomx/corrections/recoil.py": "62761ae5ded8913f3d7c33590021687f67a6cd6efe0c595e58860fafe2c6dda7",
+          "src/atomx/corrections/specific_recoil.py": "31d5b7e6df6d4c690196cbbb8cb88a6697cf453b94c65501db80ea8c3c2916c1",
+          "src/atomx/physics/csf/breit_ci.py": "f9d9dcc1cd170717374762ee0b8c5f3bb1a9b8830f35c7b6fc67f119fb1502d1",
+          "src/atomx/physics/csf/transverse.py": "ba3d72d8f6346b7aba3313147f91ff5e89e0a30cfb25ba0c5b6c6c151d431f41",
+          "src/atomx/potentials/nuclear.py": "d9caa6fb1ac418f40cd27d25e66df6a0bfd3f0377d60eee0fba7bf677c1c3d92",
+          "src/atomx/corrections/stack.py": "207de74926fc44454935d6d011e88facd596b93d843a280c589b2cb6d2edd6cd",
+          "docs/nist_next/speed.py": "1b030ef4df059070cb09fda358416037f02bae03d6f501fb21c79be20e69173f",
+          "src/atomx/numerics/bspline/exchange_reuse.py": "d3f488e20206ab4b3fcff5c9b69baa303f008e636dffe2fb2e15096c8c63651e",
+          "docs/nist_p0/end_to_end.py": "b6b263e82d8c1a0e020a78dc51f27aea85aeec1354b0478dd6d5d9dfa33e1c71",
+          "docs/nist_p0/compare.py": "e1ef3b5440ae9dd446fed6dad06ca224a1e572a26b8b9cd892a5e45e7cbd8679"
+        },
+        "load1": [
+          13.3642578125,
+          10.939453125
+        ],
+        "pipeline_s": 47.312348731036764,
+        "result": {
+          "energies_eV": {
+            "Ne": {
+              "KL2": 848.7453652479401,
+              "KL3": 848.841910476551,
+              "centroid": 848.8097287336808,
+              "splitting": 0.09654522861092119
+            },
+            "Mg": {
+              "KL2": 1253.686685875804,
+              "KL3": 1253.959083881497,
+              "centroid": 1253.868284546266,
+              "splitting": 0.2723980056930486
+            },
+            "Ar": {
+              "KL2": 2955.476275690749,
+              "KL3": 2957.61345633562,
+              "centroid": 2956.90106278733,
+              "splitting": 2.137180644871023
+            },
+            "Ca": {
+              "KL2": 3687.1123366710253,
+              "KL3": 3690.667076584121,
+              "centroid": 3689.4821632797557,
+              "splitting": 3.5547399130955455
+            },
+            "Zn": {
+              "KL2": 8615.656625637212,
+              "KL3": 8638.784806824578,
+              "centroid": 8631.075413095457,
+              "splitting": 23.128181187366863
+            },
+            "Kr": {
+              "KL2": 12594.928330443036,
+              "KL3": 12647.619817174646,
+              "centroid": 12630.05598826411,
+              "splitting": 52.691486731609984
+            }
+          },
+          "direct_error_eV": {
+            "Mg": {
+              "KL2": 0.24968587580406165,
+              "KL3": 0.27108388149690654,
+              "centroid": 0.2639512129326249,
+              "splitting": 0.02139800569284489
+            },
+            "Ar": {
+              "KL2": -0.08972430925086883,
+              "KL3": -0.06854366437983117,
+              "centroid": -0.07560387933684372,
+              "splitting": 0.021180644871037657
+            },
+            "Ca": {
+              "KL2": -1.0156633289748243,
+              "KL3": -1.0519234158791733,
+              "centroid": -1.0398367202443903,
+              "splitting": -0.03626008690434901
+            },
+            "Zn": {
+              "KL2": -0.16637436278870155,
+              "KL3": -0.12119317542237695,
+              "centroid": -0.1362535712111518,
+              "splitting": 0.04518118736632459
+            },
+            "Kr": {
+              "KL2": -0.4956695569653675,
+              "KL3": -0.3821828253549029,
+              "centroid": -0.4200117358917244,
+              "splitting": 0.11348673161046463
+            }
+          },
+          "metrics": {
+            "mae_eV": 0.3912044396317015,
+            "max_eV": 1.0519234158791733,
+            "split_mae_eV": 0.047501331289004155,
+            "centroid_mae_eV": 0.38713142392334704,
+            "centroid_fraction_weighted_mse": 0.997189599332067,
+            "fixed_centroid_mae_floor_eV": 0.2903485679425103,
+            "fixed_splitting_mae_floor_eV": 0.023750665644502077
+          },
+          "stats": {
+            "Ne": {
+              "neutral_s": 8.663114405993838,
+              "holes": {
+                "K": {
+                  "max_drift_Ha": 4.881428594671888e-12,
+                  "spinor_sha256": "acd9eb06588e3cf7603edd9e42029022080d3404b5921d998f7adadfa019a4b2",
+                  "hits": 300,
+                  "misses": 768,
+                  "wall_s": 1.4933797409757972,
+                  "residual": 5.977751570573306e-12,
+                  "update": 7.058549324997631e-12
+                },
+                "L2": {
+                  "max_drift_Ha": 5.684341886080802e-14,
+                  "spinor_sha256": "a83edb71cf70ae538058e5aef21fbccb245e2d37a9c6d6d498fba8b22bf9edb2",
+                  "hits": 201,
+                  "misses": 531,
+                  "wall_s": 1.3311469689942896,
+                  "residual": 6.231209739431309e-11,
+                  "update": 7.160048730187219e-11
+                },
+                "L3": {
+                  "max_drift_Ha": 4.263256414560601e-14,
+                  "spinor_sha256": "320aed02f752222af896c7da0b4cd57b96139ddf6721a10a7a7245ffdca61cab",
+                  "hits": 165,
+                  "misses": 423,
+                  "wall_s": 1.1264898509834893,
+                  "residual": 1.2636529381802632e-10,
+                  "update": 1.4971611751880295e-10
+                }
+              },
+              "max_drift_eV": 2.8421709430404007e-12
+            },
+            "Mg": {
+              "neutral_s": 9.849845251010265,
+              "holes": {
+                "K": {
+                  "max_drift_Ha": 4.786926410815795e-11,
+                  "spinor_sha256": "328b9a0ccf2cd315f5640dd1d74dd9de0238058ec838187bf9cb72903619028c",
+                  "hits": 630,
+                  "misses": 1062,
+                  "wall_s": 1.8819891400053166,
+                  "residual": 7.091705735018829e-12,
+                  "update": 7.717747598576041e-12
+                },
+                "L2": {
+                  "max_drift_Ha": 5.684341886080802e-14,
+                  "spinor_sha256": "6e710317bc5a2f254745b1e931b91d4457cb431e40f834b79247d3c94294ca7a",
+                  "hits": 240,
+                  "misses": 546,
+                  "wall_s": 1.4202160030254163,
+                  "residual": 2.9197173129423034e-11,
+                  "update": 3.294994936930293e-11
+                },
+                "L3": {
+                  "max_drift_Ha": 5.684341886080802e-14,
+                  "spinor_sha256": "f1a6690527a71e912941306c1309239e7e8b49eceb08241c403761124095fa81",
+                  "hits": 195,
+                  "misses": 495,
+                  "wall_s": 1.326087429013569,
+                  "residual": 2.81638762244048e-11,
+                  "update": 3.3266139123877056e-11
+                }
+              },
+              "max_drift_eV": 1.5916157281026244e-12
+            },
+            "Ar": {
+              "neutral_s": 14.987766494974494,
+              "holes": {
+                "K": {
+                  "max_drift_Ha": 1.4030998585212728e-12,
+                  "spinor_sha256": "27b37fc334630db020dd8b4f7cb9ab39ecdab72727309f6171a9c2811881274a",
+                  "hits": 693,
+                  "misses": 1821,
+                  "wall_s": 2.8638285369961523,
+                  "residual": 3.3691017799272574e-11,
+                  "update": 3.9485127210506547e-11
+                },
+                "L2": {
+                  "max_drift_Ha": 2.5579538487363607e-12,
+                  "spinor_sha256": "b2da29e4064e8fdc29a0eba9798bbbc24e74d5f71540d961e63582443c54fb6b",
+                  "hits": 927,
+                  "misses": 2457,
+                  "wall_s": 4.087754167034291,
+                  "residual": 4.276096006858295e-11,
+                  "update": 4.7779000206277067e-11
+                },
+                "L3": {
+                  "max_drift_Ha": 2.1316282072803006e-13,
+                  "spinor_sha256": "3acdfc744f9808a100268fba25e4043c53c989746666d8e6af6f7b39b00bcfa8",
+                  "hits": 555,
+                  "misses": 2109,
+                  "wall_s": 3.5137217739829794,
+                  "residual": 1.0256808399505601e-10,
+                  "update": 1.220738334771734e-10
+                }
+              },
+              "max_drift_eV": 5.9117155615240335e-12
+            },
+            "Ca": {
+              "neutral_s": 15.05498976400122,
+              "holes": {
+                "K": {
+                  "max_drift_Ha": 9.464429240324534e-12,
+                  "spinor_sha256": "ad4acb1e07e2e056cd0fc7f03ab9e9bb2c467dc34ab397191248c8227c8af38e",
+                  "hits": 954,
+                  "misses": 2100,
+                  "wall_s": 4.652967043046374,
+                  "residual": 1.3694615502519193e-11,
+                  "update": 1.6425953214167764e-11
+                },
+                "L2": {
+                  "max_drift_Ha": 9.094947017729282e-13,
+                  "spinor_sha256": "9a19f0e2d95b0f959b10284332601a492f6b5984f68244e5d1a533dec7a8fbd8",
+                  "hits": 519,
+                  "misses": 1341,
+                  "wall_s": 2.4243331199977547,
+                  "residual": 3.6665874783660813e-10,
+                  "update": 4.2652341352289397e-10
+                },
+                "L3": {
+                  "max_drift_Ha": 4.2810199829546036e-13,
+                  "spinor_sha256": "1e06422a8eba045d638092a6cca30f230c05027468ee74097beb5731729b8ffc",
+                  "hits": 426,
+                  "misses": 1590,
+                  "wall_s": 2.6734377469983883,
+                  "residual": 4.065122740886022e-11,
+                  "update": 5.120572350171469e-11
+                }
+              },
+              "max_drift_eV": 3.183231456205249e-12
+            },
+            "Zn": {
+              "neutral_s": 32.06263693101937,
+              "holes": {
+                "K": {
+                  "max_drift_Ha": 9.798384326131782e-12,
+                  "spinor_sha256": "7e07eb79f0c897445e4c691d39291e509e4aaa5fd44c1919801a62a23eaf40a4",
+                  "hits": 3933,
+                  "misses": 4950,
+                  "wall_s": 7.322715805028565,
+                  "residual": 8.702591140021098e-11,
+                  "update": 1.152832523712237e-10
+                },
+                "L2": {
+                  "max_drift_Ha": 3.339550858072471e-13,
+                  "spinor_sha256": "486c62f749da2b1977306cab7d4e3b0e9896a20abeed6fe31d41bf9fbefe197c",
+                  "hits": 2163,
+                  "misses": 3825,
+                  "wall_s": 7.733362981991377,
+                  "residual": 1.2871723639545163e-10,
+                  "update": 1.6669772801544125e-10
+                },
+                "L3": {
+                  "max_drift_Ha": 8.924416761146858e-12,
+                  "spinor_sha256": "4d94ac5354c863a9fb623afb475dfbccf457b2132ae40fa4e6c3ac66279018c3",
+                  "hits": 1833,
+                  "misses": 3915,
+                  "wall_s": 6.2472802979755215,
+                  "residual": 1.4883322115420023e-10,
+                  "update": 1.9660656663955473e-10
+                }
+              },
+              "max_drift_eV": 8.913048077374697e-11
+            },
+            "Kr": {
+              "neutral_s": 25.233245137962513,
+              "holes": {
+                "K": {
+                  "max_drift_Ha": 5.822187176818261e-11,
+                  "spinor_sha256": "a6ae890054001ca6a9da511a1c7b2a56abb8d455d988ae9a3d411c315f6e5e2d",
+                  "hits": 2448,
+                  "misses": 3384,
+                  "wall_s": 7.275474459049292,
+                  "residual": 2.2709744250610956e-10,
+                  "update": 2.7278381368762347e-10
+                },
+                "L2": {
+                  "max_drift_Ha": 5.9827698351000436e-12,
+                  "spinor_sha256": "1bbd24beaa6a5d93061eb3e3dbae6eae9c523c85a8470f0dea4c2ee58b0bfbd6",
+                  "hits": 2202,
+                  "misses": 2958,
+                  "wall_s": 6.82883861096343,
+                  "residual": 6.554194933358424e-10,
+                  "update": 8.237884186143085e-10
+                },
+                "L3": {
+                  "max_drift_Ha": 1.7314505385002121e-10,
+                  "spinor_sha256": "1dedafe38ca72ff2c732430c64374348f959515d25e3844601c67837011a6cb0",
+                  "hits": 2082,
+                  "misses": 3822,
+                  "wall_s": 6.10503905598307,
+                  "residual": 5.846045476628017e-11,
+                  "update": 4.7993682210841986e-11
+                }
+              },
+              "max_drift_eV": 4.656612873077393e-10
+            }
+          }
+        },
+        "elapsed_s": 47.55,
+        "user_s": 176.19,
+        "system_s": 1.65,
+        "peak_KiB": 1535728
+      },
+      {
+        "mode": "reuse",
+        "workers": 4,
+        "sources": {
+          "docs/nist_p0/kl.py": "556ca074d5d3aedc140a5fd29271858454b74e1c8567910a72b200cf4aaef1ea",
+          "src/atomx/methods/hole_self_energy.py": "bf1d91a9ba811013034a3c6afcc961e4a588f86a1e1d392164b0a496d6a068a1",
+          "docs/non_xas/xes.py": "70a9fcacd31c8d394d3d47d340ae2a7450ef4bb0e2bca9c49d7f69e3fbec420e",
+          "docs/nist_spin/breit.py": "9bcc83dce37a7a9807b6855bc7aeb14f2d194f3f02df934f7accc8d85042c9ff",
+          "src/atomx/methods/dirac_fock.py": "7f8ae129a4367913e94a4fe7001376797395aa927ec5d5a82d06f45e1f222c75",
+          "src/atomx/methods/mbpt.py": "1bfd2e9a9c5ef20edb6b9b96047de498af52e39e631363cb801edcd142be040c",
+          "src/atomx/numerics/bspline/dirac_assembly.py": "f67dbd7aba4b2c27d6c8110ee2e15b077f47844caf2cb7d22a6e7f51dab75667",
+          "src/atomx/numerics/bspline/convol.py": "ea4a2eb6d8c8422d8e88ddb1b06a9573b18a1da1384c4522f8af6bb7fed050d6",
+          "src/atomx/angular/coefficients.py": "0299bc96e53ddf7f529dae4aeab8caaaaf48687abd02dd9a7ee01e997ee57710",
+          "src/atomx/angular/recoupling.py": "b57a353cbeded0e5c38a63ca40e415aff37bc8e8df19ce552ea3cfbe3661c5ba",
+          "src/atomx/properties/transitions/k_emission.py": "20b9b1fdb4b9473607f64c7117b059833cf120b046439347d1939e2186f4a049",
+          "src/atomx/constants.py": "85e55d5b2f87ac120faf68c66a9e5f945548f35629f8b235a99fc1ae2015ac9d",
+          "docs/nist_spin/qed.py": "d9c294c831e581143462069b262148e3ccfa7afd0ccf53716767830496ae9f11",
+          "docs/nist_spin/oracle.py": "9e103dff040f94762d2631626a5bf7140f1d6a2401c3b6e5b92d5f2a55118485",
+          "docs/nist_spin/oracle.json": "47a3c1904fda26698d7aee981682e79a5fa6a2d9d85a5171f19c85765f0034e8",
+          "docs/non_xas/xes.json": "9dbd713895daaa6ecfd2dfb85d3218b74922297d5d3416578badc56992ed6dac",
+          "src/atomx/properties/transitions/kl_corrections.py": "ddde1382239f851d5018606864c76ab8c1ac2b4855ca592cd22500429de916a6",
+          "src/atomx/methods/hydrogenic_reference.py": "8d0e527f0f0650b3c22586d0a6712c13b17326edc7202d8911ab05138b5d1a2f",
+          "src/atomx/physics/dirac.py": "f71be0f457cc2c859be04edbbc62b8f23113dc186cc5d2e7f69ef5a8fbaf9c1c",
+          "src/atomx/numerics/radial_workspace.py": "fe3cab56781f656f1409c21cea3c18b61e1d49341502a90d4e9fae855694ae21",
+          "src/atomx/corrections/qedmod/fse.py": "99ed2fe5344a14f736afc1eaf2f31f0cf1a67874efa0610ef5849e00ab31157c",
+          "src/atomx/corrections/qedmod/shabaev.py": "e7e2bb1b49c87c4b76b6786ce535fcb666ffca15ae97efe9eeaa3b65cdd5a102",
+          "src/atomx/corrections/qedmod/mohr.py": "6b8132cc91b697bff1e09d1e1cc585df1b930562179e5f314e7c3d11189f09d7",
+          "src/atomx/corrections/qedmod/wk.py": "71f2353257f6e9094a4aa90244b43d19456c6cb5a976bb441701cb6787d2f345",
+          "src/atomx/data/fse_tables.py": "f5a231ca218e4a9631f8e6f8f68042a76c9a0c8242a7667c6a704d934d8c8139",
+          "src/atomx/data/mohr_se.py": "9ace4561a8da9aef7f7851fd6ca520e217319adc706714b3c61e2d96efcc97cc",
+          "src/atomx/radial_state.py": "5fa95f0ccf1f12de952fc3cb3d602b1570985373d49f5a39c24918b2aa8637de",
+          "docs/nist_next/run.py": "e2cb541d18f82461b764156dfe2abaa621b269b834a1a8e9c5b0d03d7e2721e2",
+          "src/atomx/properties/transitions/kl_manybody.py": "2c46fc83d9559c39c8db9e543a9cbe6a5360e60b5e557993a818d474808b86dc",
+          "src/atomx/corrections/qed.py": "c8480258f7c497e32472fc0a08f54839ae691b4cf31ec877733f3a11a4e08084",
+          "src/atomx/corrections/recoil.py": "62761ae5ded8913f3d7c33590021687f67a6cd6efe0c595e58860fafe2c6dda7",
+          "src/atomx/corrections/specific_recoil.py": "31d5b7e6df6d4c690196cbbb8cb88a6697cf453b94c65501db80ea8c3c2916c1",
+          "src/atomx/physics/csf/breit_ci.py": "f9d9dcc1cd170717374762ee0b8c5f3bb1a9b8830f35c7b6fc67f119fb1502d1",
+          "src/atomx/physics/csf/transverse.py": "ba3d72d8f6346b7aba3313147f91ff5e89e0a30cfb25ba0c5b6c6c151d431f41",
+          "src/atomx/potentials/nuclear.py": "d9caa6fb1ac418f40cd27d25e66df6a0bfd3f0377d60eee0fba7bf677c1c3d92",
+          "src/atomx/corrections/stack.py": "207de74926fc44454935d6d011e88facd596b93d843a280c589b2cb6d2edd6cd",
+          "docs/nist_next/speed.py": "1b030ef4df059070cb09fda358416037f02bae03d6f501fb21c79be20e69173f",
+          "src/atomx/numerics/bspline/exchange_reuse.py": "d3f488e20206ab4b3fcff5c9b69baa303f008e636dffe2fb2e15096c8c63651e",
+          "docs/nist_p0/end_to_end.py": "b6b263e82d8c1a0e020a78dc51f27aea85aeec1354b0478dd6d5d9dfa33e1c71",
+          "docs/nist_p0/compare.py": "e1ef3b5440ae9dd446fed6dad06ca224a1e572a26b8b9cd892a5e45e7cbd8679"
+        },
+        "load1": [
+          10.939453125,
+          7.64892578125
+        ],
+        "pipeline_s": 46.81676694395719,
+        "result": {
+          "energies_eV": {
+            "Ne": {
+              "KL2": 848.7453652479401,
+              "KL3": 848.841910476551,
+              "centroid": 848.8097287336808,
+              "splitting": 0.09654522861092119
+            },
+            "Mg": {
+              "KL2": 1253.686685875804,
+              "KL3": 1253.959083881497,
+              "centroid": 1253.868284546266,
+              "splitting": 0.2723980056930486
+            },
+            "Ar": {
+              "KL2": 2955.476275690749,
+              "KL3": 2957.61345633562,
+              "centroid": 2956.90106278733,
+              "splitting": 2.137180644871023
+            },
+            "Ca": {
+              "KL2": 3687.1123366710253,
+              "KL3": 3690.667076584121,
+              "centroid": 3689.4821632797557,
+              "splitting": 3.5547399130955455
+            },
+            "Zn": {
+              "KL2": 8615.656625637212,
+              "KL3": 8638.784806824578,
+              "centroid": 8631.075413095457,
+              "splitting": 23.128181187366863
+            },
+            "Kr": {
+              "KL2": 12594.928330443036,
+              "KL3": 12647.619817174646,
+              "centroid": 12630.05598826411,
+              "splitting": 52.691486731609984
+            }
+          },
+          "direct_error_eV": {
+            "Mg": {
+              "KL2": 0.24968587580406165,
+              "KL3": 0.27108388149690654,
+              "centroid": 0.2639512129326249,
+              "splitting": 0.02139800569284489
+            },
+            "Ar": {
+              "KL2": -0.08972430925086883,
+              "KL3": -0.06854366437983117,
+              "centroid": -0.07560387933684372,
+              "splitting": 0.021180644871037657
+            },
+            "Ca": {
+              "KL2": -1.0156633289748243,
+              "KL3": -1.0519234158791733,
+              "centroid": -1.0398367202443903,
+              "splitting": -0.03626008690434901
+            },
+            "Zn": {
+              "KL2": -0.16637436278870155,
+              "KL3": -0.12119317542237695,
+              "centroid": -0.1362535712111518,
+              "splitting": 0.04518118736632459
+            },
+            "Kr": {
+              "KL2": -0.4956695569653675,
+              "KL3": -0.3821828253549029,
+              "centroid": -0.4200117358917244,
+              "splitting": 0.11348673161046463
+            }
+          },
+          "metrics": {
+            "mae_eV": 0.3912044396317015,
+            "max_eV": 1.0519234158791733,
+            "split_mae_eV": 0.047501331289004155,
+            "centroid_mae_eV": 0.38713142392334704,
+            "centroid_fraction_weighted_mse": 0.997189599332067,
+            "fixed_centroid_mae_floor_eV": 0.2903485679425103,
+            "fixed_splitting_mae_floor_eV": 0.023750665644502077
+          },
+          "stats": {
+            "Ne": {
+              "neutral_s": 8.618343787966296,
+              "holes": {
+                "K": {
+                  "max_drift_Ha": 4.881428594671888e-12,
+                  "spinor_sha256": "acd9eb06588e3cf7603edd9e42029022080d3404b5921d998f7adadfa019a4b2",
+                  "hits": 300,
+                  "misses": 768,
+                  "wall_s": 1.4866232330095954,
+                  "residual": 5.977751570573306e-12,
+                  "update": 7.058549324997631e-12
+                },
+                "L2": {
+                  "max_drift_Ha": 5.684341886080802e-14,
+                  "spinor_sha256": "a83edb71cf70ae538058e5aef21fbccb245e2d37a9c6d6d498fba8b22bf9edb2",
+                  "hits": 201,
+                  "misses": 531,
+                  "wall_s": 1.3291097080218606,
+                  "residual": 6.231209739431309e-11,
+                  "update": 7.160048730187219e-11
+                },
+                "L3": {
+                  "max_drift_Ha": 4.263256414560601e-14,
+                  "spinor_sha256": "320aed02f752222af896c7da0b4cd57b96139ddf6721a10a7a7245ffdca61cab",
+                  "hits": 165,
+                  "misses": 423,
+                  "wall_s": 1.1482979059801437,
+                  "residual": 1.2636529381802632e-10,
+                  "update": 1.4971611751880295e-10
+                }
+              },
+              "max_drift_eV": 2.8421709430404007e-12
+            },
+            "Mg": {
+              "neutral_s": 9.80107741698157,
+              "holes": {
+                "K": {
+                  "max_drift_Ha": 4.786926410815795e-11,
+                  "spinor_sha256": "328b9a0ccf2cd315f5640dd1d74dd9de0238058ec838187bf9cb72903619028c",
+                  "hits": 630,
+                  "misses": 1062,
+                  "wall_s": 1.8425001100404188,
+                  "residual": 7.091705735018829e-12,
+                  "update": 7.717747598576041e-12
+                },
+                "L2": {
+                  "max_drift_Ha": 5.684341886080802e-14,
+                  "spinor_sha256": "6e710317bc5a2f254745b1e931b91d4457cb431e40f834b79247d3c94294ca7a",
+                  "hits": 240,
+                  "misses": 546,
+                  "wall_s": 1.4198256470263004,
+                  "residual": 2.9197173129423034e-11,
+                  "update": 3.294994936930293e-11
+                },
+                "L3": {
+                  "max_drift_Ha": 5.684341886080802e-14,
+                  "spinor_sha256": "f1a6690527a71e912941306c1309239e7e8b49eceb08241c403761124095fa81",
+                  "hits": 195,
+                  "misses": 495,
+                  "wall_s": 1.3070176760083996,
+                  "residual": 2.81638762244048e-11,
+                  "update": 3.3266139123877056e-11
+                }
+              },
+              "max_drift_eV": 1.5916157281026244e-12
+            },
+            "Ar": {
+              "neutral_s": 14.742123696953058,
+              "holes": {
+                "K": {
+                  "max_drift_Ha": 1.4030998585212728e-12,
+                  "spinor_sha256": "27b37fc334630db020dd8b4f7cb9ab39ecdab72727309f6171a9c2811881274a",
+                  "hits": 693,
+                  "misses": 1821,
+                  "wall_s": 2.8779212060035206,
+                  "residual": 3.3691017799272574e-11,
+                  "update": 3.9485127210506547e-11
+                },
+                "L2": {
+                  "max_drift_Ha": 2.5579538487363607e-12,
+                  "spinor_sha256": "b2da29e4064e8fdc29a0eba9798bbbc24e74d5f71540d961e63582443c54fb6b",
+                  "hits": 927,
+                  "misses": 2457,
+                  "wall_s": 4.048511600994971,
+                  "residual": 4.276096006858295e-11,
+                  "update": 4.7779000206277067e-11
+                },
+                "L3": {
+                  "max_drift_Ha": 2.1316282072803006e-13,
+                  "spinor_sha256": "3acdfc744f9808a100268fba25e4043c53c989746666d8e6af6f7b39b00bcfa8",
+                  "hits": 555,
+                  "misses": 2109,
+                  "wall_s": 3.500930577982217,
+                  "residual": 1.0256808399505601e-10,
+                  "update": 1.220738334771734e-10
+                }
+              },
+              "max_drift_eV": 5.9117155615240335e-12
+            },
+            "Ca": {
+              "neutral_s": 14.764314914005809,
+              "holes": {
+                "K": {
+                  "max_drift_Ha": 9.464429240324534e-12,
+                  "spinor_sha256": "ad4acb1e07e2e056cd0fc7f03ab9e9bb2c467dc34ab397191248c8227c8af38e",
+                  "hits": 954,
+                  "misses": 2100,
+                  "wall_s": 4.608287756971549,
+                  "residual": 1.3694615502519193e-11,
+                  "update": 1.6425953214167764e-11
+                },
+                "L2": {
+                  "max_drift_Ha": 9.094947017729282e-13,
+                  "spinor_sha256": "9a19f0e2d95b0f959b10284332601a492f6b5984f68244e5d1a533dec7a8fbd8",
+                  "hits": 519,
+                  "misses": 1341,
+                  "wall_s": 2.4198119069915265,
+                  "residual": 3.6665874783660813e-10,
+                  "update": 4.2652341352289397e-10
+                },
+                "L3": {
+                  "max_drift_Ha": 4.2810199829546036e-13,
+                  "spinor_sha256": "1e06422a8eba045d638092a6cca30f230c05027468ee74097beb5731729b8ffc",
+                  "hits": 426,
+                  "misses": 1590,
+                  "wall_s": 2.679164923960343,
+                  "residual": 4.065122740886022e-11,
+                  "update": 5.120572350171469e-11
+                }
+              },
+              "max_drift_eV": 3.183231456205249e-12
+            },
+            "Zn": {
+              "neutral_s": 31.46241509198444,
+              "holes": {
+                "K": {
+                  "max_drift_Ha": 9.798384326131782e-12,
+                  "spinor_sha256": "7e07eb79f0c897445e4c691d39291e509e4aaa5fd44c1919801a62a23eaf40a4",
+                  "hits": 3933,
+                  "misses": 4950,
+                  "wall_s": 7.2495409460389055,
+                  "residual": 8.702591140021098e-11,
+                  "update": 1.152832523712237e-10
+                },
+                "L2": {
+                  "max_drift_Ha": 3.339550858072471e-13,
+                  "spinor_sha256": "486c62f749da2b1977306cab7d4e3b0e9896a20abeed6fe31d41bf9fbefe197c",
+                  "hits": 2163,
+                  "misses": 3825,
+                  "wall_s": 7.690388121001888,
+                  "residual": 1.2871723639545163e-10,
+                  "update": 1.6669772801544125e-10
+                },
+                "L3": {
+                  "max_drift_Ha": 8.924416761146858e-12,
+                  "spinor_sha256": "4d94ac5354c863a9fb623afb475dfbccf457b2132ae40fa4e6c3ac66279018c3",
+                  "hits": 1833,
+                  "misses": 3915,
+                  "wall_s": 6.182992944959551,
+                  "residual": 1.4883322115420023e-10,
+                  "update": 1.9660656663955473e-10
+                }
+              },
+              "max_drift_eV": 8.913048077374697e-11
+            },
+            "Kr": {
+              "neutral_s": 24.822968729014974,
+              "holes": {
+                "K": {
+                  "max_drift_Ha": 5.822187176818261e-11,
+                  "spinor_sha256": "a6ae890054001ca6a9da511a1c7b2a56abb8d455d988ae9a3d411c315f6e5e2d",
+                  "hits": 2448,
+                  "misses": 3384,
+                  "wall_s": 7.068960981967393,
+                  "residual": 2.2709744250610956e-10,
+                  "update": 2.7278381368762347e-10
+                },
+                "L2": {
+                  "max_drift_Ha": 5.9827698351000436e-12,
+                  "spinor_sha256": "1bbd24beaa6a5d93061eb3e3dbae6eae9c523c85a8470f0dea4c2ee58b0bfbd6",
+                  "hits": 2202,
+                  "misses": 2958,
+                  "wall_s": 6.619989398983307,
+                  "residual": 6.554194933358424e-10,
+                  "update": 8.237884186143085e-10
+                },
+                "L3": {
+                  "max_drift_Ha": 1.7314505385002121e-10,
+                  "spinor_sha256": "1dedafe38ca72ff2c732430c64374348f959515d25e3844601c67837011a6cb0",
+                  "hits": 2082,
+                  "misses": 3822,
+                  "wall_s": 6.053427890990861,
+                  "residual": 5.846045476628017e-11,
+                  "update": 4.7993682210841986e-11
+                }
+              },
+              "max_drift_eV": 4.656612873077393e-10
+            }
+          }
+        },
+        "elapsed_s": 47.06,
+        "user_s": 173.68,
+        "system_s": 1.73,
+        "peak_KiB": 1538336
+      },
+      {
+        "mode": "standard",
+        "workers": 4,
+        "sources": {
+          "docs/nist_p0/kl.py": "556ca074d5d3aedc140a5fd29271858454b74e1c8567910a72b200cf4aaef1ea",
+          "src/atomx/methods/hole_self_energy.py": "bf1d91a9ba811013034a3c6afcc961e4a588f86a1e1d392164b0a496d6a068a1",
+          "docs/non_xas/xes.py": "70a9fcacd31c8d394d3d47d340ae2a7450ef4bb0e2bca9c49d7f69e3fbec420e",
+          "docs/nist_spin/breit.py": "9bcc83dce37a7a9807b6855bc7aeb14f2d194f3f02df934f7accc8d85042c9ff",
+          "src/atomx/methods/dirac_fock.py": "7f8ae129a4367913e94a4fe7001376797395aa927ec5d5a82d06f45e1f222c75",
+          "src/atomx/methods/mbpt.py": "1bfd2e9a9c5ef20edb6b9b96047de498af52e39e631363cb801edcd142be040c",
+          "src/atomx/numerics/bspline/dirac_assembly.py": "f67dbd7aba4b2c27d6c8110ee2e15b077f47844caf2cb7d22a6e7f51dab75667",
+          "src/atomx/numerics/bspline/convol.py": "ea4a2eb6d8c8422d8e88ddb1b06a9573b18a1da1384c4522f8af6bb7fed050d6",
+          "src/atomx/angular/coefficients.py": "0299bc96e53ddf7f529dae4aeab8caaaaf48687abd02dd9a7ee01e997ee57710",
+          "src/atomx/angular/recoupling.py": "b57a353cbeded0e5c38a63ca40e415aff37bc8e8df19ce552ea3cfbe3661c5ba",
+          "src/atomx/properties/transitions/k_emission.py": "20b9b1fdb4b9473607f64c7117b059833cf120b046439347d1939e2186f4a049",
+          "src/atomx/constants.py": "85e55d5b2f87ac120faf68c66a9e5f945548f35629f8b235a99fc1ae2015ac9d",
+          "docs/nist_spin/qed.py": "d9c294c831e581143462069b262148e3ccfa7afd0ccf53716767830496ae9f11",
+          "docs/nist_spin/oracle.py": "9e103dff040f94762d2631626a5bf7140f1d6a2401c3b6e5b92d5f2a55118485",
+          "docs/nist_spin/oracle.json": "47a3c1904fda26698d7aee981682e79a5fa6a2d9d85a5171f19c85765f0034e8",
+          "docs/non_xas/xes.json": "9dbd713895daaa6ecfd2dfb85d3218b74922297d5d3416578badc56992ed6dac",
+          "src/atomx/properties/transitions/kl_corrections.py": "ddde1382239f851d5018606864c76ab8c1ac2b4855ca592cd22500429de916a6",
+          "src/atomx/methods/hydrogenic_reference.py": "8d0e527f0f0650b3c22586d0a6712c13b17326edc7202d8911ab05138b5d1a2f",
+          "src/atomx/physics/dirac.py": "f71be0f457cc2c859be04edbbc62b8f23113dc186cc5d2e7f69ef5a8fbaf9c1c",
+          "src/atomx/numerics/radial_workspace.py": "fe3cab56781f656f1409c21cea3c18b61e1d49341502a90d4e9fae855694ae21",
+          "src/atomx/corrections/qedmod/fse.py": "99ed2fe5344a14f736afc1eaf2f31f0cf1a67874efa0610ef5849e00ab31157c",
+          "src/atomx/corrections/qedmod/shabaev.py": "e7e2bb1b49c87c4b76b6786ce535fcb666ffca15ae97efe9eeaa3b65cdd5a102",
+          "src/atomx/corrections/qedmod/mohr.py": "6b8132cc91b697bff1e09d1e1cc585df1b930562179e5f314e7c3d11189f09d7",
+          "src/atomx/corrections/qedmod/wk.py": "71f2353257f6e9094a4aa90244b43d19456c6cb5a976bb441701cb6787d2f345",
+          "src/atomx/data/fse_tables.py": "f5a231ca218e4a9631f8e6f8f68042a76c9a0c8242a7667c6a704d934d8c8139",
+          "src/atomx/data/mohr_se.py": "9ace4561a8da9aef7f7851fd6ca520e217319adc706714b3c61e2d96efcc97cc",
+          "src/atomx/radial_state.py": "5fa95f0ccf1f12de952fc3cb3d602b1570985373d49f5a39c24918b2aa8637de",
+          "docs/nist_next/run.py": "e2cb541d18f82461b764156dfe2abaa621b269b834a1a8e9c5b0d03d7e2721e2",
+          "src/atomx/properties/transitions/kl_manybody.py": "2c46fc83d9559c39c8db9e543a9cbe6a5360e60b5e557993a818d474808b86dc",
+          "src/atomx/corrections/qed.py": "c8480258f7c497e32472fc0a08f54839ae691b4cf31ec877733f3a11a4e08084",
+          "src/atomx/corrections/recoil.py": "62761ae5ded8913f3d7c33590021687f67a6cd6efe0c595e58860fafe2c6dda7",
+          "src/atomx/corrections/specific_recoil.py": "31d5b7e6df6d4c690196cbbb8cb88a6697cf453b94c65501db80ea8c3c2916c1",
+          "src/atomx/physics/csf/breit_ci.py": "f9d9dcc1cd170717374762ee0b8c5f3bb1a9b8830f35c7b6fc67f119fb1502d1",
+          "src/atomx/physics/csf/transverse.py": "ba3d72d8f6346b7aba3313147f91ff5e89e0a30cfb25ba0c5b6c6c151d431f41",
+          "src/atomx/potentials/nuclear.py": "d9caa6fb1ac418f40cd27d25e66df6a0bfd3f0377d60eee0fba7bf677c1c3d92",
+          "src/atomx/corrections/stack.py": "207de74926fc44454935d6d011e88facd596b93d843a280c589b2cb6d2edd6cd",
+          "docs/nist_next/speed.py": "1b030ef4df059070cb09fda358416037f02bae03d6f501fb21c79be20e69173f",
+          "src/atomx/numerics/bspline/exchange_reuse.py": "d3f488e20206ab4b3fcff5c9b69baa303f008e636dffe2fb2e15096c8c63651e",
+          "docs/nist_p0/end_to_end.py": "b6b263e82d8c1a0e020a78dc51f27aea85aeec1354b0478dd6d5d9dfa33e1c71",
+          "docs/nist_p0/compare.py": "e1ef3b5440ae9dd446fed6dad06ca224a1e572a26b8b9cd892a5e45e7cbd8679"
+        },
+        "load1": [
+          7.64892578125,
+          5.8583984375
+        ],
+        "pipeline_s": 59.97279111103853,
+        "result": {
+          "energies_eV": {
+            "Ne": {
+              "KL2": 848.7453652479373,
+              "KL3": 848.841910476551,
+              "centroid": 848.8097287336799,
+              "splitting": 0.09654522861364967
+            },
+            "Mg": {
+              "KL2": 1253.6866858758056,
+              "KL3": 1253.959083881498,
+              "centroid": 1253.8682845462672,
+              "splitting": 0.2723980056923665
+            },
+            "Ar": {
+              "KL2": 2955.4762756907567,
+              "KL3": 2957.613456335625,
+              "centroid": 2956.901062787336,
+              "splitting": 2.1371806448682946
+            },
+            "Ca": {
+              "KL2": 3687.1123366710253,
+              "KL3": 3690.6670765841177,
+              "centroid": 3689.482163279754,
+              "splitting": 3.5547399130923623
+            },
+            "Zn": {
+              "KL2": 8615.656625637292,
+              "KL3": 8638.784806824666,
+              "centroid": 8631.075413095541,
+              "splitting": 23.12818118737414
+            },
+            "Kr": {
+              "KL2": 12594.928330442564,
+              "KL3": 12647.619817174285,
+              "centroid": 12630.055988263712,
+              "splitting": 52.69148673172094
+            }
+          },
+          "direct_error_eV": {
+            "Mg": {
+              "KL2": 0.24968587580565327,
+              "KL3": 0.27108388149781604,
+              "centroid": 0.2639512129337618,
+              "splitting": 0.02139800569216277
+            },
+            "Ar": {
+              "KL2": -0.08972430924313812,
+              "KL3": -0.06854366437482895,
+              "centroid": -0.075603879330932,
+              "splitting": 0.021180644868309173
+            },
+            "Ca": {
+              "KL2": -1.0156633289748243,
+              "KL3": -1.0519234158823565,
+              "centroid": -1.0398367202465124,
+              "splitting": -0.03626008690753224
+            },
+            "Zn": {
+              "KL2": -0.166374362708666,
+              "KL3": -0.12119317533506546,
+              "centroid": -0.13625357112626565,
+              "splitting": 0.04518118737360055
+            },
+            "Kr": {
+              "KL2": -0.4956695574364858,
+              "KL3": -0.3821828257150628,
+              "centroid": -0.42001173628887045,
+              "splitting": 0.11348673172142298
+            }
+          },
+          "metrics": {
+            "mae_eV": 0.3912044396973897,
+            "max_eV": 1.0519234158823565,
+            "split_mae_eV": 0.047501331312605546,
+            "centroid_mae_eV": 0.38713142398526845,
+            "centroid_fraction_weighted_mse": 0.99718959932848,
+            "fixed_centroid_mae_floor_eV": 0.29034856798895137,
+            "fixed_splitting_mae_floor_eV": 0.023750665656302773
+          }
+        },
+        "elapsed_s": 60.22,
+        "user_s": 230.05,
+        "system_s": 1.65,
+        "peak_KiB": 1422504
+      }
+    ],
+    "summary": {
+      "load_pass": false,
+      "load_limit": 8.0,
+      "observed_ratios": [
+        1.3167192429022083,
+        1.2796430089247768
+      ],
+      "observed_ratio": 1.2982771377232851,
+      "controlled_ratio": null,
+      "tenfold": false
+    }
+  },
+  {
+    "runs": [
+      {
+        "mode": "standard",
+        "workers": 4,
+        "sources": {
+          "docs/nist_p0/kl.py": "556ca074d5d3aedc140a5fd29271858454b74e1c8567910a72b200cf4aaef1ea",
+          "src/atomx/methods/hole_self_energy.py": "bf1d91a9ba811013034a3c6afcc961e4a588f86a1e1d392164b0a496d6a068a1",
+          "docs/non_xas/xes.py": "70a9fcacd31c8d394d3d47d340ae2a7450ef4bb0e2bca9c49d7f69e3fbec420e",
+          "docs/nist_spin/breit.py": "9bcc83dce37a7a9807b6855bc7aeb14f2d194f3f02df934f7accc8d85042c9ff",
+          "src/atomx/methods/dirac_fock.py": "7f8ae129a4367913e94a4fe7001376797395aa927ec5d5a82d06f45e1f222c75",
+          "src/atomx/methods/mbpt.py": "1bfd2e9a9c5ef20edb6b9b96047de498af52e39e631363cb801edcd142be040c",
+          "src/atomx/numerics/bspline/dirac_assembly.py": "f67dbd7aba4b2c27d6c8110ee2e15b077f47844caf2cb7d22a6e7f51dab75667",
+          "src/atomx/numerics/bspline/convol.py": "ea4a2eb6d8c8422d8e88ddb1b06a9573b18a1da1384c4522f8af6bb7fed050d6",
+          "src/atomx/angular/coefficients.py": "0299bc96e53ddf7f529dae4aeab8caaaaf48687abd02dd9a7ee01e997ee57710",
+          "src/atomx/angular/recoupling.py": "b57a353cbeded0e5c38a63ca40e415aff37bc8e8df19ce552ea3cfbe3661c5ba",
+          "src/atomx/properties/transitions/k_emission.py": "20b9b1fdb4b9473607f64c7117b059833cf120b046439347d1939e2186f4a049",
+          "src/atomx/constants.py": "85e55d5b2f87ac120faf68c66a9e5f945548f35629f8b235a99fc1ae2015ac9d",
+          "docs/nist_spin/qed.py": "d9c294c831e581143462069b262148e3ccfa7afd0ccf53716767830496ae9f11",
+          "docs/nist_spin/oracle.py": "9e103dff040f94762d2631626a5bf7140f1d6a2401c3b6e5b92d5f2a55118485",
+          "docs/nist_spin/oracle.json": "47a3c1904fda26698d7aee981682e79a5fa6a2d9d85a5171f19c85765f0034e8",
+          "docs/non_xas/xes.json": "9dbd713895daaa6ecfd2dfb85d3218b74922297d5d3416578badc56992ed6dac",
+          "src/atomx/properties/transitions/kl_corrections.py": "ddde1382239f851d5018606864c76ab8c1ac2b4855ca592cd22500429de916a6",
+          "src/atomx/methods/hydrogenic_reference.py": "8d0e527f0f0650b3c22586d0a6712c13b17326edc7202d8911ab05138b5d1a2f",
+          "src/atomx/physics/dirac.py": "f71be0f457cc2c859be04edbbc62b8f23113dc186cc5d2e7f69ef5a8fbaf9c1c",
+          "src/atomx/numerics/radial_workspace.py": "fe3cab56781f656f1409c21cea3c18b61e1d49341502a90d4e9fae855694ae21",
+          "src/atomx/corrections/qedmod/fse.py": "99ed2fe5344a14f736afc1eaf2f31f0cf1a67874efa0610ef5849e00ab31157c",
+          "src/atomx/corrections/qedmod/shabaev.py": "e7e2bb1b49c87c4b76b6786ce535fcb666ffca15ae97efe9eeaa3b65cdd5a102",
+          "src/atomx/corrections/qedmod/mohr.py": "6b8132cc91b697bff1e09d1e1cc585df1b930562179e5f314e7c3d11189f09d7",
+          "src/atomx/corrections/qedmod/wk.py": "71f2353257f6e9094a4aa90244b43d19456c6cb5a976bb441701cb6787d2f345",
+          "src/atomx/data/fse_tables.py": "f5a231ca218e4a9631f8e6f8f68042a76c9a0c8242a7667c6a704d934d8c8139",
+          "src/atomx/data/mohr_se.py": "9ace4561a8da9aef7f7851fd6ca520e217319adc706714b3c61e2d96efcc97cc",
+          "src/atomx/radial_state.py": "5fa95f0ccf1f12de952fc3cb3d602b1570985373d49f5a39c24918b2aa8637de",
+          "docs/nist_next/run.py": "e2cb541d18f82461b764156dfe2abaa621b269b834a1a8e9c5b0d03d7e2721e2",
+          "src/atomx/properties/transitions/kl_manybody.py": "2c46fc83d9559c39c8db9e543a9cbe6a5360e60b5e557993a818d474808b86dc",
+          "src/atomx/corrections/qed.py": "c8480258f7c497e32472fc0a08f54839ae691b4cf31ec877733f3a11a4e08084",
+          "src/atomx/corrections/recoil.py": "62761ae5ded8913f3d7c33590021687f67a6cd6efe0c595e58860fafe2c6dda7",
+          "src/atomx/corrections/specific_recoil.py": "31d5b7e6df6d4c690196cbbb8cb88a6697cf453b94c65501db80ea8c3c2916c1",
+          "src/atomx/physics/csf/breit_ci.py": "f9d9dcc1cd170717374762ee0b8c5f3bb1a9b8830f35c7b6fc67f119fb1502d1",
+          "src/atomx/physics/csf/transverse.py": "ba3d72d8f6346b7aba3313147f91ff5e89e0a30cfb25ba0c5b6c6c151d431f41",
+          "src/atomx/potentials/nuclear.py": "d9caa6fb1ac418f40cd27d25e66df6a0bfd3f0377d60eee0fba7bf677c1c3d92",
+          "src/atomx/corrections/stack.py": "207de74926fc44454935d6d011e88facd596b93d843a280c589b2cb6d2edd6cd",
+          "docs/nist_next/speed.py": "1b030ef4df059070cb09fda358416037f02bae03d6f501fb21c79be20e69173f",
+          "src/atomx/numerics/bspline/exchange_reuse.py": "d3f488e20206ab4b3fcff5c9b69baa303f008e636dffe2fb2e15096c8c63651e",
+          "docs/nist_p0/end_to_end.py": "b6b263e82d8c1a0e020a78dc51f27aea85aeec1354b0478dd6d5d9dfa33e1c71",
+          "docs/nist_p0/compare.py": "e1ef3b5440ae9dd446fed6dad06ca224a1e572a26b8b9cd892a5e45e7cbd8679"
+        },
+        "load1": [
+          5.38916015625,
+          4.66357421875
+        ],
+        "pipeline_s": 59.886837087979075,
+        "result": {
+          "energies_eV": {
+            "Ne": {
+              "KL2": 848.7453652479373,
+              "KL3": 848.841910476551,
+              "centroid": 848.8097287336799,
+              "splitting": 0.09654522861364967
+            },
+            "Mg": {
+              "KL2": 1253.6866858758056,
+              "KL3": 1253.959083881498,
+              "centroid": 1253.8682845462672,
+              "splitting": 0.2723980056923665
+            },
+            "Ar": {
+              "KL2": 2955.4762756907567,
+              "KL3": 2957.613456335625,
+              "centroid": 2956.901062787336,
+              "splitting": 2.1371806448682946
+            },
+            "Ca": {
+              "KL2": 3687.1123366710253,
+              "KL3": 3690.6670765841177,
+              "centroid": 3689.482163279754,
+              "splitting": 3.5547399130923623
+            },
+            "Zn": {
+              "KL2": 8615.656625637292,
+              "KL3": 8638.784806824666,
+              "centroid": 8631.075413095541,
+              "splitting": 23.12818118737414
+            },
+            "Kr": {
+              "KL2": 12594.928330442564,
+              "KL3": 12647.619817174285,
+              "centroid": 12630.055988263712,
+              "splitting": 52.69148673172094
+            }
+          },
+          "direct_error_eV": {
+            "Mg": {
+              "KL2": 0.24968587580565327,
+              "KL3": 0.27108388149781604,
+              "centroid": 0.2639512129337618,
+              "splitting": 0.02139800569216277
+            },
+            "Ar": {
+              "KL2": -0.08972430924313812,
+              "KL3": -0.06854366437482895,
+              "centroid": -0.075603879330932,
+              "splitting": 0.021180644868309173
+            },
+            "Ca": {
+              "KL2": -1.0156633289748243,
+              "KL3": -1.0519234158823565,
+              "centroid": -1.0398367202465124,
+              "splitting": -0.03626008690753224
+            },
+            "Zn": {
+              "KL2": -0.166374362708666,
+              "KL3": -0.12119317533506546,
+              "centroid": -0.13625357112626565,
+              "splitting": 0.04518118737360055
+            },
+            "Kr": {
+              "KL2": -0.4956695574364858,
+              "KL3": -0.3821828257150628,
+              "centroid": -0.42001173628887045,
+              "splitting": 0.11348673172142298
+            }
+          },
+          "metrics": {
+            "mae_eV": 0.3912044396973897,
+            "max_eV": 1.0519234158823565,
+            "split_mae_eV": 0.047501331312605546,
+            "centroid_mae_eV": 0.38713142398526845,
+            "centroid_fraction_weighted_mse": 0.99718959932848,
+            "fixed_centroid_mae_floor_eV": 0.29034856798895137,
+            "fixed_splitting_mae_floor_eV": 0.023750665656302773
+          }
+        },
+        "elapsed_s": 60.16,
+        "user_s": 231.78,
+        "system_s": 1.75,
+        "peak_KiB": 1855388
+      },
+      {
+        "mode": "reuse",
+        "workers": 4,
+        "sources": {
+          "docs/nist_p0/kl.py": "556ca074d5d3aedc140a5fd29271858454b74e1c8567910a72b200cf4aaef1ea",
+          "src/atomx/methods/hole_self_energy.py": "bf1d91a9ba811013034a3c6afcc961e4a588f86a1e1d392164b0a496d6a068a1",
+          "docs/non_xas/xes.py": "70a9fcacd31c8d394d3d47d340ae2a7450ef4bb0e2bca9c49d7f69e3fbec420e",
+          "docs/nist_spin/breit.py": "9bcc83dce37a7a9807b6855bc7aeb14f2d194f3f02df934f7accc8d85042c9ff",
+          "src/atomx/methods/dirac_fock.py": "7f8ae129a4367913e94a4fe7001376797395aa927ec5d5a82d06f45e1f222c75",
+          "src/atomx/methods/mbpt.py": "1bfd2e9a9c5ef20edb6b9b96047de498af52e39e631363cb801edcd142be040c",
+          "src/atomx/numerics/bspline/dirac_assembly.py": "f67dbd7aba4b2c27d6c8110ee2e15b077f47844caf2cb7d22a6e7f51dab75667",
+          "src/atomx/numerics/bspline/convol.py": "ea4a2eb6d8c8422d8e88ddb1b06a9573b18a1da1384c4522f8af6bb7fed050d6",
+          "src/atomx/angular/coefficients.py": "0299bc96e53ddf7f529dae4aeab8caaaaf48687abd02dd9a7ee01e997ee57710",
+          "src/atomx/angular/recoupling.py": "b57a353cbeded0e5c38a63ca40e415aff37bc8e8df19ce552ea3cfbe3661c5ba",
+          "src/atomx/properties/transitions/k_emission.py": "20b9b1fdb4b9473607f64c7117b059833cf120b046439347d1939e2186f4a049",
+          "src/atomx/constants.py": "85e55d5b2f87ac120faf68c66a9e5f945548f35629f8b235a99fc1ae2015ac9d",
+          "docs/nist_spin/qed.py": "d9c294c831e581143462069b262148e3ccfa7afd0ccf53716767830496ae9f11",
+          "docs/nist_spin/oracle.py": "9e103dff040f94762d2631626a5bf7140f1d6a2401c3b6e5b92d5f2a55118485",
+          "docs/nist_spin/oracle.json": "47a3c1904fda26698d7aee981682e79a5fa6a2d9d85a5171f19c85765f0034e8",
+          "docs/non_xas/xes.json": "9dbd713895daaa6ecfd2dfb85d3218b74922297d5d3416578badc56992ed6dac",
+          "src/atomx/properties/transitions/kl_corrections.py": "ddde1382239f851d5018606864c76ab8c1ac2b4855ca592cd22500429de916a6",
+          "src/atomx/methods/hydrogenic_reference.py": "8d0e527f0f0650b3c22586d0a6712c13b17326edc7202d8911ab05138b5d1a2f",
+          "src/atomx/physics/dirac.py": "f71be0f457cc2c859be04edbbc62b8f23113dc186cc5d2e7f69ef5a8fbaf9c1c",
+          "src/atomx/numerics/radial_workspace.py": "fe3cab56781f656f1409c21cea3c18b61e1d49341502a90d4e9fae855694ae21",
+          "src/atomx/corrections/qedmod/fse.py": "99ed2fe5344a14f736afc1eaf2f31f0cf1a67874efa0610ef5849e00ab31157c",
+          "src/atomx/corrections/qedmod/shabaev.py": "e7e2bb1b49c87c4b76b6786ce535fcb666ffca15ae97efe9eeaa3b65cdd5a102",
+          "src/atomx/corrections/qedmod/mohr.py": "6b8132cc91b697bff1e09d1e1cc585df1b930562179e5f314e7c3d11189f09d7",
+          "src/atomx/corrections/qedmod/wk.py": "71f2353257f6e9094a4aa90244b43d19456c6cb5a976bb441701cb6787d2f345",
+          "src/atomx/data/fse_tables.py": "f5a231ca218e4a9631f8e6f8f68042a76c9a0c8242a7667c6a704d934d8c8139",
+          "src/atomx/data/mohr_se.py": "9ace4561a8da9aef7f7851fd6ca520e217319adc706714b3c61e2d96efcc97cc",
+          "src/atomx/radial_state.py": "5fa95f0ccf1f12de952fc3cb3d602b1570985373d49f5a39c24918b2aa8637de",
+          "docs/nist_next/run.py": "e2cb541d18f82461b764156dfe2abaa621b269b834a1a8e9c5b0d03d7e2721e2",
+          "src/atomx/properties/transitions/kl_manybody.py": "2c46fc83d9559c39c8db9e543a9cbe6a5360e60b5e557993a818d474808b86dc",
+          "src/atomx/corrections/qed.py": "c8480258f7c497e32472fc0a08f54839ae691b4cf31ec877733f3a11a4e08084",
+          "src/atomx/corrections/recoil.py": "62761ae5ded8913f3d7c33590021687f67a6cd6efe0c595e58860fafe2c6dda7",
+          "src/atomx/corrections/specific_recoil.py": "31d5b7e6df6d4c690196cbbb8cb88a6697cf453b94c65501db80ea8c3c2916c1",
+          "src/atomx/physics/csf/breit_ci.py": "f9d9dcc1cd170717374762ee0b8c5f3bb1a9b8830f35c7b6fc67f119fb1502d1",
+          "src/atomx/physics/csf/transverse.py": "ba3d72d8f6346b7aba3313147f91ff5e89e0a30cfb25ba0c5b6c6c151d431f41",
+          "src/atomx/potentials/nuclear.py": "d9caa6fb1ac418f40cd27d25e66df6a0bfd3f0377d60eee0fba7bf677c1c3d92",
+          "src/atomx/corrections/stack.py": "207de74926fc44454935d6d011e88facd596b93d843a280c589b2cb6d2edd6cd",
+          "docs/nist_next/speed.py": "1b030ef4df059070cb09fda358416037f02bae03d6f501fb21c79be20e69173f",
+          "src/atomx/numerics/bspline/exchange_reuse.py": "d3f488e20206ab4b3fcff5c9b69baa303f008e636dffe2fb2e15096c8c63651e",
+          "docs/nist_p0/end_to_end.py": "b6b263e82d8c1a0e020a78dc51f27aea85aeec1354b0478dd6d5d9dfa33e1c71",
+          "docs/nist_p0/compare.py": "e1ef3b5440ae9dd446fed6dad06ca224a1e572a26b8b9cd892a5e45e7cbd8679"
+        },
+        "load1": [
+          4.66357421875,
+          4.478515625
+        ],
+        "pipeline_s": 47.12154799798736,
+        "result": {
+          "energies_eV": {
+            "Ne": {
+              "KL2": 848.7453652479401,
+              "KL3": 848.841910476551,
+              "centroid": 848.8097287336808,
+              "splitting": 0.09654522861092119
+            },
+            "Mg": {
+              "KL2": 1253.686685875804,
+              "KL3": 1253.959083881497,
+              "centroid": 1253.868284546266,
+              "splitting": 0.2723980056930486
+            },
+            "Ar": {
+              "KL2": 2955.476275690749,
+              "KL3": 2957.61345633562,
+              "centroid": 2956.90106278733,
+              "splitting": 2.137180644871023
+            },
+            "Ca": {
+              "KL2": 3687.1123366710253,
+              "KL3": 3690.667076584121,
+              "centroid": 3689.4821632797557,
+              "splitting": 3.5547399130955455
+            },
+            "Zn": {
+              "KL2": 8615.656625637212,
+              "KL3": 8638.784806824578,
+              "centroid": 8631.075413095457,
+              "splitting": 23.128181187366863
+            },
+            "Kr": {
+              "KL2": 12594.928330443036,
+              "KL3": 12647.619817174646,
+              "centroid": 12630.05598826411,
+              "splitting": 52.691486731609984
+            }
+          },
+          "direct_error_eV": {
+            "Mg": {
+              "KL2": 0.24968587580406165,
+              "KL3": 0.27108388149690654,
+              "centroid": 0.2639512129326249,
+              "splitting": 0.02139800569284489
+            },
+            "Ar": {
+              "KL2": -0.08972430925086883,
+              "KL3": -0.06854366437983117,
+              "centroid": -0.07560387933684372,
+              "splitting": 0.021180644871037657
+            },
+            "Ca": {
+              "KL2": -1.0156633289748243,
+              "KL3": -1.0519234158791733,
+              "centroid": -1.0398367202443903,
+              "splitting": -0.03626008690434901
+            },
+            "Zn": {
+              "KL2": -0.16637436278870155,
+              "KL3": -0.12119317542237695,
+              "centroid": -0.1362535712111518,
+              "splitting": 0.04518118736632459
+            },
+            "Kr": {
+              "KL2": -0.4956695569653675,
+              "KL3": -0.3821828253549029,
+              "centroid": -0.4200117358917244,
+              "splitting": 0.11348673161046463
+            }
+          },
+          "metrics": {
+            "mae_eV": 0.3912044396317015,
+            "max_eV": 1.0519234158791733,
+            "split_mae_eV": 0.047501331289004155,
+            "centroid_mae_eV": 0.38713142392334704,
+            "centroid_fraction_weighted_mse": 0.997189599332067,
+            "fixed_centroid_mae_floor_eV": 0.2903485679425103,
+            "fixed_splitting_mae_floor_eV": 0.023750665644502077
+          },
+          "stats": {
+            "Ne": {
+              "neutral_s": 8.655801257991698,
+              "holes": {
+                "K": {
+                  "max_drift_Ha": 4.881428594671888e-12,
+                  "spinor_sha256": "acd9eb06588e3cf7603edd9e42029022080d3404b5921d998f7adadfa019a4b2",
+                  "hits": 300,
+                  "misses": 768,
+                  "wall_s": 1.4893132439465262,
+                  "residual": 5.977751570573306e-12,
+                  "update": 7.058549324997631e-12
+                },
+                "L2": {
+                  "max_drift_Ha": 5.684341886080802e-14,
+                  "spinor_sha256": "a83edb71cf70ae538058e5aef21fbccb245e2d37a9c6d6d498fba8b22bf9edb2",
+                  "hits": 201,
+                  "misses": 531,
+                  "wall_s": 1.3371411499683745,
+                  "residual": 6.231209739431309e-11,
+                  "update": 7.160048730187219e-11
+                },
+                "L3": {
+                  "max_drift_Ha": 4.263256414560601e-14,
+                  "spinor_sha256": "320aed02f752222af896c7da0b4cd57b96139ddf6721a10a7a7245ffdca61cab",
+                  "hits": 165,
+                  "misses": 423,
+                  "wall_s": 1.1159161769901402,
+                  "residual": 1.2636529381802632e-10,
+                  "update": 1.4971611751880295e-10
+                }
+              },
+              "max_drift_eV": 2.8421709430404007e-12
+            },
+            "Mg": {
+              "neutral_s": 9.79968510294566,
+              "holes": {
+                "K": {
+                  "max_drift_Ha": 4.786926410815795e-11,
+                  "spinor_sha256": "328b9a0ccf2cd315f5640dd1d74dd9de0238058ec838187bf9cb72903619028c",
+                  "hits": 630,
+                  "misses": 1062,
+                  "wall_s": 1.8495494719827548,
+                  "residual": 7.091705735018829e-12,
+                  "update": 7.717747598576041e-12
+                },
+                "L2": {
+                  "max_drift_Ha": 5.684341886080802e-14,
+                  "spinor_sha256": "6e710317bc5a2f254745b1e931b91d4457cb431e40f834b79247d3c94294ca7a",
+                  "hits": 240,
+                  "misses": 546,
+                  "wall_s": 1.4205179029959254,
+                  "residual": 2.9197173129423034e-11,
+                  "update": 3.294994936930293e-11
+                },
+                "L3": {
+                  "max_drift_Ha": 5.684341886080802e-14,
+                  "spinor_sha256": "f1a6690527a71e912941306c1309239e7e8b49eceb08241c403761124095fa81",
+                  "hits": 195,
+                  "misses": 495,
+                  "wall_s": 1.3256759339710698,
+                  "residual": 2.81638762244048e-11,
+                  "update": 3.3266139123877056e-11
+                }
+              },
+              "max_drift_eV": 1.5916157281026244e-12
+            },
+            "Ar": {
+              "neutral_s": 14.995281222974882,
+              "holes": {
+                "K": {
+                  "max_drift_Ha": 1.4030998585212728e-12,
+                  "spinor_sha256": "27b37fc334630db020dd8b4f7cb9ab39ecdab72727309f6171a9c2811881274a",
+                  "hits": 693,
+                  "misses": 1821,
+                  "wall_s": 2.898038865008857,
+                  "residual": 3.3691017799272574e-11,
+                  "update": 3.9485127210506547e-11
+                },
+                "L2": {
+                  "max_drift_Ha": 2.5579538487363607e-12,
+                  "spinor_sha256": "b2da29e4064e8fdc29a0eba9798bbbc24e74d5f71540d961e63582443c54fb6b",
+                  "hits": 927,
+                  "misses": 2457,
+                  "wall_s": 4.011009998968802,
+                  "residual": 4.276096006858295e-11,
+                  "update": 4.7779000206277067e-11
+                },
+                "L3": {
+                  "max_drift_Ha": 2.1316282072803006e-13,
+                  "spinor_sha256": "3acdfc744f9808a100268fba25e4043c53c989746666d8e6af6f7b39b00bcfa8",
+                  "hits": 555,
+                  "misses": 2109,
+                  "wall_s": 3.4998918999917805,
+                  "residual": 1.0256808399505601e-10,
+                  "update": 1.220738334771734e-10
+                }
+              },
+              "max_drift_eV": 5.9117155615240335e-12
+            },
+            "Ca": {
+              "neutral_s": 14.92180177901173,
+              "holes": {
+                "K": {
+                  "max_drift_Ha": 9.464429240324534e-12,
+                  "spinor_sha256": "ad4acb1e07e2e056cd0fc7f03ab9e9bb2c467dc34ab397191248c8227c8af38e",
+                  "hits": 954,
+                  "misses": 2100,
+                  "wall_s": 4.561010153032839,
+                  "residual": 1.3694615502519193e-11,
+                  "update": 1.6425953214167764e-11
+                },
+                "L2": {
+                  "max_drift_Ha": 9.094947017729282e-13,
+                  "spinor_sha256": "9a19f0e2d95b0f959b10284332601a492f6b5984f68244e5d1a533dec7a8fbd8",
+                  "hits": 519,
+                  "misses": 1341,
+                  "wall_s": 2.4080707210232504,
+                  "residual": 3.6665874783660813e-10,
+                  "update": 4.2652341352289397e-10
+                },
+                "L3": {
+                  "max_drift_Ha": 4.2810199829546036e-13,
+                  "spinor_sha256": "1e06422a8eba045d638092a6cca30f230c05027468ee74097beb5731729b8ffc",
+                  "hits": 426,
+                  "misses": 1590,
+                  "wall_s": 2.7257132930099033,
+                  "residual": 4.065122740886022e-11,
+                  "update": 5.120572350171469e-11
+                }
+              },
+              "max_drift_eV": 3.183231456205249e-12
+            },
+            "Zn": {
+              "neutral_s": 31.382775795005728,
+              "holes": {
+                "K": {
+                  "max_drift_Ha": 9.798384326131782e-12,
+                  "spinor_sha256": "7e07eb79f0c897445e4c691d39291e509e4aaa5fd44c1919801a62a23eaf40a4",
+                  "hits": 3933,
+                  "misses": 4950,
+                  "wall_s": 7.292134037998039,
+                  "residual": 8.702591140021098e-11,
+                  "update": 1.152832523712237e-10
+                },
+                "L2": {
+                  "max_drift_Ha": 3.339550858072471e-13,
+                  "spinor_sha256": "486c62f749da2b1977306cab7d4e3b0e9896a20abeed6fe31d41bf9fbefe197c",
+                  "hits": 2163,
+                  "misses": 3825,
+                  "wall_s": 7.7606744329677895,
+                  "residual": 1.2871723639545163e-10,
+                  "update": 1.6669772801544125e-10
+                },
+                "L3": {
+                  "max_drift_Ha": 8.924416761146858e-12,
+                  "spinor_sha256": "4d94ac5354c863a9fb623afb475dfbccf457b2132ae40fa4e6c3ac66279018c3",
+                  "hits": 1833,
+                  "misses": 3915,
+                  "wall_s": 6.262562018993776,
+                  "residual": 1.4883322115420023e-10,
+                  "update": 1.9660656663955473e-10
+                }
+              },
+              "max_drift_eV": 8.913048077374697e-11
+            },
+            "Kr": {
+              "neutral_s": 25.02070617105346,
+              "holes": {
+                "K": {
+                  "max_drift_Ha": 5.822187176818261e-11,
+                  "spinor_sha256": "a6ae890054001ca6a9da511a1c7b2a56abb8d455d988ae9a3d411c315f6e5e2d",
+                  "hits": 2448,
+                  "misses": 3384,
+                  "wall_s": 7.0393149289884605,
+                  "residual": 2.2709744250610956e-10,
+                  "update": 2.7278381368762347e-10
+                },
+                "L2": {
+                  "max_drift_Ha": 5.9827698351000436e-12,
+                  "spinor_sha256": "1bbd24beaa6a5d93061eb3e3dbae6eae9c523c85a8470f0dea4c2ee58b0bfbd6",
+                  "hits": 2202,
+                  "misses": 2958,
+                  "wall_s": 6.706861772981938,
+                  "residual": 6.554194933358424e-10,
+                  "update": 8.237884186143085e-10
+                },
+                "L3": {
+                  "max_drift_Ha": 1.7314505385002121e-10,
+                  "spinor_sha256": "1dedafe38ca72ff2c732430c64374348f959515d25e3844601c67837011a6cb0",
+                  "hits": 2082,
+                  "misses": 3822,
+                  "wall_s": 6.171659247018397,
+                  "residual": 5.846045476628017e-11,
+                  "update": 4.7993682210841986e-11
+                }
+              },
+              "max_drift_eV": 4.656612873077393e-10
+            }
+          }
+        },
+        "elapsed_s": 47.36,
+        "user_s": 174.67,
+        "system_s": 1.63,
+        "peak_KiB": 1543184
+      },
+      {
+        "mode": "reuse",
+        "workers": 4,
+        "sources": {
+          "docs/nist_p0/kl.py": "556ca074d5d3aedc140a5fd29271858454b74e1c8567910a72b200cf4aaef1ea",
+          "src/atomx/methods/hole_self_energy.py": "bf1d91a9ba811013034a3c6afcc961e4a588f86a1e1d392164b0a496d6a068a1",
+          "docs/non_xas/xes.py": "70a9fcacd31c8d394d3d47d340ae2a7450ef4bb0e2bca9c49d7f69e3fbec420e",
+          "docs/nist_spin/breit.py": "9bcc83dce37a7a9807b6855bc7aeb14f2d194f3f02df934f7accc8d85042c9ff",
+          "src/atomx/methods/dirac_fock.py": "7f8ae129a4367913e94a4fe7001376797395aa927ec5d5a82d06f45e1f222c75",
+          "src/atomx/methods/mbpt.py": "1bfd2e9a9c5ef20edb6b9b96047de498af52e39e631363cb801edcd142be040c",
+          "src/atomx/numerics/bspline/dirac_assembly.py": "f67dbd7aba4b2c27d6c8110ee2e15b077f47844caf2cb7d22a6e7f51dab75667",
+          "src/atomx/numerics/bspline/convol.py": "ea4a2eb6d8c8422d8e88ddb1b06a9573b18a1da1384c4522f8af6bb7fed050d6",
+          "src/atomx/angular/coefficients.py": "0299bc96e53ddf7f529dae4aeab8caaaaf48687abd02dd9a7ee01e997ee57710",
+          "src/atomx/angular/recoupling.py": "b57a353cbeded0e5c38a63ca40e415aff37bc8e8df19ce552ea3cfbe3661c5ba",
+          "src/atomx/properties/transitions/k_emission.py": "20b9b1fdb4b9473607f64c7117b059833cf120b046439347d1939e2186f4a049",
+          "src/atomx/constants.py": "85e55d5b2f87ac120faf68c66a9e5f945548f35629f8b235a99fc1ae2015ac9d",
+          "docs/nist_spin/qed.py": "d9c294c831e581143462069b262148e3ccfa7afd0ccf53716767830496ae9f11",
+          "docs/nist_spin/oracle.py": "9e103dff040f94762d2631626a5bf7140f1d6a2401c3b6e5b92d5f2a55118485",
+          "docs/nist_spin/oracle.json": "47a3c1904fda26698d7aee981682e79a5fa6a2d9d85a5171f19c85765f0034e8",
+          "docs/non_xas/xes.json": "9dbd713895daaa6ecfd2dfb85d3218b74922297d5d3416578badc56992ed6dac",
+          "src/atomx/properties/transitions/kl_corrections.py": "ddde1382239f851d5018606864c76ab8c1ac2b4855ca592cd22500429de916a6",
+          "src/atomx/methods/hydrogenic_reference.py": "8d0e527f0f0650b3c22586d0a6712c13b17326edc7202d8911ab05138b5d1a2f",
+          "src/atomx/physics/dirac.py": "f71be0f457cc2c859be04edbbc62b8f23113dc186cc5d2e7f69ef5a8fbaf9c1c",
+          "src/atomx/numerics/radial_workspace.py": "fe3cab56781f656f1409c21cea3c18b61e1d49341502a90d4e9fae855694ae21",
+          "src/atomx/corrections/qedmod/fse.py": "99ed2fe5344a14f736afc1eaf2f31f0cf1a67874efa0610ef5849e00ab31157c",
+          "src/atomx/corrections/qedmod/shabaev.py": "e7e2bb1b49c87c4b76b6786ce535fcb666ffca15ae97efe9eeaa3b65cdd5a102",
+          "src/atomx/corrections/qedmod/mohr.py": "6b8132cc91b697bff1e09d1e1cc585df1b930562179e5f314e7c3d11189f09d7",
+          "src/atomx/corrections/qedmod/wk.py": "71f2353257f6e9094a4aa90244b43d19456c6cb5a976bb441701cb6787d2f345",
+          "src/atomx/data/fse_tables.py": "f5a231ca218e4a9631f8e6f8f68042a76c9a0c8242a7667c6a704d934d8c8139",
+          "src/atomx/data/mohr_se.py": "9ace4561a8da9aef7f7851fd6ca520e217319adc706714b3c61e2d96efcc97cc",
+          "src/atomx/radial_state.py": "5fa95f0ccf1f12de952fc3cb3d602b1570985373d49f5a39c24918b2aa8637de",
+          "docs/nist_next/run.py": "e2cb541d18f82461b764156dfe2abaa621b269b834a1a8e9c5b0d03d7e2721e2",
+          "src/atomx/properties/transitions/kl_manybody.py": "2c46fc83d9559c39c8db9e543a9cbe6a5360e60b5e557993a818d474808b86dc",
+          "src/atomx/corrections/qed.py": "c8480258f7c497e32472fc0a08f54839ae691b4cf31ec877733f3a11a4e08084",
+          "src/atomx/corrections/recoil.py": "62761ae5ded8913f3d7c33590021687f67a6cd6efe0c595e58860fafe2c6dda7",
+          "src/atomx/corrections/specific_recoil.py": "31d5b7e6df6d4c690196cbbb8cb88a6697cf453b94c65501db80ea8c3c2916c1",
+          "src/atomx/physics/csf/breit_ci.py": "f9d9dcc1cd170717374762ee0b8c5f3bb1a9b8830f35c7b6fc67f119fb1502d1",
+          "src/atomx/physics/csf/transverse.py": "ba3d72d8f6346b7aba3313147f91ff5e89e0a30cfb25ba0c5b6c6c151d431f41",
+          "src/atomx/potentials/nuclear.py": "d9caa6fb1ac418f40cd27d25e66df6a0bfd3f0377d60eee0fba7bf677c1c3d92",
+          "src/atomx/corrections/stack.py": "207de74926fc44454935d6d011e88facd596b93d843a280c589b2cb6d2edd6cd",
+          "docs/nist_next/speed.py": "1b030ef4df059070cb09fda358416037f02bae03d6f501fb21c79be20e69173f",
+          "src/atomx/numerics/bspline/exchange_reuse.py": "d3f488e20206ab4b3fcff5c9b69baa303f008e636dffe2fb2e15096c8c63651e",
+          "docs/nist_p0/end_to_end.py": "b6b263e82d8c1a0e020a78dc51f27aea85aeec1354b0478dd6d5d9dfa33e1c71",
+          "docs/nist_p0/compare.py": "e1ef3b5440ae9dd446fed6dad06ca224a1e572a26b8b9cd892a5e45e7cbd8679"
+        },
+        "load1": [
+          4.478515625,
+          4.29296875
+        ],
+        "pipeline_s": 46.92715910903644,
+        "result": {
+          "energies_eV": {
+            "Ne": {
+              "KL2": 848.7453652479401,
+              "KL3": 848.841910476551,
+              "centroid": 848.8097287336808,
+              "splitting": 0.09654522861092119
+            },
+            "Mg": {
+              "KL2": 1253.686685875804,
+              "KL3": 1253.959083881497,
+              "centroid": 1253.868284546266,
+              "splitting": 0.2723980056930486
+            },
+            "Ar": {
+              "KL2": 2955.476275690749,
+              "KL3": 2957.61345633562,
+              "centroid": 2956.90106278733,
+              "splitting": 2.137180644871023
+            },
+            "Ca": {
+              "KL2": 3687.1123366710253,
+              "KL3": 3690.667076584121,
+              "centroid": 3689.4821632797557,
+              "splitting": 3.5547399130955455
+            },
+            "Zn": {
+              "KL2": 8615.656625637212,
+              "KL3": 8638.784806824578,
+              "centroid": 8631.075413095457,
+              "splitting": 23.128181187366863
+            },
+            "Kr": {
+              "KL2": 12594.928330443036,
+              "KL3": 12647.619817174646,
+              "centroid": 12630.05598826411,
+              "splitting": 52.691486731609984
+            }
+          },
+          "direct_error_eV": {
+            "Mg": {
+              "KL2": 0.24968587580406165,
+              "KL3": 0.27108388149690654,
+              "centroid": 0.2639512129326249,
+              "splitting": 0.02139800569284489
+            },
+            "Ar": {
+              "KL2": -0.08972430925086883,
+              "KL3": -0.06854366437983117,
+              "centroid": -0.07560387933684372,
+              "splitting": 0.021180644871037657
+            },
+            "Ca": {
+              "KL2": -1.0156633289748243,
+              "KL3": -1.0519234158791733,
+              "centroid": -1.0398367202443903,
+              "splitting": -0.03626008690434901
+            },
+            "Zn": {
+              "KL2": -0.16637436278870155,
+              "KL3": -0.12119317542237695,
+              "centroid": -0.1362535712111518,
+              "splitting": 0.04518118736632459
+            },
+            "Kr": {
+              "KL2": -0.4956695569653675,
+              "KL3": -0.3821828253549029,
+              "centroid": -0.4200117358917244,
+              "splitting": 0.11348673161046463
+            }
+          },
+          "metrics": {
+            "mae_eV": 0.3912044396317015,
+            "max_eV": 1.0519234158791733,
+            "split_mae_eV": 0.047501331289004155,
+            "centroid_mae_eV": 0.38713142392334704,
+            "centroid_fraction_weighted_mse": 0.997189599332067,
+            "fixed_centroid_mae_floor_eV": 0.2903485679425103,
+            "fixed_splitting_mae_floor_eV": 0.023750665644502077
+          },
+          "stats": {
+            "Ne": {
+              "neutral_s": 8.66765331296483,
+              "holes": {
+                "K": {
+                  "max_drift_Ha": 4.881428594671888e-12,
+                  "spinor_sha256": "acd9eb06588e3cf7603edd9e42029022080d3404b5921d998f7adadfa019a4b2",
+                  "hits": 300,
+                  "misses": 768,
+                  "wall_s": 1.4793472160235979,
+                  "residual": 5.977751570573306e-12,
+                  "update": 7.058549324997631e-12
+                },
+                "L2": {
+                  "max_drift_Ha": 5.684341886080802e-14,
+                  "spinor_sha256": "a83edb71cf70ae538058e5aef21fbccb245e2d37a9c6d6d498fba8b22bf9edb2",
+                  "hits": 201,
+                  "misses": 531,
+                  "wall_s": 1.325229000998661,
+                  "residual": 6.231209739431309e-11,
+                  "update": 7.160048730187219e-11
+                },
+                "L3": {
+                  "max_drift_Ha": 4.263256414560601e-14,
+                  "spinor_sha256": "320aed02f752222af896c7da0b4cd57b96139ddf6721a10a7a7245ffdca61cab",
+                  "hits": 165,
+                  "misses": 423,
+                  "wall_s": 1.1615062789642252,
+                  "residual": 1.2636529381802632e-10,
+                  "update": 1.4971611751880295e-10
+                }
+              },
+              "max_drift_eV": 2.8421709430404007e-12
+            },
+            "Mg": {
+              "neutral_s": 9.931636674969923,
+              "holes": {
+                "K": {
+                  "max_drift_Ha": 4.786926410815795e-11,
+                  "spinor_sha256": "328b9a0ccf2cd315f5640dd1d74dd9de0238058ec838187bf9cb72903619028c",
+                  "hits": 630,
+                  "misses": 1062,
+                  "wall_s": 1.8521186339785345,
+                  "residual": 7.091705735018829e-12,
+                  "update": 7.717747598576041e-12
+                },
+                "L2": {
+                  "max_drift_Ha": 5.684341886080802e-14,
+                  "spinor_sha256": "6e710317bc5a2f254745b1e931b91d4457cb431e40f834b79247d3c94294ca7a",
+                  "hits": 240,
+                  "misses": 546,
+                  "wall_s": 1.407860059000086,
+                  "residual": 2.9197173129423034e-11,
+                  "update": 3.294994936930293e-11
+                },
+                "L3": {
+                  "max_drift_Ha": 5.684341886080802e-14,
+                  "spinor_sha256": "f1a6690527a71e912941306c1309239e7e8b49eceb08241c403761124095fa81",
+                  "hits": 195,
+                  "misses": 495,
+                  "wall_s": 1.3330358800012618,
+                  "residual": 2.81638762244048e-11,
+                  "update": 3.3266139123877056e-11
+                }
+              },
+              "max_drift_eV": 1.5916157281026244e-12
+            },
+            "Ar": {
+              "neutral_s": 14.732806059997529,
+              "holes": {
+                "K": {
+                  "max_drift_Ha": 1.4030998585212728e-12,
+                  "spinor_sha256": "27b37fc334630db020dd8b4f7cb9ab39ecdab72727309f6171a9c2811881274a",
+                  "hits": 693,
+                  "misses": 1821,
+                  "wall_s": 2.884249717986677,
+                  "residual": 3.3691017799272574e-11,
+                  "update": 3.9485127210506547e-11
+                },
+                "L2": {
+                  "max_drift_Ha": 2.5579538487363607e-12,
+                  "spinor_sha256": "b2da29e4064e8fdc29a0eba9798bbbc24e74d5f71540d961e63582443c54fb6b",
+                  "hits": 927,
+                  "misses": 2457,
+                  "wall_s": 4.084580582974013,
+                  "residual": 4.276096006858295e-11,
+                  "update": 4.7779000206277067e-11
+                },
+                "L3": {
+                  "max_drift_Ha": 2.1316282072803006e-13,
+                  "spinor_sha256": "3acdfc744f9808a100268fba25e4043c53c989746666d8e6af6f7b39b00bcfa8",
+                  "hits": 555,
+                  "misses": 2109,
+                  "wall_s": 3.497756432974711,
+                  "residual": 1.0256808399505601e-10,
+                  "update": 1.220738334771734e-10
+                }
+              },
+              "max_drift_eV": 5.9117155615240335e-12
+            },
+            "Ca": {
+              "neutral_s": 14.786361469014082,
+              "holes": {
+                "K": {
+                  "max_drift_Ha": 9.464429240324534e-12,
+                  "spinor_sha256": "ad4acb1e07e2e056cd0fc7f03ab9e9bb2c467dc34ab397191248c8227c8af38e",
+                  "hits": 954,
+                  "misses": 2100,
+                  "wall_s": 4.701728574989829,
+                  "residual": 1.3694615502519193e-11,
+                  "update": 1.6425953214167764e-11
+                },
+                "L2": {
+                  "max_drift_Ha": 9.094947017729282e-13,
+                  "spinor_sha256": "9a19f0e2d95b0f959b10284332601a492f6b5984f68244e5d1a533dec7a8fbd8",
+                  "hits": 519,
+                  "misses": 1341,
+                  "wall_s": 2.45098877500277,
+                  "residual": 3.6665874783660813e-10,
+                  "update": 4.2652341352289397e-10
+                },
+                "L3": {
+                  "max_drift_Ha": 4.2810199829546036e-13,
+                  "spinor_sha256": "1e06422a8eba045d638092a6cca30f230c05027468ee74097beb5731729b8ffc",
+                  "hits": 426,
+                  "misses": 1590,
+                  "wall_s": 2.690382593020331,
+                  "residual": 4.065122740886022e-11,
+                  "update": 5.120572350171469e-11
+                }
+              },
+              "max_drift_eV": 3.183231456205249e-12
+            },
+            "Zn": {
+              "neutral_s": 31.620944423018955,
+              "holes": {
+                "K": {
+                  "max_drift_Ha": 9.798384326131782e-12,
+                  "spinor_sha256": "7e07eb79f0c897445e4c691d39291e509e4aaa5fd44c1919801a62a23eaf40a4",
+                  "hits": 3933,
+                  "misses": 4950,
+                  "wall_s": 7.300470254034735,
+                  "residual": 8.702591140021098e-11,
+                  "update": 1.152832523712237e-10
+                },
+                "L2": {
+                  "max_drift_Ha": 3.339550858072471e-13,
+                  "spinor_sha256": "486c62f749da2b1977306cab7d4e3b0e9896a20abeed6fe31d41bf9fbefe197c",
+                  "hits": 2163,
+                  "misses": 3825,
+                  "wall_s": 7.734612978994846,
+                  "residual": 1.2871723639545163e-10,
+                  "update": 1.6669772801544125e-10
+                },
+                "L3": {
+                  "max_drift_Ha": 8.924416761146858e-12,
+                  "spinor_sha256": "4d94ac5354c863a9fb623afb475dfbccf457b2132ae40fa4e6c3ac66279018c3",
+                  "hits": 1833,
+                  "misses": 3915,
+                  "wall_s": 6.193485176016111,
+                  "residual": 1.4883322115420023e-10,
+                  "update": 1.9660656663955473e-10
+                }
+              },
+              "max_drift_eV": 8.913048077374697e-11
+            },
+            "Kr": {
+              "neutral_s": 24.787962972011883,
+              "holes": {
+                "K": {
+                  "max_drift_Ha": 5.822187176818261e-11,
+                  "spinor_sha256": "a6ae890054001ca6a9da511a1c7b2a56abb8d455d988ae9a3d411c315f6e5e2d",
+                  "hits": 2448,
+                  "misses": 3384,
+                  "wall_s": 7.223414567997679,
+                  "residual": 2.2709744250610956e-10,
+                  "update": 2.7278381368762347e-10
+                },
+                "L2": {
+                  "max_drift_Ha": 5.9827698351000436e-12,
+                  "spinor_sha256": "1bbd24beaa6a5d93061eb3e3dbae6eae9c523c85a8470f0dea4c2ee58b0bfbd6",
+                  "hits": 2202,
+                  "misses": 2958,
+                  "wall_s": 6.755597016017418,
+                  "residual": 6.554194933358424e-10,
+                  "update": 8.237884186143085e-10
+                },
+                "L3": {
+                  "max_drift_Ha": 1.7314505385002121e-10,
+                  "spinor_sha256": "1dedafe38ca72ff2c732430c64374348f959515d25e3844601c67837011a6cb0",
+                  "hits": 2082,
+                  "misses": 3822,
+                  "wall_s": 6.011087506019976,
+                  "residual": 5.846045476628017e-11,
+                  "update": 4.7993682210841986e-11
+                }
+              },
+              "max_drift_eV": 4.656612873077393e-10
+            }
+          }
+        },
+        "elapsed_s": 47.17,
+        "user_s": 174.24,
+        "system_s": 1.86,
+        "peak_KiB": 1540912
+      },
+      {
+        "mode": "standard",
+        "workers": 4,
+        "sources": {
+          "docs/nist_p0/kl.py": "556ca074d5d3aedc140a5fd29271858454b74e1c8567910a72b200cf4aaef1ea",
+          "src/atomx/methods/hole_self_energy.py": "bf1d91a9ba811013034a3c6afcc961e4a588f86a1e1d392164b0a496d6a068a1",
+          "docs/non_xas/xes.py": "70a9fcacd31c8d394d3d47d340ae2a7450ef4bb0e2bca9c49d7f69e3fbec420e",
+          "docs/nist_spin/breit.py": "9bcc83dce37a7a9807b6855bc7aeb14f2d194f3f02df934f7accc8d85042c9ff",
+          "src/atomx/methods/dirac_fock.py": "7f8ae129a4367913e94a4fe7001376797395aa927ec5d5a82d06f45e1f222c75",
+          "src/atomx/methods/mbpt.py": "1bfd2e9a9c5ef20edb6b9b96047de498af52e39e631363cb801edcd142be040c",
+          "src/atomx/numerics/bspline/dirac_assembly.py": "f67dbd7aba4b2c27d6c8110ee2e15b077f47844caf2cb7d22a6e7f51dab75667",
+          "src/atomx/numerics/bspline/convol.py": "ea4a2eb6d8c8422d8e88ddb1b06a9573b18a1da1384c4522f8af6bb7fed050d6",
+          "src/atomx/angular/coefficients.py": "0299bc96e53ddf7f529dae4aeab8caaaaf48687abd02dd9a7ee01e997ee57710",
+          "src/atomx/angular/recoupling.py": "b57a353cbeded0e5c38a63ca40e415aff37bc8e8df19ce552ea3cfbe3661c5ba",
+          "src/atomx/properties/transitions/k_emission.py": "20b9b1fdb4b9473607f64c7117b059833cf120b046439347d1939e2186f4a049",
+          "src/atomx/constants.py": "85e55d5b2f87ac120faf68c66a9e5f945548f35629f8b235a99fc1ae2015ac9d",
+          "docs/nist_spin/qed.py": "d9c294c831e581143462069b262148e3ccfa7afd0ccf53716767830496ae9f11",
+          "docs/nist_spin/oracle.py": "9e103dff040f94762d2631626a5bf7140f1d6a2401c3b6e5b92d5f2a55118485",
+          "docs/nist_spin/oracle.json": "47a3c1904fda26698d7aee981682e79a5fa6a2d9d85a5171f19c85765f0034e8",
+          "docs/non_xas/xes.json": "9dbd713895daaa6ecfd2dfb85d3218b74922297d5d3416578badc56992ed6dac",
+          "src/atomx/properties/transitions/kl_corrections.py": "ddde1382239f851d5018606864c76ab8c1ac2b4855ca592cd22500429de916a6",
+          "src/atomx/methods/hydrogenic_reference.py": "8d0e527f0f0650b3c22586d0a6712c13b17326edc7202d8911ab05138b5d1a2f",
+          "src/atomx/physics/dirac.py": "f71be0f457cc2c859be04edbbc62b8f23113dc186cc5d2e7f69ef5a8fbaf9c1c",
+          "src/atomx/numerics/radial_workspace.py": "fe3cab56781f656f1409c21cea3c18b61e1d49341502a90d4e9fae855694ae21",
+          "src/atomx/corrections/qedmod/fse.py": "99ed2fe5344a14f736afc1eaf2f31f0cf1a67874efa0610ef5849e00ab31157c",
+          "src/atomx/corrections/qedmod/shabaev.py": "e7e2bb1b49c87c4b76b6786ce535fcb666ffca15ae97efe9eeaa3b65cdd5a102",
+          "src/atomx/corrections/qedmod/mohr.py": "6b8132cc91b697bff1e09d1e1cc585df1b930562179e5f314e7c3d11189f09d7",
+          "src/atomx/corrections/qedmod/wk.py": "71f2353257f6e9094a4aa90244b43d19456c6cb5a976bb441701cb6787d2f345",
+          "src/atomx/data/fse_tables.py": "f5a231ca218e4a9631f8e6f8f68042a76c9a0c8242a7667c6a704d934d8c8139",
+          "src/atomx/data/mohr_se.py": "9ace4561a8da9aef7f7851fd6ca520e217319adc706714b3c61e2d96efcc97cc",
+          "src/atomx/radial_state.py": "5fa95f0ccf1f12de952fc3cb3d602b1570985373d49f5a39c24918b2aa8637de",
+          "docs/nist_next/run.py": "e2cb541d18f82461b764156dfe2abaa621b269b834a1a8e9c5b0d03d7e2721e2",
+          "src/atomx/properties/transitions/kl_manybody.py": "2c46fc83d9559c39c8db9e543a9cbe6a5360e60b5e557993a818d474808b86dc",
+          "src/atomx/corrections/qed.py": "c8480258f7c497e32472fc0a08f54839ae691b4cf31ec877733f3a11a4e08084",
+          "src/atomx/corrections/recoil.py": "62761ae5ded8913f3d7c33590021687f67a6cd6efe0c595e58860fafe2c6dda7",
+          "src/atomx/corrections/specific_recoil.py": "31d5b7e6df6d4c690196cbbb8cb88a6697cf453b94c65501db80ea8c3c2916c1",
+          "src/atomx/physics/csf/breit_ci.py": "f9d9dcc1cd170717374762ee0b8c5f3bb1a9b8830f35c7b6fc67f119fb1502d1",
+          "src/atomx/physics/csf/transverse.py": "ba3d72d8f6346b7aba3313147f91ff5e89e0a30cfb25ba0c5b6c6c151d431f41",
+          "src/atomx/potentials/nuclear.py": "d9caa6fb1ac418f40cd27d25e66df6a0bfd3f0377d60eee0fba7bf677c1c3d92",
+          "src/atomx/corrections/stack.py": "207de74926fc44454935d6d011e88facd596b93d843a280c589b2cb6d2edd6cd",
+          "docs/nist_next/speed.py": "1b030ef4df059070cb09fda358416037f02bae03d6f501fb21c79be20e69173f",
+          "src/atomx/numerics/bspline/exchange_reuse.py": "d3f488e20206ab4b3fcff5c9b69baa303f008e636dffe2fb2e15096c8c63651e",
+          "docs/nist_p0/end_to_end.py": "b6b263e82d8c1a0e020a78dc51f27aea85aeec1354b0478dd6d5d9dfa33e1c71",
+          "docs/nist_p0/compare.py": "e1ef3b5440ae9dd446fed6dad06ca224a1e572a26b8b9cd892a5e45e7cbd8679"
+        },
+        "load1": [
+          4.29296875,
+          4.65380859375
+        ],
+        "pipeline_s": 59.76156244403683,
+        "result": {
+          "energies_eV": {
+            "Ne": {
+              "KL2": 848.7453652479373,
+              "KL3": 848.841910476551,
+              "centroid": 848.8097287336799,
+              "splitting": 0.09654522861364967
+            },
+            "Mg": {
+              "KL2": 1253.6866858758056,
+              "KL3": 1253.959083881498,
+              "centroid": 1253.8682845462672,
+              "splitting": 0.2723980056923665
+            },
+            "Ar": {
+              "KL2": 2955.4762756907567,
+              "KL3": 2957.613456335625,
+              "centroid": 2956.901062787336,
+              "splitting": 2.1371806448682946
+            },
+            "Ca": {
+              "KL2": 3687.1123366710253,
+              "KL3": 3690.6670765841177,
+              "centroid": 3689.482163279754,
+              "splitting": 3.5547399130923623
+            },
+            "Zn": {
+              "KL2": 8615.656625637292,
+              "KL3": 8638.784806824666,
+              "centroid": 8631.075413095541,
+              "splitting": 23.12818118737414
+            },
+            "Kr": {
+              "KL2": 12594.928330442564,
+              "KL3": 12647.619817174285,
+              "centroid": 12630.055988263712,
+              "splitting": 52.69148673172094
+            }
+          },
+          "direct_error_eV": {
+            "Mg": {
+              "KL2": 0.24968587580565327,
+              "KL3": 0.27108388149781604,
+              "centroid": 0.2639512129337618,
+              "splitting": 0.02139800569216277
+            },
+            "Ar": {
+              "KL2": -0.08972430924313812,
+              "KL3": -0.06854366437482895,
+              "centroid": -0.075603879330932,
+              "splitting": 0.021180644868309173
+            },
+            "Ca": {
+              "KL2": -1.0156633289748243,
+              "KL3": -1.0519234158823565,
+              "centroid": -1.0398367202465124,
+              "splitting": -0.03626008690753224
+            },
+            "Zn": {
+              "KL2": -0.166374362708666,
+              "KL3": -0.12119317533506546,
+              "centroid": -0.13625357112626565,
+              "splitting": 0.04518118737360055
+            },
+            "Kr": {
+              "KL2": -0.4956695574364858,
+              "KL3": -0.3821828257150628,
+              "centroid": -0.42001173628887045,
+              "splitting": 0.11348673172142298
+            }
+          },
+          "metrics": {
+            "mae_eV": 0.3912044396973897,
+            "max_eV": 1.0519234158823565,
+            "split_mae_eV": 0.047501331312605546,
+            "centroid_mae_eV": 0.38713142398526845,
+            "centroid_fraction_weighted_mse": 0.99718959932848,
+            "fixed_centroid_mae_floor_eV": 0.29034856798895137,
+            "fixed_splitting_mae_floor_eV": 0.023750665656302773
+          }
+        },
+        "elapsed_s": 60.0,
+        "user_s": 230.93,
+        "system_s": 1.76,
+        "peak_KiB": 1849728
+      }
+    ],
+    "summary": {
+      "load_pass": true,
+      "load_limit": 8.0,
+      "observed_ratios": [
+        1.2702702702702702,
+        1.271994912020352
+      ],
+      "observed_ratio": 1.2711308579286997,
+      "controlled_ratio": 1.2711308579286997,
+      "tenfold": false
+    }
+  }
+]
