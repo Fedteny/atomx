@@ -1,6 +1,6 @@
 # 激发态谱学 SOTA 全景与 atomx 全面超越路径
 
-最新 P0 见[相容响应、类氦能级修正与硅 GW–BSE](gw_p0/README.md)。在[动态矩阵 Dyson 与周期有限动量屏蔽](gw_dyson/README.md)基础上，原子直接环响应已包含屏蔽变分，独立双电子解加入上下态 Breit、反冲和模型 QED。硅已从线性化准粒子自洽解进入静态 BSE。周期动态相容核、光学网格稳定性和 Ar 实验精度尚未达标。[相对论 GW–BSE 与非吸收谱实算](nist_causal/README.md)保留原子和薄膜基线。[前轮逐线实验验收](nist_poles/README.md)保留原协议。[实验谱库](experimental_spectra/README.md)保留数据来源、单位、版本指纹与可用范围。
+最新 P0 见[类氦径向与屏蔽 QED、硅动态变分和全链计时](gw_feedback/README.md)。在[类氦能级修正与硅 GW–BSE](gw_p0/README.md)基础上，已分离两电子辐射项，核对两套 Ar 3p 测量，并在硅自洽的光学联络上计算投影动态屏蔽变分。强场屏蔽自能、独立线位与激子谱网格仍有缺口。[动态矩阵 Dyson](gw_dyson/README.md)、[相对论 GW–BSE 与非吸收谱实算](nist_causal/README.md)和[前轮逐线实验验收](nist_poles/README.md)保留原始协议。[实验谱库](experimental_spectra/README.md)保留数据来源、单位、版本指纹与可用范围。
 
 状态：2026-12-29 立项，2026-12-30 增补[非局域与多次散射实算](excited_chain/README.md)、[Cu K 边晶体与损失验证](cu_k_solid/README.md)及[第二梯队实验对照](spectra_tier2/README.md)。
 2026-12-31 更新见[非吸收谱实验复核](non_xas/README.md)。新增分子 XPS、原子 Kα 发射、薄膜 RIXS、硅光学、Ne 强场及宽度的实测或外码对照，复验 Cu 和 hBN 的 EELS。各自保留未过门的物理量。后文立项时的缺测判断以这些分项新证据为准。
