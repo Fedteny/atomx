@@ -1,0 +1,2261 @@
+{
+  "timing": {
+    "wall_s": 108.54951503203483,
+    "worker_cpu_s": 342.964266,
+    "worker_peak_MiB": 548.80078125,
+    "rss_bound_MiB": 2298.078125,
+    "load_1min": [
+      11.794921875,
+      18.85986328125
+    ]
+  },
+  "source_sha256": {
+    "xps.py": "e979bda9589a34f6c82d06153b99d750333735a69a3f32084485bb17936b73a9",
+    "tier2_xps_core65.py": "856f5a73886e7d315f50587a77b7114da2cc3677b978409442cd28a4d2c6fe39",
+    "tier2_xps_basis.py": "b5a8bfaf2625b764f3163d4005da7ff700ef115719c914eff8f58f024e869f1f",
+    "constants.py": "85e55d5b2f87ac120faf68c66a9e5f945548f35629f8b235a99fc1ae2015ac9d",
+    "pyscf_adapter.py": "95365bd5839b54183d2b3c3ed09d2e233a6db6b4b7cc4e34745a359c8d21f179",
+    "p0_spin.py": "3f556f731a0bd4f9f9ec5852deb26a143583b5ad1075bdf5232a3b9fc2148bb2",
+    "previous_spin.json": "9cf6a723886fd02faf54e67af7180cccab793a39921361c914936c573f3b6c8d"
+  },
+  "geometry_sha256": "6a3c1b39cb30dab0cd4160df2978fa4faa8e5225fc89c8e02c42f8025489add9",
+  "pyscf": "2.14.0",
+  "HARTREE_EV": 27.211386245981167,
+  "runs": {
+    "heavy_s": {
+      "ozone": {
+        "initial": {
+          "n_electrons": 24,
+          "trace_DS": 24.00000000000002,
+          "energy_Ha": -224.50989052552393,
+          "occupation": [
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0
+          ],
+          "gradient_Ha": 4.3599693169467e-09,
+          "orthogonality": 1.8173772475634777e-13,
+          "cycles": 17,
+          "nao": 111,
+          "projectors": {
+            "virtual": {
+              "minimum": 0.999862688470529,
+              "gap": 0.9755529102970733
+            },
+            "two_s": {
+              "minimum": 0.9407215773857007,
+              "gap": 0.9407215773857007
+            }
+          },
+          "cas": {
+            "2p": {
+              "energy_Ha": -224.71333936854165,
+              "reference_Ha": -224.50989052552393,
+              "correlation_eV": -5.5361250486532985,
+              "dimension": 7056,
+              "orbitals": 9,
+              "electrons": [
+                6,
+                6
+              ],
+              "fixed_1s": null,
+              "reference_weight": 0.8082511090310156,
+              "s2": 5.425236672914288e-20,
+              "spin_residual": 5.705385482448642e-10,
+              "residual_Ha": 5.80723782302064e-10,
+              "norm_error": 3.3306690738754696e-16,
+              "calls": 36,
+              "solve_wall_s": 0.1102728130063042
+            },
+            "2s2p": {
+              "energy_Ha": -224.73445540753093,
+              "reference_Ha": -224.50989052552393,
+              "correlation_eV": -6.110721741575708,
+              "dimension": 48400,
+              "orbitals": 12,
+              "electrons": [
+                9,
+                9
+              ],
+              "fixed_1s": null,
+              "reference_weight": 0.811090330191661,
+              "s2": 4.325485871747938e-20,
+              "spin_residual": 5.731416439599623e-10,
+              "residual_Ha": 5.749373078926029e-10,
+              "norm_error": 3.3306690738754696e-16,
+              "calls": 37,
+              "solve_wall_s": 1.371284093009308
+            }
+          }
+        },
+        "sites": [
+          {
+            "n_electrons": 23,
+            "trace_DS": 23.000000000000014,
+            "energy_Ha": -204.37143112468465,
+            "occupation": [
+              1.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0
+            ],
+            "gradient_Ha": 9.283842117651526e-09,
+            "orthogonality": 1.7690514183783537e-13,
+            "cycles": 26,
+            "nao": 111,
+            "atom_index": 0,
+            "initial_weight": 0.9999992320040328,
+            "initial_gap": 0.9769049920711442,
+            "final_weight": 0.9999738157726408,
+            "overlap": 0.9994522517625969,
+            "frozen_Ha": -203.57613673628123,
+            "projectors": {
+              "virtual": {
+                "minimum": 0.9998592637559237,
+                "gap": 0.9633861701048533
+              },
+              "two_s": {
+                "minimum": 0.9604758207655273,
+                "gap": 0.9604758207655272
+              }
+            },
+            "cas": {
+              "2p": {
+                "frozen": {
+                  "energy_Ha": -204.29856937708,
+                  "reference_Ha": -203.57613673628123,
+                  "correlation_eV": -19.65839362547994,
+                  "dimension": 11592,
+                  "orbitals": 10,
+                  "electrons": [
+                    7,
+                    6
+                  ],
+                  "fixed_1s": 0.9999999999999981,
+                  "reference_weight": 0.3927709638820562,
+                  "s2": 0.75,
+                  "spin_residual": 5.651357492593201e-10,
+                  "residual_Ha": 7.145729238416768e-10,
+                  "norm_error": 3.3306690738754696e-16,
+                  "calls": 129,
+                  "solve_wall_s": 1.4917037019622512,
+                  "valence_triplet": 0.005067103529705245,
+                  "core_beta": 0.003378069019768954,
+                  "beta_removal_weight": 0.5496476078990076,
+                  "source_norm": 1.0000000000000306
+                },
+                "relaxed": {
+                  "energy_Ha": -204.63318560149534,
+                  "reference_Ha": -204.37143112468465,
+                  "correlation_eV": -7.122702170110511,
+                  "dimension": 11592,
+                  "orbitals": 10,
+                  "electrons": [
+                    7,
+                    6
+                  ],
+                  "fixed_1s": 0.9999999999999981,
+                  "reference_weight": 0.6530339802632209,
+                  "s2": 0.75,
+                  "spin_residual": 5.591543191429831e-10,
+                  "residual_Ha": 5.957851213844329e-10,
+                  "norm_error": 4.440892098500626e-16,
+                  "calls": 104,
+                  "solve_wall_s": 1.1647445890121162,
+                  "valence_triplet": 0.0061008237774758415,
+                  "core_beta": 0.004067215851779978,
+                  "beta_removal_weight": 0.6054662427241836,
+                  "source_norm": 0.8981686315131684
+                }
+              },
+              "2s2p": {
+                "frozen": {
+                  "energy_Ha": -204.34656545899787,
+                  "reference_Ha": -203.57613673628123,
+                  "correlation_eV": -20.964433548840542,
+                  "dimension": 81070,
+                  "orbitals": 13,
+                  "electrons": [
+                    10,
+                    9
+                  ],
+                  "fixed_1s": 1.0000000000000018,
+                  "reference_weight": 0.39677245491066093,
+                  "s2": 0.75,
+                  "spin_residual": 3.269955834422442e-10,
+                  "residual_Ha": 4.898148061469462e-10,
+                  "norm_error": 0.0,
+                  "calls": 72,
+                  "solve_wall_s": 12.025469646963757,
+                  "valence_triplet": 0.0070906937471897375,
+                  "core_beta": 0.004727129164774106,
+                  "beta_removal_weight": 0.5492212670211676,
+                  "source_norm": 1.000000000000035
+                },
+                "relaxed": {
+                  "energy_Ha": -204.6576494756579,
+                  "reference_Ha": -204.37143112468465,
+                  "correlation_eV": -7.788398099021108,
+                  "dimension": 81070,
+                  "orbitals": 13,
+                  "electrons": [
+                    10,
+                    9
+                  ],
+                  "fixed_1s": 0.9999999999999978,
+                  "reference_weight": 0.6561231410543072,
+                  "s2": 0.75,
+                  "spin_residual": 3.258383024170457e-10,
+                  "residual_Ha": 8.238688937714576e-10,
+                  "norm_error": 9.992007221626409e-16,
+                  "calls": 54,
+                  "solve_wall_s": 12.78648643399356,
+                  "valence_triplet": 0.008675576392310834,
+                  "core_beta": 0.005783717594880801,
+                  "valence_singlet_only": {
+                    "energy_Ha": -204.65180955473977,
+                    "reference_Ha": -204.37143112468465,
+                    "correlation_eV": -7.629485755271763,
+                    "dimension": 48400,
+                    "orbitals": 12,
+                    "electrons": [
+                      9,
+                      9
+                    ],
+                    "fixed_1s": null,
+                    "reference_weight": 0.660898978845709,
+                    "s2": 3.8414575820208395e-20,
+                    "spin_residual": 5.77644338589979e-10,
+                    "residual_Ha": 4.791622642423689e-10,
+                    "norm_error": 4.440892098500626e-16,
+                    "calls": 46,
+                    "solve_wall_s": 4.001358670007903
+                  },
+                  "beta_removal_weight": 0.5953189369229458,
+                  "source_norm": 0.9089528604489855
+                }
+              }
+            }
+          },
+          {
+            "n_electrons": 23,
+            "trace_DS": 23.00000000000001,
+            "energy_Ha": -204.6180651106763,
+            "occupation": [
+              1.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0
+            ],
+            "gradient_Ha": 2.118523242785914e-08,
+            "orthogonality": 1.6002862887716932e-13,
+            "cycles": 54,
+            "nao": 111,
+            "atom_index": 1,
+            "initial_weight": 0.999999315200706,
+            "initial_gap": 0.9782298798554815,
+            "final_weight": 0.9999930595380747,
+            "overlap": 0.999453127878329,
+            "frozen_Ha": -203.78608197168455,
+            "projectors": {
+              "virtual": {
+                "minimum": 0.999863165042675,
+                "gap": 0.9693905649368004
+              },
+              "two_s": {
+                "minimum": 0.9431020879917815,
+                "gap": 0.9431020879917813
+              }
+            },
+            "cas": {
+              "2p": {
+                "frozen": {
+                  "energy_Ha": -204.3995061340801,
+                  "reference_Ha": -203.78608197168455,
+                  "correlation_eV": -16.692121815562682,
+                  "dimension": 11592,
+                  "orbitals": 10,
+                  "electrons": [
+                    7,
+                    6
+                  ],
+                  "fixed_1s": 1.0000000000000007,
+                  "reference_weight": 0.4894081891427791,
+                  "s2": 0.75,
+                  "spin_residual": 5.671844669885417e-10,
+                  "residual_Ha": 5.810202959498653e-10,
+                  "norm_error": 2.220446049250313e-16,
+                  "calls": 65,
+                  "solve_wall_s": 0.8325541139929555,
+                  "valence_triplet": 0.009747652288435101,
+                  "core_beta": 0.006498434859808615,
+                  "beta_removal_weight": 0.43147167250140805,
+                  "source_norm": 1.000000000000028
+                },
+                "relaxed": {
+                  "energy_Ha": -204.80365044776835,
+                  "reference_Ha": -204.6180651106763,
+                  "correlation_eV": -5.050034289202387,
+                  "dimension": 11592,
+                  "orbitals": 10,
+                  "electrons": [
+                    7,
+                    6
+                  ],
+                  "fixed_1s": 1.0000000000000009,
+                  "reference_weight": 0.8149669900812907,
+                  "s2": 0.75,
+                  "spin_residual": 4.558507435067734e-10,
+                  "residual_Ha": 5.032599559344261e-10,
+                  "norm_error": 4.440892098500626e-16,
+                  "calls": 49,
+                  "solve_wall_s": 0.5772351709892973,
+                  "valence_triplet": 0.010690686124754139,
+                  "core_beta": 0.007127124085143927,
+                  "beta_removal_weight": 0.5011572616233879,
+                  "source_norm": 0.873511182162972
+                }
+              },
+              "2s2p": {
+                "frozen": {
+                  "energy_Ha": -204.43301211528927,
+                  "reference_Ha": -203.78608197168455,
+                  "correlation_eV": -17.603866011796107,
+                  "dimension": 81070,
+                  "orbitals": 13,
+                  "electrons": [
+                    10,
+                    9
+                  ],
+                  "fixed_1s": 1.0000000000000047,
+                  "reference_weight": 0.48613950943132,
+                  "s2": 0.75,
+                  "spin_residual": 5.134215760645332e-10,
+                  "residual_Ha": 6.871653691627518e-10,
+                  "norm_error": 2.220446049250313e-16,
+                  "calls": 70,
+                  "solve_wall_s": 11.711863663978875,
+                  "valence_triplet": 0.009303432545463942,
+                  "core_beta": 0.006202288364401482,
+                  "beta_removal_weight": 0.4342594497545107,
+                  "source_norm": 1.0000000000000324
+                },
+                "relaxed": {
+                  "energy_Ha": -204.82755178543124,
+                  "reference_Ha": -204.6180651106763,
+                  "correlation_eV": -5.700422820142952,
+                  "dimension": 81070,
+                  "orbitals": 13,
+                  "electrons": [
+                    10,
+                    9
+                  ],
+                  "fixed_1s": 0.9999999999999982,
+                  "reference_weight": 0.8109120747128518,
+                  "s2": 0.75,
+                  "spin_residual": 4.1453411039148863e-10,
+                  "residual_Ha": 8.472837740622859e-10,
+                  "norm_error": 1.2212453270876722e-15,
+                  "calls": 51,
+                  "solve_wall_s": 10.74612620100379,
+                  "valence_triplet": 0.010881366529152373,
+                  "core_beta": 0.007254244353296797,
+                  "valence_singlet_only": {
+                    "energy_Ha": -204.82377270584766,
+                    "reference_Ha": -204.6180651106763,
+                    "correlation_eV": -5.597588825939845,
+                    "dimension": 48400,
+                    "orbitals": 12,
+                    "electrons": [
+                      9,
+                      9
+                    ],
+                    "fixed_1s": null,
+                    "reference_weight": 0.8241649148614922,
+                    "s2": 1.3451530947825817e-20,
+                    "spin_residual": 3.874685931969779e-10,
+                    "residual_Ha": 7.591983217157747e-10,
+                    "norm_error": 2.220446049250313e-15,
+                    "calls": 44,
+                    "solve_wall_s": 3.700353118998464
+                  },
+                  "beta_removal_weight": 0.5017786185020657,
+                  "source_norm": 0.8754333792416956
+                }
+              }
+            }
+          },
+          {
+            "n_electrons": 23,
+            "trace_DS": 23.000000000000014,
+            "energy_Ha": -204.61806511067277,
+            "occupation": [
+              1.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0
+            ],
+            "gradient_Ha": 8.077551625054643e-08,
+            "orthogonality": 1.7831079193977259e-13,
+            "cycles": 41,
+            "nao": 111,
+            "atom_index": 2,
+            "initial_weight": 0.9999993152007058,
+            "initial_gap": 0.978229879855488,
+            "final_weight": 0.9999930595693376,
+            "overlap": 0.9994531278861704,
+            "frozen_Ha": -203.78608197166432,
+            "projectors": {
+              "virtual": {
+                "minimum": 0.9998631650426858,
+                "gap": 0.9693905649239906
+              },
+              "two_s": {
+                "minimum": 0.9431020880382162,
+                "gap": 0.9431020880382162
+              }
+            },
+            "cas": {
+              "2p": {
+                "frozen": {
+                  "energy_Ha": -204.3995061340753,
+                  "reference_Ha": -203.78608197166432,
+                  "correlation_eV": -16.692121815982635,
+                  "dimension": 11592,
+                  "orbitals": 10,
+                  "electrons": [
+                    7,
+                    6
+                  ],
+                  "fixed_1s": 1.0000000000000013,
+                  "reference_weight": 0.48940818913397616,
+                  "s2": 0.75,
+                  "spin_residual": 3.3493512430201867e-10,
+                  "residual_Ha": 6.252940617652257e-10,
+                  "norm_error": 6.661338147750939e-16,
+                  "calls": 66,
+                  "solve_wall_s": 1.5765101009747013,
+                  "valence_triplet": 0.00974765233567514,
+                  "core_beta": 0.0064984348904802485,
+                  "beta_removal_weight": 0.4314716721727803,
+                  "source_norm": 1.0000000000000324
+                },
+                "relaxed": {
+                  "energy_Ha": -204.80365044780126,
+                  "reference_Ha": -204.61806511067277,
+                  "correlation_eV": -5.050034290193878,
+                  "dimension": 11592,
+                  "orbitals": 10,
+                  "electrons": [
+                    7,
+                    6
+                  ],
+                  "fixed_1s": 1.0000000000000002,
+                  "reference_weight": 0.8149669898379794,
+                  "s2": 0.75,
+                  "spin_residual": 3.261297738964848e-10,
+                  "residual_Ha": 4.895705877019897e-10,
+                  "norm_error": 0.0,
+                  "calls": 48,
+                  "solve_wall_s": 0.9856019869912416,
+                  "valence_triplet": 0.010690686126694524,
+                  "core_beta": 0.0071271240849118764,
+                  "beta_removal_weight": 0.5011572612942444,
+                  "source_norm": 0.8735111821972766
+                }
+              },
+              "2s2p": {
+                "frozen": {
+                  "energy_Ha": -204.43301211528436,
+                  "reference_Ha": -203.78608197166432,
+                  "correlation_eV": -17.60386601221297,
+                  "dimension": 81070,
+                  "orbitals": 13,
+                  "electrons": [
+                    10,
+                    9
+                  ],
+                  "fixed_1s": 0.9999999999999973,
+                  "reference_weight": 0.48613950942355727,
+                  "s2": 0.75,
+                  "spin_residual": 3.913735721792006e-10,
+                  "residual_Ha": 7.239161110362801e-10,
+                  "norm_error": 1.1102230246251565e-16,
+                  "calls": 70,
+                  "solve_wall_s": 23.160671861027367,
+                  "valence_triplet": 0.00930343254589167,
+                  "core_beta": 0.006202288363772034,
+                  "beta_removal_weight": 0.43425944975438163,
+                  "source_norm": 1.0000000000000364
+                },
+                "relaxed": {
+                  "energy_Ha": -204.82755178545312,
+                  "reference_Ha": -204.61806511067277,
+                  "correlation_eV": -5.700422820834366,
+                  "dimension": 81070,
+                  "orbitals": 13,
+                  "electrons": [
+                    10,
+                    9
+                  ],
+                  "fixed_1s": 0.9999999999999978,
+                  "reference_weight": 0.8109120744727975,
+                  "s2": 0.75,
+                  "spin_residual": 3.484033765119164e-10,
+                  "residual_Ha": 8.575802189218965e-10,
+                  "norm_error": 1.3322676295501878e-15,
+                  "calls": 51,
+                  "solve_wall_s": 17.610635503951926,
+                  "valence_triplet": 0.01088136651932368,
+                  "core_beta": 0.007254244346276593,
+                  "valence_singlet_only": {
+                    "energy_Ha": -204.8237727058714,
+                    "reference_Ha": -204.61806511067277,
+                    "correlation_eV": -5.59758882668153,
+                    "dimension": 48400,
+                    "orbitals": 12,
+                    "electrons": [
+                      9,
+                      9
+                    ],
+                    "fixed_1s": null,
+                    "reference_weight": 0.8241649146097262,
+                    "s2": 1.0742751731074941e-20,
+                    "spin_residual": 3.0046053807623405e-10,
+                    "residual_Ha": 7.519406623343479e-10,
+                    "norm_error": 1.1102230246251565e-16,
+                    "calls": 44,
+                    "solve_wall_s": 4.382577532960568
+                  },
+                  "beta_removal_weight": 0.5017786185590087,
+                  "source_norm": 0.8754333792702322
+                }
+              }
+            }
+          }
+        ]
+      },
+      "nitrogen": {
+        "initial": {
+          "n_electrons": 14,
+          "trace_DS": 14.000000000000004,
+          "energy_Ha": -109.0463048146512,
+          "occupation": [
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0
+          ],
+          "gradient_Ha": 1.5241880740934937e-09,
+          "orthogonality": 5.864198016070077e-13,
+          "cycles": 10,
+          "nao": 74,
+          "projectors": {
+            "virtual": {
+              "minimum": 0.9998204627218255,
+              "gap": 0.9532000781391166
+            },
+            "two_s": {
+              "minimum": 0.9330560967028872,
+              "gap": 0.9330560967028872
+            }
+          },
+          "cas": {
+            "2p": {
+              "energy_Ha": -109.16627490417062,
+              "reference_Ha": -109.0463048146512,
+              "correlation_eV": -3.2645524438780624,
+              "dimension": 400,
+              "orbitals": 6,
+              "electrons": [
+                3,
+                3
+              ],
+              "fixed_1s": null,
+              "reference_weight": 0.9324250546417365,
+              "s2": 1.4161499704072975e-22,
+              "spin_residual": 2.914945672409919e-11,
+              "residual_Ha": 4.0682869943296684e-10,
+              "norm_error": 2.220446049250313e-16,
+              "calls": 13,
+              "solve_wall_s": 0.011455794039648026
+            },
+            "2s2p": {
+              "energy_Ha": -109.1865990316604,
+              "reference_Ha": -109.0463048146512,
+              "correlation_eV": -3.8176001271152007,
+              "dimension": 3136,
+              "orbitals": 8,
+              "electrons": [
+                5,
+                5
+              ],
+              "fixed_1s": null,
+              "reference_weight": 0.9242806136436454,
+              "s2": 2.5450253243434353e-22,
+              "spin_residual": 3.907704460451504e-11,
+              "residual_Ha": 7.32376087811826e-10,
+              "norm_error": 4.440892098500626e-16,
+              "calls": 16,
+              "solve_wall_s": 0.02685136499349028
+            }
+          }
+        },
+        "sites": [
+          {
+            "n_electrons": 13,
+            "trace_DS": 13.000000000000005,
+            "energy_Ha": -93.95806110185923,
+            "occupation": [
+              1.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0
+            ],
+            "gradient_Ha": 1.4070194715492334e-08,
+            "orthogonality": 7.592815265411446e-13,
+            "cycles": 15,
+            "nao": 74,
+            "atom_index": 0,
+            "initial_weight": 0.9999996389893684,
+            "initial_gap": 0.9092411184380143,
+            "final_weight": 0.9999724625188563,
+            "overlap": 0.999267828154846,
+            "frozen_Ha": -93.35392902629904,
+            "projectors": {
+              "virtual": {
+                "minimum": 0.9998179163753294,
+                "gap": 0.933835624818569
+              },
+              "two_s": {
+                "minimum": 0.9370906990600208,
+                "gap": 0.9370906990600206
+              }
+            },
+            "cas": {
+              "2p": {
+                "frozen": {
+                  "energy_Ha": -93.71041258433414,
+                  "reference_Ha": -93.35392902629904,
+                  "correlation_eV": -9.700411788034598,
+                  "dimension": 625,
+                  "orbitals": 7,
+                  "electrons": [
+                    4,
+                    3
+                  ],
+                  "fixed_1s": 0.9999999999999999,
+                  "reference_weight": 0.7815529938829051,
+                  "s2": 0.75,
+                  "spin_residual": 4.713429524947759e-10,
+                  "residual_Ha": 7.139993310611476e-10,
+                  "norm_error": 0.0,
+                  "calls": 24,
+                  "solve_wall_s": 0.029376164020504802,
+                  "valence_triplet": 0.011060004013289366,
+                  "core_beta": 0.0073733360085197885,
+                  "beta_removal_weight": 0.7746867463155908,
+                  "source_norm": 1.0000000000000036
+                },
+                "relaxed": {
+                  "energy_Ha": -94.08946254268108,
+                  "reference_Ha": -93.95806110185923,
+                  "correlation_eV": -3.5756153594817133,
+                  "dimension": 625,
+                  "orbitals": 7,
+                  "electrons": [
+                    4,
+                    3
+                  ],
+                  "fixed_1s": 1.000000000000001,
+                  "reference_weight": 0.9150925041747702,
+                  "s2": 0.75,
+                  "spin_residual": 3.2299429490154446e-10,
+                  "residual_Ha": 8.704366981370135e-10,
+                  "norm_error": 6.661338147750939e-16,
+                  "calls": 19,
+                  "solve_wall_s": 0.02372739603742957,
+                  "valence_triplet": 0.01321735159924315,
+                  "core_beta": 0.008811567732661398,
+                  "beta_removal_weight": 0.7222283409449978,
+                  "source_norm": 0.8657292872499718
+                }
+              },
+              "2s2p": {
+                "frozen": {
+                  "energy_Ha": -93.74579664370329,
+                  "reference_Ha": -93.35392902629904,
+                  "correlation_eV": -10.663261094479271,
+                  "dimension": 5096,
+                  "orbitals": 9,
+                  "electrons": [
+                    6,
+                    5
+                  ],
+                  "fixed_1s": 0.9999999999999983,
+                  "reference_weight": 0.7640403582135997,
+                  "s2": 0.75,
+                  "spin_residual": 3.203454767526057e-10,
+                  "residual_Ha": 8.711170552200582e-10,
+                  "norm_error": 6.661338147750939e-16,
+                  "calls": 29,
+                  "solve_wall_s": 0.38051091897068545,
+                  "valence_triplet": 0.01226838950013205,
+                  "core_beta": 0.008178926333912973,
+                  "beta_removal_weight": 0.7698632937577274,
+                  "source_norm": 1.000000000000008
+                },
+                "relaxed": {
+                  "energy_Ha": -94.11395525500811,
+                  "reference_Ha": -93.95806110185923,
+                  "correlation_eV": -4.242096014824273,
+                  "dimension": 5096,
+                  "orbitals": 9,
+                  "electrons": [
+                    6,
+                    5
+                  ],
+                  "fixed_1s": 0.9999999999999988,
+                  "reference_weight": 0.9020314459489364,
+                  "s2": 0.75,
+                  "spin_residual": 1.8240191873692533e-10,
+                  "residual_Ha": 3.22176402155424e-10,
+                  "norm_error": 7.771561172376096e-16,
+                  "calls": 25,
+                  "solve_wall_s": 0.36853161797625944,
+                  "valence_triplet": 0.014640745730402251,
+                  "core_beta": 0.009760497153038656,
+                  "valence_singlet_only": {
+                    "energy_Ha": -94.10751098261883,
+                    "reference_Ha": -93.95806110185923,
+                    "correlation_eV": -4.066738429765428,
+                    "dimension": 3136,
+                    "orbitals": 8,
+                    "electrons": [
+                      5,
+                      5
+                    ],
+                    "fixed_1s": null,
+                    "reference_weight": 0.916684064387324,
+                    "s2": 1.2573761253400817e-20,
+                    "spin_residual": 2.746680961161767e-10,
+                    "residual_Ha": 6.324360254000373e-10,
+                    "norm_error": 2.220446049250313e-16,
+                    "calls": 20,
+                    "solve_wall_s": 0.0991992789786309
+                  },
+                  "beta_removal_weight": 0.7180393616137671,
+                  "source_norm": 0.8691737353309305
+                }
+              }
+            }
+          },
+          {
+            "n_electrons": 13,
+            "trace_DS": 13.000000000000002,
+            "energy_Ha": -93.95806110187506,
+            "occupation": [
+              1.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0
+            ],
+            "gradient_Ha": 1.4017463328224103e-08,
+            "orthogonality": 5.56776846849516e-13,
+            "cycles": 15,
+            "nao": 74,
+            "atom_index": 1,
+            "initial_weight": 0.9999996389893699,
+            "initial_gap": 0.909241118437979,
+            "final_weight": 0.9999724625186588,
+            "overlap": 0.9992678281547915,
+            "frozen_Ha": -93.35392902640766,
+            "projectors": {
+              "virtual": {
+                "minimum": 0.9998179163753197,
+                "gap": 0.933835624818234
+              },
+              "two_s": {
+                "minimum": 0.9370906990606831,
+                "gap": 0.9370906990606829
+              }
+            },
+            "cas": {
+              "2p": {
+                "frozen": {
+                  "energy_Ha": -93.71041258435454,
+                  "reference_Ha": -93.35392902640766,
+                  "correlation_eV": -9.70041178563437,
+                  "dimension": 625,
+                  "orbitals": 7,
+                  "electrons": [
+                    4,
+                    3
+                  ],
+                  "fixed_1s": 0.9999999999999997,
+                  "reference_weight": 0.7815529939346925,
+                  "s2": 0.75,
+                  "spin_residual": 5.242142868228706e-10,
+                  "residual_Ha": 7.187910979377848e-10,
+                  "norm_error": 4.440892098500626e-16,
+                  "calls": 24,
+                  "solve_wall_s": 0.09697752102511004,
+                  "valence_triplet": 0.011060004012992238,
+                  "core_beta": 0.0073733360054901165,
+                  "beta_removal_weight": 0.7746867461119705,
+                  "source_norm": 1.0000000000000004
+                },
+                "relaxed": {
+                  "energy_Ha": -94.08946254269426,
+                  "reference_Ha": -93.95806110187506,
+                  "correlation_eV": -3.5756153594097873,
+                  "dimension": 625,
+                  "orbitals": 7,
+                  "electrons": [
+                    4,
+                    3
+                  ],
+                  "fixed_1s": 0.9999999999999997,
+                  "reference_weight": 0.9150925041689707,
+                  "s2": 0.75,
+                  "spin_residual": 7.221901676648544e-10,
+                  "residual_Ha": 4.098712778371488e-10,
+                  "norm_error": 4.440892098500626e-16,
+                  "calls": 20,
+                  "solve_wall_s": 0.06675577396526933,
+                  "valence_triplet": 0.013217351599461264,
+                  "core_beta": 0.008811567730407093,
+                  "beta_removal_weight": 0.7222283407802621,
+                  "source_norm": 0.8657292872558313
+                }
+              },
+              "2s2p": {
+                "frozen": {
+                  "energy_Ha": -93.74579664372297,
+                  "reference_Ha": -93.35392902640766,
+                  "correlation_eV": -10.66326109205932,
+                  "dimension": 5096,
+                  "orbitals": 9,
+                  "electrons": [
+                    6,
+                    5
+                  ],
+                  "fixed_1s": 0.9999999999999983,
+                  "reference_weight": 0.7640403582648276,
+                  "s2": 0.75,
+                  "spin_residual": 1.910376545873526e-10,
+                  "residual_Ha": 8.88796108130333e-10,
+                  "norm_error": 2.220446049250313e-16,
+                  "calls": 29,
+                  "solve_wall_s": 0.4927882089978084,
+                  "valence_triplet": 0.012268389499874842,
+                  "core_beta": 0.00817892633229792,
+                  "beta_removal_weight": 0.7698632937653593,
+                  "source_norm": 1.0000000000000053
+                },
+                "relaxed": {
+                  "energy_Ha": -94.1139552550212,
+                  "reference_Ha": -93.95806110187506,
+                  "correlation_eV": -4.24209601474964,
+                  "dimension": 5096,
+                  "orbitals": 9,
+                  "electrons": [
+                    6,
+                    5
+                  ],
+                  "fixed_1s": 0.9999999999999968,
+                  "reference_weight": 0.902031445951056,
+                  "s2": 0.75,
+                  "spin_residual": 1.015830705394141e-10,
+                  "residual_Ha": 3.2611931331995586e-10,
+                  "norm_error": 0.0,
+                  "calls": 25,
+                  "solve_wall_s": 0.34182427503401414,
+                  "valence_triplet": 0.014640745730002923,
+                  "core_beta": 0.009760497153863979,
+                  "valence_singlet_only": {
+                    "energy_Ha": -94.10751098263195,
+                    "reference_Ha": -93.95806110187506,
+                    "correlation_eV": -4.0667384296915685,
+                    "dimension": 3136,
+                    "orbitals": 8,
+                    "electrons": [
+                      5,
+                      5
+                    ],
+                    "fixed_1s": null,
+                    "reference_weight": 0.9166840643889709,
+                    "s2": 9.699592362269436e-21,
+                    "spin_residual": 2.412416985734039e-10,
+                    "residual_Ha": 6.471381730357728e-10,
+                    "norm_error": 4.440892098500626e-16,
+                    "calls": 20,
+                    "solve_wall_s": 0.10296233295230195
+                  },
+                  "beta_removal_weight": 0.7180393616196452,
+                  "source_norm": 0.8691737353337714
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "uncontracted": {
+      "ozone": {
+        "initial": {
+          "n_electrons": 24,
+          "trace_DS": 24.00000000000001,
+          "energy_Ha": -224.51048195196233,
+          "occupation": [
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0
+          ],
+          "gradient_Ha": 5.067605878456645e-09,
+          "orthogonality": 1.2953524127268454e-13,
+          "cycles": 17,
+          "nao": 138,
+          "projectors": {
+            "virtual": {
+              "minimum": 0.9998633461463917,
+              "gap": 0.9755777075021445
+            },
+            "two_s": {
+              "minimum": 0.9405968372728841,
+              "gap": 0.940596837272884
+            }
+          },
+          "cas": {
+            "2p": {
+              "energy_Ha": -224.71384211114696,
+              "reference_Ha": -224.51048195196233,
+              "correlation_eV": -5.533711838617083,
+              "dimension": 7056,
+              "orbitals": 9,
+              "electrons": [
+                6,
+                6
+              ],
+              "fixed_1s": null,
+              "reference_weight": 0.8083276632225428,
+              "s2": 2.0901996606343696e-20,
+              "spin_residual": 3.541355484626235e-10,
+              "residual_Ha": 7.383436781846487e-10,
+              "norm_error": 4.440892098500626e-16,
+              "calls": 36,
+              "solve_wall_s": 0.11506596801336855
+            },
+            "2s2p": {
+              "energy_Ha": -224.7349706445994,
+              "reference_Ha": -224.51048195196233,
+              "correlation_eV": -6.108648523202574,
+              "dimension": 48400,
+              "orbitals": 12,
+              "electrons": [
+                9,
+                9
+              ],
+              "fixed_1s": null,
+              "reference_weight": 0.8111570915498878,
+              "s2": 5.4160248172200636e-20,
+              "spin_residual": 6.029570580791182e-10,
+              "residual_Ha": 5.843800645556528e-10,
+              "norm_error": 4.440892098500626e-16,
+              "calls": 37,
+              "solve_wall_s": 1.3307942899991758
+            }
+          }
+        },
+        "sites": [
+          {
+            "n_electrons": 23,
+            "trace_DS": 23.000000000000018,
+            "energy_Ha": -204.38427370955384,
+            "occupation": [
+              1.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0
+            ],
+            "gradient_Ha": 7.558552992011556e-09,
+            "orthogonality": 7.124713587931578e-14,
+            "cycles": 19,
+            "nao": 138,
+            "atom_index": 0,
+            "initial_weight": 0.9999995453931505,
+            "initial_gap": 0.9760118243502214,
+            "final_weight": 0.9999745087466876,
+            "overlap": 0.9994605833236442,
+            "frozen_Ha": -203.57702411247658,
+            "projectors": {
+              "virtual": {
+                "minimum": 0.9998598234640625,
+                "gap": 0.9634784084785519
+              },
+              "two_s": {
+                "minimum": 0.9601560728643211,
+                "gap": 0.960156072864321
+              }
+            },
+            "cas": {
+              "2p": {
+                "frozen": {
+                  "energy_Ha": -204.2989616793076,
+                  "reference_Ha": -203.57702411247658,
+                  "correlation_eV": -19.644921976523015,
+                  "dimension": 11592,
+                  "orbitals": 10,
+                  "electrons": [
+                    7,
+                    6
+                  ],
+                  "fixed_1s": 0.9999999999999982,
+                  "reference_weight": 0.3933170964492336,
+                  "s2": 0.75,
+                  "spin_residual": 5.869342629095057e-10,
+                  "residual_Ha": 6.726273348412311e-10,
+                  "norm_error": 0.0,
+                  "calls": 119,
+                  "solve_wall_s": 1.4015429510036483,
+                  "valence_triplet": 0.00504666044912414,
+                  "core_beta": 0.003364440299490474,
+                  "beta_removal_weight": 0.5501408586590608,
+                  "source_norm": 1.0000000000000213
+                },
+                "relaxed": {
+                  "energy_Ha": -204.64575539839785,
+                  "reference_Ha": -204.38427370955384,
+                  "correlation_eV": -7.115279231385945,
+                  "dimension": 11592,
+                  "orbitals": 10,
+                  "electrons": [
+                    7,
+                    6
+                  ],
+                  "fixed_1s": 0.9999999999999933,
+                  "reference_weight": 0.6536820535451813,
+                  "s2": 0.75,
+                  "spin_residual": 5.861385786137899e-10,
+                  "residual_Ha": 5.739899459647646e-10,
+                  "norm_error": 2.220446049250313e-16,
+                  "calls": 96,
+                  "solve_wall_s": 1.1041944529861212,
+                  "valence_triplet": 0.006323931047799862,
+                  "core_beta": 0.004215954031960153,
+                  "beta_removal_weight": 0.6039414774888174,
+                  "source_norm": 0.8987335101167738
+                }
+              },
+              "2s2p": {
+                "frozen": {
+                  "energy_Ha": -204.3469223304255,
+                  "reference_Ha": -203.57702411247658,
+                  "correlation_eV": -20.949997778701057,
+                  "dimension": 81070,
+                  "orbitals": 13,
+                  "electrons": [
+                    10,
+                    9
+                  ],
+                  "fixed_1s": 0.9999999999999962,
+                  "reference_weight": 0.3973354710412286,
+                  "s2": 0.75,
+                  "spin_residual": 5.116987409446476e-10,
+                  "residual_Ha": 5.991811188342498e-10,
+                  "norm_error": 2.220446049250313e-16,
+                  "calls": 71,
+                  "solve_wall_s": 11.746252476004884,
+                  "valence_triplet": 0.007070399926259004,
+                  "core_beta": 0.004713599950839792,
+                  "beta_removal_weight": 0.5497241733096814,
+                  "source_norm": 1.0000000000000253
+                },
+                "relaxed": {
+                  "energy_Ha": -204.67029096413205,
+                  "reference_Ha": -204.38427370955384,
+                  "correlation_eV": -7.7829259873428525,
+                  "dimension": 81070,
+                  "orbitals": 13,
+                  "electrons": [
+                    10,
+                    9
+                  ],
+                  "fixed_1s": 0.9999999999999981,
+                  "reference_weight": 0.6566650207049404,
+                  "s2": 0.75,
+                  "spin_residual": 4.0572369959248147e-10,
+                  "residual_Ha": 8.090309733258335e-10,
+                  "norm_error": 2.220446049250313e-16,
+                  "calls": 54,
+                  "solve_wall_s": 22.235944312007632,
+                  "valence_triplet": 0.008927005212249962,
+                  "core_beta": 0.005951336807854937,
+                  "valence_singlet_only": {
+                    "energy_Ha": -204.66427608689497,
+                    "reference_Ha": -204.38427370955384,
+                    "correlation_eV": -7.619252839622562,
+                    "dimension": 48400,
+                    "orbitals": 12,
+                    "electrons": [
+                      9,
+                      9
+                    ],
+                    "fixed_1s": null,
+                    "reference_weight": 0.6615967575537778,
+                    "s2": 3.3502102431343333e-20,
+                    "spin_residual": 5.036991688193267e-10,
+                    "residual_Ha": 4.53054976008704e-10,
+                    "norm_error": 2.220446049250313e-16,
+                    "calls": 46,
+                    "solve_wall_s": 3.791045733029023
+                  },
+                  "beta_removal_weight": 0.593894854831842,
+                  "source_norm": 0.9092180201687764
+                }
+              }
+            }
+          },
+          {
+            "n_electrons": 23,
+            "trace_DS": 23.000000000000014,
+            "energy_Ha": -204.6340307012972,
+            "occupation": [
+              1.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0
+            ],
+            "gradient_Ha": 1.1895208755290116e-07,
+            "orthogonality": 1.3529362266113788e-13,
+            "cycles": 63,
+            "nao": 138,
+            "atom_index": 1,
+            "initial_weight": 0.9999996992184625,
+            "initial_gap": 0.9777140717282004,
+            "final_weight": 0.9999936147297649,
+            "overlap": 0.999462352900023,
+            "frozen_Ha": -203.78779741530974,
+            "projectors": {
+              "virtual": {
+                "minimum": 0.9998639122113369,
+                "gap": 0.9694734759414277
+              },
+              "two_s": {
+                "minimum": 0.9427937703345849,
+                "gap": 0.9427937703345847
+              }
+            },
+            "cas": {
+              "2p": {
+                "frozen": {
+                  "energy_Ha": -204.40099527003758,
+                  "reference_Ha": -203.78779741530974,
+                  "correlation_eV": -16.6859636702064,
+                  "dimension": 11592,
+                  "orbitals": 10,
+                  "electrons": [
+                    7,
+                    6
+                  ],
+                  "fixed_1s": 0.9999999999999989,
+                  "reference_weight": 0.48964331786803816,
+                  "s2": 0.75,
+                  "spin_residual": 3.2379824255816903e-10,
+                  "residual_Ha": 6.285075396929546e-10,
+                  "norm_error": 2.220446049250313e-16,
+                  "calls": 67,
+                  "solve_wall_s": 0.8212500259978697,
+                  "valence_triplet": 0.00970042206550202,
+                  "core_beta": 0.006466948043801194,
+                  "beta_removal_weight": 0.43169092499647294,
+                  "source_norm": 1.00000000000002
+                },
+                "relaxed": {
+                  "energy_Ha": -204.81909691692132,
+                  "reference_Ha": -204.6340307012972,
+                  "correlation_eV": -5.035908274429923,
+                  "dimension": 11592,
+                  "orbitals": 10,
+                  "electrons": [
+                    7,
+                    6
+                  ],
+                  "fixed_1s": 1.0000000000000002,
+                  "reference_weight": 0.8155426638127554,
+                  "s2": 0.75,
+                  "spin_residual": 3.297431801640856e-10,
+                  "residual_Ha": 5.460829487591005e-10,
+                  "norm_error": 2.220446049250313e-16,
+                  "calls": 49,
+                  "solve_wall_s": 0.5277621350251138,
+                  "valence_triplet": 0.01101136874488742,
+                  "core_beta": 0.007340912496549794,
+                  "beta_removal_weight": 0.49805900635045564,
+                  "source_norm": 0.8730222976816946
+                }
+              },
+              "2s2p": {
+                "frozen": {
+                  "energy_Ha": -204.43448306048717,
+                  "reference_Ha": -203.78779741530974,
+                  "correlation_eV": -17.597212870654513,
+                  "dimension": 81070,
+                  "orbitals": 13,
+                  "electrons": [
+                    10,
+                    9
+                  ],
+                  "fixed_1s": 0.9999999999999925,
+                  "reference_weight": 0.48638458117647426,
+                  "s2": 0.75,
+                  "spin_residual": 4.4148799773236927e-10,
+                  "residual_Ha": 7.210131297163333e-10,
+                  "norm_error": 8.881784197001252e-16,
+                  "calls": 70,
+                  "solve_wall_s": 13.84332333796192,
+                  "valence_triplet": 0.009262144951937272,
+                  "core_beta": 0.00617476330202088,
+                  "beta_removal_weight": 0.4344900114823921,
+                  "source_norm": 1.0000000000000249
+                },
+                "relaxed": {
+                  "energy_Ha": -204.84302550504947,
+                  "reference_Ha": -204.6340307012972,
+                  "correlation_eV": -5.687038328305829,
+                  "dimension": 81070,
+                  "orbitals": 13,
+                  "electrons": [
+                    10,
+                    9
+                  ],
+                  "fixed_1s": 1.0000000000000013,
+                  "reference_weight": 0.81147956968762,
+                  "s2": 0.75,
+                  "spin_residual": 3.050168534550446e-10,
+                  "residual_Ha": 7.732813970483606e-10,
+                  "norm_error": 6.661338147750939e-16,
+                  "calls": 51,
+                  "solve_wall_s": 9.382966731966008,
+                  "valence_triplet": 0.011182039157746442,
+                  "core_beta": 0.007454692771621041,
+                  "valence_singlet_only": {
+                    "energy_Ha": -204.83911262495712,
+                    "reference_Ha": -204.6340307012972,
+                    "correlation_eV": -5.580563436778857,
+                    "dimension": 48400,
+                    "orbitals": 12,
+                    "electrons": [
+                      9,
+                      9
+                    ],
+                    "fixed_1s": null,
+                    "reference_weight": 0.8252120674032964,
+                    "s2": 8.325229704541565e-21,
+                    "spin_residual": 2.552742832783214e-10,
+                    "residual_Ha": 6.877293237210479e-10,
+                    "norm_error": 1.1102230246251565e-15,
+                    "calls": 44,
+                    "solve_wall_s": 1.4524891640176065
+                  },
+                  "beta_removal_weight": 0.4987622822233067,
+                  "source_norm": 0.8747920770846677
+                }
+              }
+            }
+          },
+          {
+            "n_electrons": 23,
+            "trace_DS": 23.000000000000014,
+            "energy_Ha": -204.63403070129402,
+            "occupation": [
+              1.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0
+            ],
+            "gradient_Ha": 1.2008723008103127e-07,
+            "orthogonality": 1.3446101788233297e-13,
+            "cycles": 63,
+            "nao": 138,
+            "atom_index": 2,
+            "initial_weight": 0.9999996992184629,
+            "initial_gap": 0.9777140717282036,
+            "final_weight": 0.9999936147315985,
+            "overlap": 0.9994623529003862,
+            "frozen_Ha": -203.78779741528422,
+            "projectors": {
+              "virtual": {
+                "minimum": 0.9998639122113337,
+                "gap": 0.969473475942149
+              },
+              "two_s": {
+                "minimum": 0.9427937703361494,
+                "gap": 0.9427937703361493
+              }
+            },
+            "cas": {
+              "2p": {
+                "frozen": {
+                  "energy_Ha": -204.400995270032,
+                  "reference_Ha": -203.78779741528422,
+                  "correlation_eV": -16.685963670749324,
+                  "dimension": 11592,
+                  "orbitals": 10,
+                  "electrons": [
+                    7,
+                    6
+                  ],
+                  "fixed_1s": 0.9999999999999997,
+                  "reference_weight": 0.48964331787885096,
+                  "s2": 0.75,
+                  "spin_residual": 5.020014261978034e-10,
+                  "residual_Ha": 7.627448200097607e-10,
+                  "norm_error": 4.440892098500626e-16,
+                  "calls": 66,
+                  "solve_wall_s": 0.7391560300020501,
+                  "valence_triplet": 0.009700422052302742,
+                  "core_beta": 0.006466948034997175,
+                  "beta_removal_weight": 0.43169092551977534,
+                  "source_norm": 1.000000000000019
+                },
+                "relaxed": {
+                  "energy_Ha": -204.81909691692022,
+                  "reference_Ha": -204.63403070129402,
+                  "correlation_eV": -5.035908274486381,
+                  "dimension": 11592,
+                  "orbitals": 10,
+                  "electrons": [
+                    7,
+                    6
+                  ],
+                  "fixed_1s": 0.9999999999999974,
+                  "reference_weight": 0.81554266383889,
+                  "s2": 0.75,
+                  "spin_residual": 5.796627180960188e-10,
+                  "residual_Ha": 5.029501456350521e-10,
+                  "norm_error": 5.551115123125783e-16,
+                  "calls": 47,
+                  "solve_wall_s": 0.5142503850511275,
+                  "valence_triplet": 0.011011368741473217,
+                  "core_beta": 0.007340912495415536,
+                  "beta_removal_weight": 0.49805900672833475,
+                  "source_norm": 0.8730222976766537
+                }
+              },
+              "2s2p": {
+                "frozen": {
+                  "energy_Ha": -204.43448306048145,
+                  "reference_Ha": -203.78779741528422,
+                  "correlation_eV": -17.59721287119357,
+                  "dimension": 81070,
+                  "orbitals": 13,
+                  "electrons": [
+                    10,
+                    9
+                  ],
+                  "fixed_1s": 1.0000000000000002,
+                  "reference_weight": 0.48638458116370353,
+                  "s2": 0.75,
+                  "spin_residual": 5.201141548107139e-10,
+                  "residual_Ha": 6.383579696029698e-10,
+                  "norm_error": 1.1102230246251565e-15,
+                  "calls": 70,
+                  "solve_wall_s": 11.535313118016347,
+                  "valence_triplet": 0.009262144950101863,
+                  "core_beta": 0.006174763301007649,
+                  "beta_removal_weight": 0.43449001148086214,
+                  "source_norm": 1.000000000000024
+                },
+                "relaxed": {
+                  "energy_Ha": -204.843025505048,
+                  "reference_Ha": -204.63403070129402,
+                  "correlation_eV": -5.687038328352233,
+                  "dimension": 81070,
+                  "orbitals": 13,
+                  "electrons": [
+                    10,
+                    9
+                  ],
+                  "fixed_1s": 0.999999999999993,
+                  "reference_weight": 0.8114795696959913,
+                  "s2": 0.75,
+                  "spin_residual": 3.12506071105549e-10,
+                  "residual_Ha": 7.791721054857953e-10,
+                  "norm_error": 7.771561172376096e-16,
+                  "calls": 51,
+                  "solve_wall_s": 9.598252665018663,
+                  "valence_triplet": 0.011182039156738396,
+                  "core_beta": 0.007454692771177728,
+                  "valence_singlet_only": {
+                    "energy_Ha": -204.839112624956,
+                    "reference_Ha": -204.63403070129402,
+                    "correlation_eV": -5.580563436834542,
+                    "dimension": 48400,
+                    "orbitals": 12,
+                    "electrons": [
+                      9,
+                      9
+                    ],
+                    "fixed_1s": null,
+                    "reference_weight": 0.825212067409928,
+                    "s2": 5.617947177808948e-21,
+                    "spin_residual": 2.153096561554539e-10,
+                    "residual_Ha": 7.211971256846837e-10,
+                    "norm_error": 8.881784197001252e-16,
+                    "calls": 44,
+                    "solve_wall_s": 1.4308582189842127
+                  },
+                  "beta_removal_weight": 0.49876228222917096,
+                  "source_norm": 0.8747920770913817
+                }
+              }
+            }
+          }
+        ]
+      },
+      "nitrogen": {
+        "initial": {
+          "n_electrons": 14,
+          "trace_DS": 14.000000000000004,
+          "energy_Ha": -109.04653556639664,
+          "occupation": [
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0
+          ],
+          "gradient_Ha": 1.8953571487372805e-09,
+          "orthogonality": 6.215028491851626e-13,
+          "cycles": 10,
+          "nao": 92,
+          "projectors": {
+            "virtual": {
+              "minimum": 0.9998208678998246,
+              "gap": 0.9532233377049403
+            },
+            "two_s": {
+              "minimum": 0.9330246447102307,
+              "gap": 0.9330246447102306
+            }
+          },
+          "cas": {
+            "2p": {
+              "energy_Ha": -109.16647664461749,
+              "reference_Ha": -109.04653556639664,
+              "correlation_eV": -3.263763006226919,
+              "dimension": 400,
+              "orbitals": 6,
+              "electrons": [
+                3,
+                3
+              ],
+              "fixed_1s": null,
+              "reference_weight": 0.9324255167053294,
+              "s2": 1.4049347664722066e-21,
+              "spin_residual": 9.18128993835184e-11,
+              "residual_Ha": 5.586774152423738e-10,
+              "norm_error": 2.220446049250313e-16,
+              "calls": 12,
+              "solve_wall_s": 0.010851555038243532
+            },
+            "2s2p": {
+              "energy_Ha": -109.18680566227852,
+              "reference_Ha": -109.04653556639664,
+              "correlation_eV": -3.816943757802489,
+              "dimension": 3136,
+              "orbitals": 8,
+              "electrons": [
+                5,
+                5
+              ],
+              "fixed_1s": null,
+              "reference_weight": 0.9242771229409326,
+              "s2": 9.903045269524452e-22,
+              "spin_residual": 7.708325349745964e-11,
+              "residual_Ha": 7.517738638695975e-10,
+              "norm_error": 2.220446049250313e-16,
+              "calls": 16,
+              "solve_wall_s": 0.02718678704695776
+            }
+          }
+        },
+        "sites": [
+          {
+            "n_electrons": 13,
+            "trace_DS": 12.999999999999998,
+            "energy_Ha": -93.96817881250607,
+            "occupation": [
+              1.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0
+            ],
+            "gradient_Ha": 4.600620957541001e-08,
+            "orthogonality": 4.996003610813204e-13,
+            "cycles": 15,
+            "nao": 92,
+            "atom_index": 0,
+            "initial_weight": 0.999999839624702,
+            "initial_gap": 0.9024892504046635,
+            "final_weight": 0.9999725152319865,
+            "overlap": 0.9992774896569493,
+            "frozen_Ha": -93.3547446840174,
+            "projectors": {
+              "virtual": {
+                "minimum": 0.9998183981890957,
+                "gap": 0.9341513776937684
+              },
+              "two_s": {
+                "minimum": 0.9368244821097447,
+                "gap": 0.9368244821097447
+              }
+            },
+            "cas": {
+              "2p": {
+                "frozen": {
+                  "energy_Ha": -93.71113999868803,
+                  "reference_Ha": -93.3547446840174,
+                  "correlation_eV": -9.69801056376027,
+                  "dimension": 625,
+                  "orbitals": 7,
+                  "electrons": [
+                    4,
+                    3
+                  ],
+                  "fixed_1s": 1.0000000000000002,
+                  "reference_weight": 0.7816338642426895,
+                  "s2": 0.75,
+                  "spin_residual": 1.2224008531725458e-10,
+                  "residual_Ha": 6.624306334340148e-10,
+                  "norm_error": 1.1102230246251565e-16,
+                  "calls": 25,
+                  "solve_wall_s": 0.02837935497518629,
+                  "valence_triplet": 0.011042739797781712,
+                  "core_beta": 0.007361826533586659,
+                  "beta_removal_weight": 0.7747434859808209,
+                  "source_norm": 1.0000000000000049
+                },
+                "relaxed": {
+                  "energy_Ha": -94.09937050834455,
+                  "reference_Ha": -93.96817881250607,
+                  "correlation_eV": -3.5699079077261957,
+                  "dimension": 625,
+                  "orbitals": 7,
+                  "electrons": [
+                    4,
+                    3
+                  ],
+                  "fixed_1s": 0.9999999999999998,
+                  "reference_weight": 0.9148051232656342,
+                  "s2": 0.75,
+                  "spin_residual": 4.060109547780144e-10,
+                  "residual_Ha": 6.444769128068314e-10,
+                  "norm_error": 2.220446049250313e-16,
+                  "calls": 19,
+                  "solve_wall_s": 0.02155971003230661,
+                  "valence_triplet": 0.013848544435643826,
+                  "core_beta": 0.009232362954368262,
+                  "beta_removal_weight": 0.7200900536940051,
+                  "source_norm": 0.8658235854660605
+                }
+              },
+              "2s2p": {
+                "frozen": {
+                  "energy_Ha": -93.74647285653712,
+                  "reference_Ha": -93.3547446840174,
+                  "correlation_eV": -10.659466605866445,
+                  "dimension": 5096,
+                  "orbitals": 9,
+                  "electrons": [
+                    6,
+                    5
+                  ],
+                  "fixed_1s": 0.9999999999999991,
+                  "reference_weight": 0.7641618358701471,
+                  "s2": 0.75,
+                  "spin_residual": 6.333016740253002e-10,
+                  "residual_Ha": 5.802324476104674e-10,
+                  "norm_error": 3.3306690738754696e-16,
+                  "calls": 30,
+                  "solve_wall_s": 0.16197614296106622,
+                  "valence_triplet": 0.012248629033919855,
+                  "core_beta": 0.008165752688851327,
+                  "beta_removal_weight": 0.7699557113428201,
+                  "source_norm": 1.0000000000000049
+                },
+                "relaxed": {
+                  "energy_Ha": -94.12388390374784,
+                  "reference_Ha": -93.96817881250607,
+                  "correlation_eV": -4.236951378245564,
+                  "dimension": 5096,
+                  "orbitals": 9,
+                  "electrons": [
+                    6,
+                    5
+                  ],
+                  "fixed_1s": 1.0000000000000002,
+                  "reference_weight": 0.9017389463076056,
+                  "s2": 0.75,
+                  "spin_residual": 1.527792775992756e-10,
+                  "residual_Ha": 3.1129964103392034e-10,
+                  "norm_error": 4.440892098500626e-16,
+                  "calls": 25,
+                  "solve_wall_s": 0.12043965701013803,
+                  "valence_triplet": 0.015262274825434605,
+                  "core_beta": 0.010174849882842459,
+                  "valence_singlet_only": {
+                    "energy_Ha": -94.11715261598198,
+                    "reference_Ha": -93.96817881250607,
+                    "correlation_eV": -4.053783706915916,
+                    "dimension": 3136,
+                    "orbitals": 8,
+                    "electrons": [
+                      5,
+                      5
+                    ],
+                    "fixed_1s": null,
+                    "reference_weight": 0.9170462188595963,
+                    "s2": 4.814938212549333e-20,
+                    "spin_residual": 5.37490739523916e-10,
+                    "residual_Ha": 6.827698570347796e-10,
+                    "norm_error": 8.881784197001252e-16,
+                    "calls": 19,
+                    "solve_wall_s": 0.03528623405145481
+                  },
+                  "beta_removal_weight": 0.7159547648143214,
+                  "source_norm": 0.8691004283182012
+                }
+              }
+            }
+          },
+          {
+            "n_electrons": 13,
+            "trace_DS": 12.999999999999996,
+            "energy_Ha": -93.96817881252213,
+            "occupation": [
+              1.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0
+            ],
+            "gradient_Ha": 4.046259949400422e-08,
+            "orthogonality": 5.021538740379583e-13,
+            "cycles": 15,
+            "nao": 92,
+            "atom_index": 1,
+            "initial_weight": 0.9999998396247041,
+            "initial_gap": 0.9024892504046348,
+            "final_weight": 0.9999725152136172,
+            "overlap": 0.9992774896512275,
+            "frozen_Ha": -93.35474468412116,
+            "projectors": {
+              "virtual": {
+                "minimum": 0.9998183981890953,
+                "gap": 0.9341513776891085
+              },
+              "two_s": {
+                "minimum": 0.9368244821027597,
+                "gap": 0.9368244821027596
+              }
+            },
+            "cas": {
+              "2p": {
+                "frozen": {
+                  "energy_Ha": -93.71113999870792,
+                  "reference_Ha": -93.35474468412116,
+                  "correlation_eV": -9.698010561478371,
+                  "dimension": 625,
+                  "orbitals": 7,
+                  "electrons": [
+                    4,
+                    3
+                  ],
+                  "fixed_1s": 1.0000000000000007,
+                  "reference_weight": 0.7816338642923246,
+                  "s2": 0.75,
+                  "spin_residual": 7.406194119202068e-11,
+                  "residual_Ha": 6.817670460003183e-10,
+                  "norm_error": 0.0,
+                  "calls": 25,
+                  "solve_wall_s": 0.029828255996108055,
+                  "valence_triplet": 0.011042739797411088,
+                  "core_beta": 0.0073618265312943906,
+                  "beta_removal_weight": 0.7747434861185309,
+                  "source_norm": 0.9999999999999987
+                },
+                "relaxed": {
+                  "energy_Ha": -94.09937050836939,
+                  "reference_Ha": -93.96817881252213,
+                  "correlation_eV": -3.5699079079651748,
+                  "dimension": 625,
+                  "orbitals": 7,
+                  "electrons": [
+                    4,
+                    3
+                  ],
+                  "fixed_1s": 1.0000000000000004,
+                  "reference_weight": 0.9148051232249929,
+                  "s2": 0.75,
+                  "spin_residual": 5.623518979869809e-10,
+                  "residual_Ha": 3.8594755111774873e-10,
+                  "norm_error": 4.440892098500626e-16,
+                  "calls": 20,
+                  "solve_wall_s": 0.03037261200370267,
+                  "valence_triplet": 0.013848544436872823,
+                  "core_beta": 0.009232362957852364,
+                  "beta_removal_weight": 0.7200900537902238,
+                  "source_norm": 0.8658235854226362
+                }
+              },
+              "2s2p": {
+                "frozen": {
+                  "energy_Ha": -93.74647285655624,
+                  "reference_Ha": -93.35474468412116,
+                  "correlation_eV": -10.659466603563276,
+                  "dimension": 5096,
+                  "orbitals": 9,
+                  "electrons": [
+                    6,
+                    5
+                  ],
+                  "fixed_1s": 0.9999999999999994,
+                  "reference_weight": 0.7641618359289915,
+                  "s2": 0.75,
+                  "spin_residual": 2.96338691615458e-10,
+                  "residual_Ha": 9.208017784216528e-10,
+                  "norm_error": 0.0,
+                  "calls": 30,
+                  "solve_wall_s": 0.17118754697730765,
+                  "valence_triplet": 0.012248629034557021,
+                  "core_beta": 0.008165752687229341,
+                  "beta_removal_weight": 0.7699557114260506,
+                  "source_norm": 0.9999999999999987
+                },
+                "relaxed": {
+                  "energy_Ha": -94.12388390377254,
+                  "reference_Ha": -93.96817881252213,
+                  "correlation_eV": -4.2369513784806765,
+                  "dimension": 5096,
+                  "orbitals": 9,
+                  "electrons": [
+                    6,
+                    5
+                  ],
+                  "fixed_1s": 1.0,
+                  "reference_weight": 0.9017389462702703,
+                  "s2": 0.75,
+                  "spin_residual": 1.6782369018852989e-10,
+                  "residual_Ha": 8.910009597347484e-10,
+                  "norm_error": 2.220446049250313e-16,
+                  "calls": 24,
+                  "solve_wall_s": 0.12617465696530417,
+                  "valence_triplet": 0.01526227484712778,
+                  "core_beta": 0.010174849898722436,
+                  "valence_singlet_only": {
+                    "energy_Ha": -94.11715261600551,
+                    "reference_Ha": -93.96817881252213,
+                    "correlation_eV": -4.053783707119319,
+                    "dimension": 3136,
+                    "orbitals": 8,
+                    "electrons": [
+                      5,
+                      5
+                    ],
+                    "fixed_1s": null,
+                    "reference_weight": 0.9170462188375865,
+                    "s2": 3.932725774675164e-20,
+                    "spin_residual": 4.857607891331545e-10,
+                    "residual_Ha": 6.334404628131834e-10,
+                    "norm_error": 2.220446049250313e-16,
+                    "calls": 20,
+                    "solve_wall_s": 0.03712800599168986
+                  },
+                  "beta_removal_weight": 0.7159547648262798,
+                  "source_norm": 0.8691004282751524
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "failures": {},
+  "score": {
+    "experiment_eV": [
+      546.44,
+      541.75,
+      409.93
+    ],
+    "reference_doi": "10.1021/acs.jpclett.9b03423",
+    "table_sha256": "510c19ce1ea75876e16251875b0f325da39d382dc70aa2da47de24a965ccec7a",
+    "order": [
+      [
+        "ozone",
+        "O1smiddle"
+      ],
+      [
+        "ozone",
+        "O1sterminal"
+      ],
+      [
+        "nitrogen",
+        "N1s"
+      ]
+    ],
+    "previous": {
+      "ROKS": {
+        "binding_eV": [
+          547.4405006618257,
+          542.2354042392226,
+          410.50380077497994
+        ],
+        "errors_eV": [
+          1.0005006618256402,
+          0.48540423922258924,
+          0.5738007749799294
+        ],
+        "mae_eV": 0.6865685586760529,
+        "max_eV": 1.0005006618256402,
+        "splitting_eV": 5.205096422603106,
+        "splitting_error_eV": 0.515096422603051
+      },
+      "UKS": {
+        "binding_eV": [
+          547.260602506113,
+          541.9014124649644,
+          410.2995471513776
+        ],
+        "errors_eV": [
+          0.8206025061128912,
+          0.15141246496443728,
+          0.36954715137761696
+        ],
+        "mae_eV": 0.4471873741516485,
+        "max_eV": 0.8206025061128912,
+        "splitting_eV": 5.3591900411485085,
+        "splitting_error_eV": 0.6691900411484539
+      }
+    },
+    "results": {
+      "heavy_s": {
+        "methods": {
+          "relaxed_HF": {
+            "binding_eV": [
+              547.9953971552482,
+              541.2841445010914,
+              410.5720274420637
+            ],
+            "errors_eV": [
+              1.5553971552481016,
+              -0.46585549890858147,
+              0.6420274420636929
+            ],
+            "mae_eV": 0.8877600320734587,
+            "max_eV": 1.5553971552481016,
+            "splitting_eV": 6.711252654156738,
+            "splitting_error_eV": 2.021252654156683
+          },
+          "relaxed_2p": {
+            "binding_eV": [
+              546.4088200337909,
+              541.7702352600465,
+              410.26096452649597
+            ],
+            "errors_eV": [
+              -0.031179966209151644,
+              0.02023526004654741,
+              0.3309645264959613
+            ],
+            "mae_eV": 0.12745991758388678,
+            "max_eV": 0.3309645264959613,
+            "splitting_eV": 4.6385847737443555,
+            "splitting_error_eV": -0.051415226255699054,
+            "weights": [
+              0.6054662427241836,
+              0.5011572616233879,
+              0.5011572612942444,
+              0.7222283409449978,
+              0.7222283407802621
+            ],
+            "identity_pass": true
+          },
+          "relaxed_2s2p": {
+            "binding_eV": [
+              546.3177207978027,
+              541.6944434221784,
+              410.1475315543919
+            ],
+            "errors_eV": [
+              -0.12227920219731914,
+              -0.055556577821562314,
+              0.21753155439188276
+            ],
+            "mae_eV": 0.13178911147025474,
+            "max_eV": 0.21753155439188276,
+            "splitting_eV": 4.623277375624298,
+            "splitting_error_eV": -0.06672262437575682,
+            "weights": [
+              0.5953189369229458,
+              0.5017786185020657,
+              0.5017786185590087,
+              0.7180393616137671,
+              0.7180393616196452
+            ],
+            "identity_pass": true
+          },
+          "frozen_HF": {
+            "binding_eV": [
+              569.636459937355,
+              563.923559046567,
+              427.01129869245585
+            ],
+            "errors_eV": [
+              23.196459937354916,
+              22.173559046566993,
+              17.081298692455846
+            ],
+            "mae_eV": 20.81710589212592,
+            "max_eV": 23.196459937354916,
+            "splitting_eV": 5.712900890787978,
+            "splitting_error_eV": 1.0229008907879233
+          },
+          "frozen_2p": {
+            "binding_eV": [
+              555.5141913605283,
+              552.7675622794477,
+              420.57543934949945
+            ],
+            "errors_eV": [
+              9.074191360528289,
+              11.017562279447702,
+              10.64543934949944
+            ],
+            "mae_eV": 10.24573099649181,
+            "max_eV": 11.017562279447702,
+            "splitting_eV": 2.7466290810806413,
+            "splitting_error_eV": -1.9433709189194133,
+            "weights": [
+              0.5496476078990076,
+              0.43147167250140805,
+              0.4314716721727803,
+              0.7746867463155908,
+              0.7746867461119705
+            ],
+            "identity_pass": false
+          },
+          "frozen_2s2p": {
+            "binding_eV": [
+              554.7827481300901,
+              552.4304147761382,
+              420.1656377263018
+            ],
+            "errors_eV": [
+              8.342748130090058,
+              10.68041477613815,
+              10.235637726301775
+            ],
+            "mae_eV": 9.752933544176662,
+            "max_eV": 10.68041477613815,
+            "splitting_eV": 2.3523333539519626,
+            "splitting_error_eV": -2.337666646048092,
+            "weights": [
+              0.5492212670211676,
+              0.4342594497545107,
+              0.43425944975438163,
+              0.7698632937577274,
+              0.7698632937653593
+            ],
+            "identity_pass": false
+          }
+        },
+        "singlet_only": {
+          "binding_eV": [
+            546.476633141552,
+            541.7972774163563,
+            410.32288913945035
+          ],
+          "errors_eV": [
+            0.03663314155198805,
+            0.0472774163563372,
+            0.39288913945034665
+          ],
+          "mae_eV": 0.15893323245289062,
+          "max_eV": 0.39288913945034665,
+          "splitting_eV": 4.679355725195705,
+          "splitting_error_eV": -0.010644274804349152
+        },
+        "spin_coupling_lowering_eV": [
+          0.15891234374930718,
+          0.10283399417789951,
+          0.17535758505846388
+        ],
+        "terminal_larger": false,
+        "space_change_eV": [
+          -0.09109923598816749,
+          -0.07579183786810972,
+          -0.11343297210407854
+        ],
+        "space_stable": false,
+        "improved_vs_HF": true,
+        "improved_vs_SCAN": true,
+        "primary_accuracy": true
+      },
+      "uncontracted": {
+        "methods": {
+          "relaxed_HF": {
+            "binding_eV": [
+              547.6620261512273,
+              540.8657921813075,
+              410.30298958459673
+            ],
+            "errors_eV": [
+              1.2220261512272828,
+              -0.8842078186925164,
+              0.3729895845967235
+            ],
+            "mae_eV": 0.8264078515055076,
+            "max_eV": 1.2220261512272828,
+            "splitting_eV": 6.796233969919854,
+            "splitting_error_eV": 2.106233969919799
+          },
+          "relaxed_2p": {
+            "binding_eV": [
+              546.0804587584585,
+              541.3635957454665,
+              409.99684468297795
+            ],
+            "errors_eV": [
+              -0.35954124154159217,
+              -0.3864042545335451,
+              0.0668446829779441
+            ],
+            "mae_eV": 0.27093005968436046,
+            "max_eV": 0.3864042545335451,
+            "splitting_eV": 4.7168630129920075,
+            "splitting_error_eV": 0.026863012991952928,
+            "weights": [
+              0.6039414774888174,
+              0.49805900635045564,
+              0.49805900672833475,
+              0.7200900536940051,
+              0.7200900537902238
+            ],
+            "identity_pass": false
+          },
+          "relaxed_2s2p": {
+            "binding_eV": [
+              545.987748687087,
+              541.287402376181,
+              409.88298196403605
+            ],
+            "errors_eV": [
+              -0.452251312913063,
+              -0.4625976238189651,
+              -0.04701803596395848
+            ],
+            "mae_eV": 0.3206223242319955,
+            "max_eV": 0.4625976238189651,
+            "splitting_eV": 4.700346310905957,
+            "splitting_error_eV": 0.0103463109059021,
+            "weights": [
+              0.593894854831842,
+              0.4987622822233067,
+              0.49876228222917096,
+              0.7159547648143214,
+              0.7159547648262798
+            ],
+            "identity_pass": false
+          },
+          "frozen_HF": {
+            "binding_eV": [
+              569.6284067342093,
+              563.8929729808222,
+              426.99538259017544
+            ],
+            "errors_eV": [
+              23.188406734209252,
+              22.14297298082215,
+              17.06538259017543
+            ],
+            "mae_eV": 20.79892076840228,
+            "max_eV": 23.188406734209252,
+            "splitting_eV": 5.735433753387156,
+            "splitting_error_eV": 1.0454337533871012
+          },
+          "frozen_2p": {
+            "binding_eV": [
+              555.5171965963034,
+              552.7407211489615,
+              420.56113503378305
+            ],
+            "errors_eV": [
+              9.077196596303338,
+              10.990721148961484,
+              10.631135033783039
+            ],
+            "mae_eV": 10.233017593015953,
+            "max_eV": 10.990721148961484,
+            "splitting_eV": 2.776475447341909,
+            "splitting_error_eV": -1.9135245526581457,
+            "weights": [
+              0.5501408586590608,
+              0.43169092499647294,
+              0.43169092551977534,
+              0.7747434859808209,
+              0.7747434861185309
+            ],
+            "identity_pass": false
+          },
+          "frozen_2s2p": {
+            "binding_eV": [
+              554.7870574787108,
+              552.4044086331007,
+              420.15285974326304
+            ],
+            "errors_eV": [
+              8.34705747871078,
+              10.65440863310073,
+              10.22285974326303
+            ],
+            "mae_eV": 9.741441951691513,
+            "max_eV": 10.65440863310073,
+            "splitting_eV": 2.382648845610106,
+            "splitting_error_eV": -2.3073511543899485,
+            "weights": [
+              0.5497241733096814,
+              0.4344900114823921,
+              0.43449001148086214,
+              0.7699557113428201,
+              0.7699557114260506
+            ],
+            "identity_pass": false
+          }
+        },
+        "singlet_only": {
+          "binding_eV": [
+            546.1514218348074,
+            541.3938772677034,
+            410.06614963538163
+          ],
+          "errors_eV": [
+            -0.2885781651926891,
+            -0.35612273229662605,
+            0.13614963538162783
+          ],
+          "mae_eV": 0.260283510956981,
+          "max_eV": 0.35612273229662605,
+          "splitting_eV": 4.7575445671039915,
+          "splitting_error_eV": 0.06754456710393697
+        },
+        "spin_coupling_lowering_eV": [
+          0.1636731477203739,
+          0.10647489152233902,
+          0.1831676713455863
+        ],
+        "terminal_larger": false,
+        "space_change_eV": [
+          -0.0927100713714708,
+          -0.07619336928541998,
+          -0.11386271894190259
+        ],
+        "space_stable": false,
+        "improved_vs_HF": false,
+        "improved_vs_SCAN": false,
+        "primary_accuracy": false
+      }
+    },
+    "basis_change_eV": [
+      -0.32997211071574384,
+      -0.40704104599740276,
+      -0.26454959035584125
+    ],
+    "basis_splitting_change_eV": 0.07706893528165892,
+    "basis_stable": false
+  }
+}

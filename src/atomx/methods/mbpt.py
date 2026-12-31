@@ -202,10 +202,13 @@ def _build_closed_shell_fock(
     )[kappa]
 
 
-def _build_closed_shell_focks(scf_result, kappas, *, cache, potential_mode):
+def _build_closed_shell_focks(scf_result, kappas, *, cache, potential_mode,
+                              factored_exchange=False):
     """Stream each shell/rank operator once into all compatible κ fields.
 
-    Per-field addition order is unchanged. The output matrices are local to
+    Per-field addition order is unchanged. The optional factored exchange
+    evaluates all four spinor blocks through the separated orbital kernel
+    with a different floating-point summation order. Matrices are local to
     this reference. No source-dependent data enter the shared geometry cache.
     """
     bsp_data = scf_result._bsp_data
@@ -288,9 +291,14 @@ def _build_closed_shell_focks(scf_result, kappas, *, cache, potential_mode):
                 by_rank.setdefault(k, []).append((H, coef))
 
         for k in sorted(by_rank):
-            K_PP, K_QQ, K_PQ, K_QP = compute_exchange_matrix_cell(
-                Pb, Qb, Pb, Qb, bsp_data, k, cache=cache
-            )
+            if factored_exchange:
+                K_PP, K_QQ, K_PQ, K_QP = build_slater_rk_bilinear(
+                    Pb, Qb, Pb, Qb, bsp_data, k, cache=cache, factored=True
+                )
+            else:
+                K_PP, K_QQ, K_PQ, K_QP = compute_exchange_matrix_cell(
+                    Pb, Qb, Pb, Qb, bsp_data, k, cache=cache
+                )
             for H, coef in by_rank[k]:
                 H[:ns_full, :ns_full] += coef * K_PP
                 H[ns_full:, ns_full:] += coef * K_QQ
