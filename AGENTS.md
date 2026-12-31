@@ -2,7 +2,6 @@
 
 **Measurement outranks speculation. Reference source outranks secondhand
 accounts. Check conventions before diagnosing a bug.**
-
 Seek physical self-consistency, reuse shared machinery, and measure performance.
 Prefer small discriminating experiments, replayable evidence and clear handoffs.
 
@@ -18,9 +17,11 @@ their recorded source, inputs, and models.
   files. Never overwrite, revert, stage or commit work outside the agreed scope.
 - For each update the integrator protects local work and pulls the latest target
   before editing and before publishing. Default to `origin/main` unless directed otherwise.
-- Follow [CONTRIBUTING.md](CONTRIBUTING.md) for human and agent work. Use
-  `python scripts/agent_work.py route <files...>` to identify affected areas.
+- Follow [CONTRIBUTING.md](CONTRIBUTING.md). Run `python scripts/agent_work.py route <files...>`.
   One contributor can handle a small change. State any self-review explicitly.
+- @xiaruizhan leads K-edge XAS (algorithms, data ingestion and validation) and
+  nonlocal crystal spectroscopy. [Coordinate overlaps](CONTRIBUTING.md#k-edge-xas)
+  with the lead before implementation. When choosing tasks, prioritize other areas.
 - For parallel work, name one integrator per shared worktree. Agree on the base,
   input identity, physical contract, acceptance tests, budget and stop conditions.
   Assign one writer per file including tests, docs and outputs. Declare read
