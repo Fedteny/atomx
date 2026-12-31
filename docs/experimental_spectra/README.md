@@ -8,11 +8,11 @@
 
 ## 现有覆盖
 
-v1 共有 270 条记录，指向 59 个不同的数据或附件链接。其中 221 条实验曲线、8 条代理谱、30 个结合能及 11 个发射能，共 122,878 个采样点或线位。扫描键有 250 个，15 组铬样品/参考箔、四组 PEY/TEY 和一组 Si 光学常数各共享一条扫描。离散线位各有独立的记录键，不推断其采集次数。上游已归一化、已扣背景或由透射强度转换的曲线保留处理说明。数量不能解释为独立实验数，也不表示已经完成 atomx 验证。
+v1 共有 304 条记录，指向 75 个不同的数据或附件链接。其中 255 条实验曲线、8 条代理谱、30 个结合能及 11 个发射能，共 134,137 个采样点或线位。扫描键有 266 个，12 组锶多通道、15 组铬样品/参考箔、四组 PEY/TEY 和一组 Si 光学常数各共享一条扫描。离散线位各有独立的记录键，不推断其采集次数。上游已归一化、已扣背景或由透射强度转换的曲线保留处理说明。数量不能解释为独立实验数，也不表示已经完成 atomx 验证。
 
 |谱种|实测曲线|其他记录|原始出处与处理边界|
 |---|---:|---:|---|
-|XAS|59|8 个代理|[XASLIB](https://www.xaslib.xrayabsorption.org/spectrum/91/) 的 Cu、CeO₂、9 条 APS 硫 K 边荧光扫描和 15 对 SSRL 铬 K 边样品与参考箔、NIMS 的 CeO₂ 与 L 边。Fe 的 [f₂](https://doi.org/10.5281/zenodo.10823180) 和 [Cu 参考谱](https://doi.org/10.5281/zenodo.18142209) 为代理，限谱形对照|
+|XAS|93|8 个代理|[XASLIB](https://www.xaslib.xrayabsorption.org/spectrum/91/) 的 Cu、CeO₂、9 条 APS 硫 K 边荧光扫描、15 对 SSRL 铬 K 边样品与参考箔及 34 条锶 K 边曲线；NIMS 的 CeO₂ 与 L 边。Fe 的 [f₂](https://doi.org/10.5281/zenodo.10823180) 和 [Cu 参考谱](https://doi.org/10.5281/zenodo.18142209) 为代理，限谱形对照|
 |XANES|22|—|[Wibowo 等实验集](https://doi.org/10.5281/zenodo.7837362)和[对应论文](https://doi.org/10.1021/acs.jpcc.3c04704)。九种固体各含 P K 与 L₂,₃ 边，另有四条水溶液 K 边。沿用发布的归一化|
 |EXAFS|21|—|[Kuzmin 铜箔十温](https://doi.org/10.5281/zenodo.15127434)为 k²χ。[Kuzmin 与 Žguns 的 NiO 十一温](https://doi.org/10.5281/zenodo.19785544)仅保留第 1 列 k 和第 3 列 chi_exp。k 权重未说明，禁止据此作绝对振幅比较|
 |EELS|4|—|EELS DB 的 [Cu](https://eelsdb.eu/spectra/copper-2/) 与 [hBN](https://eelsdb.eu/spectra/hexagonal-boron-nitride-2/) 各有芯损和低损。保留原始 EMSA 横轴、带符号信号和配对编号。hBN 芯损一条覆盖 B 与 N|
@@ -21,9 +21,9 @@ v1 共有 270 条记录，指向 59 个不同的数据或附件链接。其中 2
 |Optics|2|—|[Aspnes 与 Studna](https://doi.org/10.1103/PhysRevB.27.985) 的 Si(111)，室温，n 型 2.3×10¹⁴ cm⁻³。取 [refractiveindex.info 数据表](https://raw.githubusercontent.com/polyanskiy/refractiveindex.info-database/master/database/data/main/Si/nk/Aspnes.yml)全部 46 个波长，保留 0.2066–0.8266 μm 原坐标及无量纲折射率 n、消光系数 k|
 |RIXS|4|—|[Siewierska 等数据集](https://doi.org/10.5281/zenodo.17701942)与[Kusch 等图 1B](https://www.nature.com/articles/s41598-026-74863-z#Fig1)。四种薄膜各取 214 点 La N₄,₅ 能损切片，入射能 101.8 ± 0.1 eV，排除拟合列。尚未收录二维图|
 
-**数据边界**　仓库含 244 条数值记录，合计 109,550 点，包括 203 条公开曲线及 41 个已逐项核对的实验线位。其余 26 条只分发目录、摘要与指纹，配齐本地数据后可全部载入。原始文件和含本机数据的 SQLite、HTML 不进入 Git。此版本尚无 XES 整条谱形、XMCD 和时间分辨实测谱。
+**数据边界**　仓库含 278 条数值记录，合计 120,809 点，包括 237 条公开曲线及 41 个已逐项核对的实验线位。其余 26 条只分发目录、摘要与指纹，配齐本地数据后可全部载入。原始文件和含本机数据的 SQLite、HTML 不进入 Git。此版本尚无 XES 整条谱形、XMCD 和时间分辨实测谱。
 
-- 公开曲线中 158 条标有 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，包括 NIMS 的 [Ce L₃](https://doi.org/10.48505/nims.1685) 和 [Ce L₂](https://doi.org/10.48505/nims.1658)。另有 43 条 [XASLIB CC0](https://docs.xrayabsorption.org/xaslib/license.html) 和 2 条 [refractiveindex.info CC0](https://github.com/polyanskiy/refractiveindex.info-database)。再使用时保留作者、原始链接、许可与改动说明。具体归属与处理见每条记录的 `citation`、`url`、`paper_url`、`license`、`processing`。
+- 公开曲线中 158 条标有 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，包括 NIMS 的 [Ce L₃](https://doi.org/10.48505/nims.1685) 和 [Ce L₂](https://doi.org/10.48505/nims.1658)。另有 77 条 [XASLIB CC0](https://docs.xrayabsorption.org/xaslib/license.html) 和 2 条 [refractiveindex.info CC0](https://github.com/polyanskiy/refractiveindex.info-database)。再使用时保留作者、原始链接、许可与改动说明。具体归属与处理见每条记录的 `citation`、`url`、`paper_url`、`license`、`processing`。
 - 本机载入 22 条旧看板 L 边记录，包括 [BL-11](https://doi.org/10.48505/nims.3338) 四次扫描的 PEY 和 TEY、[SAGA-LS](https://doi.org/10.48505/nims.4191) 六条未校准 TEY 以及八条代理。两组 NIMS 条目分别标有 CC BY 4.0 和 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)，沿用原 L 边评测本机读取的做法。`atlas_label` 和材料名对应[评测档](../spectra_atlas/matched.json)，22 条与评分输入的数值指纹完全相同。
 - 四份 EELS 的再分发许可未确认，保留本机。CORE65 和 NIST 只引用已核对的实验线位事实，不附论文或原始表格。打包时逐项比对元数据和数值摘要。`unverified` 表示未确认原作品的分发许可。`access` 表示本项目的打包选择，不能代替原条款。
 
@@ -75,7 +75,7 @@ with spectra.connect("output/experimental_spectra/spectra.sqlite") as con:
 .venv/bin/python -m scripts.experimental_spectra --db "$out/full.sqlite" browse "$out/full.html"
 ```
 
-如需从所有原件重新生成发布包，另将 [Fig_1_B.csv](https://zenodo.org/records/17701942/files/Fig_1_B.csv) 放入 `$RIXS_DIR`。XAS 根目录还需 XASLIB 的 #89、#271、下列 9 份硫和 15 份铬 K 边 XDI、NIMS 的两份 CeO₂、Zenodo 的两份 EXAFS 压缩包、7837362 的 22 个 TXT、7709466 的三个 XPS ZIP。Zenodo 文件名遵循本机库的 `<记录号>_<原文件名>`。重建到空目录后核对，不直接覆盖发布包。
+如需从所有原件重新生成发布包，另将 [Fig_1_B.csv](https://zenodo.org/records/17701942/files/Fig_1_B.csv) 放入 `$RIXS_DIR`。XAS 根目录还需 XASLIB 的 #89、#271、下列 9 份硫、15 份铬和 16 份锶 K 边 XDI、NIMS 的两份 CeO₂、Zenodo 的两份 EXAFS 压缩包、7837362 的 22 个 TXT、7709466 的三个 XPS ZIP。Zenodo 文件名遵循本机库的 `<记录号>_<原文件名>`。重建到空目录后核对，不直接覆盖发布包。
 
 ```bash
 .venv/bin/python -m scripts.experimental_sources.freeze "$XAS_ROOT" "$EELS_DIR" "$RIXS_DIR" "$out/review"
@@ -98,15 +98,33 @@ ATOMX_XAS_ROOT="$XAS_ROOT" .venv/bin/python -m pytest -q tests/test_experimental
 
 Matt Newville 在 XASLIB 发布的 [CaS #154–157](https://www.xaslib.xrayabsorption.org/spectrum/154/)、[MgS #162–165](https://www.xaslib.xrayabsorption.org/spectrum/162/) 和 [NiSO₄ #167](https://www.xaslib.xrayabsorption.org/spectrum/167/) 共 9 次扫描，2,664 个点，均为 APS 13-ID-E 室温测量。重复扫描分别保留，不代表 9 个独立样品。每次取原始 XDI 第 1 列能量（eV）和第 2、3 列之比 `ifluor/i0`，不是网站绘图用的归一化曲线或绝对 μ。未校正自吸收，未推断厚度或仪器展宽。
 
-原件保存为 `$XAS_ROOT/xaslib/<编号>_<原文件名>`（见各条 `locator`），不要将绘图数据另存作原件。[导入器](../../scripts/experimental_sources/xafs.py) 校验文件摘要、列名及入射监视器。用 `ATOMX_XAS_ROOT="$XAS_ROOT" .venv/bin/python -m pytest -q tests/test_experimental_xafs.py` 独立重放本批，无需其余来源。
+原件保存为 `$XAS_ROOT/xaslib/<编号>_<原文件名>`（见各条 `locator`），不要将绘图数据另存作原件。[导入器](../../scripts/experimental_sources/xafs.py) 校验文件摘要、列名及入射监视器。用 `ATOMX_XAS_ROOT="$XAS_ROOT" .venv/bin/python -m pytest -q tests/test_experimental_xafs.py -k sulfur` 独立重放本批，无需其余来源。
 
 ## SSRL 铬 K 边透射与同步参考
 
-XASLIB 收录的 Matt Newville 在 SSRL 2-3 的数据：[Cr₂O₃ #43–49](https://www.xaslib.xrayabsorption.org/spectrum/43/)、[K₂CrO₄ #72–77](https://www.xaslib.xrayabsorption.org/spectrum/72/) 和 [Na₂CrO₄ #81–82](https://www.xaslib.xrayabsorption.org/spectrum/81/)。15 份 XDI，每份 396 个能点，两通道合计 11,880 点。按原文件保存为 `$XAS_ROOT/xaslib/<编号>_<原文件名>`，重放命令同上。
+XASLIB 收录的 Matt Newville 在 SSRL 2-3 的数据：[Cr₂O₃ #43–49](https://www.xaslib.xrayabsorption.org/spectrum/43/)、[K₂CrO₄ #72–77](https://www.xaslib.xrayabsorption.org/spectrum/72/) 和 [Na₂CrO₄ #81–82](https://www.xaslib.xrayabsorption.org/spectrum/81/)。15 份 XDI，每份 396 个能点，两通道合计 11,880 点。按原文件保存为 `$XAS_ROOT/xaslib/<编号>_<原文件名>`，单独重放时将上文的 `-k sulfur` 换为 `-k chromium`。
 
 每个 `xaslib-<编号>` 样品与 `xaslib-<编号>-ref` 下游铬箔共享 `scan_id` 和原始 eV 网格。按 XDI 的列定义，样品为 `ln(i0/itrans)`，参考为 `ln(itrans/irefer)`。两者共用透射信号，不能算作两次独立测量。保留文件给出的强度比例，不推断原始计数噪声、绝对 μ 或能标修正。
 
 样品温度为 15 K、100 K 或室温，室温不换算为指定数值。样品制备及温度不适用于参考箔。部分文件的起始时间相同，但强度列不同；按来源编号保留，不由时间推断独立样品数。
+
+## SSRL 锶 K 边多通道测量
+
+Matt Newville 在 XASLIB 发布的 16 份 XDI 包含 34 条实测曲线，共 11,259 点。每份文件对应一个 `scan_id`，不同通道共用其原始 eV 网格。保留上游给出的带符号吸收信号，纵轴单位未注明。不再除以 I₀、取对数、移动能轴或归一化。文件含 I₀，但没有重建各通道原始计数所需的全部强度。
+
+|样品与原件编号|透射 `mutrans`|同步 SrCO₃ 参考 `murefer`|荧光 `mufluor`|
+|---|---:|---:|---:|
+|[SrCO₃ #203–206](https://www.xaslib.xrayabsorption.org/spectrum/203/)，12 K 和室温|4|—|—|
+|[SrO #207–212](https://www.xaslib.xrayabsorption.org/spectrum/207/)，10 K 和室温|6|6|3（室温）|
+|[SrTiO₃ #219–224](https://www.xaslib.xrayabsorption.org/spectrum/219/)，10 K 和室温|6|6|3（室温）|
+
+例如 `xaslib-222`、`xaslib-222-ref`、`xaslib-222-fluor` 属于同一次扫描。低温样品的参考列在第 3 列，室温样品有荧光时改为第 4 列。参考不继承样品温度和制备条件。单独测量的 SrCO₃ 不是同步参考，其站名按文件保留为 `SSRL 4-3 (?)`。不由相同起始时间推断重复采集或样品独立性。按上述 XASLIB 文件命名。
+
+```bash
+ATOMX_XAS_ROOT="$XAS_ROOT" .venv/bin/python -m pytest -q tests/test_experimental_xafs.py -k strontium
+```
+
+锶的重放测试经过统一导入入口，除这 16 份原件外，还需铜 #89、上文 9 份硫和 15 份铬的 XDI。省略 `-k strontium` 可用同一批文件重放全部 XDI 测试，无需 Zenodo 压缩包。
 
 ## 新增本地实测
 

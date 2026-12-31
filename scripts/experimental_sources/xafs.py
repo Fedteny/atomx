@@ -279,6 +279,104 @@ def chromium_scans(root: Path):
         yield foil_meta, energy, np.log(itrans / irefer)
 
 
+_STRONTIUM_XDI = {
+    "203_SrCO3_12K_01.xdi": "3e2e45df0f2a57127299ffa270a8ea5ca6ad9d43e9e544c86fe15e118eb210a9",
+    "204_SrCO3_12K_02.xdi": "f7656e74da06bf7b3da8a5256323cc1863e9f008dd800963fc1d6e963059d6d0",
+    "205_SrCO3_12K_03.xdi": "645984bf54f7cd5b2777ba31c654d825313d4f0a84569c0dace26c77808dd593",
+    "206_SrCO3_rt_01.xdi": "b08deb5de3d65489196239ee4e79cfc384c674ce269ba0339053b5e325c170f5",
+    "207_SrO_10K_01.xdi": "97e356626cd27636dc78a6f516916deb32a38607bbad58cf16efe5c00a203bdd",
+    "208_SrO_10K_02.xdi": "169b74e88ba466a33124ab4e7d4880a5981ad4cf2123206c95718ecc6b1c32f8",
+    "209_SrO_10K_03.xdi": "9eacdfd22d38323eaead10133cbf36de945438998e0e51a61cc4a871b9d25b29",
+    "210_SrO_rt_01.xdi": "743e10454472cb130a0c8e6cab0c5d03a85ab7b54bc1ba5f637f9b4d1ec86bb0",
+    "211_SrO_rt_02.xdi": "658db5fd66a787ef46134ec13455cd4fd8886f7a7fa3f4ae495d018cf6286155",
+    "212_SrO_rt_03.xdi": "e51a1cb6788543e96fe172d7f04e74371faf9741ca5ad7797256ea414fa73c6b",
+    "219_SrTiO3_10K_01.xdi": "8f2747893e4e3378997e10fd6aaebe3cff0dfd7f06a0b2577c375170a0515be3",
+    "220_SrTiO3_10K_02.xdi": "bcd0eb6167ff820e6df584044df6023e085950afab16e7f286108084db4ff759",
+    "221_SrTiO3_10K_03.xdi": "14747e197a944cf6f59de816b602a7b24d1db0dbfabc398789f68cc939d98752",
+    "222_SrTiO3_rt_01.xdi": "e3815b54838f6f0c723c7fa3b48aecefec95a4b31b543376dbfed4e7121bca81",
+    "223_SrTiO3_rt_02.xdi": "0ae4e00da8d3f088f87bf920338456fde34930b55ab70dfa0e861e177ab09b7c",
+    "224_SrTiO3_rt_03.xdi": "b547c82bef9d2324ef5ff2ae635f61a007423dc48cdb97a66247bf3f469b20c7",
+}
+
+
+def strontium_scans(root: Path):
+    """Keep SSRL Sr K absorption columns as published, including negative values."""
+    channels = {
+        "mutrans": ("transmission", "", "detector.i1"),
+        "murefer": ("reference", "-ref", "detector.i2"),
+        "mufluor": ("fluorescence", "-fluor", "detector.if"),
+    }
+    for name, digest in _STRONTIUM_XDI.items():
+        raw = rt.checked(root / "xaslib" / name, digest)
+        h = _xdi_header(raw)
+        number, sample, temp, _ = name.split("_")
+        # The room-temperature oxide and titanate add fluorescence before
+        # the reference; the carbonate has no downstream reference.
+        signals = ["mutrans"]
+        if sample != "SrCO3":
+            if temp == "rt":
+                signals.append("mufluor")
+            signals.append("murefer")
+        columns = ["energy eV", *signals, "i0"]
+        if (
+            (h["element.symbol"], h["element.edge"]) != ("Sr", "K")
+            or h["sample.formula"] != sample
+            or h["sample.reference"] != ("none" if sample == "SrCO3" else "SrCO3")
+            or [h.get(f"column.{i}") for i in range(1, len(columns) + 1)] != columns
+        ):
+            raise ValueError(f"unexpected strontium XDI schema: {name}")
+        data = np.loadtxt(io.BytesIO(raw)).T
+        if data.shape != (len(columns), 336 if number == "206" else 331):
+            raise ValueError(f"unexpected strontium XDI shape: {name}")
+
+        key = f"xaslib-{number}"
+        station = h["beamline.name"]
+        start = h["scan.start_time"]
+        for i, signal in enumerate(signals, 1):
+            channel, suffix, detector = channels[signal]
+            conditions = dict(
+                beamline=station,
+                start_time=start,
+                monochromator=h["mono.name"],
+                monochromator_notes=h["mono.notes"],
+                nominal_d_spacing=h["mono.d_spacing"],
+                reference=h["sample.reference"],
+            )
+            if detector in h:
+                conditions["detector"] = h[detector]
+            meta = dict(
+                id=key + suffix,
+                scan_id=key,
+                technique="XAS",
+                kind="curve",
+                material=h["sample.reference"] if channel == "reference" else sample,
+                element="Sr",
+                edge="K",
+                channel=channel,
+                axis="photon_energy",
+                x_unit="eV",
+                signal=signal,
+                y_unit="unknown",
+                source="XASLIB",
+                url=f"https://www.xaslib.xrayabsorption.org/spectrum/{number}/",
+                citation=f"Matt Newville, {sample}, {station}, {start[:10]}, XASLIB #{number}",
+                locator=f"{name} (XDI: energy, {signal})",
+                sha256=digest,
+                license="CC0-1.0",
+                access="bundled",
+                processing=f"原样保留第 1 列能量与第 {i + 1} 列 {signal} 的带符号数值，未能移、取对数或归一化。",
+                conditions=conditions,
+            )
+            if channel != "reference":
+                temperature = h["sample.temperature"]
+                conditions.update(temperature=temperature, preparation=h["sample.prep"])
+                if "detector.i0" in h:
+                    conditions["incident_monitor"] = h["detector.i0"]
+                if temperature.endswith("K"):
+                    meta["temperature_K"] = int(temperature[:-1])
+            yield meta, data[0], data[i]
+
+
 def _exafs(record, temperature, archive, member, raw):
     key = f"zenodo-{record}-{temperature}k"
     return dict(
@@ -343,9 +441,10 @@ def _nio_series(archive):
 
 
 def iter_records(root: Path):
-    """Import Cu foil, sulfur and paired Cr scans, then both EXAFS series."""
+    """Import Cu, S, Cr and Sr K-edge scans, then both EXAFS series."""
     yield from _scans(root)
     yield from sulfur_scans(root)
     yield from chromium_scans(root)
+    yield from strontium_scans(root)
     yield from _cu_series(root / "zenodo" / foil.ARCHIVE.name)
     yield from _nio_series(root / "zenodo" / nio.ARCHIVE.name)

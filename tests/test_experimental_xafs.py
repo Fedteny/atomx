@@ -78,6 +78,67 @@ def test_sulfur_matches_all_native_samples():
         np.testing.assert_array_equal(released[meta["id"]], [x, y])
 
 
+@pytest.mark.skipif(not os.environ.get("ATOMX_XAS_ROOT"), reason="external XDI files")
+def test_strontium_replays_signed_xdi_channels(monkeypatch):
+    root = Path(os.environ["ATOMX_XAS_ROOT"])
+    # The XDI replay does not require either Zenodo EXAFS archive.
+    monkeypatch.setattr(xafs, "_cu_series", lambda archive: ())
+    monkeypatch.setattr(xafs, "_nio_series", lambda archive: ())
+    scans = [row for row in xafs.iter_records(root) if row[0]["element"] == "Sr"]
+    assert len(scans) == 34
+    assert sum(len(y) for _, _, y in scans) == 11259
+    numbers = [*range(203, 213), *range(219, 225)]
+    expected = {f"xaslib-{n}" for n in numbers}
+    expected.update(f"xaslib-{n}-ref" for n in numbers if n >= 207)
+    expected.update(f"xaslib-{n}-fluor" for n in (210, 211, 212, 222, 223, 224))
+    assert {m["id"] for m, _, _ in scans} == expected
+    for meta, x, y in scans:
+        path = root / "xaslib" / meta["locator"].split()[0]
+        number, sample, temp, _ = path.name.split("_")
+        key = f"xaslib-{number}"
+        assert meta["scan_id"] == key
+        assert meta["sha256"] == hashlib.sha256(path.read_bytes()).hexdigest()
+        assert meta["url"].endswith(f"/spectrum/{number}/")
+        assert meta["x_unit"] == "eV" and meta["y_unit"] == "unknown"
+        assert meta["license"] == "CC0-1.0"
+        conditions = meta["conditions"]
+        station = "SSRL 4-3 (?)" if sample == "SrCO3" else "SSRL 4-3"
+        assert conditions["beamline"] == station
+        assert conditions["monochromator"] == "Si(220)"
+        assert ("detector" in conditions) == (number != "206")
+        values = np.loadtxt(path).T
+        suffix = meta["id"].removeprefix(key)
+        channel, signal, column = {
+            "": ("transmission", "mutrans", 1),
+            "-ref": ("reference", "murefer", len(values) - 2),
+            "-fluor": ("fluorescence", "mufluor", 2),
+        }[suffix]
+        assert (meta["channel"], meta["signal"]) == (channel, signal)
+        np.testing.assert_array_equal(x, values[0])
+        np.testing.assert_array_equal(y, values[column])
+        if channel == "reference":
+            assert meta["material"] == "SrCO3"
+            assert "temperature_K" not in meta
+            assert not {"temperature", "preparation"} & conditions.keys()
+        else:
+            assert meta["material"] == sample
+            assert conditions["temperature"] == (
+                "room temperature" if temp == "rt" else temp
+            )
+            assert meta.get("temperature_K") == (
+                None if temp == "rt" else int(temp[:-1])
+            )
+            assert conditions["preparation"].startswith("powder")
+
+
+def test_strontium_rejects_changed_source(tmp_path):
+    folder = tmp_path / "xaslib"
+    folder.mkdir()
+    (folder / "203_SrCO3_12K_01.xdi").write_bytes(b"changed")
+    with pytest.raises(ValueError, match="changed input"):
+        next(xafs.strontium_scans(tmp_path))
+
+
 def test_nio_excludes_the_fit_and_keeps_the_entire_signal(tmp_path, monkeypatch):
     archive = tmp_path / "nio.zip"
     raw = "# k chi_fit chi_exp\n" + "".join(
