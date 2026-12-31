@@ -24,13 +24,13 @@ def test_public_release(public):
     with spectra.connect(public) as con:
         spectra.verify(con, catalog=cli.catalog())
         entries = list(spectra.find(con))
-        assert (len(entries), sum(r["available"] for r in entries)) == (270, 244)
-        assert sum(r["n"] for r in entries) == 122878
-        assert con.execute("select count(*) from points").fetchone()[0] == 109550
-        assert Counter(r["kind"] for r in entries) == dict(line=41, curve=221, proxy=8)
-        assert len({r["data_sha256"] for r in entries}) == 270
-        assert len({r["scan_id"] for r in entries}) == 250
-        assert len({r["url"] for r in entries}) == 59
+        assert (len(entries), sum(r["available"] for r in entries)) == (304, 278)
+        assert sum(r["n"] for r in entries) == 134137
+        assert con.execute("select count(*) from points").fetchone()[0] == 120809
+        assert Counter(r["kind"] for r in entries) == dict(line=41, curve=255, proxy=8)
+        assert len({r["data_sha256"] for r in entries}) == 304
+        assert len({r["scan_id"] for r in entries}) == 266
+        assert len({r["url"] for r in entries}) == 75
         assert all(r["available"] == (r["access"] == "bundled") for r in entries)
         assert all(
             r["license"] in ("CC-BY-4.0", "CC0-1.0")
@@ -49,6 +49,46 @@ def test_public_release(public):
             con.execute("delete from spectra")
         with pytest.raises(ValueError, match="unknown filter"):
             list(spectra.find(con, **{"id or 1": 123}))
+
+
+def test_strontium_native_channels(public):
+    with spectra.connect(public) as con:
+        rows = list(spectra.find(con, technique="XAS", element="Sr", edge="K"))
+        assert Counter(r["signal"] for r in rows) == {
+            "mutrans": 16,
+            "murefer": 12,
+            "mufluor": 6,
+        }
+        assert Counter(Counter(r["scan_id"] for r in rows).values()) == {
+            1: 4,
+            2: 6,
+            3: 6,
+        }
+        for row in rows:
+            sample, energy, _ = spectra.read(con, row["scan_id"])
+            _, x, _ = spectra.read(con, row["id"])
+            np.testing.assert_array_equal(x, energy)
+            assert sample["signal"] == "mutrans"
+            assert row["sha256"] == sample["sha256"]
+            assert row["license"] == "CC0-1.0"
+            if row["signal"] == "murefer":
+                assert row["material"] == "SrCO3"
+                assert "temperature_K" not in row
+                assert "preparation" not in row["conditions"]
+            else:
+                assert row["material"] == sample["material"]
+                assert row.get("temperature_K") == sample.get("temperature_K")
+
+        # The third column is the reference at 10 K but fluorescence at room T.
+        cold, _, ref = spectra.read(con, "xaslib-207-ref")
+        assert ref[0] == -1.1264039
+        assert spectra.read(con, cold["scan_id"])[0]["temperature_K"] == 10
+        assert spectra.read(con, "xaslib-222")[2][0] == -1.6204046
+        assert spectra.read(con, "xaslib-222-fluor")[2][0] == 0.3640663
+        assert spectra.read(con, "xaslib-222-ref")[2][0] == 1.0371163
+        assert spectra.read(con, "xaslib-203")[0]["temperature_K"] == 12
+        with pytest.raises(KeyError):
+            spectra.read(con, "xaslib-203-ref")
 
 
 def test_chromium_sample_and_reference_share_scans(public):
@@ -110,7 +150,16 @@ def test_original_release_keeps_metadata_and_numerical_digests():
     }
     sulfur = {f"xaslib-{n}" for n in (154, 155, 156, 157, 162, 163, 164, 165, 167)}
     chromium = {f"xaslib-{n}" for n in (*range(43, 50), *range(72, 78), 81, 82)}
-    before_cr = [r for r in cli.catalog() if r["scan_id"] not in chromium]
+    strontium = {f"xaslib-{n}" for n in (*range(203, 213), *range(219, 225))}
+    before_sr = [r for r in cli.catalog() if r["scan_id"] not in strontium]
+    assert len(before_sr) == 270
+    prior_release = json.dumps(
+        dict(version=1, records=before_sr), indent=2, ensure_ascii=False, sort_keys=True
+    )
+    assert hashlib.sha256((prior_release + "\n").encode()).hexdigest() == (
+        "c5ddbe14f82c3b8d445803e3c16e0d6e02bbbfa77a3ec9653d06213cb2944f81"
+    )
+    before_cr = [r for r in before_sr if r["scan_id"] not in chromium]
     assert len(before_cr) == 240
     baseline = json.dumps(
         dict(version=1, records=before_cr), indent=2, ensure_ascii=False, sort_keys=True
