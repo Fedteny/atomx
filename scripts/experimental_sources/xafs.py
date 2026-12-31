@@ -1,4 +1,4 @@
-"""Cu foil and sulfur fluorescence XDI scans and measured EXAFS k series."""
+"""XASLIB K-edge scans and measured EXAFS k series."""
 
 import hashlib
 import io
@@ -112,19 +112,25 @@ _SULFUR_XDI = {
 }
 
 
+def _xdi_header(raw):
+    header = {}
+    for line in raw.decode("ascii").splitlines():
+        if line.startswith("#") and ":" in line:
+            key, value = line[1:].split(":", 1)
+            header[key.strip().lower()] = value.strip()
+    return header
+
+
 def sulfur_scans(root: Path):
     """Report the measured fluorescence/monitor ratio, not an absolute μ."""
     for name, digest in _SULFUR_XDI.items():
         raw = rt.checked(root / "xaslib" / name, digest)
         number, filename = name.split("_", 1)
-        header = {}
-        for line in raw.decode("ascii").splitlines():
-            if line.startswith("#") and ":" in line:
-                key, value = line[1:].split(":", 1)
-                header[key.strip().lower()] = value.strip()
+        header = _xdi_header(raw)
         columns = [header[f"column.{i}"] for i in (1, 2, 3)]
         if columns != ["energy eV", "ifluor", "i0"] or (
-            header["element.symbol"], header["element.edge"]
+            header["element.symbol"],
+            header["element.edge"],
         ) != ("S", "K"):
             raise ValueError(f"unexpected sulfur XDI schema: {name}")
         energy, fluorescence, monitor = np.loadtxt(io.BytesIO(raw)).T
@@ -166,6 +172,111 @@ def sulfur_scans(root: Path):
             ),
         )
         yield meta, energy, fluorescence / monitor
+
+
+_CHROMIUM_XDI = {
+    "43_cr2o3_100K_001.xdi": "0b3cd6460a4f24f403c9ab40ce92733b5365d28c39d93f4c81660347d5ff2d46",
+    "44_cr2o3_100K_002.xdi": "c376032b6993035cb3a3c007ca52b47b019a4ab88e5ce0a4a4a277b38c1067f3",
+    "45_cr2o3_100K_004.xdi": "b2f781bf6a0e03f9f4344c233e425819cd57578288d3c67de2d39f4208bd70ff",
+    "46_cr2o3_15K_001.xdi": "7f46e6b70ca4e3585459082251243a3fd8d59d769d60c14ab553bf82d44e26a2",
+    "47_cr2o3_rt_001.xdi": "93ad1040a7e3bcbbaf27b31d2ef265b0a7125ee66796d480e5909cd7df410b2d",
+    "48_cr2o3_rt_002.xdi": "b0c8ebd77f8513acb149efdfb4d97bb921cc9560c5196cf83c6a00ff72093f05",
+    "49_cr2o3_rt_003.xdi": "89825a7e1445abfbf3e4c3d9f7b38250e2326cedf0adbf6b76e0ee2f5b199159",
+    "72_k2cro4_15K_001.xdi": "5f98749fadb857572a851967291041fc30c06ecd2f24e23b9b6a9f0cfe7cbec1",
+    "73_k2cro4_15K_002.xdi": "f02c13120f519c69666bd474c74b53fe68d5ed465fe4e1e132e864e678b00387",
+    "74_k2cro4_15K_003.xdi": "5729f80ae8615dd3e2c2a82b625aea91576a18ecda1e94464c0f4a8e509ef96e",
+    "75_k2cro4_rt_001.xdi": "13d4aef1e077d37645223e4ba859b066036f8eea8d84fc5f7b350cb50b543290",
+    "76_k2cro4_rt_002.xdi": "3bad35fbe0ed972fc74f01da2a1f51aa2ca6b61dfecff1ea1a911651004603a4",
+    "77_k2cro4_rt_003.xdi": "95c0303d878a40ff34ff52a939dec1751df88972a113b422a76369af58f47c81",
+    "81_na2cro4_15K_001.xdi": "d627f135bcb825b42af50698738089226e7b93d2b87f59dbec8880ba8ae13186",
+    "82_na2cro4_15K_002.xdi": "d89fcb58103c9ba6445adf312f03b1a6cd02f826e6750a64f4e81cf89cee574a",
+}
+
+
+def chromium_scans(root: Path):
+    """Keep the SSRL 2-3 sample and downstream foil on one acquisition grid."""
+    for name, digest in _CHROMIUM_XDI.items():
+        raw = rt.checked(root / "xaslib" / name, digest)
+        h = _xdi_header(raw)
+        columns = [h[f"column.{i}"] for i in range(1, 5)]
+        if (
+            columns != ["energy eV", "i0", "itrans", "irefer"]
+            or h["element.symbol"] != "Cr"
+            or h["element.edge"] != "K"
+            or h["sample.reference"] != "Cr foil"
+            or h["beamline.name"] != "SSRL 2-3"
+        ):
+            raise ValueError(f"unexpected chromium XDI schema: {name}")
+        energy, i0, itrans, irefer = np.loadtxt(io.BytesIO(raw)).T
+        for intensity in (i0, itrans, irefer):
+            if not np.isfinite(intensity).all() or np.any(intensity <= 0):
+                raise ValueError(f"invalid transmission intensity: {name}")
+
+        number = name.split("_", 1)[0]
+        key = f"xaslib-{number}"
+        sample = h["sample.formula"]
+        conditions = dict(
+            beamline=h["beamline.name"],
+            start_time=h["scan.start_time"],
+            monochromator=h["mono.name"],
+            monochromator_notes=h["mono.notes"],
+            beamline_notes=h["beamline.notes"],
+        )
+        common = dict(
+            scan_id=key,
+            technique="XAS",
+            kind="curve",
+            element="Cr",
+            edge="K",
+            axis="photon_energy",
+            x_unit="eV",
+            y_unit="1",
+            source="XASLIB",
+            url=f"https://www.xaslib.xrayabsorption.org/spectrum/{number}/",
+            citation=f"Matt Newville, {sample} / Cr foil, SSRL 2-3, 1997, XASLIB #{number}",
+            sha256=digest,
+            license="CC0-1.0",
+            access="bundled",
+        )
+        temperature = h["sample.temperature"]
+        meta = dict(
+            common,
+            id=key,
+            material=sample,
+            channel="transmission",
+            signal="mutrans",
+            locator=f"{name} (XDI: energy, i0, itrans)",
+            processing="原能量网格，样品透射 ln(i0/itrans)，未能移或归一化。",
+            conditions=dict(
+                conditions,
+                temperature=temperature,
+                preparation=h["sample.prep"],
+                incident_monitor=h["detector.i0"],
+                detector=h["detector.i1"],
+                reference=h["sample.reference"],
+            ),
+        )
+        if temperature.endswith("K"):
+            meta["temperature_K"] = int(temperature[:-1])
+        yield meta, energy, np.log(i0 / itrans)
+
+        # The sample's cryostat temperature does not describe the downstream foil.
+        foil_meta = dict(
+            common,
+            id=key + "-ref",
+            material="Cr",
+            channel="reference",
+            signal="murefer",
+            locator=f"{name} (XDI: energy, itrans, irefer)",
+            processing="原能量网格，下游铬箔 ln(itrans/irefer)，未能移或归一化。",
+            conditions=dict(
+                conditions,
+                reference=h["sample.reference"],
+                incident_monitor=h["detector.i1"],
+                detector=h["detector.i2"],
+            ),
+        )
+        yield foil_meta, energy, np.log(itrans / irefer)
 
 
 def _exafs(record, temperature, archive, member, raw):
@@ -232,8 +343,9 @@ def _nio_series(archive):
 
 
 def iter_records(root: Path):
-    """Import foil and sulfur energy scans and both full temperature series."""
+    """Import Cu foil, sulfur and paired Cr scans, then both EXAFS series."""
     yield from _scans(root)
     yield from sulfur_scans(root)
+    yield from chromium_scans(root)
     yield from _cu_series(root / "zenodo" / foil.ARCHIVE.name)
     yield from _nio_series(root / "zenodo" / nio.ARCHIVE.name)
