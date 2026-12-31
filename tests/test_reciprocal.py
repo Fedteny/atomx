@@ -46,9 +46,9 @@ def test_reciprocal_triangle_and_complex_return_against_full_space():
     full = rs._propagators(xyz, k, 3, np.arange(len(xyz) * n), None, leg_factor=factor)
     for i, blocks in enumerate(rs._translation_blocks(vec, k, 3)):
         u = next(full)
-        h = rec._upper(
-            blocks.reshape(-1, n), factor(k[i], np.linalg.norm(vec, axis=1)), *layout
-        )
+        h = np.zeros((len(g), len(g)), complex)
+        w = factor(k[i], np.linalg.norm(vec, axis=1))
+        rec._project((h,), blocks.reshape(-1, n), w[:, None], *layout)
         direct = (u @ q.toarray())[reps]
         ref = g[:, None] * direct[perm]
         np.testing.assert_allclose(h + np.triu(h, 1).T, ref, rtol=1e-11, atol=1e-12)
@@ -145,3 +145,53 @@ def test_reject_broken_symmetry_and_invalid_scan():
         rec.cubic_k_edge_series(xyz, k, d, leg_factors=[factor])
     isolated = rec.cubic_k_edge_series(xyz[:1], k, d[:, :1], leg_factors=[factor])
     np.testing.assert_array_equal(isolated[0].full, np.zeros(2))
+
+
+@pytest.mark.parametrize("diag,small", [(1e16, 1.0), (1e308, 1e308)])
+def test_residual_does_not_double_count_diagonal(diag, small):
+    # Adding two triangular products and then subtracting the repeated
+    # diagonal can lose the entire residual or overflow before cancellation.
+    h = np.array([[diag, -diag, 0], [0, diag, small], [0, 0, -small]], complex)
+    np.testing.assert_array_equal(rec._matvec(h, np.ones(3, complex)), [0, small, 0])
+
+
+def test_projection_attenuates_large_translation_before_orbit_multiplicity():
+    u = np.array([[complex(1e308, -1e308)]])
+    weights = np.array([[0.0, 0.01, 0.0625, 1e-310]])
+    targets = tuple(np.full_like(u, np.nan) for _ in range(4))
+    rec._project(
+        targets,
+        u,
+        weights,
+        np.array([0, 1]),
+        np.array([0]),
+        np.array([0]),
+        np.array([16j]),
+        np.array([[0]]),
+        np.array([[1j]]),
+    )
+    for h, w in zip(targets, weights[0], strict=True):
+        np.testing.assert_array_equal(h, u * ((16j * w) * 1j))
+
+
+def test_projection_reuses_workspace_across_mixed_and_partial_batches():
+    xyz, k, d = fixture()
+
+    def vacuum(k, r):
+        return np.ones((len(k), r.size))
+
+    def opaque(k, r):
+        return np.zeros((len(k), r.size))
+
+    functions = [factor, opaque, vacuum, factor, opaque, vacuum, opaque, vacuum, factor]
+    refs = {f: rs.k_edge_chi(xyz, k, d, leg_factor=f) for f in set(functions)}
+    for size in (6, 7, 9):
+        cases = rec.cubic_k_edge_series(xyz, k, d, leg_factors=functions[:size])
+        for f, result in zip(functions[:size], cases, strict=True):
+            for field in ("full", "single"):
+                np.testing.assert_allclose(
+                    getattr(result, field), getattr(refs[f], field), rtol=0, atol=1e-12
+                )
+            assert result.residual.max() < 1e-13
+        np.testing.assert_array_equal(cases[1].full, cases[4].full)
+        np.testing.assert_array_equal(cases[2].full, cases[5].full)

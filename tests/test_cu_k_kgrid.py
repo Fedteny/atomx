@@ -139,3 +139,54 @@ def test_no_implicit_solver_change_when_csytrs_is_missing(monkeypatch):
     monkeypatch.delattr(lapack, "csytrs", raising=False)
     with pytest.raises(ImportError, match="csytrs"):
         rec._refine(None, None, None, 1)
+
+
+@pytest.mark.parametrize("count", [1, 2, 3, 10])
+def test_full_refined_schedule_covers_all_points_once(monkeypatch, count):
+    """Include the one-temperature case where no fourth k block is needed."""
+    from concurrent.futures import Future
+
+    p = np.arange(1.0, 92.0)
+    t = np.arange(count)
+    graph = []
+
+    class Immediate:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            pass
+
+        def submit(self, fn, job):
+            future = Future()
+            future.set_result(fn(job))
+            return future
+
+    def paths(xyz, wave, delta, decay, **kwargs):
+        np.testing.assert_array_equal(wave, p)
+        graph.append("paths")
+        return "shared"
+
+    def block(data, phases, temps, refine):
+        _, wave, delta, decay = data
+        assert graph and refine and wave.size
+        graph.append("k")
+        np.testing.assert_array_equal(temps, t)
+        for values in (phases, delta, decay):
+            np.testing.assert_array_equal(values, wave)
+        rows = [
+            driver.cu.real_space.KEdgeModulation(wave, wave, wave, wave, 1929)
+            for _ in temps
+        ]
+        return rows, temps[:, None] + wave
+
+    monkeypatch.setattr(driver, "ProcessPoolExecutor", lambda **kw: Immediate())
+    monkeypatch.setattr(driver.cu.closed_paths, "closed_paths_temperatures", paths)
+    monkeypatch.setattr(driver, "_block", block)
+    seq, rows, bends = driver._returns(
+        (None, p, p, p), p, t, workers=4, refine=True, executor="process"
+    )
+    assert seq == "shared" and graph == ["paths"] + ["k"] * (3 if count == 1 else 4)
+    for row in rows:
+        np.testing.assert_array_equal(row.full, p)
+    np.testing.assert_array_equal(bends, t[:, None] + p)

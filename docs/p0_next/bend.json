@@ -1,0 +1,232 @@
+{
+  "runner": "c21be765cb6dc23a94b073c602dbfa6fa81da8f086026b9035e7e7076d7b84cd",
+  "records": [
+    {
+      "source": "2af55b4d67abcc505bb962241a40492f1305b023184592c3ad12feab8b0d6cee",
+      "translation": "11fabf1d5db17b5a6664b55852fa7775593abde6c466d65758b23272dbadf847",
+      "inputs": [
+        "e1ce732f9e4bbdf2c04cd4ec68133bf0bbd910c89f19c89a07dc8dfbc88be88e",
+        "6b8254686491ceb4a0e925576142ba109d086d69807a8f3bcecc7956bcedcd21"
+      ],
+      "runtime": [
+        "3.10.21",
+        "2.2.6",
+        "1.15.3",
+        "0.65.0",
+        [
+          [
+            "openblas",
+            "0.3.28",
+            1
+          ],
+          [
+            "openblas",
+            "0.3.29",
+            1
+          ]
+        ]
+      ],
+      "checks": [
+        {
+          "temperature": 11,
+          "direct": 0.0,
+          "rotation": 7.294094509512293e-17,
+          "reflected": 1.78487348619467e-18,
+          "reverse": 1.0045705053309768e-17,
+          "correction": 1.2183298396832229e-17
+        },
+        {
+          "temperature": 293,
+          "direct": 0.0,
+          "rotation": 7.407949694029268e-17,
+          "reflected": 2.1051398297025364e-18,
+          "reverse": 1.0855565792253038e-17,
+          "correction": 1.1262997099640432e-17
+        }
+      ],
+      "wall_s": 2.6773545180330984,
+      "cpu_s": 2.677252629,
+      "peak_MiB": 329.5,
+      "loads": [
+        3.2158203125,
+        3.2158203125
+      ],
+      "guard": true,
+      "complex_error": 0.0,
+      "unbent_error": 0.0,
+      "correction_error": 0.0
+    },
+    {
+      "source": "905cefd03236a18a9dc2ab475eb54273041c26136daf32c849cb17ffe8154ffa",
+      "translation": "11fabf1d5db17b5a6664b55852fa7775593abde6c466d65758b23272dbadf847",
+      "inputs": [
+        "e1ce732f9e4bbdf2c04cd4ec68133bf0bbd910c89f19c89a07dc8dfbc88be88e",
+        "6b8254686491ceb4a0e925576142ba109d086d69807a8f3bcecc7956bcedcd21"
+      ],
+      "runtime": [
+        "3.10.21",
+        "2.2.6",
+        "1.15.3",
+        "0.65.0",
+        [
+          [
+            "openblas",
+            "0.3.28",
+            1
+          ],
+          [
+            "openblas",
+            "0.3.29",
+            1
+          ]
+        ]
+      ],
+      "checks": [
+        {
+          "temperature": 11,
+          "direct": 0.0,
+          "rotation": 7.236755095886178e-17,
+          "reflected": 0.0,
+          "reverse": 0.0,
+          "correction": 1.3227266504323154e-17
+        },
+        {
+          "temperature": 293,
+          "direct": 0.0,
+          "rotation": 6.94024902429978e-17,
+          "reflected": 0.0,
+          "reverse": 0.0,
+          "correction": 8.433060022863814e-18
+        }
+      ],
+      "wall_s": 0.08115340099902824,
+      "cpu_s": 0.08114778899999986,
+      "peak_MiB": 279.48046875,
+      "loads": [
+        3.564453125,
+        3.564453125
+      ],
+      "guard": true,
+      "complex_error": 8.48204419919882e-17,
+      "unbent_error": 7.913933220075303e-18,
+      "correction_error": 1.728218262941894e-16
+    },
+    {
+      "source": "905cefd03236a18a9dc2ab475eb54273041c26136daf32c849cb17ffe8154ffa",
+      "translation": "11fabf1d5db17b5a6664b55852fa7775593abde6c466d65758b23272dbadf847",
+      "inputs": [
+        "e1ce732f9e4bbdf2c04cd4ec68133bf0bbd910c89f19c89a07dc8dfbc88be88e",
+        "6b8254686491ceb4a0e925576142ba109d086d69807a8f3bcecc7956bcedcd21"
+      ],
+      "runtime": [
+        "3.10.21",
+        "2.2.6",
+        "1.15.3",
+        "0.65.0",
+        [
+          [
+            "openblas",
+            "0.3.28",
+            1
+          ],
+          [
+            "openblas",
+            "0.3.29",
+            1
+          ]
+        ]
+      ],
+      "checks": [
+        {
+          "temperature": 11,
+          "direct": 0.0,
+          "rotation": 7.236755095886178e-17,
+          "reflected": 0.0,
+          "reverse": 0.0,
+          "correction": 1.3227266504323154e-17
+        },
+        {
+          "temperature": 293,
+          "direct": 0.0,
+          "rotation": 6.94024902429978e-17,
+          "reflected": 0.0,
+          "reverse": 0.0,
+          "correction": 8.433060022863814e-18
+        }
+      ],
+      "wall_s": 0.0808104140451178,
+      "cpu_s": 0.08081033400000004,
+      "peak_MiB": 267.21484375,
+      "loads": [
+        3.6796875,
+        3.6796875
+      ],
+      "guard": true,
+      "complex_error": 8.48204419919882e-17,
+      "unbent_error": 7.913933220075303e-18,
+      "correction_error": 1.728218262941894e-16
+    },
+    {
+      "source": "2af55b4d67abcc505bb962241a40492f1305b023184592c3ad12feab8b0d6cee",
+      "translation": "11fabf1d5db17b5a6664b55852fa7775593abde6c466d65758b23272dbadf847",
+      "inputs": [
+        "e1ce732f9e4bbdf2c04cd4ec68133bf0bbd910c89f19c89a07dc8dfbc88be88e",
+        "6b8254686491ceb4a0e925576142ba109d086d69807a8f3bcecc7956bcedcd21"
+      ],
+      "runtime": [
+        "3.10.21",
+        "2.2.6",
+        "1.15.3",
+        "0.65.0",
+        [
+          [
+            "openblas",
+            "0.3.28",
+            1
+          ],
+          [
+            "openblas",
+            "0.3.29",
+            1
+          ]
+        ]
+      ],
+      "checks": [
+        {
+          "temperature": 11,
+          "direct": 0.0,
+          "rotation": 7.294094509512293e-17,
+          "reflected": 1.78487348619467e-18,
+          "reverse": 1.0045705053309768e-17,
+          "correction": 1.2183298396832229e-17
+        },
+        {
+          "temperature": 293,
+          "direct": 0.0,
+          "rotation": 7.407949694029268e-17,
+          "reflected": 2.1051398297025364e-18,
+          "reverse": 1.0855565792253038e-17,
+          "correction": 1.1262997099640432e-17
+        }
+      ],
+      "wall_s": 2.6345709320157766,
+      "cpu_s": 2.634361783,
+      "peak_MiB": 330.3984375,
+      "loads": [
+        3.70556640625,
+        3.70556640625
+      ],
+      "guard": true,
+      "complex_error": 0.0,
+      "unbent_error": 0.0,
+      "correction_error": 0.0
+    }
+  ],
+  "controlled": true,
+  "ratios": [
+    32.991279294199366,
+    32.601873943435706
+  ],
+  "median": 32.79657661881754,
+  "accepted": true
+}

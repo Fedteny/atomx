@@ -109,3 +109,52 @@ def test_live_correction_uses_only_electronic_input(monkeypatch, tmp_path):
         rows = data[data[:, 0] == temp][::30]
         change = bend.correction(temp, *args)
         np.testing.assert_allclose(rows[:, 2] + change, rows[:, 4], rtol=0, atol=1e-13)
+
+
+@pytest.mark.parametrize("lmax", [1, 4, 12])
+def test_local_frames_match_every_complex_return_and_rotation(lmax):
+    # Keep high partial waves deliberately large. Use kR > 2*lmax to
+    # exercise their interference without evanescent ill-conditioning.
+    rng = np.random.default_rng(62517)
+    d = rng.uniform(-0.4, 0.4, (3, 3, lmax + 1))
+    p = np.array([10.5, 12.0, 13.5])
+    decay = np.array([0.0, 0.21, 0.035])
+    x = np.array([0.0, 0.12, -0.12, 0.85, 0.0])
+    rot = np.array([[1, 2, 2], [2, 1, -2], [-2, 2, -1]]) / 3
+    args = (x, p, d, decay)
+    exact = bend._cartesian_waves(*args)
+    tilted = bend.waves(*args, rotation=rot)
+    result = bend.waves(*args)
+    assert result.shape == (len(x), len(bend.PATHS), len(p))
+    assert result.dtype == np.complex128
+    for ref in (exact, tilted):
+        np.testing.assert_allclose(result, ref, rtol=0, atol=2e-13)
+    np.testing.assert_allclose(result[1], result[2], rtol=0, atol=2e-13)
+    np.testing.assert_allclose(result[0], result[-1], rtol=0, atol=2e-13)
+    np.testing.assert_allclose(
+        result[:, [1, 4, 6]], exact[:, [2, 5, 7]], rtol=0, atol=2e-13
+    )
+    assert np.max(np.abs(result.imag)) > 1e-5
+    if lmax > 1:
+        smaller = bend.waves(x, p, d[:, :, :-1], decay)
+        assert np.max(abs(result - smaller)) > 1e-6
+
+
+def test_midpoint_revisit_uses_the_absorber_again():
+    p = np.array([4.2])
+    decay = np.array([0.17])
+    d = np.array([[[0.14, 0.34, 0.31], [0.22, 0.21, 0.43], [0.32, 0.42, 0.17]]])
+    original = bend.waves([0.32], p, d, decay)
+    # Keep the initial P-phase and change only re-scattering in the D channel.
+    d[0, 0, 2] *= -1
+    changed = bend.waves([0.32], p, d, decay)
+    np.testing.assert_array_equal(changed[:, :6], original[:, :6])
+    assert np.min(abs(changed[:, 6:] - original[:, 6:])) > 1e-7
+    np.testing.assert_allclose(
+        changed, bend._cartesian_waves([0.32], p, d, decay), rtol=0, atol=2e-14
+    )
+
+
+def test_no_p_channel_rejected():
+    with pytest.raises(ValueError, match="p-channel"):
+        bend.waves([0.0], np.array([4.0]), np.zeros((1, 3, 1)), np.zeros(1))

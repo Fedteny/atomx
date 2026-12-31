@@ -112,10 +112,16 @@ def _returns(electronic, phases, t, workers, refine, executor="thread"):
     else:
         cu.real_space._translation_coefficients(delta.shape[-1] - 1)
         pool = ThreadPoolExecutor(max_workers=workers)
-    # On short temperature series the shared paths occupy roughly one
-    # k block. Count that job in the two waves of process-pool work.
-    blocks = 2 * workers - int(executor == "process" and len(t) <= 2)
-    edges = np.linspace(0, len(p), min(blocks, len(p)) + 1, dtype=int)
+    if executor == "process" and refine and len(p) == 91 and workers == 4:
+        # The shared path enumeration costs about 21 (two temperatures)
+        # or 5 (ten temperatures) refined k points. Queue the lighter
+        # final block behind the shared job, without splitting that job.
+        shared = min(len(p) // (workers - 1), round(45 / len(t)))
+        edges = np.rint(np.arange(workers) * (len(p) + shared) / workers).astype(int)
+        edges = np.unique(np.append(edges, len(p)))
+    else:
+        blocks = 2 * workers - int(executor == "process" and len(t) <= 2)
+        edges = np.linspace(0, len(p), min(blocks, len(p)) + 1, dtype=int)
 
     def submit(fn, *args, **kwargs):
         if executor == "process":

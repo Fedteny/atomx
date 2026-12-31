@@ -102,21 +102,40 @@ def _layout(xyz, lm, reps, q):
 
 
 @nb.njit(cache=True, nogil=True)
-def _upper(u, attenuation, starts, rows, emit, phase, columns, coefficients):
-    """Accumulate the upper triangle of G U_red. Attenuate before summing."""
+def _project(out, u, weights, starts, rows, emit, phase, columns, coefficients):
+    """Fill the upper triangles of G U_red for a small tuple of transmissions.
+
+    A tuple fixes the row width at compilation. Each orbit coefficient is a
+    quarter turn, the receiver phase a quarter turn times its multiplicity.
+    Put the multiplicity on the real transmissions before touching U. This
+    also avoids scaling a large unattenuated translation by the orbit size.
+    """
     size = len(starts) - 1
-    h = np.zeros((size, size), np.complex128)
+    width = len(out)
+    real = np.empty((size, width))
+    imag = np.empty((size, width))
+    scale = np.empty(width)
     n = u.shape[1]
     for i in range(size):
+        real[i:, :] = 0.0
+        imag[i:, :] = 0.0
         for a in range(starts[i], starts[i + 1]):
             r = rows[a]
             site = emit[a]
-            c = phase[a] * attenuation[r // n]
+            mult = abs(phase[a])
+            direction = phase[a] / mult
+            for t in range(width):
+                scale[t] = mult * weights[r // n, t]
             for j in range(n):
                 k = columns[site, j]
                 if k >= i:
-                    h[i, k] += u[r, j] * (c * coefficients[site, j])
-    return h
+                    z = u[r, j] * (direction * coefficients[site, j])
+                    for t in range(width):
+                        real[k, t] += z.real * scale[t]
+                        imag[k, t] += z.imag * scale[t]
+        for t in range(width):
+            for j in range(i, size):
+                out[t][i, j] = complex(real[j, t], imag[j, t])
 
 
 @nb.njit(cache=True, nogil=True)
@@ -133,13 +152,14 @@ def _system(h, b, perm, g):
 
 @nb.njit(cache=True, nogil=True)
 def _matvec(h, y):
-    """Symmetric (not Hermitian) matvec for the residual, using the same triangle."""
+    """Complex symmetric product. Count the diagonal once in the original row order."""
     out = np.zeros_like(y)
     for i in range(len(y)):
-        out[i] += h[i, i] * y[i]
+        value = out[i] + h[i, i] * y[i]
         for j in range(i + 1, len(y)):
-            out[i] += h[i, j] * y[j]
+            value += h[i, j] * y[j]
             out[j] += h[i, j] * y[i]
+        out[i] = value
     return out
 
 
@@ -222,7 +242,8 @@ def cubic_k_edge_series(
     symmetry are supported. Caps: 40000 full and 3000 reduced channels,
     lmax 16, four million receiver-channel/site pairs, 256 MiB for the
     transmissions and 1 GiB for translation blocks at one wave number.
-    Channel matrices and the LAPACK workspace are additional allocations.
+    Up to four complex128 channel matrices (at most 550 MiB in total)
+    and the LAPACK workspace are additional allocations.
 
     By default solve in complex128. With refine=True (requires SciPy
     csytrs), use complex64 factors and up to four corrections, measuring
@@ -303,18 +324,28 @@ def cubic_k_edge_series(
         if info:
             raise ArithmeticError("invalid symmetric workspace query")
         ell = np.asarray(lm)[reps % n, 0]
+        # Reuse cleared lower triangles and overwrite every upper entry on
+        # each projection, including the final partial batch.
+        width = min(4, len(factors))
+        targets = tuple(np.zeros((len(reps), len(reps)), complex) for _ in range(width))
         for i, blocks in enumerate(rs._translation_blocks(vec, k, lmax)):
             b = np.sqrt(0.5 * np.expm1(2j * d[i, reps // n, ell]))
             if not np.array_equal(b, b[perm]):
                 raise ArithmeticError("incompatible site phases in reciprocal channels")
             phase = np.exp(2j * d[i, 0, 1])
-            for a in range(len(factors)):
-                h = _upper(blocks.reshape(-1, n), weights[a, i], *layout)
-                single, full, residual = _solve(
-                    h, b, perm, g, int(work.real), refine=refine
-                )
-                output[a, :, i] = (phase * single).real, (phase * full).real, residual
-                del h
+            for start in range(0, len(factors), width):
+                batch = targets[: len(factors) - start]
+                w = weights[start : start + width, i, :].T.copy()
+                _project(batch, blocks.reshape(-1, n), w, *layout)
+                for a, h in enumerate(batch, start):
+                    single, full, residual = _solve(
+                        h, b, perm, g, int(work.real), refine=refine
+                    )
+                    output[a, :, i] = (
+                        (phase * single).real,
+                        (phase * full).real,
+                        residual,
+                    )
             del blocks
     if (
         not np.isfinite(output).all()

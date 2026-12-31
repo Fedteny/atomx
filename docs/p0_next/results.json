@@ -1,0 +1,309 @@
+{
+  "sources": {
+    "A": {
+      "cu_k_satellite_predict.py": "035e0c53e66bbd67464de7e785e4cd77ee1933f32d28bbd4c0dba2606fb6d48e",
+      "low.json": "e1ce732f9e4bbdf2c04cd4ec68133bf0bbd910c89f19c89a07dc8dfbc88be88e",
+      "ip16_32_tf.json": "6b8254686491ceb4a0e925576142ba109d086d69807a8f3bcecc7956bcedcd21",
+      "poles.json": "427fd95edfa2b27038f9907850da02aaaa548e33d47ebabba1d747027c3676a0",
+      "cu_k_satellites.py": "56932876efec7a2e66dba7119db6cbda5d2dec1b745ebb0b9016dfba925f170e",
+      "satellites.py": "f75d19e4daa543760463e6c083103dc183a99845d0f9a565f4f73dee31d143b3",
+      "cu_k_intrinsic.py": "b0ec6aac2bf78047a3cc7f8c6a57e8821996f5e7857f5aca9c91db973383b576",
+      "tier2_cu_predict.py": "4644d6bf3ec6a2ba6b0589e8eed1a0451d61d016bd6ce13189c96afaa13a0fbd",
+      "cu_k_bending.py": "2af55b4d67abcc505bb962241a40492f1305b023184592c3ad12feab8b0d6cee",
+      "closed_paths.py": "922fc968bfe8ce0aa04efe1df7a68d86fef7db6e5e16fe314e1131d077a53d7c",
+      "debye.py": "f357cdb223e87cfea55f7daaea511c84c42a2d361d033200e8d78a060c596d50",
+      "real_space.py": "11fabf1d5db17b5a6664b55852fa7775593abde6c466d65758b23272dbadf847",
+      "reciprocal.py": "93b40d4c619994e8608fa769201e7266f5d401a9bebe8752e29e1e5357aacc3d",
+      "tier2_cu_shells.py": "bb3d5f5d4e6ae98a77a0ee19601847d936f441f5a21d2a93dabd16f8bae1d90a"
+    },
+    "B": {
+      "cu_k_satellite_predict.py": "12017ccc33d67406b3ef7ee330783ffa3893b8f8d5e7bebbddf2ca70f51afecc",
+      "low.json": "e1ce732f9e4bbdf2c04cd4ec68133bf0bbd910c89f19c89a07dc8dfbc88be88e",
+      "ip16_32_tf.json": "6b8254686491ceb4a0e925576142ba109d086d69807a8f3bcecc7956bcedcd21",
+      "poles.json": "427fd95edfa2b27038f9907850da02aaaa548e33d47ebabba1d747027c3676a0",
+      "cu_k_satellites.py": "56932876efec7a2e66dba7119db6cbda5d2dec1b745ebb0b9016dfba925f170e",
+      "satellites.py": "f75d19e4daa543760463e6c083103dc183a99845d0f9a565f4f73dee31d143b3",
+      "cu_k_intrinsic.py": "b0ec6aac2bf78047a3cc7f8c6a57e8821996f5e7857f5aca9c91db973383b576",
+      "tier2_cu_predict.py": "4644d6bf3ec6a2ba6b0589e8eed1a0451d61d016bd6ce13189c96afaa13a0fbd",
+      "cu_k_bending.py": "905cefd03236a18a9dc2ab475eb54273041c26136daf32c849cb17ffe8154ffa",
+      "closed_paths.py": "922fc968bfe8ce0aa04efe1df7a68d86fef7db6e5e16fe314e1131d077a53d7c",
+      "debye.py": "f357cdb223e87cfea55f7daaea511c84c42a2d361d033200e8d78a060c596d50",
+      "real_space.py": "11fabf1d5db17b5a6664b55852fa7775593abde6c466d65758b23272dbadf847",
+      "reciprocal.py": "614539afd0187bdb66677026e09b5765237684a915f798f794cec47527ecab6e",
+      "tier2_cu_shells.py": "bb3d5f5d4e6ae98a77a0ee19601847d936f441f5a21d2a93dabd16f8bae1d90a"
+    }
+  },
+  "runner": "92cdc5fe46e043ee4ba79ffb2a79ed6cba136e168a2b63947feb35a9e28e68c5",
+  "cases": {
+    "pair": {
+      "temperatures_K": [
+        11,
+        293
+      ],
+      "runs": [
+        {
+          "tag": "A1",
+          "seconds": 13.114658414036967,
+          "cpu_seconds": 51.823159684000004,
+          "cpu_ratio": 3.951544756097673,
+          "load": [
+            5.1748046875,
+            5.39501953125
+          ],
+          "cpus": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "parent_MiB": 402.80078125,
+          "max_child_MiB": 420.921875,
+          "guard": true,
+          "versions": [
+            "3.10.21",
+            "2.2.6",
+            "1.15.3",
+            "0.65.0"
+          ],
+          "max_residual": 8.622733815618213e-14,
+          "chi_error": 0.0,
+          "chi_input_error": 0.0,
+          "residual_error": 0.0
+        },
+        {
+          "tag": "B1",
+          "seconds": 9.408640446024947,
+          "cpu_seconds": 36.729563707,
+          "cpu_ratio": 3.90381202445863,
+          "load": [
+            5.39501953125,
+            5.328125
+          ],
+          "cpus": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "parent_MiB": 458.390625,
+          "max_child_MiB": 497.51953125,
+          "guard": true,
+          "versions": [
+            "3.10.21",
+            "2.2.6",
+            "1.15.3",
+            "0.65.0"
+          ],
+          "max_residual": 8.622733815618213e-14,
+          "chi_error": 1.1796119636642288e-16,
+          "chi_input_error": 1.734723475976807e-16,
+          "residual_error": 0.0
+        },
+        {
+          "tag": "B2",
+          "seconds": 9.473814190016128,
+          "cpu_seconds": 36.51819643500001,
+          "cpu_ratio": 3.854645626624628,
+          "load": [
+            5.328125,
+            5.197265625
+          ],
+          "cpus": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "parent_MiB": 459.484375,
+          "max_child_MiB": 499.58203125,
+          "guard": true,
+          "versions": [
+            "3.10.21",
+            "2.2.6",
+            "1.15.3",
+            "0.65.0"
+          ],
+          "max_residual": 8.622733815618213e-14,
+          "chi_error": 1.1796119636642288e-16,
+          "chi_input_error": 1.734723475976807e-16,
+          "residual_error": 0.0
+        },
+        {
+          "tag": "A2",
+          "seconds": 13.042049004987348,
+          "cpu_seconds": 51.769207112,
+          "cpu_ratio": 3.969407498177869,
+          "load": [
+            5.197265625,
+            4.9990234375
+          ],
+          "cpus": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "parent_MiB": 403.4609375,
+          "max_child_MiB": 420.9296875,
+          "guard": true,
+          "versions": [
+            "3.10.21",
+            "2.2.6",
+            "1.15.3",
+            "0.65.0"
+          ],
+          "max_residual": 8.622733815618213e-14,
+          "chi_error": 0.0,
+          "chi_input_error": 0.0,
+          "residual_error": 0.0
+        }
+      ],
+      "ratios": [
+        1.3938951636288508,
+        1.376641840699342
+      ],
+      "median": 1.3852685021640965,
+      "guarded": true,
+      "passed": true
+    },
+    "ten": {
+      "temperatures_K": [
+        11,
+        50,
+        100,
+        150,
+        175,
+        200,
+        225,
+        250,
+        275,
+        293
+      ],
+      "runs": [
+        {
+          "tag": "A1",
+          "seconds": 51.33878258703044,
+          "cpu_seconds": 191.03858888099998,
+          "cpu_ratio": 3.7211359376733935,
+          "load": [
+            4.9990234375,
+            4.99658203125
+          ],
+          "cpus": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "parent_MiB": 403.09375,
+          "max_child_MiB": 425.0,
+          "guard": true,
+          "versions": [
+            "3.10.21",
+            "2.2.6",
+            "1.15.3",
+            "0.65.0"
+          ],
+          "max_residual": 9.992852973489635e-14,
+          "chi_error": 0.0,
+          "chi_input_error": 0.0,
+          "residual_error": 0.0
+        },
+        {
+          "tag": "B1",
+          "seconds": 30.361443560977932,
+          "cpu_seconds": 117.36169424999999,
+          "cpu_ratio": 3.865484657022013,
+          "load": [
+            5.0771484375,
+            5.51513671875
+          ],
+          "cpus": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "parent_MiB": 570.21484375,
+          "max_child_MiB": 611.60546875,
+          "guard": true,
+          "versions": [
+            "3.10.21",
+            "2.2.6",
+            "1.15.3",
+            "0.65.0"
+          ],
+          "max_residual": 9.992852973489635e-14,
+          "chi_error": 1.6306400674181987e-16,
+          "chi_input_error": 2.42861286636753e-16,
+          "residual_error": 0.0
+        },
+        {
+          "tag": "B2",
+          "seconds": 29.630254074989352,
+          "cpu_seconds": 115.62716743300001,
+          "cpu_ratio": 3.9023346590402657,
+          "load": [
+            5.51513671875,
+            6.25634765625
+          ],
+          "cpus": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "parent_MiB": 570.59375,
+          "max_child_MiB": 612.1328125,
+          "guard": true,
+          "versions": [
+            "3.10.21",
+            "2.2.6",
+            "1.15.3",
+            "0.65.0"
+          ],
+          "max_residual": 9.992852973489635e-14,
+          "chi_error": 1.6306400674181987e-16,
+          "chi_input_error": 2.42861286636753e-16,
+          "residual_error": 0.0
+        },
+        {
+          "tag": "A2",
+          "seconds": 52.97085060796235,
+          "cpu_seconds": 197.926264096,
+          "cpu_ratio": 3.7365128523393696,
+          "load": [
+            6.25634765625,
+            6.16845703125
+          ],
+          "cpus": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "parent_MiB": 403.43359375,
+          "max_child_MiB": 420.76171875,
+          "guard": true,
+          "versions": [
+            "3.10.21",
+            "2.2.6",
+            "1.15.3",
+            "0.65.0"
+          ],
+          "max_residual": 9.992852973489635e-14,
+          "chi_error": 0.0,
+          "chi_input_error": 0.0,
+          "residual_error": 0.0
+        }
+      ],
+      "ratios": [
+        1.6909203438868647,
+        1.787728531584702
+      ],
+      "median": 1.7393244377357835,
+      "guarded": true,
+      "passed": true
+    }
+  }
+}

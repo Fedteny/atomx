@@ -6,11 +6,13 @@ import inspect
 import itertools
 import json
 from collections import Counter
+from functools import lru_cache
 from pathlib import Path
 from types import ModuleType
 
 import numpy as np
-from scipy.special import roots_laguerre
+from scipy.linalg import expm
+from scipy.special import roots_laguerre, spherical_jn, spherical_yn
 
 from atomx.constants import BOHR_RADIUS_M
 from atomx.scattering import debye, real_space
@@ -105,7 +107,139 @@ def source(archive, lmax=12):
         return f["ip16_32_p"], d, f["ip16_32_electronic"] + f["ip16_32_core"]
 
 
+@lru_cache(maxsize=2)
+def _axial_coefficients(lmax):
+    """U(+z) preserves m. Keep both signs of m by reflection symmetry."""
+    rank = np.arange(2 * lmax + 1)
+    coeff = real_space._translation_coefficients(lmax)
+    out = []
+    for m in range(lmax + 1):
+        ell = np.arange(m, lmax + 1)
+        index = ell * (ell + 1) + m
+        rows = index[:, None] * (lmax + 1) ** 2 + index
+        table = coeff[rows.ravel()][:, rank * (rank + 1)]
+        out.append(table.multiply(np.sqrt((2 * rank + 1) / (4 * np.pi))).tocsr())
+    return tuple(out)
+
+
+def _rotations(theta, lmax):
+    """Columns -1,0,1 of real D_y(theta) and D_y(2 theta) in every ell."""
+    size = lmax + 1
+    turns = np.zeros((2, size, len(theta), size, 3))
+    turns[:, 0, :, 0, 1] = 1
+    for ell in range(1, size):
+        m = np.arange(-ell, ell)
+        ladder = np.diag(0.5 * np.sqrt((ell - m) * (ell + m + 1)), 1)
+        rotation = expm(theta[:, None, None] * (ladder - ladder.T))
+        if ell == 1:
+            p_turn = rotation
+        right = rotation[:, :, ell - 1 : ell + 2]
+        turns[0, : ell + 1, :, ell] = right[:, ell:].transpose(1, 0, 2)
+        turns[1, : ell + 1, :, ell] = (rotation[:, ell:] @ right).transpose(1, 0, 2)
+    return turns, p_turn
+
+
 def waves(bends, p, d, decay, *, rotation=None):
+    """Ordered p-channel traces [bend,path,k] including each reciprocal partner.
+
+    The unrotated triangle is in the xz plane, with spherical site phases.
+    In a leg's axial frame the first translation has only the three source
+    m values. Rotation before the second leg restores all m. The fixed
+    PATHS use at most two legs per half of a return, so these three input
+    columns of each Wigner d matrix suffice. Explicit rotations retain the
+    Cartesian reference, which also evaluates each reverse independently.
+    """
+    if rotation is not None:
+        return _cartesian_waves(bends, p, d, decay, rotation=rotation)
+    x = np.asarray(bends, dtype=float)
+    decay = np.asarray(decay)
+    length = np.hypot(x, R)
+    if not np.all(length >= DIAMETER) or 2 * R < DIAMETER:
+        raise ValueError("overlapping on-path spheres")
+    nk, nx, size = len(p), len(x), d.shape[-1]
+    if size < 2:
+        raise ValueError("p-channel bending requires lmax >= 1")
+    turns, p_turn = _rotations(np.arctan2(x, R), size - 1)
+    first, second = turns
+    tables = _axial_coefficients(size - 1)
+    rank = np.arange(2 * size - 1)[:, None, None]
+    arg = np.asarray(p)[:, None] * np.r_[length, 2 * R]
+    h = (spherical_jn(rank, arg) + 1j * spherical_yn(rank, arg)).reshape(len(rank), -1)
+
+    def axial(m):
+        block = (tables[m] @ h).T.reshape(nk, nx + 1, size - m, size - m)
+        return np.ascontiguousarray(block)
+
+    # X=0→1, Y=1→2, F=0→2. In their own frames an incident p
+    # multiplet reaches every ell, with m equal to the source index.
+    low = [axial(0), axial(1)]
+    q = np.zeros((nk, nx, size, 3), complex)
+    f = np.zeros((nk, 1, size, 3), complex)
+    for a, m in enumerate((1, 0, 1)):
+        q[:, :, m:, a] = low[m][:, :-1, :, 1 - m]
+        f[:, :, m:, a] = low[m][:, -1:, :, 1 - m]
+    t0, t1, t2 = (0.5 * np.expm1(2j * d)).transpose(1, 0, 2)[:, :, None, :, None]
+    parity = (-1.0) ** (np.arange(size) + 1)
+    backward = q * parity[:, None]
+    direct = np.sum(f * t2 * f, axis=(2, 3))
+    end3 = np.zeros((nk, nx), complex)
+    end4 = np.zeros_like(end3)
+    mid3 = np.zeros_like(end3)
+    mid4 = np.zeros_like(end3)
+    incoming = t1 * q
+    # Return from one outer site to the midpoint. Axial propagation
+    # preserves each incident m throughout this two-leg excursion.
+    excursion = np.zeros_like(q)
+    launched = t1 * backward
+    excursion[..., 1:2] = low[0][:, :-1] @ launched[..., 1:2]
+    excursion[:, :, 1:, :1] = low[1][:, :-1] @ launched[:, :, 1:, :1]
+    excursion[..., 2] = excursion[..., 0]
+    opposite = excursion * parity[:, None]
+    p_twice = p_turn @ p_turn
+    for m in range(size):
+        # y→-y exchanges ±m and source ±1. Their complete traces agree.
+        scale = 1 if m == 0 else 2
+        u = low[m] if m < 2 else axial(m)
+        sl = slice(m, size)
+        # End returns meet in the Y frame. The bend angle from X to Y
+        # is 2 theta. Trace uses an ordinary transpose, never conjugation.
+        a = u[:, :-1] @ (second[m, :, sl] * incoming[:, :, sl])
+        fp = (first[m, :, sl] * f[:, :, sl]) @ p_turn
+        ta = t2[:, :, sl] * a
+        end3 += scale * (fp * ta).sum(axis=(2, 3))
+        end4 += scale * (a * ta).sum(axis=(2, 3))
+        # Midpoint triangle in the F frame. Reflection z→-z exchanges
+        # X^T and Y, with lm sign (-1)^(ell+m) on both source and target.
+        left = (first[m, :, sl] * backward[:, :, sl]) @ p_turn.swapaxes(-2, -1)
+        left *= t1[:, :, sl]
+        right = left * (-1.0) ** (np.arange(m, size)[:, None] + m + np.array([0, 1, 0]))
+        mid3 += scale * (right * (u[:, -1:] @ left)).sum(axis=(2, 3))
+        if m < 2:
+            # Revisit the absorbing atom after an excursion to each end.
+            angle = second[m, :, sl] * (-1.0) ** (m + np.array([-1, 0, 1]))
+            other = (angle * opposite[:, :, sl]) @ p_twice[..., m + 1 : m + 2]
+            mid4 += scale * (
+                excursion[:, :, sl, m + 1] * t0[:, :, sl, 0] * other[..., 0]
+            ).sum(axis=2)
+    center = np.exp(2j * d[:, 0, 1])[:, None] / 3
+    direct *= center * np.exp(-4 * R * decay[:, None])
+    triangle = center * np.exp(-2 * (length + R) * decay[:, None])
+    end3 *= triangle
+    mid3 *= triangle
+    quad = center * np.exp(-4 * length * decay[:, None])
+    end4 *= quad
+    mid4 *= quad
+    # Reciprocity makes the reverse trace equal, including its phase.
+    returns = np.stack(
+        (np.broadcast_to(direct, end3.shape), end3, end3, end4, mid3, mid3, mid4, mid4),
+        axis=1,
+    ).transpose(2, 1, 0)
+    if not np.isfinite(returns).all():
+        raise ArithmeticError("nonfinite return")
+    return returns
+
+
+def _cartesian_waves(bends, p, d, decay, *, rotation=None):
     """Complex ordered return for each bending radius, path and momentum."""
     x = np.asarray(bends)
     pts = np.zeros((len(x), 3, 3))
