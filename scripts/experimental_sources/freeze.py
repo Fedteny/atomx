@@ -8,7 +8,15 @@ from pathlib import Path
 import numpy as np
 
 from atomx.reference_data.spectra import describe
-from scripts.experimental_sources import emission, non_xas, other, soft, xafs, zenodo
+from scripts.experimental_sources import (
+    atomic,
+    emission,
+    non_xas,
+    other,
+    soft,
+    xafs,
+    zenodo,
+)
 
 
 def collect(root, eels, rixs):
@@ -20,6 +28,7 @@ def collect(root, eels, rixs):
     yield from non_xas.iter_xps()
     yield from non_xas.iter_xes()
     yield from non_xas.iter_optics()
+    yield from atomic.iter_records()
 
 
 def freeze(rows, out):
@@ -30,7 +39,10 @@ def freeze(rows, out):
     reviewed = {
         meta["id"]: describe(meta, x, y)[0]
         for meta, x, y in chain(
-            other.iter_xps(), non_xas.iter_xps(), non_xas.iter_xes()
+            other.iter_xps(),
+            non_xas.iter_xps(),
+            non_xas.iter_xes(),
+            atomic.iter_records(),
         )
     }
     for meta, x, y in rows:

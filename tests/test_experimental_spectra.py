@@ -10,7 +10,7 @@ import pytest
 
 from atomx.reference_data import spectra
 from scripts import experimental_spectra as cli
-from scripts.experimental_sources import freeze, non_xas
+from scripts.experimental_sources import atomic, freeze, non_xas
 
 
 @pytest.fixture(scope="module")
@@ -24,13 +24,13 @@ def test_public_release(public):
     with spectra.connect(public) as con:
         spectra.verify(con, catalog=cli.catalog())
         entries = list(spectra.find(con))
-        assert (len(entries), sum(r["available"] for r in entries)) == (318, 292)
-        assert sum(r["n"] for r in entries) == 134151
-        assert con.execute("select count(*) from points").fetchone()[0] == 120823
-        assert Counter(r["kind"] for r in entries) == dict(line=55, curve=255, proxy=8)
-        assert len({r["data_sha256"] for r in entries}) == 318
-        assert len({r["scan_id"] for r in entries}) == 280
-        assert len({r["url"] for r in entries}) == 82
+        assert (len(entries), sum(r["available"] for r in entries)) == (340, 314)
+        assert sum(r["n"] for r in entries) == 134173
+        assert con.execute("select count(*) from points").fetchone()[0] == 120845
+        assert Counter(r["kind"] for r in entries) == dict(line=77, curve=255, proxy=8)
+        assert len({r["data_sha256"] for r in entries}) == 340
+        assert len({r["scan_id"] for r in entries}) == 302
+        assert len({r["url"] for r in entries}) == 83
         assert all(r["available"] == (r["access"] == "bundled") for r in entries)
         assert all(
             r["license"] in ("CC-BY-4.0", "CC0-1.0")
@@ -156,7 +156,19 @@ def test_original_release_keeps_metadata_and_numerical_digests():
         for n in ("sr", "pd", "cd", "xe", "ba", "yb", "hg")
         for line in ("kl2", "kl3")
     }
-    before_heavy = [r for r in cli.catalog() if r["id"] not in heavy_lines]
+    new = {m["id"] for m, _, _ in atomic.iter_records()}
+    before_asd = [r for r in cli.catalog() if r["id"] not in new]
+    previous = json.dumps(
+        dict(version=1, records=before_asd),
+        indent=2,
+        ensure_ascii=False,
+        sort_keys=True,
+    )
+    assert (
+        hashlib.sha256((previous + "\n").encode()).hexdigest()
+        == "e77414f6298e727961f36f3c1290c18d8cef5a2fc90b3fcc6174925847173ae5"
+    )
+    before_heavy = [r for r in before_asd if r["id"] not in heavy_lines]
     assert len(before_heavy) == 304
     previous = json.dumps(
         dict(version=1, records=before_heavy),
@@ -496,3 +508,21 @@ def test_heavy_xes_protects_measurements_independently_of_predictions(
     archive.write_text(json.dumps(data))
     with pytest.raises(ValueError, match="Direct fact"):
         non_xas._heavy_xes()
+
+
+def test_atomic_positions_only(public, tmp_path, monkeypatch):
+    rows = list(atomic.iter_records())
+    assert len(rows) == 22
+    with spectra.connect(public) as con:
+        for m, x, y in rows:
+            saved, position, intensity = spectra.read(con, m["id"])
+            assert intensity is y is None
+            assert saved["x_unit"] == "nm" and saved["conditions"] == m["conditions"]
+            assert "recommended_f" not in saved["conditions"]
+            np.testing.assert_array_equal(position, x)
+    freeze.freeze(rows, tmp_path / "test")
+    p = tmp_path / "changed.json"
+    p.write_text(atomic.FACTS.read_text().replace("58.43339", "58.43340"))
+    monkeypatch.setattr(atomic, "FACTS", p)
+    with pytest.raises(ValueError, match="changed ASD"):
+        list(atomic.iter_records())

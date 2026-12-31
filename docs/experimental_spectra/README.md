@@ -8,7 +8,7 @@
 
 ## 现有覆盖
 
-v1 共有 318 条记录，指向 82 个不同的数据或附件链接。其中 255 条实验曲线、8 条代理谱、30 个结合能及 25 个发射能，共 134,151 个采样点或线位。扫描键有 280 个，12 组锶多通道、15 组铬样品/参考箔、四组 PEY/TEY 和一组 Si 光学常数各共享一条扫描。离散线位各有独立的记录键，不推断其采集次数。上游已归一化、已扣背景或由透射强度转换的曲线保留处理说明。数量不能解释为独立实验数，也不表示已经完成 atomx 验证。
+v1 共有 340 条记录，指向 83 个不同的数据或附件链接。其中 255 条实验曲线、8 条代理谱、30 个结合能、25 个发射能及 22 个真空波长，共 134,173 个采样点或线位。扫描键有 302 个，12 组锶多通道、15 组铬样品/参考箔、四组 PEY/TEY 和一组 Si 光学常数各共享一条扫描。离散线位各有独立的记录键，不推断其采集次数。上游已归一化、已扣背景或由透射强度转换的曲线保留处理说明。数量不能解释为独立实验数，也不表示已经完成 atomx 验证。
 
 |谱种|实测曲线|其他记录|原始出处与处理边界|
 |---|---:|---:|---|
@@ -18,10 +18,11 @@ v1 共有 318 条记录，指向 82 个不同的数据或附件链接。其中 2
 |EELS|4|—|EELS DB 的 [Cu](https://eelsdb.eu/spectra/copper-2/) 与 [hBN](https://eelsdb.eu/spectra/hexagonal-boron-nitride-2/) 各有芯损和低损。保留原始 EMSA 横轴、带符号信号和配对编号。hBN 芯损一条覆盖 B 与 N|
 |XPS|109|30 个线位|[Píš 的 Li 掺杂 MoS₂](https://doi.org/10.5281/zenodo.7709466)和[论文](https://doi.org/10.1021/acs.chemmater.3c00669)。采用三个 ZIP 中各自配对的 DAT、元数据，未重复导入 VAMAS。另有 [CORE65 表 S1](https://doi.org/10.1021/acs.jpclett.9b03423.s001) 中 18 分子 30 个绝对结合能，表内参考编号逐项记录。甲酸、臭氧及乙腈的不等价位点分别保存|
 |XES|0|25 个线位|[NIST X 射线跃迁能数据库](https://physics.nist.gov/PhysRefData/XrayTrans/)的 Direct 列。Mg、Ar、Ca、Zn、Kr、[Sr、Pd、Cd、Xe、Ba](../nist_next/nist.json)、[Yb、Hg](../nist_poles/independent.md) 各有 KL₂ 和 KL₃ 两条，Ne 两行指向同一条未分辨的 KL₂,₃ 线，合计一次。保留原不确定度和参考编号|
+|Atomic E1|0|22 个线位|[NIST ASD](https://physics.nist.gov/PhysRefData/ASD/lines_form.html) 十个类氦体系的 2p、3p 亮线及中性 Ne 两条 3s 线。只保留实测真空波长 nm，附源表散列、能级 ID、文献代码及可用不确定度。推荐 f 留在[独立对照](../nist_causal/gw.md)，没有将 Ritz 或强度当作实验观测|
 |Optics|2|—|[Aspnes 与 Studna](https://doi.org/10.1103/PhysRevB.27.985) 的 Si(111)，室温，n 型 2.3×10¹⁴ cm⁻³。取 [refractiveindex.info 数据表](https://raw.githubusercontent.com/polyanskiy/refractiveindex.info-database/master/database/data/main/Si/nk/Aspnes.yml)全部 46 个波长，保留 0.2066–0.8266 μm 原坐标及无量纲折射率 n、消光系数 k|
 |RIXS|4|—|[Siewierska 等数据集](https://doi.org/10.5281/zenodo.17701942)与[Kusch 等图 1B](https://www.nature.com/articles/s41598-026-74863-z#Fig1)。四种薄膜各取 214 点 La N₄,₅ 能损切片，入射能 101.8 ± 0.1 eV，排除拟合列。尚未收录二维图|
 
-**数据边界**　仓库含 292 条数值记录，合计 120,823 点，包括 237 条公开曲线及 55 个已逐项核对的实验线位。其余 26 条只分发目录、摘要与指纹，配齐本地数据后可全部载入。原始文件和含本机数据的 SQLite、HTML 不进入 Git。此版本尚无 XES 整条谱形、XMCD 和时间分辨实测谱。
+**数据边界**　仓库含 314 条数值记录，合计 120,845 点，包括 237 条公开曲线及 77 个已逐项核对的实验线位。其余 26 条只分发目录、摘要与指纹，配齐本地数据后可全部载入。原始文件和含本机数据的 SQLite、HTML 不进入 Git。此版本尚无 XES 整条谱形、XMCD 和时间分辨实测谱。
 
 - 公开曲线中 158 条标有 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，包括 NIMS 的 [Ce L₃](https://doi.org/10.48505/nims.1685) 和 [Ce L₂](https://doi.org/10.48505/nims.1658)。另有 77 条 [XASLIB CC0](https://docs.xrayabsorption.org/xaslib/license.html) 和 2 条 [refractiveindex.info CC0](https://github.com/polyanskiy/refractiveindex.info-database)。再使用时保留作者、原始链接、许可与改动说明。具体归属与处理见每条记录的 `citation`、`url`、`paper_url`、`license`、`processing`。
 - 本机载入 22 条旧看板 L 边记录，包括 [BL-11](https://doi.org/10.48505/nims.3338) 四次扫描的 PEY 和 TEY、[SAGA-LS](https://doi.org/10.48505/nims.4191) 六条未校准 TEY 以及八条代理。两组 NIMS 条目分别标有 CC BY 4.0 和 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)，沿用原 L 边评测本机读取的做法。`atlas_label` 和材料名对应[评测档](../spectra_atlas/matched.json)，22 条与评分输入的数值指纹完全相同。
@@ -94,7 +95,9 @@ ATOMX_XAS_ROOT="$XAS_ROOT" .venv/bin/python -m pytest -q tests/test_experimental
 
 `data_sha256` 为小端 float64，按全 x 后全 y 计算，线位仅 x，数值零统一为 +0。保留输入的离散网格，例如 NiO 300 K 的 k 与理想步长网格相差最多约 4×10⁻¹² Å⁻¹。L₂ 的 CeO₂ 文件只删除了完全重复的 237 个末行。更新 BL-11 读取器的许可说明后重放原评测，只有读取器源码指纹改变。
 
-本次新增 14 条 XES，保持原 304 条记录不变。在 NumPy 2.2.6 上全量复建，318 条原件与来源元数据匹配，292 条打包数值中 284 条逐位一致，另 8 条旧 Cr 谱（#48、49、75、76、76-ref、77、82、82-ref）对数运算相差至多 1 ULP，最大绝对差 4.44×10⁻¹⁶。保留原数值与哈希，不能将跨环境的重建包当作发布包的逐字节副本。
+本次新增 22 条 Atomic E1，原 318 条目录和数值指纹保持不变。[源表提取器](../../scripts/experimental_sources/atomic.py)通过 `python -m scripts.experimental_sources.atomic output/nist_spectra/official_line_details` 重建[逐线核对文件](../nist_causal/gw_lines.json)。Ar 2p 的文献独立精密能量用于评分，未覆盖 ASD 观测。
+
+前次新增 14 条 XES，保持原 304 条记录不变。在 NumPy 2.2.6 上全量复建，318 条原件与来源元数据匹配，292 条打包数值中 284 条逐位一致，另 8 条旧 Cr 谱（#48、49、75、76、76-ref、77、82、82-ref）对数运算相差至多 1 ULP，最大绝对差 4.44×10⁻¹⁶。保留原数值与哈希，不能将跨环境的重建包当作发布包的逐字节副本。
 
 ## APS 硫 K 边荧光
 

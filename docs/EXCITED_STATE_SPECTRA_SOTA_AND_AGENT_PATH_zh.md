@@ -1,6 +1,6 @@
 # 激发态谱学 SOTA 全景与 atomx 全面超越路径
 
-最新非吸收谱 P0 结果见[逐线实验验收与性能复测](nist_poles/README.md)。[实验谱库](experimental_spectra/README.md)保留数据来源、单位、版本指纹与可用范围。
+最新 P0 见[相对论 GW–BSE 与非吸收谱实算](nist_causal/README.md)。[原子 E1 链](nist_causal/gw.md)已从闭壳层 Dirac–Fock 推进到实频自能与全静态 BSE，固体和辐射耦合仍待验证。[前轮逐线实验验收](nist_poles/README.md)保留原协议。[实验谱库](experimental_spectra/README.md)保留数据来源、单位、版本指纹与可用范围。
 
 状态：2026-12-29 立项，2026-12-30 增补[非局域与多次散射实算](excited_chain/README.md)、[Cu K 边晶体与损失验证](cu_k_solid/README.md)及[第二梯队实验对照](spectra_tier2/README.md)。
 2026-12-31 更新见[非吸收谱实验复核](non_xas/README.md)。新增分子 XPS、原子 Kα 发射、薄膜 RIXS、硅光学、Ne 强场及宽度的实测或外码对照，复验 Cu 和 hBN 的 EELS。各自保留未过门的物理量。后文立项时的缺测判断以这些分项新证据为准。
@@ -225,10 +225,9 @@ RMSE 可达 0.5 eV。超快：SHARC 4.1 / Newton-X（CP2K 界面 2025）/ Hefei-
 | OCEAN-3 | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ |
 | EDRIXS/Quanty | ❌ | ✅ | ✅ | ❌ | ✅ | ❌ | ❌ |
 
-**关键空白（核实）**：
-1. **相对论 GW-BSE 芯谱 + QED：无人占据**——确认没有任何 GW-BSE 芯谱工作加过
-   Lamb shift/自能 QED 修正（重元素芯能级不可忽略，Pyykkö 等指出 Z>50 时 ~1% 动能
-   相对论效应量级，但无人接入 GW 流程）。
+**待验证的方向**（下列市场覆盖判断仅代表立项时的抽样）
+
+1. **相对论 GW–BSE 与芯谱辐射修正**。已有[周期自旋量 GW–BSE](https://arxiv.org/abs/2206.00808)。本仓独立验证[闭壳层原子链](nist_causal/gw.md)与[点核屏蔽自能](nist_causal/irr.md)，尚未完成同一物理空间中的合并。撤回此前未充分支持的首创判断。
 2. **RIXS 无头对头代码基准**——固体 XAS 有 Ti-O-10，RIXS 没有；先做基准即立标准。
 3. **XFEL SASE 统计 + 缀饰态 + 芯谱统一框架无竞争者**。
 4. **ML 谱学标签全部来自 FEFF**（CuXASNet/MEM-XANES/XAStruct/XANE(3)）——无 GW-BSE
@@ -417,8 +416,7 @@ hBN B K 已有光学极限芯激子对照，整谱未稳定改善。仍缺 Cu �
   EOM-CC/ADC/NEVPT2（ORCA/Q-Chem/OpenMolcas/BAGEL）。
 - 失败模式：起点依赖与多极困难（GW）、CT/双激发失败（TDDFT）、IPEA 敏感性（CASPT2）。
 - atomx 设计：**短平快**——嵌入 NEVPT2/QD 团簇已在本仓，直接出分子/团簇光学谱
-  （与 XAS 共享状态）；长程：相对论+QED 芯 GW-BSE（**无人占据**，agent 3 核实）作为
-  固体光学与芯谱的统一终态，列为 12 个月级工程。
+  （与 XAS 共享状态）。已实现的原子 GW–BSE 仍需独立检验谱权重和顶角，随后扩展到周期介电矩阵与芯谱。
 - 证据门：QUEST 基准子集（多参考部分）；固体侧先用已有化合物光学数据。
 
 ### 3.10 超快/时间分辨（tr-XAS/tr-RIXS/泵浦-探测）
@@ -486,7 +484,7 @@ hBN B K 已有光学极限芯激子对照，整谱未稳定改善。仍缺 Cu �
 | 带-KH RIXS（动量色散） | 能带-KH 混合 / 团簇 DMFT，补 EDRIXS 无 k 的空白 | 色散曲线 vs 实验（如 Sr₂RuO₄ 文献 Nat. Commun. 2023） |
 | 超快真实材料 | td_cluster_rixs 接真实多重度 + hyperx SASE 束线 | XFEL 实验组对拍（文献确认供需） |
 | 光学/价激发 | 嵌入 NEVPT2 出分子光学谱（共享状态）；固体 GW-BSE 长程立项 | QUEST 多参考子集 |
-| 相对论+QED 芯 GW | 无人占据（调研确认）；DF 格林函数自能替代 GW 起点 | 芯结合能基准领先 ΔCCSD(T) 之外的重元素区 |
+| 相对论+QED 芯 GW | [Dirac 起点的电子关联自能](nist_causal/gw.md)与两电子辐射自能分别验证 | 芯结合能基准领先 ΔCCSD(T) 之外的重元素区 |
 | ML 代理（差异化） | 以本仓多体输出（非 FEFF）为标签训练结构→谱代理 | 标签偏差审计：GW-BSE/多重度 vs FEFF 标签对比 |
 
 ### 风险缓解对应
@@ -503,4 +501,4 @@ hBN B K 已有光学极限芯激子对照，整谱未稳定改善。仍缺 Cu �
 1. 浴场/团簇维度墙（ED 指数涨）→ Lanczos/Krylov 替代全对角化已在 build_core_sector_mb 起头；
 2. k 空间色散：团簇-CI 无动量分辨，能带+芯孔线（P6 管线）补连续谱与色散——两线互补而非互替；
 3. 公开 XMCD/XES/EELS 冻结数据集尚不存在，需要自建（对标 FEFF/OCEAN 输出 + 实验文献数字化）；
-4. 相对论 GW-BSE 全链工程量大，列为长期（第 3 梯队）。
+4. 原子相对论 GW–BSE 已进入 P0。晶体有限动量屏蔽、动态顶角和一致的 QED 耦合仍属后续工作。
