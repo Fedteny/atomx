@@ -24,13 +24,13 @@ def test_public_release(public):
     with spectra.connect(public) as con:
         spectra.verify(con, catalog=cli.catalog())
         entries = list(spectra.find(con))
-        assert (len(entries), sum(r["available"] for r in entries)) == (304, 278)
-        assert sum(r["n"] for r in entries) == 134137
-        assert con.execute("select count(*) from points").fetchone()[0] == 120809
-        assert Counter(r["kind"] for r in entries) == dict(line=41, curve=255, proxy=8)
-        assert len({r["data_sha256"] for r in entries}) == 304
-        assert len({r["scan_id"] for r in entries}) == 266
-        assert len({r["url"] for r in entries}) == 75
+        assert (len(entries), sum(r["available"] for r in entries)) == (318, 292)
+        assert sum(r["n"] for r in entries) == 134151
+        assert con.execute("select count(*) from points").fetchone()[0] == 120823
+        assert Counter(r["kind"] for r in entries) == dict(line=55, curve=255, proxy=8)
+        assert len({r["data_sha256"] for r in entries}) == 318
+        assert len({r["scan_id"] for r in entries}) == 280
+        assert len({r["url"] for r in entries}) == 82
         assert all(r["available"] == (r["access"] == "bundled") for r in entries)
         assert all(
             r["license"] in ("CC-BY-4.0", "CC0-1.0")
@@ -151,7 +151,24 @@ def test_original_release_keeps_metadata_and_numerical_digests():
     sulfur = {f"xaslib-{n}" for n in (154, 155, 156, 157, 162, 163, 164, 165, 167)}
     chromium = {f"xaslib-{n}" for n in (*range(43, 50), *range(72, 78), 81, 82)}
     strontium = {f"xaslib-{n}" for n in (*range(203, 213), *range(219, 225))}
-    before_sr = [r for r in cli.catalog() if r["scan_id"] not in strontium]
+    heavy_lines = {
+        f"nist-{n}-{line}"
+        for n in ("sr", "pd", "cd", "xe", "ba", "yb", "hg")
+        for line in ("kl2", "kl3")
+    }
+    before_heavy = [r for r in cli.catalog() if r["id"] not in heavy_lines]
+    assert len(before_heavy) == 304
+    previous = json.dumps(
+        dict(version=1, records=before_heavy),
+        indent=2,
+        ensure_ascii=False,
+        sort_keys=True,
+    )
+    assert (
+        hashlib.sha256((previous + "\n").encode()).hexdigest()
+        == "a985f69e20523103e5d3cd929ee2d133da59b31be008c3a69bd7113dc8258ac5"
+    )
+    before_sr = [r for r in before_heavy if r["scan_id"] not in strontium]
     assert len(before_sr) == 270
     prior_release = json.dumps(
         dict(version=1, records=before_sr), indent=2, ensure_ascii=False, sort_keys=True
@@ -210,9 +227,18 @@ def test_core65_inequivalent_sites(public):
 
 def test_xes_keeps_direct_values_uncertainties_and_ne_blend(public):
     source = json.loads((cli.ROOT / "docs/non_xas/nist.json").read_bytes())
+    source.update(json.loads((cli.ROOT / "docs/nist_next/nist.json").read_bytes()))
+    source.update(
+        json.loads((cli.ROOT / "docs/nist_poles/independent.json").read_bytes())["refs"]
+    )
     with spectra.connect(public) as con:
         lines = list(spectra.find(con, technique="XES"))
-        assert Counter(row["edge"] for row in lines) == {"KL2": 5, "KL3": 5, "KL2,3": 1}
+        assert {m["element"] for m in lines} == set(source)
+        assert Counter(row["edge"] for row in lines) == {
+            "KL2": 12,
+            "KL3": 12,
+            "KL2,3": 1,
+        }
         for row in lines:
             m, x, y = spectra.read(con, row["id"])
             assert m["axis"] == "emission_energy" and y is None
@@ -446,3 +472,27 @@ def test_no_unreviewed_series_in_release(tmp_path):
     np.savez(out / "points.npz", fixture=np.ones((2, 2)))
     with pytest.raises(ValueError, match="access labels"):
         list(cli.records(folder=out))
+
+
+def test_heavy_xes_protects_measurements_independently_of_predictions(
+    tmp_path, monkeypatch
+):
+    expected = non_xas._heavy_xes()
+    for sub in ("nist_next/nist.json", "nist_poles/independent.json"):
+        p = tmp_path / sub
+        p.parent.mkdir()
+        p.write_bytes((cli.ROOT / "docs" / sub).read_bytes())
+    monkeypatch.setattr(non_xas, "_ROOT", tmp_path / "non_xas")
+    archive = tmp_path / "nist_poles/independent.json"
+    data = json.loads(archive.read_bytes())
+    row = data["refs"]["Hg"]["lines"]["KL2"]
+    row["theory_eV"] += 1
+    archive.write_text(json.dumps(data))
+    assert (
+        non_xas._heavy_xes()["Hg"]["lines"]["KL2"]["direct_eV"]
+        == expected["Hg"]["lines"]["KL2"]["direct_eV"]
+    )
+    row["direct_unc_eV"] += 1
+    archive.write_text(json.dumps(data))
+    with pytest.raises(ValueError, match="Direct fact"):
+        non_xas._heavy_xes()

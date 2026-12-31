@@ -1,0 +1,1556 @@
+{
+ "sources": {
+  "docs/nist_p0/kl.py": "556ca074d5d3aedc140a5fd29271858454b74e1c8567910a72b200cf4aaef1ea",
+  "src/atomx/methods/hole_self_energy.py": "bf1d91a9ba811013034a3c6afcc961e4a588f86a1e1d392164b0a496d6a068a1",
+  "docs/non_xas/xes.py": "70a9fcacd31c8d394d3d47d340ae2a7450ef4bb0e2bca9c49d7f69e3fbec420e",
+  "docs/nist_spin/breit.py": "9bcc83dce37a7a9807b6855bc7aeb14f2d194f3f02df934f7accc8d85042c9ff",
+  "src/atomx/methods/dirac_fock.py": "7f8ae129a4367913e94a4fe7001376797395aa927ec5d5a82d06f45e1f222c75",
+  "src/atomx/methods/mbpt.py": "1bfd2e9a9c5ef20edb6b9b96047de498af52e39e631363cb801edcd142be040c",
+  "src/atomx/numerics/bspline/dirac_assembly.py": "f67dbd7aba4b2c27d6c8110ee2e15b077f47844caf2cb7d22a6e7f51dab75667",
+  "src/atomx/numerics/bspline/convol.py": "ea4a2eb6d8c8422d8e88ddb1b06a9573b18a1da1384c4522f8af6bb7fed050d6",
+  "src/atomx/angular/coefficients.py": "0299bc96e53ddf7f529dae4aeab8caaaaf48687abd02dd9a7ee01e997ee57710",
+  "src/atomx/angular/recoupling.py": "b57a353cbeded0e5c38a63ca40e415aff37bc8e8df19ce552ea3cfbe3661c5ba",
+  "src/atomx/properties/transitions/k_emission.py": "20b9b1fdb4b9473607f64c7117b059833cf120b046439347d1939e2186f4a049",
+  "src/atomx/constants.py": "85e55d5b2f87ac120faf68c66a9e5f945548f35629f8b235a99fc1ae2015ac9d",
+  "docs/nist_spin/qed.py": "d9c294c831e581143462069b262148e3ccfa7afd0ccf53716767830496ae9f11",
+  "docs/nist_spin/oracle.py": "9e103dff040f94762d2631626a5bf7140f1d6a2401c3b6e5b92d5f2a55118485",
+  "docs/nist_spin/oracle.json": "47a3c1904fda26698d7aee981682e79a5fa6a2d9d85a5171f19c85765f0034e8",
+  "docs/non_xas/xes.json": "9dbd713895daaa6ecfd2dfb85d3218b74922297d5d3416578badc56992ed6dac",
+  "src/atomx/properties/transitions/kl_corrections.py": "ddde1382239f851d5018606864c76ab8c1ac2b4855ca592cd22500429de916a6",
+  "src/atomx/methods/hydrogenic_reference.py": "8d0e527f0f0650b3c22586d0a6712c13b17326edc7202d8911ab05138b5d1a2f",
+  "src/atomx/physics/dirac.py": "f71be0f457cc2c859be04edbbc62b8f23113dc186cc5d2e7f69ef5a8fbaf9c1c",
+  "src/atomx/numerics/radial_workspace.py": "fe3cab56781f656f1409c21cea3c18b61e1d49341502a90d4e9fae855694ae21",
+  "src/atomx/corrections/qedmod/fse.py": "99ed2fe5344a14f736afc1eaf2f31f0cf1a67874efa0610ef5849e00ab31157c",
+  "src/atomx/corrections/qedmod/shabaev.py": "e7e2bb1b49c87c4b76b6786ce535fcb666ffca15ae97efe9eeaa3b65cdd5a102",
+  "src/atomx/corrections/qedmod/mohr.py": "6b8132cc91b697bff1e09d1e1cc585df1b930562179e5f314e7c3d11189f09d7",
+  "src/atomx/corrections/qedmod/wk.py": "71f2353257f6e9094a4aa90244b43d19456c6cb5a976bb441701cb6787d2f345",
+  "src/atomx/data/fse_tables.py": "f5a231ca218e4a9631f8e6f8f68042a76c9a0c8242a7667c6a704d934d8c8139",
+  "src/atomx/data/mohr_se.py": "9ace4561a8da9aef7f7851fd6ca520e217319adc706714b3c61e2d96efcc97cc",
+  "src/atomx/radial_state.py": "5fa95f0ccf1f12de952fc3cb3d602b1570985373d49f5a39c24918b2aa8637de",
+  "docs/nist_next/run.py": "e2cb541d18f82461b764156dfe2abaa621b269b834a1a8e9c5b0d03d7e2721e2",
+  "src/atomx/properties/transitions/kl_manybody.py": "2c46fc83d9559c39c8db9e543a9cbe6a5360e60b5e557993a818d474808b86dc",
+  "src/atomx/corrections/qed.py": "c8480258f7c497e32472fc0a08f54839ae691b4cf31ec877733f3a11a4e08084",
+  "src/atomx/corrections/recoil.py": "62761ae5ded8913f3d7c33590021687f67a6cd6efe0c595e58860fafe2c6dda7",
+  "src/atomx/corrections/specific_recoil.py": "31d5b7e6df6d4c690196cbbb8cb88a6697cf453b94c65501db80ea8c3c2916c1",
+  "src/atomx/physics/csf/breit_ci.py": "f9d9dcc1cd170717374762ee0b8c5f3bb1a9b8830f35c7b6fc67f119fb1502d1",
+  "src/atomx/physics/csf/transverse.py": "ba3d72d8f6346b7aba3313147f91ff5e89e0a30cfb25ba0c5b6c6c151d431f41",
+  "src/atomx/potentials/nuclear.py": "d9caa6fb1ac418f40cd27d25e66df6a0bfd3f0377d60eee0fba7bf677c1c3d92",
+  "src/atomx/corrections/stack.py": "207de74926fc44454935d6d011e88facd596b93d843a280c589b2cb6d2edd6cd",
+  "docs/nist_next/speed.py": "1b030ef4df059070cb09fda358416037f02bae03d6f501fb21c79be20e69173f",
+  "src/atomx/numerics/bspline/exchange_reuse.py": "d3f488e20206ab4b3fcff5c9b69baa303f008e636dffe2fb2e15096c8c63651e",
+  "docs/nist_p0/end_to_end.py": "b6b263e82d8c1a0e020a78dc51f27aea85aeec1354b0478dd6d5d9dfa33e1c71",
+  "docs/nist_p0/compare.py": "e1ef3b5440ae9dd446fed6dad06ca224a1e572a26b8b9cd892a5e45e7cbd8679",
+  "docs/nist_response/fast.py": "1da16bbb09afc6b21fbf35265cdd53e37e398a9751700be93dc38d17ac1410f8",
+  "src/atomx/methods/compact_poles.py": "3710e0c22c53bfd7fc494105ac0e2c81315e938b12cc99cdc6219a82642db946",
+  "src/atomx/numerics/bspline/radial_seed.py": "3ac88ecd4b7f2814d0c48092b58495fa54985a3595290123512f721accff0176",
+  "docs/nist_response/seed.py": "1ef55c3fd14f0bca1881d499b49ba3f41c517ea8b5a0f5b926b457d560874180",
+  "docs/nist_p0/complete.json": "09fee0483a2e5a42e19c805797f806592cd17a3bc3f82c49cf80456285218719",
+  "docs/nist_spin/qed.json": "def63a353c4b4e20ac9e73f48b61b84c16eb0b16904994871a0954b6b59ee92b",
+  "docs/nist_spin/breit.json": "355eab0cdf5556fb093cc9bcb2e7b6a9f8fef6a26e8c31ae56389763031ca0bd",
+  "src/atomx/methods/vacancy_df.py": "440510db3d918408634771ba7963ea3d14bfa1eb18b57cb6b64f7503ec8679e2",
+  "src/atomx/numerics/bspline/shell_exchange.py": "edcc6dcc1afef1aefd7d1a07d2e7b5312035bed659db1c0c39fee67f21a790a7",
+  "docs/nist_mixed/fast.py": "7af7a33a19e50082bad462d91495949049977f5869eb5f1e2e1703bf681abdbd",
+  "docs/nist_response/fast.json": "307444217c28fd5911a21e18323ec3655613db3f5bfde9173d722c15f69a2e1c",
+  "docs/nist_continuum/fast.py": "bc8085bafd071385d00bb457e0aa98ed60926fb60401008d88b91dbd2d82d078",
+  "src/atomx/methods/pair_transform.py": "69252604cac410e2527bb97e94e329394345a94aae5cb9f4a3b92fe1ef08d371",
+  "src/atomx/methods/neutral_df.py": "6947ecedc9a26e3350493eb6c857a197544ec4fab2eabdab648ec16eca7e39a6",
+  "docs/nist_mixed/retest.json": "9016397b674647ccd351dce57f27d05fcdd1f7befb6d91a6a6f084e09269f3ed",
+  "docs/nist_dynamics/fast.py": "589ab891168e019784496f7ec4afe3670d14d71298fff9d5262810de08d64369",
+  "src/atomx/methods/shared_df.py": "8566c2a8b2e760a04504e5516bc25b0c1358a75d87b20c7632fa54f2af325568",
+  "docs/nist_dynamics/heavy.py": "ed6287c7ad49472e3b7db42524b0cbb44a4424b766f8b0ac552a4b79fe41c474",
+  "docs/nist_next/hold.py": "20400e3a24e45b696e5e2c0107bc5dea10597a2d86b9959a734c232ea28cd61b",
+  "docs/nist_next/hold.json": "837b7cdc129113a497930026950e60b89fc5c705c2d1d191bc890c080694dee5",
+  "docs/nist_next/nist.json": "2b54907d2cdf111136873c7a085e17fae1088a3e1462df8a1428fe9db4020b99",
+  "docs/nist_poles/blind.py": "dd25120161ad9b596a24739a4cd8e9783da7f8d585ecbf6e2ff750c218c6a1e3",
+  "docs/nist_next/restart.py": "6648a9d2dcbd1303b4266dd3eeb1f49e2a447f0671591667dbce9a86573e0d0e",
+  "docs/nist_p0/comparison.json": "fdc7b14f870c89156024b43286733ddf3742255f93bc41b7d1b981dacc14ad8e",
+  "docs/non_xas/nist.json": "e409ed54943cb69aa22f017a7ad1cef25d4ffbf2a7d0d21e2e9304d210892bce",
+  "src/atomx/properties/transitions/kl_magnetic.py": "8335119f8ad20457f9b2ca3b68fa643a0677e51fbff0964f75f2fb56f628f638",
+  "src/atomx/corrections/dbsr_breit.py": "91a0f70da3fec49a5baa1a270908b8fab193d0bf6061ff52b12fa603d6a63c09",
+  "src/atomx/numerics/radial_integration.py": "a8892b0befdf710dd0e75ca6abf88bfbf19a3e33c432641bbd695cca32851a20",
+  "src/atomx/methods/rpa.py": "4a4c3bbfba32b995018aaec2df6922d14d095655c43202bfa80884a43b418c05",
+  "worker_sha256": "9fef45190e897cbf7f389ccd749bc405c6f28d62ab793a2da940dbb736d0dabd",
+  "docs/nist_poles/feedback.py": "0a877e3d1685eb45654a28b822264300eae19a8a1d889326e7792a46c42647fa",
+  "docs/nist_response/field.py": "b5806624794f90467dea36fa50836ccab5fa013323b7ea6bbe2bd06f096c7478",
+  "docs/nist_poles/blind.json": "972b2323b536d5d0c680cf7a3c84596458db1601511143454d52f3a49c1cf279"
+ },
+ "cases": {
+  "Yb": {
+   "120": {
+    "K": {
+     "original": {
+      "spinor_sha256": "5e4791086f488ea2dbe8db0aba31bdeadd02a3b1cf370449088ece8e9153edfc",
+      "dbsr_Ha": 7.0297535953206625,
+      "frozen_terms_Ha": {
+       "shabaev": 6.8120734128666545,
+       "vp": -1.1796532477054098,
+       "wk": 0.0432218273811134,
+       "nms": 0.035973728638911386,
+       "sms": -0.010821505747348038
+      }
+     },
+     "endpoint": {
+      "spinor_sha256": "5d3c7ba6e91952b77d9505b128fd7671d42ac9c19008f32b7df1895e012f621a",
+      "dbsr_Ha": 7.008532540557128,
+      "frozen_terms_Ha": {
+       "shabaev": 6.805302278246251,
+       "vp": -1.1788670402887176,
+       "wk": 0.04319188354002313,
+       "nms": 0.035912581270337716,
+       "sms": -0.010798240861571266
+      }
+     },
+     "trials": {
+      "zero": {
+       "dc_Ha": -11803.227673199792,
+       "breit_Ha": 7.029753595320659,
+       "dc_gradient_Ha": 2.0251470415716898e-10,
+       "breit_gradient_Ha": 12.221664317308646,
+       "dc_change_Ha": 5.4569682106375694e-12,
+       "breit_change_Ha": -2.6645352591003757e-15,
+       "response_Ha": 5.4569682106375694e-12,
+       "gradient_Ha": 2.0251470415716898e-10,
+       "dimension": 2260,
+       "occupied_rotations": 5,
+       "gram": 4.440892098500626e-16,
+       "minimum_retained": 0.9999999999999987,
+       "angle_norm": 0.0,
+       "iterations": 1
+      },
+      "half": {
+       "dc_Ha": -11803.225017605146,
+       "breit_Ha": 7.019125271595252,
+       "dc_gradient_Ha": 6.104229774671072,
+       "breit_gradient_Ha": 12.208459555100363,
+       "dc_change_Ha": 0.002655594651514548,
+       "breit_change_Ha": -0.010628323725409672,
+       "response_Ha": -0.002658567211190288,
+       "gradient_Ha": 7.304571731126593e-09,
+       "dimension": 2260,
+       "occupied_rotations": 5,
+       "gram": 1.3322676295501878e-15,
+       "minimum_retained": 0.9999991475509586,
+       "angle_norm": 0.002659304658493602,
+       "iterations": 10
+      },
+      "full": {
+       "dc_Ha": -11803.217074536647,
+       "breit_Ha": 7.0085325405571135,
+       "dc_gradient_Ha": 12.195293162955542,
+       "breit_gradient_Ha": 12.195293168819067,
+       "dc_change_Ha": 0.010598663149721688,
+       "breit_change_Ha": -0.021221054763548075,
+       "response_Ha": -0.010622391613826387,
+       "gradient_Ha": 1.4699531611893139e-08,
+       "dimension": 2260,
+       "occupied_rotations": 5,
+       "gram": 1.1102230246251565e-15,
+       "minimum_retained": 0.9999965992194667,
+       "angle_norm": 0.0053149682058605185,
+       "iterations": 10
+      }
+     },
+     "derivative": {
+      "values_Ha": [
+       [
+        -11803.217070030581,
+        7.008530538098027
+       ],
+       [
+        -11803.21707290995,
+        7.0085315397641015
+       ],
+       [
+        -11803.21707491066,
+        7.008533540477048
+       ],
+       [
+        -11803.217074032027,
+        7.008534539523899
+       ]
+      ],
+      "finite_Ha": [
+       -0.010003532224800436,
+       0.010003564749894165
+      ],
+      "analytic_Ha": [
+       -0.010003564664215774,
+       0.010003564716727168
+      ]
+     },
+     "response_s": 31.496779991080984,
+     "reference_Ha": [
+      -11803.227673199797,
+      7.029753595320662
+     ],
+     "residual": 3.219129774656815e-13,
+     "nucleus": {
+      "model": "fermi",
+      "radius_mass_number": 174,
+      "requested_mass_number": 174,
+      "rms_radius_fm": 5.237195863506442,
+      "reference_rms_radius_fm": 5.237195863506442,
+      "radius_source": "empirical_0.836_A_cuberoot_plus_0.570_fm",
+      "radius_clamped": false,
+      "diffuseness_bohr": 9.890591372451268e-06,
+      "half_density_radius_bohr": 0.00011862490239054683
+     },
+     "update": 2.2875602845297434e-13,
+     "wall_s": 37.50314574805088,
+     "peak_KiB": 575048
+    },
+    "L2": {
+     "original": {
+      "spinor_sha256": "5aecba35982d8bcbc60ad71fd0fc4ae53aa21ff300277017b55a54bcc0287cfc",
+      "dbsr_Ha": 12.883962879130824,
+      "frozen_terms_Ha": {
+       "shabaev": 11.252958135832445,
+       "vp": -2.0033803947476043,
+       "wk": 0.07316127609758859,
+       "nms": 0.04127003168139727,
+       "sms": -0.012408553951680439
+      }
+     },
+     "endpoint": {
+      "spinor_sha256": "7dfd2350a38602a67160f8038cfb6be3cb57079b19488801be78e09de1d3876e",
+      "dbsr_Ha": 12.833116326958582,
+      "frozen_terms_Ha": {
+       "shabaev": 11.216432623404227,
+       "vp": -1.9973077314991605,
+       "wk": 0.07295052071900095,
+       "nms": 0.04116545387725306,
+       "sms": -0.012376832284649102
+      }
+     },
+     "trials": {
+      "zero": {
+       "dc_Ha": -13699.721325643684,
+       "breit_Ha": 12.883962879130785,
+       "dc_gradient_Ha": 2.1356734934427842e-10,
+       "breit_gradient_Ha": 22.07669340138781,
+       "dc_change_Ha": 0.0,
+       "breit_change_Ha": -3.907985046680551e-14,
+       "response_Ha": 0.0,
+       "gradient_Ha": 2.1356734934427842e-10,
+       "dimension": 2258,
+       "occupied_rotations": 3,
+       "gram": 4.440892098500626e-16,
+       "minimum_retained": 0.9999999999999993,
+       "angle_norm": 0.0,
+       "iterations": 1
+      },
+      "half": {
+       "dc_Ha": -13699.71496206998,
+       "breit_Ha": 12.858493012232405,
+       "dc_gradient_Ha": 11.020076318942236,
+       "breit_gradient_Ha": 22.040152642852032,
+       "dc_change_Ha": 0.006363573704220471,
+       "breit_change_Ha": -0.025469866898419014,
+       "response_Ha": -0.006371359744989036,
+       "gradient_Ha": 8.511198443883928e-09,
+       "dimension": 2258,
+       "occupied_rotations": 3,
+       "gram": 1.4432899320127035e-15,
+       "minimum_retained": 0.9999980223373682,
+       "angle_norm": 0.003470824608800136,
+       "iterations": 10
+      },
+      "full": {
+       "dc_Ha": -13699.695933428156,
+       "breit_Ha": 12.83311632695861,
+       "dc_gradient_Ha": 22.00371882691159,
+       "breit_gradient_Ha": 22.00371883189236,
+       "dc_change_Ha": 0.02539221552797244,
+       "breit_change_Ha": -0.05084655217221368,
+       "response_Ha": -0.025454336644241238,
+       "gradient_Ha": 1.7425823926331116e-08,
+       "dimension": 2258,
+       "occupied_rotations": 3,
+       "gram": 1.3322676295501878e-15,
+       "minimum_retained": 0.9999921008551153,
+       "angle_norm": 0.0069342255435123025,
+       "iterations": 10
+      }
+     },
+     "derivative": {
+      "values_Ha": [
+       [
+        -13699.69592578401,
+        12.833111922613712
+       ],
+       [
+        -13699.695930416703,
+        12.833114125444942
+       ],
+       [
+        -13699.695934818406,
+        12.8331185271548
+       ],
+       [
+        -13699.695934587422,
+        12.833120726033464
+       ]
+      ],
+      "finite_Ha": [
+       -0.022008510616918404,
+       0.022008549258600848
+      ],
+      "analytic_Ha": [
+       -0.022008548924944096,
+       0.022008549438580226
+      ]
+     },
+     "response_s": 33.52622495300602,
+     "reference_Ha": [
+      -13699.721325643684,
+      12.883962879130824
+     ],
+     "residual": 5.037786661439194e-13,
+     "nucleus": {
+      "model": "fermi",
+      "radius_mass_number": 174,
+      "requested_mass_number": 174,
+      "rms_radius_fm": 5.237195863506442,
+      "reference_rms_radius_fm": 5.237195863506442,
+      "radius_source": "empirical_0.836_A_cuberoot_plus_0.570_fm",
+      "radius_clamped": false,
+      "diffuseness_bohr": 9.890591372451268e-06,
+      "half_density_radius_bohr": 0.00011862490239054683
+     },
+     "update": 1.426768598043597e-13,
+     "wall_s": 39.63061551190913,
+     "peak_KiB": 574056
+    },
+    "L3": {
+     "original": {
+      "spinor_sha256": "0b2b8917b457e99bc2aa6b039be08d6bcc5b29ee3c2e517406dcd6d85476f7f8",
+      "dbsr_Ha": 13.316190986405116,
+      "frozen_terms_Ha": {
+       "shabaev": 11.202461260002654,
+       "vp": -2.010714214799539,
+       "wk": 0.07349848940710946,
+       "nms": 0.04137551539634523,
+       "sms": -0.012263146903118985
+      }
+     },
+     "endpoint": {
+      "spinor_sha256": "c2e9d0fac1507971d10b3c85b7c965060e902ff553e716bb777deeb96ca120d5",
+      "dbsr_Ha": 13.259891817548203,
+      "frozen_terms_Ha": {
+       "shabaev": 11.165521757752956,
+       "vp": -2.0045090421678227,
+       "wk": 0.0732818885817101,
+       "nms": 0.04126779997714313,
+       "sms": -0.012231342697997702
+      }
+     },
+     "trials": {
+      "zero": {
+       "dc_Ha": -13738.192929826699,
+       "breit_Ha": 13.316190986405013,
+       "dc_gradient_Ha": 2.7467221058895747e-10,
+       "breit_gradient_Ha": 22.309729676644018,
+       "dc_change_Ha": 3.637978807091713e-12,
+       "breit_change_Ha": -1.0480505352461478e-13,
+       "response_Ha": 3.637978807091713e-12,
+       "gradient_Ha": 2.7467221058895747e-10,
+       "dimension": 2258,
+       "occupied_rotations": 3,
+       "gram": 4.440892098500626e-16,
+       "minimum_retained": 1.0,
+       "angle_norm": 0.0,
+       "iterations": 1
+      },
+      "half": {
+       "dc_Ha": -13738.185882894582,
+       "breit_Ha": 13.287984098207515,
+       "dc_gradient_Ha": 11.135092781617002,
+       "breit_gradient_Ha": 22.270185567154627,
+       "dc_change_Ha": 0.007046932119919802,
+       "breit_change_Ha": -0.02820688819760342,
+       "response_Ha": -0.0070565119788819075,
+       "gradient_Ha": 9.09941844222091e-09,
+       "dimension": 2258,
+       "occupied_rotations": 3,
+       "gram": 8.881784197001252e-16,
+       "minimum_retained": 0.99999802145483,
+       "angle_norm": 0.0034681620526960436,
+       "iterations": 10
+      },
+      "full": {
+       "dc_Ha": -13738.164818444811,
+       "breit_Ha": 13.259891817548173,
+       "dc_gradient_Ha": 22.2307722786165,
+       "breit_gradient_Ha": 22.230772282614396,
+       "dc_change_Ha": 0.02811138189099438,
+       "breit_change_Ha": -0.056299168856945414,
+       "response_Ha": -0.028187786965951034,
+       "gradient_Ha": 1.8571136291558592e-08,
+       "dimension": 2258,
+       "occupied_rotations": 3,
+       "gram": 1.3322676295501878e-15,
+       "minimum_retained": 0.9999921170019496,
+       "angle_norm": 0.006928706567494941,
+       "iterations": 10
+      }
+     },
+     "derivative": {
+      "values_Ha": [
+       [
+        -13738.164815345139,
+        13.259891771114704
+       ],
+       [
+        -13738.1648176589,
+        13.259891794944929
+       ],
+       [
+        -13738.164817702876,
+        13.259891838924515
+       ],
+       [
+        -13738.164815433094,
+        13.259891859073903
+       ]
+      ],
+      "finite_Ha": [
+       -0.0002198794391006231,
+       0.00021989791321175287
+      ],
+      "analytic_Ha": [
+       -0.00021989742393082462,
+       0.0002198980540727008
+      ]
+     },
+     "response_s": 32.72410692705307,
+     "reference_Ha": [
+      -13738.192929826702,
+      13.316190986405118
+     ],
+     "residual": 5.605288842712656e-13,
+     "nucleus": {
+      "model": "fermi",
+      "radius_mass_number": 174,
+      "requested_mass_number": 174,
+      "rms_radius_fm": 5.237195863506442,
+      "reference_rms_radius_fm": 5.237195863506442,
+      "radius_source": "empirical_0.836_A_cuberoot_plus_0.570_fm",
+      "radius_clamped": false,
+      "diffuseness_bohr": 9.890591372451268e-06,
+      "half_density_radius_bohr": 0.00011862490239054683
+     },
+     "update": 1.526688713937298e-13,
+     "wall_s": 38.70328589703422,
+     "peak_KiB": 573320
+    }
+   },
+   "160": {
+    "K": {
+     "original": {
+      "spinor_sha256": "f3d5e07d7ef926a8c400d930d24173cb3dea1f4fdb82abfe588cfb4c4945ddf2",
+      "dbsr_Ha": 7.029753595320675,
+      "frozen_terms_Ha": {
+       "shabaev": 6.812073412866701,
+       "vp": -1.1796532477052266,
+       "wk": 0.043221827381112646,
+       "nms": 0.03597372863678799,
+       "sms": -0.010821505747348121
+      }
+     },
+     "endpoint": {
+      "spinor_sha256": "356ff1dda53d03a12439e8b63ac79bbd46ac8f3963e33724975332810ea786b0",
+      "dbsr_Ha": 7.008532540557146,
+      "frozen_terms_Ha": {
+       "shabaev": 6.8053022782465415,
+       "vp": -1.178867040288534,
+       "wk": 0.04319188354002236,
+       "nms": 0.035912581268215275,
+       "sms": -0.010798240861571284
+      }
+     },
+     "trials": {
+      "zero": {
+       "dc_Ha": -11803.22767319979,
+       "breit_Ha": 7.029753595320675,
+       "dc_gradient_Ha": 2.654003292311035e-10,
+       "breit_gradient_Ha": 12.221664317306953,
+       "dc_change_Ha": 5.4569682106375694e-12,
+       "breit_change_Ha": -8.881784197001252e-16,
+       "response_Ha": 5.4569682106375694e-12,
+       "gradient_Ha": 2.654003292311035e-10,
+       "dimension": 3060,
+       "occupied_rotations": 5,
+       "gram": 4.440892098500626e-16,
+       "minimum_retained": 0.9999999999999987,
+       "angle_norm": 0.0,
+       "iterations": 1
+      },
+      "half": {
+       "dc_Ha": -11803.225017605142,
+       "breit_Ha": 7.019125271595254,
+       "dc_gradient_Ha": 6.104229774670483,
+       "breit_gradient_Ha": 12.208459555098665,
+       "dc_change_Ha": 0.0026555946533335373,
+       "breit_change_Ha": -0.010628323725422106,
+       "response_Ha": -0.002658567209377516,
+       "gradient_Ha": 7.306461005068356e-09,
+       "dimension": 3060,
+       "occupied_rotations": 5,
+       "gram": 1.3322676295501878e-15,
+       "minimum_retained": 0.999999147550958,
+       "angle_norm": 0.0026593046584952647,
+       "iterations": 10
+      },
+      "full": {
+       "dc_Ha": -11803.217074536644,
+       "breit_Ha": 7.00853254055713,
+       "dc_gradient_Ha": 12.195293162954945,
+       "breit_gradient_Ha": 12.195293168817374,
+       "dc_change_Ha": 0.010598663151540677,
+       "breit_change_Ha": -0.02122105476354541,
+       "response_Ha": -0.010622391612004733,
+       "gradient_Ha": 1.4699374606860798e-08,
+       "dimension": 3060,
+       "occupied_rotations": 5,
+       "gram": 8.881784197001252e-16,
+       "minimum_retained": 0.9999965992194667,
+       "angle_norm": 0.005314968205858634,
+       "iterations": 10
+      }
+     },
+     "derivative": {
+      "values_Ha": [
+       [
+        -11803.217071622095,
+        7.0085324033253364
+       ],
+       [
+        -11803.217073774213,
+        7.008532472454937
+       ],
+       [
+        -11803.217073909387,
+        7.008532607631904
+       ],
+       [
+        -11803.217071892466,
+        7.0085326736792535
+       ]
+      ],
+      "finite_Ha": [
+       -0.0006758637027814983,
+       0.0006758848473490767
+      ],
+      "analytic_Ha": [
+       -0.0006758855411312988,
+       0.000675884848229176
+      ]
+     },
+     "response_s": 41.420791934011504,
+     "reference_Ha": [
+      -11803.227673199795,
+      7.029753595320676
+     ],
+     "residual": 1.0006683781697358e-12,
+     "nucleus": {
+      "model": "fermi",
+      "radius_mass_number": 174,
+      "requested_mass_number": 174,
+      "rms_radius_fm": 5.237195863506442,
+      "reference_rms_radius_fm": 5.237195863506442,
+      "radius_source": "empirical_0.836_A_cuberoot_plus_0.570_fm",
+      "radius_clamped": false,
+      "diffuseness_bohr": 9.890591372451268e-06,
+      "half_density_radius_bohr": 0.00011862490239054683
+     },
+     "update": 2.686250233052278e-13,
+     "wall_s": 48.93879971699789,
+     "peak_KiB": 758920
+    },
+    "L2": {
+     "original": {
+      "spinor_sha256": "cf3f8be5244d034066d525937f172590799dd28a3281a3d405022cb5b8f8d628",
+      "dbsr_Ha": 12.883962879130824,
+      "frozen_terms_Ha": {
+       "shabaev": 11.252958135832259,
+       "vp": -2.0033803947472903,
+       "wk": 0.07316127609758728,
+       "nms": 0.04127003167785283,
+       "sms": -0.012408553951680513
+      }
+     },
+     "endpoint": {
+      "spinor_sha256": "6ba86d0f201661f8735e7d3d77de852a41bed8d923799720ebe68912e83474ab",
+      "dbsr_Ha": 12.833116326958576,
+      "frozen_terms_Ha": {
+       "shabaev": 11.21643262340359,
+       "vp": -1.9973077314988468,
+       "wk": 0.07295052071899961,
+       "nms": 0.04116545387371946,
+       "sms": -0.012376832284649125
+      }
+     },
+     "trials": {
+      "zero": {
+       "dc_Ha": -13699.721325643679,
+       "breit_Ha": 12.883962879130761,
+       "dc_gradient_Ha": 4.071366138380173e-10,
+       "breit_gradient_Ha": 22.076693401387327,
+       "dc_change_Ha": 5.4569682106375694e-12,
+       "breit_change_Ha": -6.217248937900877e-14,
+       "response_Ha": 5.4569682106375694e-12,
+       "gradient_Ha": 4.071366138380173e-10,
+       "dimension": 3058,
+       "occupied_rotations": 3,
+       "gram": 4.440892098500626e-16,
+       "minimum_retained": 0.9999999999999987,
+       "angle_norm": 0.0,
+       "iterations": 1
+      },
+      "half": {
+       "dc_Ha": -13699.714962069971,
+       "breit_Ha": 12.858493012232387,
+       "dc_gradient_Ha": 11.020076318943769,
+       "breit_gradient_Ha": 22.040152642851538,
+       "dc_change_Ha": 0.006363573713315418,
+       "breit_change_Ha": -0.025469866898436777,
+       "response_Ha": -0.0063713597359029706,
+       "gradient_Ha": 8.511393508516252e-09,
+       "dimension": 3058,
+       "occupied_rotations": 3,
+       "gram": 1.2212453270876722e-15,
+       "minimum_retained": 0.999998022337368,
+       "angle_norm": 0.003470824608822165,
+       "iterations": 10
+      },
+      "full": {
+       "dc_Ha": -13699.695933428151,
+       "breit_Ha": 12.833116326958606,
+       "dc_gradient_Ha": 22.00371882691536,
+       "breit_gradient_Ha": 22.00371883189187,
+       "dc_change_Ha": 0.025392215533429408,
+       "breit_change_Ha": -0.05084655217221723,
+       "response_Ha": -0.025454336638787822,
+       "gradient_Ha": 1.7429267954594987e-08,
+       "dimension": 3058,
+       "occupied_rotations": 3,
+       "gram": 8.881784197001252e-16,
+       "minimum_retained": 0.9999921008551155,
+       "angle_norm": 0.006934225543535197,
+       "iterations": 10
+      }
+     },
+     "derivative": {
+      "values_Ha": [
+       [
+        -13699.695932550316,
+        12.83311850284908
+       ],
+       [
+        -13699.695933753275,
+        12.833117415507814
+       ],
+       [
+        -13699.695931574966,
+        12.833115237201534
+       ],
+       [
+        -13699.695928193714,
+        12.83311414623656
+       ]
+      ],
+      "finite_Ha": [
+       0.010891562851611523,
+       -0.010891531433780225
+      ],
+      "analytic_Ha": [
+       0.010891530643766537,
+       -0.010891531236954341
+      ]
+     },
+     "response_s": 36.73722273798194,
+     "reference_Ha": [
+      -13699.721325643684,
+      12.883962879130824
+     ],
+     "residual": 6.193376679877319e-13,
+     "nucleus": {
+      "model": "fermi",
+      "radius_mass_number": 174,
+      "requested_mass_number": 174,
+      "rms_radius_fm": 5.237195863506442,
+      "reference_rms_radius_fm": 5.237195863506442,
+      "radius_source": "empirical_0.836_A_cuberoot_plus_0.570_fm",
+      "radius_clamped": false,
+      "diffuseness_bohr": 9.890591372451268e-06,
+      "half_density_radius_bohr": 0.00011862490239054683
+     },
+     "update": 1.5648059760615766e-13,
+     "wall_s": 43.94564126001205,
+     "peak_KiB": 755736
+    },
+    "L3": {
+     "original": {
+      "spinor_sha256": "143755b963c432ce46ed9b66d3a19cdbe4d884fa82eb562385f00d650a1c8554",
+      "dbsr_Ha": 13.316190986405099,
+      "frozen_terms_Ha": {
+       "shabaev": 11.2024612600026,
+       "vp": -2.010714214799225,
+       "wk": 0.07349848940710817,
+       "nms": 0.04137551539277143,
+       "sms": -0.012263146903118978
+      }
+     },
+     "endpoint": {
+      "spinor_sha256": "df3cc8471a0678963f4accbc6ec98820e818010febc0a15389e53a10ca8dc13b",
+      "dbsr_Ha": 13.259891817548194,
+      "frozen_terms_Ha": {
+       "shabaev": 11.165521757752371,
+       "vp": -2.004509042167509,
+       "wk": 0.07328188858170878,
+       "nms": 0.04126779997358021,
+       "sms": -0.012231342697997707
+      }
+     },
+     "trials": {
+      "zero": {
+       "dc_Ha": -13738.192929826691,
+       "breit_Ha": 13.31619098640497,
+       "dc_gradient_Ha": 4.1538658371941097e-10,
+       "breit_gradient_Ha": 22.309729676642952,
+       "dc_change_Ha": 7.275957614183426e-12,
+       "breit_change_Ha": -1.2789769243681803e-13,
+       "response_Ha": 7.275957614183426e-12,
+       "gradient_Ha": 4.1538658371941097e-10,
+       "dimension": 3058,
+       "occupied_rotations": 3,
+       "gram": 2.220446049250313e-16,
+       "minimum_retained": 0.9999999999999993,
+       "angle_norm": 0.0,
+       "iterations": 1
+      },
+      "half": {
+       "dc_Ha": -13738.185882894577,
+       "breit_Ha": 13.287984098207486,
+       "dc_gradient_Ha": 11.135092781613288,
+       "breit_gradient_Ha": 22.270185567153565,
+       "dc_change_Ha": 0.0070469321217387915,
+       "breit_change_Ha": -0.0282068881976123,
+       "response_Ha": -0.007056511977067359,
+       "gradient_Ha": 9.102264643036969e-09,
+       "dimension": 3058,
+       "occupied_rotations": 3,
+       "gram": 8.881784197001252e-16,
+       "minimum_retained": 0.9999980214548295,
+       "angle_norm": 0.0034681620526838927,
+       "iterations": 10
+      },
+      "full": {
+       "dc_Ha": -13738.164818444802,
+       "breit_Ha": 13.259891817548166,
+       "dc_gradient_Ha": 22.230772278611703,
+       "breit_gradient_Ha": 22.23077228261333,
+       "dc_change_Ha": 0.02811138189645135,
+       "breit_change_Ha": -0.05629916885693298,
+       "response_Ha": -0.02818778696048163,
+       "gradient_Ha": 1.857439905524166e-08,
+       "dimension": 3058,
+       "occupied_rotations": 3,
+       "gram": 1.5543122344752192e-15,
+       "minimum_retained": 0.9999921170019491,
+       "angle_norm": 0.006928706567482388,
+       "iterations": 10
+      }
+     },
+     "derivative": {
+      "values_Ha": [
+       [
+        -13738.164804403055,
+        13.259880917522272
+       ],
+       [
+        -13738.164812209978,
+        13.259886368147335
+       ],
+       [
+        -13738.16482310755,
+        13.259897265724831
+       ],
+       [
+        -13738.164826198228,
+        13.25990271267727
+       ]
+      ],
+      "finite_Ha": [
+       -0.05448783970981215,
+       0.054487887470126374
+      ],
+      "analytic_Ha": [
+       -0.05448788843895413,
+       0.054487887594873
+      ]
+     },
+     "response_s": 44.92779530596454,
+     "reference_Ha": [
+      -13738.192929826699,
+      13.316190986405099
+     ],
+     "residual": 6.482538433230366e-13,
+     "nucleus": {
+      "model": "fermi",
+      "radius_mass_number": 174,
+      "requested_mass_number": 174,
+      "rms_radius_fm": 5.237195863506442,
+      "reference_rms_radius_fm": 5.237195863506442,
+      "radius_source": "empirical_0.836_A_cuberoot_plus_0.570_fm",
+      "radius_clamped": false,
+      "diffuseness_bohr": 9.890591372451268e-06,
+      "half_density_radius_bohr": 0.00011862490239054683
+     },
+     "update": 1.4936772054158344e-13,
+     "wall_s": 51.64948540693149,
+     "peak_KiB": 759712
+    }
+   }
+  },
+  "Hg": {
+   "120": {
+    "K": {
+     "original": {
+      "spinor_sha256": "d4de69d1b1e935a2504dd35ace496d52b0db85312f2e791fc1b98850d45050db",
+      "dbsr_Ha": 11.519825702196476,
+      "frozen_terms_Ha": {
+       "shabaev": 11.594609796015579,
+       "vp": -2.336926420893815,
+       "wk": 0.10646586477723519,
+       "nms": 0.04287668610941545,
+       "sms": -0.01330912676096168
+      }
+     },
+     "endpoint": {
+      "spinor_sha256": "747c2ae4641433152b67416d5ded14dd8aa18c9ea1c99a6fb66ee77c76eb8414",
+      "dbsr_Ha": 11.48065034473411,
+      "frozen_terms_Ha": {
+       "shabaev": 11.580404858793054,
+       "vp": -2.3349836781877102,
+       "wk": 0.10637288640225474,
+       "nms": 0.042792311275061654,
+       "sms": -0.013277556168546568
+      }
+     },
+     "trials": {
+      "zero": {
+       "dc_Ha": -16578.138527140894,
+       "breit_Ha": 11.519825702196496,
+       "dc_gradient_Ha": 2.140069464093733e-10,
+       "breit_gradient_Ha": 18.623119856694828,
+       "dc_change_Ha": -3.637978807091713e-12,
+       "breit_change_Ha": 1.9539925233402755e-14,
+       "response_Ha": -3.637978807091713e-12,
+       "gradient_Ha": 2.140069464093733e-10,
+       "dimension": 2483,
+       "occupied_rotations": 5,
+       "gram": 4.440892098500626e-16,
+       "minimum_retained": 0.9999999999999991,
+       "angle_norm": 0.0,
+       "iterations": 1
+      },
+      "half": {
+       "dc_Ha": -16578.13362410532,
+       "breit_Ha": 11.50020128373098,
+       "dc_gradient_Ha": 9.300367808287485,
+       "breit_gradient_Ha": 18.600735549552066,
+       "dc_change_Ha": 0.004903035569441272,
+       "breit_change_Ha": -0.019624418465495452,
+       "response_Ha": -0.004909173663306454,
+       "gradient_Ha": 7.981702636024125e-08,
+       "dimension": 2483,
+       "occupied_rotations": 5,
+       "gram": 1.7763568394002505e-15,
+       "minimum_retained": 0.9999988708538637,
+       "angle_norm": 0.0030730146257929363,
+       "iterations": 9
+      },
+      "full": {
+       "dc_Ha": -16578.11896395533,
+       "breit_Ha": 11.480650344734148,
+       "dc_gradient_Ha": 18.578423963107216,
+       "breit_gradient_Ha": 18.57842396134709,
+       "dc_change_Ha": 0.019563185560400598,
+       "breit_change_Ha": -0.039175357462328364,
+       "response_Ha": -0.019612171901927766,
+       "gradient_Ha": 1.5910089648200354e-08,
+       "dimension": 2483,
+       "occupied_rotations": 5,
+       "gram": 1.7763568394002505e-15,
+       "minimum_retained": 0.9999954953981689,
+       "angle_norm": 0.006141874432425145,
+       "iterations": 10
+      }
+     },
+     "derivative": {
+      "values_Ha": [
+       [
+        -16578.118946812938,
+        11.480636604184507
+       ],
+       [
+        -16578.118956235172,
+        11.48064347504201
+       ],
+       [
+        -16578.11896997339,
+        11.480657213260876
+       ],
+       [
+        -16578.118974289377,
+        11.480664080622223
+       ]
+      ],
+      "finite_Ha": [
+       -0.06869109104930733,
+       0.06869109435333105
+      ],
+      "analytic_Ha": [
+       -0.06869109595715368,
+       0.06869109435281291
+      ]
+     },
+     "response_s": 37.32163393695373,
+     "reference_Ha": [
+      -16578.13852714089,
+      11.519825702196476
+     ],
+     "residual": 6.062247813677737e-13,
+     "nucleus": {
+      "model": "fermi",
+      "radius_mass_number": 202,
+      "requested_mass_number": 202,
+      "rms_radius_fm": 5.475200161858026,
+      "reference_rms_radius_fm": 5.475200161858026,
+      "radius_source": "empirical_0.836_A_cuberoot_plus_0.570_fm",
+      "radius_clamped": false,
+      "diffuseness_bohr": 9.890591372451268e-06,
+      "half_density_radius_bohr": 0.0001248572368938458
+     },
+     "update": 6.062247813677737e-13,
+     "wall_s": 42.27073146100156,
+     "peak_KiB": 578700
+    },
+    "L2": {
+     "original": {
+      "spinor_sha256": "e85570d9a359146474a1a0e87e26de53ca58185965bd3d649566642166f8f417",
+      "dbsr_Ha": 20.57977850759951,
+      "frozen_terms_Ha": {
+       "shabaev": 18.81391324583137,
+       "vp": -3.90695885514495,
+       "wk": 0.17722043950239144,
+       "nms": 0.04859388875903704,
+       "sms": -0.014976500251504387
+      }
+     },
+     "endpoint": {
+      "spinor_sha256": "9fb93d48d45290134a443a8428d207d43357728c49fff4d4eae0fe3888604a41",
+      "dbsr_Ha": 20.49102145951673,
+      "frozen_terms_Ha": {
+       "shabaev": 18.746195313511297,
+       "vp": -3.8938864410289207,
+       "wk": 0.17665811929737035,
+       "nms": 0.04845648807325474,
+       "sms": -0.01493543808998313
+      }
+     },
+     "trials": {
+      "zero": {
+       "dc_Ha": -19124.316961181165,
+       "breit_Ha": 20.579778507599414,
+       "dc_gradient_Ha": 3.014298893771168e-10,
+       "breit_gradient_Ha": 32.25695080888516,
+       "dc_change_Ha": 7.275957614183426e-12,
+       "breit_change_Ha": -9.592326932761353e-14,
+       "response_Ha": 7.275957614183426e-12,
+       "gradient_Ha": 3.014298893771168e-10,
+       "dimension": 2481,
+       "occupied_rotations": 3,
+       "gram": 4.440892098500626e-16,
+       "minimum_retained": 0.9999999999999996,
+       "angle_norm": 0.0,
+       "iterations": 1
+      },
+      "half": {
+       "dc_Ha": -19124.305852130772,
+       "breit_Ha": 20.53531334518727,
+       "dc_gradient_Ha": 16.099803964932928,
+       "breit_gradient_Ha": 32.19960786691552,
+       "dc_change_Ha": 0.011109050399682019,
+       "breit_change_Ha": -0.044465162412240744,
+       "response_Ha": -0.011123530806438353,
+       "gradient_Ha": 9.482544742835141e-08,
+       "dimension": 2481,
+       "occupied_rotations": 3,
+       "gram": 1.5543122344752192e-15,
+       "minimum_retained": 0.9999973945017356,
+       "angle_norm": 0.003958302051507603,
+       "iterations": 9
+      },
+      "full": {
+       "dc_Ha": -19124.272640416053,
+       "breit_Ha": 20.491021459516716,
+       "dc_gradient_Ha": 32.142439605440245,
+       "breit_gradient_Ha": 32.14243960822404,
+       "dc_change_Ha": 0.044320765118754935,
+       "breit_change_Ha": -0.08875704808279394,
+       "response_Ha": -0.04443628296403901,
+       "gradient_Ha": 1.1048586692636025e-08,
+       "dimension": 2481,
+       "occupied_rotations": 3,
+       "gram": 1.3322676295501878e-15,
+       "minimum_retained": 0.9999895923410475,
+       "angle_norm": 0.00790829106930463,
+       "iterations": 10
+      }
+     },
+     "derivative": {
+      "values_Ha": [
+       [
+        -19124.272655735254,
+        20.49104092102365
+       ],
+       [
+        -19124.272649112114,
+        20.49103119115985
+       ],
+       [
+        -19124.272629647054,
+        20.491011726094204
+       ],
+       [
+        -19124.272616805145,
+        20.491001990892432
+       ]
+      ],
+      "finite_Ha": [
+       0.09732529482183357,
+       -0.09732532828839642
+      ],
+      "analytic_Ha": [
+       0.09732532926124723,
+       -0.09732532818783285
+      ]
+     },
+     "response_s": 33.1456804840127,
+     "reference_Ha": [
+      -19124.31696118117,
+      20.57977850759951
+     ],
+     "residual": 6.358456717748205e-13,
+     "nucleus": {
+      "model": "fermi",
+      "radius_mass_number": 202,
+      "requested_mass_number": 202,
+      "rms_radius_fm": 5.475200161858026,
+      "reference_rms_radius_fm": 5.475200161858026,
+      "radius_source": "empirical_0.836_A_cuberoot_plus_0.570_fm",
+      "radius_clamped": false,
+      "diffuseness_bohr": 9.890591372451268e-06,
+      "half_density_radius_bohr": 0.0001248572368938458
+     },
+     "update": 6.358456717748205e-13,
+     "wall_s": 38.08152055798564,
+     "peak_KiB": 581772
+    },
+    "L3": {
+     "original": {
+      "spinor_sha256": "0817783cd4943799864a303acc24a2701a5f018bdb854b83df084f621960f905",
+      "dbsr_Ha": 21.34578366352292,
+      "frozen_terms_Ha": {
+       "shabaev": 18.751682543800605,
+       "vp": -3.9290321595556397,
+       "wk": 0.17848039453315143,
+       "nms": 0.048759524643354535,
+       "sms": -0.014691118095032086
+      }
+     },
+     "endpoint": {
+      "spinor_sha256": "20ae06fd7fa8ab1709ec3ff3195436ef210745c90ff8f4ff774e82140b002bf9",
+      "dbsr_Ha": 21.24679276201205,
+      "frozen_terms_Ha": {
+       "shabaev": 18.6827374886582,
+       "vp": -3.915543231908945,
+       "wk": 0.17789540055820177,
+       "nms": 0.04861767139497723,
+       "sms": -0.014651441125696113
+      }
+     },
+     "trials": {
+      "zero": {
+       "dc_Ha": -19195.871161476596,
+       "breit_Ha": 21.34578366352307,
+       "dc_gradient_Ha": 3.2582623658634256e-10,
+       "breit_gradient_Ha": 32.62171612886712,
+       "dc_change_Ha": 7.275957614183426e-12,
+       "breit_change_Ha": 1.4921397450962104e-13,
+       "response_Ha": 7.275957614183426e-12,
+       "gradient_Ha": 3.2582623658634256e-10,
+       "dimension": 2481,
+       "occupied_rotations": 3,
+       "gram": 4.440892098500626e-16,
+       "minimum_retained": 0.9999999999999991,
+       "angle_norm": 0.0,
+       "iterations": 1
+      },
+      "half": {
+       "dc_Ha": -19195.858769649214,
+       "breit_Ha": 21.296180250502825,
+       "dc_gradient_Ha": 16.279736136492502,
+       "breit_gradient_Ha": 32.559472224238114,
+       "dc_change_Ha": 0.012391827389365062,
+       "breit_change_Ha": -0.04960341302009397,
+       "response_Ha": -0.012409879120681921,
+       "gradient_Ha": 9.999494730156253e-08,
+       "dimension": 2481,
+       "occupied_rotations": 3,
+       "gram": 9.992007221626409e-16,
+       "minimum_retained": 0.9999974373201832,
+       "angle_norm": 0.003971291632553851,
+       "iterations": 9
+      },
+      "full": {
+       "dc_Ha": -19195.82173800076,
+       "breit_Ha": 21.246792762012042,
+       "dc_gradient_Ha": 32.49744330282716,
+       "breit_gradient_Ha": 32.4974433053795,
+       "dc_change_Ha": 0.04942347584437812,
+       "breit_change_Ha": -0.0989909015108772,
+       "response_Ha": -0.049567425666499076,
+       "gradient_Ha": 2.219451768666927e-08,
+       "dimension": 2481,
+       "occupied_rotations": 3,
+       "gram": 6.661338147750939e-16,
+       "minimum_retained": 0.9999897911615708,
+       "angle_norm": 0.007933911110353848,
+       "iterations": 10
+      }
+     },
+     "derivative": {
+      "values_Ha": [
+       [
+        -19195.82175195051,
+        21.246810738191368
+       ],
+       [
+        -19195.821745983092,
+        21.246801750953413
+       ],
+       [
+        -19195.821728003502,
+        21.24678377136731
+       ],
+       [
+        -19195.821715991347,
+        21.24677477901922
+       ]
+      ],
+      "finite_Ha": [
+       0.08989797303608307,
+       -0.08989793056931224
+      ],
+      "analytic_Ha": [
+       0.08989793031187807,
+       -0.08989793040828134
+      ]
+     },
+     "response_s": 31.722613506950438,
+     "reference_Ha": [
+      -19195.871161476603,
+      21.34578366352292
+     ],
+     "residual": 5.065664096983612e-13,
+     "nucleus": {
+      "model": "fermi",
+      "radius_mass_number": 202,
+      "requested_mass_number": 202,
+      "rms_radius_fm": 5.475200161858026,
+      "reference_rms_radius_fm": 5.475200161858026,
+      "radius_source": "empirical_0.836_A_cuberoot_plus_0.570_fm",
+      "radius_clamped": false,
+      "diffuseness_bohr": 9.890591372451268e-06,
+      "half_density_radius_bohr": 0.0001248572368938458
+     },
+     "update": 5.065664096983612e-13,
+     "wall_s": 36.3979294259334,
+     "peak_KiB": 578912
+    }
+   },
+   "160": {
+    "K": {
+     "original": {
+      "spinor_sha256": "d03a5d6074d0193c7eef71a20bf9958c38036d390bda4094677d08d292137faf",
+      "dbsr_Ha": 11.519825702196528,
+      "frozen_terms_Ha": {
+       "shabaev": 11.594609796023601,
+       "vp": -2.3369264208936458,
+       "wk": 0.1064658647772324,
+       "nms": 0.0428766861057583,
+       "sms": -0.01330912676096189
+      }
+     },
+     "endpoint": {
+      "spinor_sha256": "93c3f2d78adc14f318470682ba9bdf38a4f334ca39d61b6b98d5c09ae35e7a5a",
+      "dbsr_Ha": 11.4806503447341,
+      "frozen_terms_Ha": {
+       "shabaev": 11.580404858801252,
+       "vp": -2.334983678187542,
+       "wk": 0.10637288640225205,
+       "nms": 0.042792311271405294,
+       "sms": -0.013277556168546539
+      }
+     },
+     "trials": {
+      "zero": {
+       "dc_Ha": -16578.13852714089,
+       "breit_Ha": 11.519825702196583,
+       "dc_gradient_Ha": 5.319990801697129e-10,
+       "breit_gradient_Ha": 18.623119856696476,
+       "dc_change_Ha": 3.637978807091713e-12,
+       "breit_change_Ha": 5.1514348342607263e-14,
+       "response_Ha": 3.637978807091713e-12,
+       "gradient_Ha": 5.319990801697129e-10,
+       "dimension": 3363,
+       "occupied_rotations": 5,
+       "gram": 4.440892098500626e-16,
+       "minimum_retained": 0.9999999999999991,
+       "angle_norm": 0.0,
+       "iterations": 1
+      },
+      "half": {
+       "dc_Ha": -16578.133624105314,
+       "breit_Ha": 11.50020128373098,
+       "dc_gradient_Ha": 9.300367808288433,
+       "breit_gradient_Ha": 18.600735549553715,
+       "dc_change_Ha": 0.004903035580355208,
+       "breit_change_Ha": -0.01962441846555052,
+       "response_Ha": -0.004909173652420051,
+       "gradient_Ha": 7.9816469862549e-08,
+       "dimension": 3363,
+       "occupied_rotations": 5,
+       "gram": 1.7763568394002505e-15,
+       "minimum_retained": 0.9999988708538637,
+       "angle_norm": 0.0030730146259154143,
+       "iterations": 9
+      },
+      "full": {
+       "dc_Ha": -16578.11896395532,
+       "breit_Ha": 11.480650344734133,
+       "dc_gradient_Ha": 18.578423963108282,
+       "breit_gradient_Ha": 18.57842396134873,
+       "dc_change_Ha": 0.019563185574952513,
+       "breit_change_Ha": -0.03917535746239764,
+       "response_Ha": -0.01961217188744513,
+       "gradient_Ha": 1.5910651315715302e-08,
+       "dimension": 3363,
+       "occupied_rotations": 5,
+       "gram": 1.7763568394002505e-15,
+       "minimum_retained": 0.9999954953981698,
+       "angle_norm": 0.006141874432548307,
+       "iterations": 10
+      }
+     },
+     "derivative": {
+      "values_Ha": [
+       [
+        -16578.11897575087,
+        11.480666097441555
+       ],
+       [
+        -16578.1189708432,
+        11.480658221902182
+       ],
+       [
+        -16578.118955087233,
+        11.480642465937393
+       ],
+       [
+        -16578.118944238944,
+        11.480634585511986
+       ]
+      ],
+      "finite_Ha": [
+       0.07877983686436588,
+       -0.07877982394433046
+      ],
+      "analytic_Ha": [
+       0.07877982476379013,
+       -0.07877982399325353
+      ]
+     },
+     "response_s": 48.283321330090985,
+     "reference_Ha": [
+      -16578.138527140894,
+      11.519825702196531
+     ],
+     "residual": 9.414908136504232e-13,
+     "nucleus": {
+      "model": "fermi",
+      "radius_mass_number": 202,
+      "requested_mass_number": 202,
+      "rms_radius_fm": 5.475200161858026,
+      "reference_rms_radius_fm": 5.475200161858026,
+      "radius_source": "empirical_0.836_A_cuberoot_plus_0.570_fm",
+      "radius_clamped": false,
+      "diffuseness_bohr": 9.890591372451268e-06,
+      "half_density_radius_bohr": 0.0001248572368938458
+     },
+     "update": 1.408758002299822e-13,
+     "wall_s": 57.692961275111884,
+     "peak_KiB": 768172
+    },
+    "L2": {
+     "original": {
+      "spinor_sha256": "4a829fdec46233f2af3056fed9bb26bfb11e2702e9a7b575b4d597c72937e7a4",
+      "dbsr_Ha": 20.579778507599578,
+      "frozen_terms_Ha": {
+       "shabaev": 18.813913245838272,
+       "vp": -3.9069588551448176,
+       "wk": 0.1772204395023874,
+       "nms": 0.04859388875614759,
+       "sms": -0.014976500251504501
+      }
+     },
+     "endpoint": {
+      "spinor_sha256": "a60c57fc99021418cff4648f91f046643d735afb8fcc29814953fc1f1ef261f5",
+      "dbsr_Ha": 20.49102145951672,
+      "frozen_terms_Ha": {
+       "shabaev": 18.746195313517596,
+       "vp": -3.8938864410287857,
+       "wk": 0.17665811929736616,
+       "nms": 0.04845648807036969,
+       "sms": -0.014935438089983114
+      }
+     },
+     "trials": {
+      "zero": {
+       "dc_Ha": -19124.31696118115,
+       "breit_Ha": 20.57977850759943,
+       "dc_gradient_Ha": 4.324267001323196e-10,
+       "breit_gradient_Ha": 32.25695080888603,
+       "dc_change_Ha": 3.637978807091713e-12,
+       "breit_change_Ha": -1.4566126083082054e-13,
+       "response_Ha": 3.637978807091713e-12,
+       "gradient_Ha": 4.324267001323196e-10,
+       "dimension": 3361,
+       "occupied_rotations": 3,
+       "gram": 4.440892098500626e-16,
+       "minimum_retained": 0.9999999999999993,
+       "angle_norm": 0.0,
+       "iterations": 1
+      },
+      "half": {
+       "dc_Ha": -19124.305852130754,
+       "breit_Ha": 20.53531334518723,
+       "dc_gradient_Ha": 16.0998039649325,
+       "breit_gradient_Ha": 32.19960786691638,
+       "dc_change_Ha": 0.011109050399682019,
+       "breit_change_Ha": -0.04446516241234377,
+       "response_Ha": -0.011123530806489867,
+       "gradient_Ha": 9.482593631171101e-08,
+       "dimension": 3361,
+       "occupied_rotations": 3,
+       "gram": 1.3322676295501878e-15,
+       "minimum_retained": 0.999997394501737,
+       "angle_norm": 0.003958302051579869,
+       "iterations": 9
+      },
+      "full": {
+       "dc_Ha": -19124.272640416042,
+       "breit_Ha": 20.491021459516652,
+       "dc_gradient_Ha": 32.142439605440515,
+       "breit_gradient_Ha": 32.14243960822489,
+       "dc_change_Ha": 0.04432076511147898,
+       "breit_change_Ha": -0.08875704808292184,
+       "response_Ha": -0.044436282971442864,
+       "gradient_Ha": 1.1051393386065725e-08,
+       "dimension": 3361,
+       "occupied_rotations": 3,
+       "gram": 1.3322676295501878e-15,
+       "minimum_retained": 0.9999895923410479,
+       "angle_norm": 0.007908291069377914,
+       "iterations": 10
+      }
+     },
+     "derivative": {
+      "values_Ha": [
+       [
+        -19124.27263939815,
+        20.49102407649742
+       ],
+       [
+        -19124.2726408166,
+        20.491022768795947
+       ],
+       [
+        -19124.27263819647,
+        20.49102014865964
+       ],
+       [
+        -19124.272634157893,
+        20.49101883622484
+       ]
+      ],
+      "finite_Ha": [
+       0.013100652722641824,
+       -0.013100681570676896
+      ],
+      "analytic_Ha": [
+       0.013100681066417475,
+       -0.013100681451149157
+      ]
+     },
+     "response_s": 39.1002494370332,
+     "reference_Ha": [
+      -19124.316961181154,
+      20.579778507599574
+     ],
+     "residual": 4.276560994057556e-13,
+     "nucleus": {
+      "model": "fermi",
+      "radius_mass_number": 202,
+      "requested_mass_number": 202,
+      "rms_radius_fm": 5.475200161858026,
+      "reference_rms_radius_fm": 5.475200161858026,
+      "radius_source": "empirical_0.836_A_cuberoot_plus_0.570_fm",
+      "radius_clamped": false,
+      "diffuseness_bohr": 9.890591372451268e-06,
+      "half_density_radius_bohr": 0.0001248572368938458
+     },
+     "update": 3.3281857522155786e-13,
+     "wall_s": 44.94433460198343,
+     "peak_KiB": 766960
+    },
+    "L3": {
+     "original": {
+      "spinor_sha256": "dc1b2b04596b8ed377c1faee99155aad175f501c29b296db84c9600338c0fc98",
+      "dbsr_Ha": 21.345783663522944,
+      "frozen_terms_Ha": {
+       "shabaev": 18.75168254380899,
+       "vp": -3.929032159555448,
+       "wk": 0.17848039453314699,
+       "nms": 0.04875952463925331,
+       "sms": -0.014691118095032202
+      }
+     },
+     "endpoint": {
+      "spinor_sha256": "4f7dcd2f0e90477351ce134c3e083b75dfef9e7679b736c1fc84c742668708da",
+      "dbsr_Ha": 21.246792762012053,
+      "frozen_terms_Ha": {
+       "shabaev": 18.682737488667485,
+       "vp": -3.915543231908753,
+       "wk": 0.17789540055819741,
+       "nms": 0.04861767139088151,
+       "sms": -0.0146514411256961
+      }
+     },
+     "trials": {
+      "zero": {
+       "dc_Ha": -19195.87116147659,
+       "breit_Ha": 21.34578366352311,
+       "dc_gradient_Ha": 7.875745935520771e-10,
+       "breit_gradient_Ha": 32.62171612886773,
+       "dc_change_Ha": -3.637978807091713e-12,
+       "breit_change_Ha": 1.6697754290362354e-13,
+       "response_Ha": -3.637978807091713e-12,
+       "gradient_Ha": 7.875745935520771e-10,
+       "dimension": 3361,
+       "occupied_rotations": 3,
+       "gram": 4.440892098500626e-16,
+       "minimum_retained": 0.9999999999999989,
+       "angle_norm": 0.0,
+       "iterations": 1
+      },
+      "half": {
+       "dc_Ha": -19195.8587696492,
+       "breit_Ha": 21.29618025050283,
+       "dc_gradient_Ha": 16.279736136495092,
+       "breit_gradient_Ha": 32.559472224238725,
+       "dc_change_Ha": 0.012391827385727083,
+       "breit_change_Ha": -0.04960341302011528,
+       "response_Ha": -0.012409879124330558,
+       "gradient_Ha": 9.999636735205746e-08,
+       "dimension": 3361,
+       "occupied_rotations": 3,
+       "gram": 8.881784197001252e-16,
+       "minimum_retained": 0.999997437320183,
+       "angle_norm": 0.003971291632617316,
+       "iterations": 9
+      },
+      "full": {
+       "dc_Ha": -19195.821738000745,
+       "breit_Ha": 21.246792762012014,
+       "dc_gradient_Ha": 32.49744330283352,
+       "breit_gradient_Ha": 32.497443305380116,
+       "dc_change_Ha": 0.04942347584074014,
+       "breit_change_Ha": -0.09899090151093048,
+       "response_Ha": -0.049567425670190346,
+       "gradient_Ha": 2.2195587141028137e-08,
+       "dimension": 3361,
+       "occupied_rotations": 3,
+       "gram": 8.881784197001252e-16,
+       "minimum_retained": 0.9999897911615719,
+       "angle_norm": 0.00793391111041894,
+       "iterations": 10
+      }
+     },
+     "derivative": {
+      "values_Ha": [
+       [
+        -19195.821742011052,
+        21.246800480995162
+       ],
+       [
+        -19195.821740933865,
+        21.24679662230256
+       ],
+       [
+        -19195.82173321169,
+        21.2467889001235
+       ],
+       [
+        -19195.821726566697,
+        21.24678503663694
+       ]
+      ],
+      "finite_Ha": [
+       0.03861086346053828,
+       -0.03861089522179857
+      ],
+      "analytic_Ha": [
+       0.03861089397069835,
+       -0.03861089552185186
+      ]
+     },
+     "response_s": 41.680789898033254,
+     "reference_Ha": [
+      -19195.871161476585,
+      21.345783663522944
+     ],
+     "residual": 8.109468472130488e-13,
+     "nucleus": {
+      "model": "fermi",
+      "radius_mass_number": 202,
+      "requested_mass_number": 202,
+      "rms_radius_fm": 5.475200161858026,
+      "reference_rms_radius_fm": 5.475200161858026,
+      "radius_source": "empirical_0.836_A_cuberoot_plus_0.570_fm",
+      "radius_clamped": false,
+      "diffuseness_bohr": 9.890591372451268e-06,
+      "half_density_radius_bohr": 0.0001248572368938458
+     },
+     "update": 1.0926284758503203e-13,
+     "wall_s": 50.21765092294663,
+     "peak_KiB": 765632
+    }
+   }
+  }
+ },
+ "wall_s": 139.57949182903394
+}

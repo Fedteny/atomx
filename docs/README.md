@@ -12,6 +12,7 @@ bind claims to their original source and inputs.
 - [Atomic states and optimization](ATOMIC_STATE_DESIGN.md): current selectors, common-orbital objectives, explicit basis tracking and remaining proposals.
 - [XFEL design and evidence](XFEL_GAP_ANALYSIS.md): rate/coherent workflows, model boundaries and dated measurements.
 - [XFEL core modalities, SOTA, challenges and agent path](XFEL_CORE_MODALITIES_SOTA_AND_AGENT_PATH.md): 核心模态 / SOTA 代码全景 / 前沿挑战分级 / agentic-science 工作流与实验一致化路线.
+- [非吸收谱 P0 实验复核](nist_poles/README.md)按可观测量对照 NIST、独立实验和全流程耗时，保留物理覆盖与未通过项目。
 - [实验谱库](experimental_spectra/README.md)提供按谱种、材料与来源查询的 SQLite 数据库、离线浏览器、逐点实验数据及文献记录。
 - [全谱实验与领域基准对照](spectra_atlas/README.md)和[交互看板](spectra_atlas/index.html)按同一实测量比较 atomx 和指定方法，分开列出实验、代码对照及缺测方向。
 - [Excited-state spectra SOTA and atomx surpassing path](EXCITED_STATE_SPECTRA_SOTA_AND_AGENT_PATH_zh.md): 激发态谱学权威代码全景（XAS/EELS/EXAFS/RIXS/XES/XMCD/XPS/价激发/超快）/ physics-first 空白 / 逐谱系超越设计与证据门路线图.

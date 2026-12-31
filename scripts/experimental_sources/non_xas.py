@@ -124,9 +124,41 @@ def _transitions(element, lines):
             yield label, label
 
 
+def _heavy_xes():
+    # Scores, timings and theoretical energies may change independently.
+    # Freeze only the reviewed Direct facts and their table identity.
+    docs = _ROOT.parent
+    first = json.loads((docs / "nist_next/nist.json").read_bytes())
+    second = json.loads((docs / "nist_poles/independent.json").read_bytes())["refs"]
+    if set(first) != {"Sr", "Pd", "Cd", "Xe", "Ba"} or set(second) != {"Yb", "Hg"}:
+        raise ValueError("wrong NIST extension")
+    data = first | second
+    facts = sorted(
+        (
+            n,
+            key,
+            row["direct_eV"],
+            row["direct_unc_eV"],
+            row["ref"],
+            row["blend"],
+            item["sha256"],
+            item["url"],
+        )
+        for n, item in data.items()
+        for key, row in item["lines"].items()
+    )
+    digest = hashlib.sha256(
+        json.dumps(facts, separators=(",", ":"), allow_nan=False).encode()
+    ).hexdigest()
+    if digest != "917fbb92a89c86212b1bb714b56bde4f6bc180c86d2f4cf2fe98dd872d55f02f":
+        raise ValueError("changed NIST Direct fact or source")
+    return data
+
+
 def iter_xes():
     """NIST Direct energies, original uncertainties and reference codes."""
-    for element, item in json.loads(_checked("nist.json")).items():
+    original = json.loads(_checked("nist.json"))
+    for element, item in (original | _heavy_xes()).items():
         for label, key in _transitions(element, item["lines"]):
             row = item["lines"][key]
             yield _position(
