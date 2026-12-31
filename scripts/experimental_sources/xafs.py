@@ -1,4 +1,4 @@
-"""Cu foil XDI scans and complete measured k series from the EXAFS benchmarks."""
+"""Cu foil and sulfur fluorescence XDI scans and measured EXAFS k series."""
 
 import hashlib
 import io
@@ -99,6 +99,75 @@ def _scans(root):
     )
 
 
+_SULFUR_XDI = {
+    "154_CaS_rt_001.xdi": "1dda039c694fc04eeba03a21bf5a0ea24252364c77bb62521c224d7e520898e4",
+    "155_CaS_rt_002.xdi": "6521078853e28de51079865885270a84d88b97d0425e41038bed1ce4722de892",
+    "156_CaS_rt_003.xdi": "607186f47c75c6221faf9eb2fa8fe8160e81cda7e75425816414b31759d797b6",
+    "157_CaS_rt_004.xdi": "9c7c81952773d7a61da83d973c901e615ffa987facc8eb71a843d3638a17af2a",
+    "162_MgS_rt_001.xdi": "95d67ae10256b52ac4422c88a05baeb71bffe3e8c6dcef8d4fe17a0709dd604a",
+    "163_MgS_rt_002.xdi": "af23b6e3b398661d4effd50b79d2dd5ead8a1dab416611dd04b19220f81fcaa8",
+    "164_MgS_rt_003.xdi": "54fbbdd57646a9d48dd4286efcafaf9bf3b09bc81b8ac091d709611c5144b20e",
+    "165_MgS_rt_004.xdi": "f8697afd9fab1c68d3a448222cbb1208d90c7e61c5b4755f6cbe8b0fc9ceaa91",
+    "167_NiSO4_rt_01.xdi": "f4208bf33e3bf619119f3fae1c837ba78ea0049e03dbb572537b7a1d8cf82e03",
+}
+
+
+def sulfur_scans(root: Path):
+    """Report the measured fluorescence/monitor ratio, not an absolute μ."""
+    for name, digest in _SULFUR_XDI.items():
+        raw = rt.checked(root / "xaslib" / name, digest)
+        number, filename = name.split("_", 1)
+        header = {}
+        for line in raw.decode("ascii").splitlines():
+            if line.startswith("#") and ":" in line:
+                key, value = line[1:].split(":", 1)
+                header[key.strip().lower()] = value.strip()
+        columns = [header[f"column.{i}"] for i in (1, 2, 3)]
+        if columns != ["energy eV", "ifluor", "i0"] or (
+            header["element.symbol"], header["element.edge"]
+        ) != ("S", "K"):
+            raise ValueError(f"unexpected sulfur XDI schema: {name}")
+        energy, fluorescence, monitor = np.loadtxt(io.BytesIO(raw)).T
+        if not np.isfinite(monitor).all() or np.any(monitor <= 0):
+            raise ValueError(f"invalid incident monitor: {name}")
+        sample = header["sample.formula"]
+        start = header["scan.start_time"]
+        station = f"{header['facility.name']} {header['beamline.name']}"
+        key = f"xaslib-{number}"
+        meta = dict(
+            id=key,
+            scan_id=key,
+            technique="XAS",
+            kind="curve",
+            material=sample,
+            element="S",
+            edge="K",
+            channel="fluorescence",
+            axis="photon_energy",
+            x_unit="eV",
+            signal="ifluor/i0",
+            y_unit="a.u.",
+            source="XASLIB",
+            url=f"https://www.xaslib.xrayabsorption.org/spectrum/{number}/",
+            citation=f"Matt Newville, {sample}, {station}, {start[:10]}, XASLIB #{number}",
+            locator=f"{name} (XDI: {filename}, energy, ifluor, i0)",
+            sha256=digest,
+            license="CC0-1.0",
+            access="bundled",
+            processing="保留原始能量网格，第 2 列 ifluor 除以第 3 列 i0；未作能移、边阶归一化或自吸收修正。",
+            conditions=dict(
+                beamline=station,
+                start_time=start,
+                temperature=header["sample.temperature"],
+                preparation=header["sample.prep"],
+                monochromator=header["mono.name"],
+                detector=header["beamline.if"],
+                incident_monitor=header["beamline.i0"],
+            ),
+        )
+        yield meta, energy, fluorescence / monitor
+
+
 def _exafs(record, temperature, archive, member, raw):
     key = f"zenodo-{record}-{temperature}k"
     return dict(
@@ -163,7 +232,8 @@ def _nio_series(archive):
 
 
 def iter_records(root: Path):
-    """Import the three foil energy scans and both full temperature series."""
+    """Import foil and sulfur energy scans and both full temperature series."""
     yield from _scans(root)
+    yield from sulfur_scans(root)
     yield from _cu_series(root / "zenodo" / foil.ARCHIVE.name)
     yield from _nio_series(root / "zenodo" / nio.ARCHIVE.name)
