@@ -35,6 +35,12 @@ v1 共有 353 条记录，指向 86 个不同的数据或附件链接。其中 2
 3. 在 [来源导入器](../../scripts/experimental_sources/) 选取实验列。先写入新目录，在新 SQLite 文件中执行下文的 build 和 verify，逐点重放来源，抽查错误列、来源漂移、重复、缺权限和负值。保留旧版本的数值和元数据指纹。数据变更同时更新导入器、离线包、计数、测试和使用方。
 4. 评分前固定匹配、窗口、能量零点、归一和失效判据，预测只读物理输入。逐样品、逐谱报告结果和失败，分离实验不确定度与网格误差。性能验收覆盖输入、求解、合成与评分。记录硬件、线程、冷暖、墙钟、CPU、内存及未包含的阶段。改变物理任务时只并列总耗时。
 
+### YAG 的 Ce、Mg 共掺补充记录
+
+[Zapadlík 等图 2 附近的正文](https://doi.org/10.1016/j.omx.2022.100165)给出 Ce³⁺ 约 458、340 nm 两个吸收极大和 Ce⁴⁺ 约 330 nm 的吸收起始。[本地转录](../branch_physics/ce_mg.json)只保存位置事实、样品和来源信息。三个位置合为一个论文系列，归入开发集。不同浓度、峰位和吸收起始不构成三次盲测。退火温度的文本提取有歧义，未填值。转录文件和每条数值分别校验指纹，不分发论文图或曲线。
+
+[增量导入器](../../scripts/experimental_sources/ce_mg.py)以冻结 v1 为底，在新路径执行 `python -m scripts.experimental_sources.ce_mg yag.sqlite`，然后 `python -m scripts.experimental_spectra --db yag.sqlite verify`。公开数据合计 356 条目录、330 条有数值、121,719 点，v1 包与普通 build 输出不变。详见[电荷扇区和对照条件](../branch_physics/ce_ct.md)。
+
 ### Ce IV、Ce:YAG 和 N₂
 
 [来源导入器](../../scripts/experimental_sources/ce_n2.py) 增加 13 条、871 个点或位置。旧 340 条目录与数值指纹保持原样。

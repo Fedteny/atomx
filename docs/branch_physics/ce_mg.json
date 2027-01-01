@@ -1,0 +1,18 @@
+{
+  "source": "Zapadlík et al., Optical Materials: X 15 (2022) 100165",
+  "doi": "10.1016/j.omx.2022.100165",
+  "article": "https://www.sciencedirect.com/science/article/pii/S2590147822000304",
+  "locator": "Sections 2.1, 2.2 and 3.1, Table 1 and text describing Figure 2",
+  "article_license": "CC-BY-NC-ND-4.0",
+  "specimen": "Czochralski YAG:Ce crystals, Crytur, hydrogen-reducing growth, 1 mm polished slices, air annealed for 100 h",
+  "anneal_temperature_note": "Not used. Text extracts of PDF and HTML disagree. No value assigned.",
+  "instrument": "Shimadzu 3101 PC, 190-600 nm",
+  "Ce_melt_wt_percent": 1,
+  "Mg_melt_ppm_by_weight": [0, 100, 200, 300, 400, 500, 1000, 2000],
+  "acquisition_group": "yag-zapadlik-2022-fig2",
+  "positions_nm": [
+    ["5d1", 3, "4f to 5d1", "absorption maximum", 458],
+    ["5d2", 3, "4f to 5d2", "absorption maximum", 340],
+    ["ct", 4, "ligand to Ce charge transfer", "absorption onset", 330]
+  ]
+}
