@@ -29,6 +29,10 @@ def measurements(rows, digests):
     ids = []
     for load in (non_xas.iter_xps, non_xas.iter_xes, non_xas.iter_optics):
         for meta, x, y in load():
+            # Later NIST extensions have their own Hamiltonians and scorecards.
+            # Select the original elements by identity, never by iterator order.
+            if load is non_xas.iter_xes and meta["element"] not in xes.PANEL:
+                continue
             other, a, b = index[meta["id"]]
             if other != describe(meta, x, y)[0]:
                 raise ValueError(f"metadata mismatch: {meta['id']}")

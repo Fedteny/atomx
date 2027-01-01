@@ -1,0 +1,1126 @@
+"""Typeset a vector report from the verified atlas snapshot (ReportLab + TTF)."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import sys
+from itertools import groupby
+from pathlib import Path
+
+from reportlab.lib.colors import HexColor
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
+from reportlab.pdfgen.canvas import Canvas
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+BASE = "https://github.com/zezhong-zhang/atomx/blob/"
+ARCHIVE = BASE + "72cb5c2b9801b204cbfbbddb356d4a8f1712460d/docs/"
+NOW = BASE + "main/docs/"
+DOI = "https://doi.org/"
+INK = "#142F44"
+DARK = "#0D273B"
+TEAL = "#00786F"
+RUST = "#BA4C22"
+GREY = "#456177"
+GRID = "#D7E2E5"
+LIGHT = "#EDF5F3"
+WHITE = "#FFFFFF"
+W, H = 595, 842
+LEFT = 40
+WIDTH = 515
+SOURCE = ("全谱分项记录", ARCHIVE + "spectra_atlas/README.md")
+CE = ("本轮计算记录", NOW + "branch_physics/ce_samples.md")
+FILM = ("Gorbenko 等 · 图 3", DOI + "10.3390/ma16051869")
+EFG = (
+    "Páterek 等 · EFG",
+    "https://www.sciencedirect.com/science/article/abs/pii/S0022231318323597",
+)
+NIST = (
+    "NIST · SRD 128",
+    "https://physics.nist.gov/PhysRefData/XrayTrans/Html/experimental.html",
+)
+
+
+def ce(k):
+    return json.loads((HERE.parent / "branch_physics" / f"ce_{k}.json").read_bytes())
+
+
+def load():
+    d = json.loads((HERE / "evidence.json").read_bytes())
+    for name, h in d["sha256"].items():
+        if hashlib.sha256((ROOT / name).read_bytes()).hexdigest() != h:
+            raise ValueError("changed input " + name)
+    return d["data"]
+
+
+def runs(s, bold):
+    latin = "DB" if bold else "DV"
+    glyphs = pdfmetrics.getFont(latin).face.charWidths
+    for f, g in groupby(str(s), lambda ch: latin if ord(ch) in glyphs else "CN"):
+        v = "".join(g)
+        if any(ord(ch) not in pdfmetrics.getFont(f).face.charWidths for ch in v):
+            raise ValueError(f"missing glyphs {v}")
+        yield f, v
+
+
+def txt(x, y, s, size=10, color=INK, bold=False, align="left", width=None):
+    chunks = list(runs(s, bold))
+    length = sum(pdfmetrics.stringWidth(v, f, size) for f, v in chunks)
+    if width and length > width:
+        size *= width / length
+        length = width
+        if size < 7.5:
+            raise ValueError((s, size))
+    x -= length * dict(left=0, right=1, center=0.5)[align]
+    if x < 20 or x + length > 575:
+        raise ValueError((x, length, s))
+    c.setFillColor(HexColor(color))
+    for f, v in chunks:
+        c.setFont(f, size)
+        c.drawString(x, H - y, v)
+        x += pdfmetrics.stringWidth(v, f, size)
+    return length
+
+
+def box(x, y, w, h, col):
+    c.setFillColor(HexColor(col))
+    c.rect(x, H - y - h, w, h, stroke=0, fill=1)
+
+
+def rule(x, y, end, y2=None, col=GRID, thick=0.65):
+    c.setStrokeColor(HexColor(col))
+    c.setLineWidth(thick)
+    c.line(x, H - y, end, H - (y if y2 is None else y2))
+
+
+def begin(n, section, title, note):
+    c.bookmarkPage(str(n))
+    c.addOutlineEntry(title, str(n))
+    box(40, 33, 5, 14, TEAL)
+    txt(52, 45, "atomx", 14, INK, True)
+    txt(111, 44, "/   实验谱与理论对照     ·     2027.01.01", 9, GREY)
+    txt(555, 45, f"{n:02}   /   {section}", 9, TEAL, True, "right")
+    rule(40, 59, 555)
+    txt(40, 101, title, 23, INK, True, width=515)
+    txt(40, 128, note, 10.5, GREY, width=515)
+
+
+def finish(n, *links):
+    rule(40, 776, 555)
+    txt(40, 795, "来源", 8, GREY)
+    x = 71
+    for name, url in links:
+        w = txt(x, 795, name, 8.4, TEAL)
+        c.linkURL(url, (x, H - 799, x + w, H - 785), relative=0, thickness=0)
+        rule(x, 798, x + w, col="#8ABFB8", thick=0.5)
+        x += w + 17
+    if x > 572:
+        raise ValueError("sources overflow")
+    txt(40, 818, "ATOMX     /     SPECTROSCOPY     +     EXPERIMENT", 7.7, GREY, True)
+    txt(555, 818, f"{n:02}    /    11", 8, INK, True, "right")
+    c.showPage()
+
+
+def sub(y, title, tag=""):
+    txt(40, y, title, 13, INK, True)
+    txt(555, y, tag, 8.7, GREY, align="right")
+
+
+def lines(y, *values):
+    for i, s in enumerate(values):
+        txt(40, y + i * 17, s, 10, GREY, width=515)
+
+
+def takeaway(y, title, body):
+    box(40, y, 515, 59, LIGHT)
+    box(40, y, 3, 59, TEAL)
+    txt(53, y + 22, title, 11, TEAL, True, width=489)
+    txt(53, y + 43, body, 9.6, INK, width=489)
+
+
+def table(y, widths, header, rows, h=25, size=9.5, left=(0,), em=()):
+    assert sum(widths) == 515
+    box(40, y, 515, h, INK)
+    for i, row in enumerate([header, *rows]):
+        if i and i % 2 == 0:
+            box(40, y + i * h, 515, h, "#F2F6F7")
+        x = 40
+        for j, (w, v) in enumerate(zip(widths, row, strict=True)):
+            col = WHITE if i == 0 else (TEAL if j in em else INK)
+            if isinstance(v, tuple):
+                v, col = v
+            txt(
+                x + 7 if j in left else x + w - 7,
+                y + (i + 0.5) * h + 3.2,
+                v,
+                size,
+                col,
+                i == 0 or j in em,
+                "left" if j in left else "right",
+                w - 14,
+            )
+            x += w
+    rule(40, y + (len(rows) + 1) * h, 555)
+
+
+def graph(y, h, series, xt, yt, legend, xaxis, unit, markers=True):
+    x0, x1 = 74, 545
+
+    def scale(v, grid):
+        return (v - grid[0]) / (grid[-1] - grid[0])
+
+    def fx(v):
+        return x0 + (x1 - x0) * scale(v, xt)
+
+    def fy(v):
+        return y + h * (1 - scale(v, yt))
+
+    txt(40, y - 16, unit, 8.6, GREY)
+    x = 545
+    palette = [INK, TEAL, RUST]
+    for i, lbl in reversed(list(enumerate(legend))):
+        w = txt(x, y - 16, lbl, 8.6, palette[i], True, "right")
+        x -= w + 6
+        if i == 2:
+            c.setDash(4, 2)
+        rule(x - 15, y - 19, x, col=palette[i], thick=1.6)
+        c.setDash()
+        x -= 31
+    for v in yt:
+        rule(x0, fy(v), x1, col=GRID if v != 0 else "#90A6AE")
+        txt(x0 - 7, fy(v) + 2.8, f"{v:g}", 8.1, GREY, align="right")
+    for v in xt:
+        rule(fx(v), y + h, fx(v), y + h + 3)
+        txt(fx(v), y + h + 15, f"{v:g}", 8.3, GREY, align="center")
+    txt(310, y + h + 31, xaxis, 8.7, GREY, align="center")
+    c.saveState()
+    p = c.beginPath()
+    p.rect(x0 - 2, H - y - h - 2, x1 - x0 + 4, h + 4)
+    c.clipPath(p, stroke=0, fill=0)
+    for i, vals in reversed(list(enumerate(series[1:]))):
+        points = [(fx(a), H - fy(b)) for a, b in zip(series[0], vals, strict=True)]
+        p = c.beginPath()
+        p.moveTo(*points[0])
+        for a, b in points[1:]:
+            p.lineTo(a, b)
+        c.setStrokeColor(HexColor(palette[i]))
+        c.setLineWidth(1.7 if i == 1 else 1.2 if i == 2 else 0.8)
+        if i == 2:
+            c.setDash(4, 2)
+        c.drawPath(p)
+        c.setDash()
+        if i == 0 and markers:
+            c.setFillColor(HexColor(INK))
+            for a, b in points:
+                c.circle(a, b, 1.7, stroke=0, fill=1)
+    c.restoreState()
+
+
+def overview(d, s):
+    n = 1
+    c.bookmarkPage("1")
+    c.addOutlineEntry("验收总览", "1")
+    box(0, 0, W, 257, DARK)
+    box(40, 36, 6, 18, "#57D5BD")
+    txt(54, 51, "atomx    /    RESEARCH  REPORT", 12, WHITE, True)
+    txt(555, 51, "2027.01.01     ·     01 — 11", 9, "#96CDC8", True, "right")
+    txt(40, 115, "谱学计算与实验的距离", 32, WHITE, True)
+    txt(41, 147, "从气相线位到晶体吸收、能损与散射谱", 15, "#B6DCD9")
+    txt(
+        41,
+        190,
+        "Ce:YAG 的第二带随初态热布居显著增强。第一带的样品差仍未解释。",
+        13,
+        WHITE,
+    )
+    txt(
+        41,
+        219,
+        "本轮 Ce 联算   /   历史谱线与曲线复核   /   同题计时与未通过项",
+        10,
+        "#B6DCD9",
+    )
+    for i, (v, label, note) in enumerate(
+        [
+            ("3 / 3", "Ce IV 气相线位", "三线相对误差均在 ±1% 内"),
+            ("47.9 / 412", "第一带样品差 · cm⁻¹", "相干膜极限与名义实验差"),
+            (
+                f"{s['seconds']['wall_s'][0] / s['seconds']['wall_s'][1]:.2f}×",
+                "含基态的全程速度比",
+                "相对上一轮快速实现",
+            ),
+        ]
+    ):
+        x = 40 + 176 * i
+        txt(x, 305, v, 20, TEAL if i == 0 else INK, True)
+        txt(x, 329, label, 10.5)
+        txt(x, 348, note, 8.5, GREY)
+    sub(386, "哪些结论有实验支持", "各项按原协议分别判断")
+    table(
+        402,
+        [118, 198, 199],
+        ["观测量", "已有证据", "限制与所在页"],
+        [
+            ["Ce:YAG 吸收", "参考膜的预定计算双带达标", "EFG 和粉末越界   02–04"],
+            [
+                "L 边吸收谱形",
+                "19 条中 18 条 r 高于 OCEAN",
+                "逐谱对齐，金属 Cu 例外   05",
+            ],
+            [
+                "Cu K 边 EXAFS",
+                "高 k 窗较两套 FEFF 对照好",
+                "室温全窗落后于同核对照   05",
+            ],
+            [
+                "硅光学与电子能损",
+                "可比较绝对介电谱和损失峰距",
+                "权重、网格或全窗仍有限制   06",
+            ],
+            ["La 与 N₂ RIXS", "部分峰位或入口误差减小", "谱形同步退化   07"],
+            ["XPS 与 Kα 发射", "分子子集和原子劈裂有优势", "重心和强参照仍有差距   08"],
+            ["原子线与强场", "多组独立线位与强度已核对", "尚无跨体系领先证据   09–10"],
+        ],
+        h=27,
+        left=(0, 1, 2),
+    )
+    lines(
+        653,
+        "第 11 页汇总计时与验收边界。新算、归档重评、外码复现和缺测四类证据分开列出。",
+    )
+    takeaway(
+        691,
+        "阅读指标",
+        "r 为皮尔逊相关系数，越高越好。R 为残差平方和除以实验值平方和，MAE 为平均绝对误差，两者越低越好。",
+    )
+    finish(
+        n,
+        CE,
+        SOURCE,
+        ("实验谱数据库", ARCHIVE + "experimental_spectra/README.md"),
+        ("图表数据", NOW + "spectra_atlas/evidence.json"),
+    )
+
+
+def cerium(d, s):
+    begin(
+        2,
+        "气相与晶体",
+        "Ce 的线位误差从哪里开始增大",
+        "晶体沿用预先指定的八氧量子簇与 32 个外氧。每个样品的两带各自满足 |误差| ≤ 1% 才算通过。",
+    )
+    sub(166, "气相 Ce IV 的三条跃迁", "本轮重算   /   132 样条 · L ≤ 20")
+    gas = ce("crossover")["runs"][0]["ion"]
+    rows = []
+    for v in gas["lines"].values():
+        rows.append(
+            [
+                f"{v['measured_nm']:.3f}",
+                f"{1e7 / v['measured_nm']:.1f}",
+                f"{v['theory_cm1']:.1f}",
+                f"{v['error_cm1']:+.1f}",
+                f"{v['relative']:+.3%}",
+            ]
+        )
+    table(
+        182,
+        [103, 111, 109, 100, 92],
+        ["实验 / nm", "实验 / cm⁻¹", "计算 / cm⁻¹", "差 / cm⁻¹", "相对误差"],
+        rows,
+        24,
+        em=(2,),
+    )
+    lines(
+        303,
+        "Ce IV 是三价铈的光谱记号。三线 MAE 为 119.87 cm⁻¹，共用气相径向空间，未作能移。",
+    )
+    sub(343, "Ce³⁺ 掺杂 YAG 的双带波数", "归档重评   /   两列依次为第一带、第二带")
+    names = [
+        "Xu 单晶",
+        "Assylbayev 单晶",
+        "Páterek · EFG",
+        "Gorbenko · 膜",
+        "粉末 x006",
+        "粉末 x170",
+        "粉末 x210",
+    ]
+    rows = []
+    ids = (
+        "yag-xu-2007",
+        "yag-assylbayev-2025",
+        "paterek",
+        "film",
+        "x006",
+        "x170",
+        "x210",
+    )
+    samples = {r["name"]: r for r in ce("ionpanel")["samples"]}
+    if set(samples) != set(ids):
+        raise ValueError("changed Ce cohort")
+    for label, k in zip(names, ids, strict=True):
+        r = samples[k]
+        a, b = r["observed"]
+        u, v = r["joint"]
+        rows.append(
+            [
+                label,
+                f"{a:.0f} / {b:.0f}",
+                f"{a * (1 + u):.0f} / {b * (1 + v):.0f}",
+                (f"{u:+.2%}", RUST if abs(u) > 0.01 else TEAL),
+                (f"{v:+.2%}", RUST if abs(v) > 0.01 else TEAL),
+            ]
+        )
+    table(
+        359,
+        [116, 119, 118, 81, 81],
+        ["样品", "实验 / cm⁻¹", "计算 / cm⁻¹", "第一带", "第二带"],
+        rows,
+        26,
+    )
+    lines(
+        592,
+        "粉末三行对应三个结构预测，共用一组近似峰位。EFG 峰位也是约数，差值精度受原文取整影响。",
+        "四个单晶或薄膜样品使用各自成分插值得到的晶格与氧位。近邻笼仍取共同的 2.40 / 2.50 Å 约束。",
+        "氧基组加密可改变是否达标。这里保留指定主计算，没有为不同样品各自选基组。",
+    )
+    takeaway(
+        685,
+        "Ce⁴⁺ 的电荷转移需要另一套验证",
+        "Mg 补偿下，两个结构的垂直低根为 3.36 / 3.74 eV。振电棒谱在约 3.76 eV 实验起始以下已有强度，起始仍未解决。",
+    )
+    finish(
+        2,
+        ("气相三线", ARCHIVE + "branch_physics/ce_lines.json"),
+        ("Xu", DOI + "10.1016/j.optmat.2006.11.043"),
+        ("Assylbayev", DOI + "10.3390/cryst15080683"),
+        EFG,
+        FILM,
+        ("粉末与 CT", ARCHIVE + "branch_physics/ce_lowdin.md"),
+    )
+
+    begin(
+        3,
+        "样品结构",
+        "样品第一带相差约 412 cm⁻¹",
+        "实验约为 450 与 458.5 nm。固定模型逐项改变结构，保留第二带和强度，不用观测值反推应变或缺陷比例。",
+    )
+    strain = ce("strain")["scores"]
+    sub(162, "薄膜应变与 EFG 近邻的独立对照", "本轮新算   /   32 个冻结外氧")
+    rows = []
+    for name, key in [
+        ("参考膜 · 自由", "free"),
+        ("膜 · 完全相干", "coherent"),
+        ("膜 · 法向入射", "normal_incidence"),
+        ("EFG · 原笼", "efg"),
+        ("EFG · 反位 A", "antisite_a"),
+        ("EFG · 反位 B", "antisite_b"),
+        ("EFG · 文献键长", "radial"),
+    ]:
+        r = strain[key]
+        rows.append(
+            [
+                name,
+                *[f"{v:.1f}" for v in r["bands_cm1"]],
+                *[f"{v:+.2%}" for v in r["relative"]],
+                f"{r['ratio']:.4f}",
+            ]
+        )
+    table(
+        177,
+        [114, 92, 92, 75, 75, 67],
+        ["情景", "一带 / cm⁻¹", "二带 / cm⁻¹", "误差一", "误差二", "f₂/f₁"],
+        rows,
+        23,
+        em=(1,),
+    )
+    lines(
+        386,
+        "按样品 1 的 (110) 衬底与完全相干边界，三类位点按 1∶1∶4 加权。预测差从 2.45 增至 47.86 cm⁻¹，",
+        "约为观测差的 12%，且薄膜第一带刚好越界。0.245% 实测失配属于共掺样品 4，未用于参考膜。",
+        "反位仅交换近邻 Y、Al 的有效芯势。另一算例只换两壳平均键长。均未测得本样品的缺陷浓度。",
+    )
+    sub(462, "把 8 个外氧纳入同一 186 电子变分空间", "CeO₁₆   /   同空间冻结与释放")
+    cases = ce("mutual")["summary"]["predictions"]
+    rows = []
+    for k, p in cases.items():
+        for mode, r in p.items():
+            label = ("aug-DZ" if k.startswith("aug") else "DZ") + (
+                " · 冻结" if mode == "clamped" else " · 联合"
+            )
+            rows.append(
+                [
+                    label,
+                    *[
+                        " / ".join(f"{v:.0f}" for v in r[tag]["bands_cm1"])
+                        for tag in ("paterek", "film")
+                    ],
+                    f"{r['efg_minus_film_cm1'][0]:.2f}",
+                    f"{r['film']['ratio']:.4f}",
+                ]
+            )
+    table(
+        478,
+        [100, 127, 117, 90, 81],
+        ["外氧基组", "EFG 两带", "膜两带", "第一带差", "膜 f₂/f₁"],
+        rows,
+        25,
+        em=(3,),
+    )
+    lines(
+        631,
+        "波数单位为 cm⁻¹。释放 40 个占据轨道后，膜第一带对弥散函数的敏感度由 299 降到 147 cm⁻¹。",
+        "两组变分都降低总能，样品差却都缩小。八个显式外氧替代对应点场和偶极，余下 152 处继续响应。",
+    )
+    takeaway(
+        690,
+        "两套环境不能直接叠加",
+        "联合变分与应变计算的电子空间和边界不同。下一步需要同片局部 Ce–O 距离、残余应变与反位占比。",
+    )
+    finish(
+        3,
+        CE,
+        FILM,
+        ("弹性张量", DOI + "10.1063/5.0024723"),
+        ("反位结构 · 表 III", DOI + "10.1039/C2JM34479C"),
+        EFG,
+    )
+
+    begin(
+        4,
+        "振子强度",
+        "热布居能否解释薄膜第二带",
+        "同片吸收曲线给出面积比。理论计算离散振子强度，未拟合折射率、线宽、能移或相对峰高。",
+    )
+    sub(164, "YAG:Ce 参考膜的室温吸收", "Gorbenko 等图 3 · CC BY 4.0 · 虚线质心数字化")
+    graph(
+        211,
+        129,
+        d["film"],
+        [300, 350, 400, 450, 500, 550],
+        [0, 0.25, 0.5, 0.75, 1],
+        ["实测吸光度 · 截取两窗"],
+        "波长 / nm",
+        "相对吸光度",
+    )
+    lines(
+        399,
+        "在波数轴积分，第一窗为 400–550 nm，第二窗为 300–400 nm。端点连线背景保留负面积。",
+        "主面积比为 295.08 / 1608.96 = 0.1834。较低端点平背景给出 0.3456，两者来自同片，不能当作置信区间。",
+    )
+    sub(456, "有限频率顶角压低权重，热占据提高权重", "本轮新算   /   第二窗相对第一窗")
+    rows = []
+    for k, name in [("film", "主膜 · DZ"), ("film_aug", "主膜 · aug-DZ")]:
+        p = ce("light_" + k)["prediction"]
+        for temperature in [0, 295]:
+            r = (
+                p["ratio"]
+                if not temperature
+                else {
+                    key: v["window_ratio"] for key, v in p["thermal"]["models"].items()
+                }
+            )
+            rows.append(
+                [
+                    name,
+                    str(temperature),
+                    *[
+                        f"{r[m]:.4f}"
+                        for m in ("bare", "exterior_only", "static", "dynamic")
+                    ],
+                ]
+            )
+    table(
+        472,
+        [126, 66, 73, 88, 78, 84],
+        ["外氧", "初态 / K", "裸 E1", "仅外浴", "静态", "动态"],
+        rows,
+        23,
+        em=(5,),
+    )
+    lines(
+        613,
+        "0 K 只占最低双重态。295 K 取晶格参考温度，论文仅注明室温。第二个双重态高 390 cm⁻¹，布居",
+        "12.8%，却贡献第二带的 70.3%。动态比值 0.2525 比主背景高 37.7%。响应限于宿主和诱导场，",
+        "未反馈到气相自能或显式外氧，也没有测量薄膜和衬底的透射函数。",
+    )
+    takeaway(
+        690,
+        "可用同片降温吸收检验的预测",
+        "固定晶格、仅改变布居，77 K 动态比为 0.0731，约为 295 K 的 29%。增广外氧给出 0.0753。尚无配对低温测量。",
+    )
+    finish(
+        4,
+        FILM,
+        ("原始数据和授权", ARCHIVE + "experimental_spectra/README.md"),
+        ("窗口与背景", ARCHIVE + "branch_physics/ce_weight.py"),
+        CE,
+    )
+
+
+def condensed(d):
+    begin(
+        5,
+        "吸收与精细结构",
+        "L 边谱形和铜箔高 k 区最有优势",
+        "19 条配对记录涵盖 9 种材料。逐条对齐后比较谱形，沿用归档的实验窗和模型，不能外推到绝对边位。",
+    )
+    sub(160, "3d 金属 L₂,₃ 边的平均相关系数 r", "归档重评   /   含开发扫描与代理谱")
+    labels = [
+        "NiO",
+        "金红石 TiO₂",
+        "α-Fe₂O₃",
+        "铁橄榄石",
+        "纤铁矿",
+        "硫酸铁样品",
+        "Cu₂O",
+        "金属 Cu",
+        "CuO",
+    ]
+    rows = []
+    keys = (
+        "NiO",
+        "rutile-TiO2",
+        "a-Fe2O3",
+        "fayalite",
+        "lepidocrocite",
+        "iron_sulfate",
+        "Cu2O",
+        "Cu metal",
+        "CuO",
+    )
+    if set(keys) != set(d["edges"]):
+        raise ValueError("material cohort changed")
+    for key, label in zip(keys, labels, strict=True):
+        number, a, b, f = d["edges"][key]
+        rows.append(
+            [
+                label,
+                number,
+                (f"{a:.3f}", TEAL if a > b else RUST),
+                f"{b:.3f}",
+                f"{f:.3f}",
+            ]
+        )
+    rows.append(["按记录加权", 19, *[f"{v:.3f}" for v in d["groups"][0]["r"]["means"]]])
+    table(
+        174,
+        [145, 70, 100, 100, 100],
+        ["材料", "记录", "atomx", "OCEAN", "FEFF10"],
+        rows,
+        19.4,
+        9.3,
+        em=(2,),
+    )
+    lines(
+        410,
+        "外部 Kyushu TEY 四条记录的平均 r 分别为 0.895、0.824、0.540。分支比仅两条优于 OCEAN。",
+        "另两条 LiCoO₂ 的 r 为 0.915 与 0.893，缺两套外码同窗结果，未加入配对组。",
+    )
+    sub(464, "铜箔 K 边 EXAFS 的带符号振荡", "293 K   /   61 点")
+    graph(
+        503,
+        110,
+        d["cu"],
+        list(range(3, 10)),
+        [-6, -4, -2, 0, 2, 4],
+        ["实验", "atomx + 卫星", "FEFF10 原生"],
+        "波数 k / Å⁻¹",
+        "k²χ / Å⁻²",
+    )
+    lines(
+        669,
+        "3–9 Å⁻¹ 全窗 R 依次为 atomx 0.0824、原生 FEFF10 0.1528、FEFF10 加同一卫星核 0.0642。",
+        "7–9 Å⁻¹ 为 0.0397、0.2572、0.0468。17 项相关对照中，高 k 均领先，全窗仅 8 项优于同核。",
+        "NSLS 10 K 独立扫描的两个能零定义各胜一次。NiO K 边 300 K 的完整模型只匹配 0/8 次变号，",
+        "静态 FEFF10 匹配 8/8。NiO 的 E2 前峰在三条 XANES 中未分辨。",
+    )
+    finish(
+        5,
+        ("L 边配对表", ARCHIVE + "spectra_atlas/matched.json"),
+        (
+            "Newville · XASLIB #91 · CC0",
+            "https://www.xaslib.xrayabsorption.org/spectrum/91/",
+        ),
+        ("铜箔同核控制", ARCHIVE + "spectra_tier2/satellites/feff_control.md"),
+        SOURCE,
+    )
+
+    begin(
+        6,
+        "介电响应与能损",
+        "硅的主峰仍偏低，窗内谱权重偏高",
+        "室温 n、k 实测 46 点直接换算为复介电函数。横轴无平移，纵轴按绝对量比较。",
+    )
+    sub(163, "晶体硅的介电函数虚部", "周期自洽计算   /   4³ 网格")
+    graph(
+        206,
+        165,
+        d["si"],
+        [1.5, 2, 3, 4, 5, 6],
+        [0, 20, 40, 60, 80, 100],
+        ["实验", "动态屏蔽变分", "固定 W"],
+        "光子能量 / eV",
+        "ε₂",
+    )
+    table(
+        422,
+        [148, 126, 113, 128],
+        ["模型", "峰位 / eV", "ε₂ 的 MAE", "窗积分比"],
+        [
+            ["Aspnes 与 Studna", "4.20", "—", "1.000"],
+            ["固定 W", "3.50", "12.989", "1.563"],
+            ["动态变分", "3.60", "11.935", "1.623"],
+        ],
+        22,
+        em=(2,),
+    )
+    lines(
+        536,
+        "动态变分只覆盖三维光学子空间。6³ 另算零频响应，峰位到 3.80 eV。独立粒子 42³ 积分通过网格检查，",
+        "激子谱仍未收敛。另一套 12³ 独立粒子计算的 ε₂ 残差 R 为 0.2079，exciting 为 0.2115，MAE 落后。",
+    )
+    sub(596, "电子能量损失与近边结构", "归档重评   /   EELS DB")
+    table(
+        612,
+        [107, 203, 205],
+        ["体系", "实验和计算", "尚未解决"],
+        [
+            [
+                "Cu L₂,₃",
+                "930–970 eV，r 从 0.315 到 0.901",
+                "锚定 932.7 eV 并折入实测低损",
+            ],
+            [
+                "hBN B K",
+                "峰距同为 7.0 eV，R 为 0.1268",
+                "IP 的 R 为 0.0880，首峰移约 23 eV",
+            ],
+            [
+                "CeO₂ 吸收对照",
+                "L₃ 从 SPring-8 到 APS，r 从 0.894 到 0.442",
+                "平移 18.78 eV 跨束线迁移失败",
+            ],
+        ],
+        26,
+        9,
+        (0, 1, 2),
+    )
+    lines(741, "Cu 的低损卷积依赖同次实验输入。hBN 的正确峰距也未转化为全窗谱形优势。")
+    finish(
+        6,
+        ("Si · Aspnes 与 Studna", DOI + "10.1103/PhysRevB.27.985"),
+        ("GW–BSE 网格", ARCHIVE + "gw_feedback/README.md"),
+        ("EELS 记录", ARCHIVE + "non_xas/eels.md"),
+        SOURCE,
+    )
+
+    begin(
+        7,
+        "共振非弹性散射",
+        "RIXS 的峰位与谱形会反向变化",
+        "保留每个模型原有的能量零点。La 以四膜同窗评分，N₂ 按六个入射能逐条评分。",
+    )
+    sub(163, "La N₄,₅  ·  La₂CuO₄ 薄膜", "入射 101.8 eV   /   室温")
+    graph(
+        204,
+        122,
+        d["la"]["lco"],
+        [17.6, 18, 18.5, 19, 19.5, 20, 20.5],
+        [0, 0.5, 1, 1.5, 2, 2.5],
+        ["实验", "原入口", "扩展静态模型"],
+        "能量损失 / eV",
+        "窗内归一强度 / eV⁻¹",
+    )
+    lines(
+        380,
+        "原膜及 Ca、Sr、Ba 掺杂膜各 214 点。第一分量的局域一阶矩平均偏差由 1.213 降至 0.178 eV，",
+        "留窗比例由 23.92% 增至 74.27%，但四膜平均 R 从 0.0655 恶化到 1.6753。保留原入口。",
+    )
+    sub(437, "气相 N₂  ·  振电干涉", "入射 401.75 eV   /   无泵")
+    graph(
+        476,
+        105,
+        d["n2"],
+        [-0.25, 0, 0.5, 1, 1.5, 2, 2.5, 3],
+        [-0.1, 0.2, 0.5, 0.8, 1.1],
+        ["实验", "相干 KH", "两步模型"],
+        "能量损失 / eV",
+        "各自峰高归一",
+    )
+    lines(
+        638,
+        "六条扫描的平均 r 从两步模型 0.771 增到相干模型 0.907，21 个峰窗 MAE 从 28.12 升至 31.07 meV。",
+        "半无限厚自吸收并按弹性峰定零后，峰位 MAE 降至 25.15 meV，平均 r 降至 0.885。",
+    )
+    takeaway(
+        689,
+        "NiO L₃ 的三个 d–d 损失峰",
+        "文献约 1.1、1.8、3.0 eV，计算 1.010、1.815、2.990 eV。实验锚点附近找峰，尚未验证二维整图。",
+    )
+    finish(
+        7,
+        ("Kusch 等 · 原始薄膜数据", DOI + "10.5281/zenodo.17701942"),
+        ("La 模型", ARCHIVE + "nist_causal/la.md"),
+        ("Kjellsson 等 · 图 3 · CC BY 4.0", DOI + "10.1103/PhysRevA.103.022812"),
+        ("N₂ 复算", ARCHIVE + "branch_physics/rixs.md"),
+    )
+
+
+def atomic():
+    begin(
+        8,
+        "光电子与发射",
+        "分子 1s 和原子 Kα 要分开评估",
+        "XPS 以真空为能量零点，发射线按 NIST Direct 逐线配对。表中的 MAE 单位均为 eV。",
+    )
+    sub(164, "CORE65 分子 XPS", "原组与新增组各含 9 个分子")
+    table(
+        180,
+        [117, 122, 122, 154],
+        ["样本", "atomx + PySCF", "同组 evGW₀", "另一对照"],
+        [
+            ["原有 14 线", "0.116", "0.241", "ΔSCF 表列 0.247"],
+            ["新增 16 线", "0.147", "0.285", "去收缩 SCAN 0.118"],
+        ],
+        27,
+        em=(1,),
+    )
+    lines(
+        287,
+        "原组采用 sf-X2C PBE0 ΔSCF，去收缩后 MAE 为 0.088 eV。新增组最大误差 0.638 eV，臭氧中心氧",
+        "和乙腈峰序仍有偏差。另一项末态自旋释放测试中，23 项自旋检查有 8 项越界。",
+    )
+    sub(347, "中性原子 Kα 的三种误差", "12 种元素 · 24 条线   /   同表 Theory 作参照")
+    summary = json.loads((HERE.parent / "nist_causal/magnetic.json").read_bytes())[
+        "report"
+    ]["summary"]
+    table(
+        364,
+        [164, 117, 117, 117],
+        ["哈密顿量或参照", "绝对线位", "简并加权重心", "双线劈裂"],
+        [
+            [
+                label,
+                *[
+                    f"{summary[k][v]:.3f}"
+                    for v in ("mae_eV", "centroid_mae_eV", "split_mae_eV")
+                ],
+            ]
+            for label, k in [
+                ("原计算", "C"),
+                ("加入磁相互作用", "C+B"),
+                ("NIST Theory", "theory"),
+            ]
+        ],
+        26,
+        em=(3,),
+    )
+    lines(
+        493,
+        "劈裂 MAE 小于同表理论，但重心仍有约 0.50 eV 偏差。Hg 的重心低 2.242 eV。Ne 合并峰未拆成两条。",
+        "Ca 另用逐母态闭通道，双线 MAE 为 0.064 eV，同表 Theory 为 0.654 eV。该结果没有替换总表的 Ca。",
+    )
+    sub(560, "单独核对的观测量")
+    table(
+        576,
+        [146, 158, 211],
+        ["体系", "实验或参照", "计算和边界"],
+        [
+            ["Ca Kβ", "NIST Direct", "逐母态模型仍高 1.516 eV"],
+            ["Ne K 电离", "870.33 eV", "869.324 eV，低 1.006 eV"],
+            ["Ne⁺ K 孔总宽", "0.261(5) eV", "0.28123 eV，偏高"],
+            ["Ne⁺ 荧光产额", "0.0138(21)", "0.01453，在实验误差内"],
+        ],
+        25,
+        9.3,
+        (0, 1, 2),
+    )
+    lines(
+        728,
+        "旧跨谱比较仍固定为 37 条关联记录。NIST 后续新增的 14 条重元素测量单列核验，避免改写历史分母。",
+    )
+    finish(
+        8,
+        ("CORE65 · 表 S1", DOI + "10.1021/acs.jpclett.9b03423.s001"),
+        NIST,
+        ("磁相互作用", ARCHIVE + "nist_causal/magnetic.md"),
+        ("Ca", ARCHIVE + "nist_causal/ca.md"),
+        ("Ne", ARCHIVE + "non_xas/xfel.md"),
+    )
+
+    begin(
+        9,
+        "高精度原子谱",
+        "类氦离子仍有系统性的低能偏差",
+        "归档结果按各自哈密顿量和实验能标列出。精密线位、振子强度和等离子体线比是不同观测量。",
+    )
+    sub(165, "类氦体系的亮线", "原子径向与角向同时加密")
+    table(
+        181,
+        [153, 119, 114, 129],
+        ["比较", "前版", "atomx", "理论参照"],
+        [
+            ["Ar 2p 偏差 / meV", "−42.03", "−19.74", "−10.60"],
+            ["Ti、Fe 四线 MAE / eV", "0.20784", "0.19836", "0.19032"],
+            ["新增五元素七线 MAE / eV", "—", "0.35828", "0.34493"],
+        ],
+        26,
+        em=(2,),
+    )
+    lines(
+        311,
+        "新增组为 K、Sc、V、Cr、Kr，共 17 次测量，按线等权。Ti、Fe 共 9 次测量。均未超过 Artemyev 对照。",
+        "Ar 3p 主亮根算得 3683.840 eV，相对 PLT 低 124.58 meV，相对原 ASD 低 3.971 eV。两种标尺分列。",
+        "He 的 3p 振子强度从 0.11031 降到 0.07340，双线进入实验区间，静态极化率仍偏高。",
+    )
+    sub(391, "多电子离子与极紫外光源", "历史实验与专门理论")
+    table(
+        406,
+        [133, 117, 128, 137],
+        ["观测量", "实验", "atomx", "论文理论或差距"],
+        [
+            ["Fe XVII 3C/3D", "3.51 ± 0.02 ± 0.07", "3.8134", "Kühn 等 3.55(2)"],
+            ["Ne⁷⁺ q/r 偏差，meV", "908 eV 附近", "−8.90 / −13.88", "−1.9 / −8.6"],
+            ["Yb⁺ 6s→5d，cm⁻¹", "22961 / 24333", "偏高 951 / 822", "偏高约 69 / 3"],
+            ["Yb⁺ 6p₁/₂ 寿命", "8.12 ns", "6.23 ns", "低约 23%"],
+            ["Yb⁺ 5d₃/₂ 寿命", "54.83 ms", "28.02 ms", "低约 49%"],
+            ["Sn¹³⁺ 分裂，cm⁻¹", "13179(8)", "13143.8", "FSCC 13144"],
+            ["Sn 等离子体峰，nm", "约 13.40–13.65", "Sn¹²⁺ 13.1096", "未配平离子混合"],
+        ],
+        25,
+        9.1,
+        em=(2,),
+    )
+    lines(
+        630,
+        "Fe 的两项误差依次是统计与系统误差。Yb⁺ 的寿命没有匹配同位素，不能与另一模型的能量合并。",
+    )
+    takeaway(
+        684,
+        "强场两电子屏蔽 QED 的边界",
+        "点核 1s² 的九核对照进入理论表误差范围，联合网格通过 8/9。U 四线有两条入窗，不能推及中性高 Z 原子。",
+    )
+    finish(
+        9,
+        ("Machado 等", "https://arxiv.org/pdf/1802.05970#page=23"),
+        (
+            "Artemyev 等",
+            "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=912845#page=9",
+        ),
+        ("原子径向计算", ARCHIVE + "gw_feedback/radial.md"),
+        ("Kühn 等", DOI + "10.1103/PhysRevLett.129.245001"),
+        SOURCE,
+    )
+
+
+def limits(s):
+    begin(
+        10,
+        "证据边界",
+        "哪些方向还不能作实验排名",
+        "这里的参照主要是外部代码、解析极限或合成谱。数字很小也可能只说明两套实现使用了相同输入。",
+    )
+    sub(162, "外部代码与模型对照", "归档结果   /   未作精度排名")
+    table(
+        178,
+        [110, 193, 212],
+        ["方向", "已验证的量", "参照和边界"],
+        [
+            [
+                "Ni²⁺ RIXS",
+                "四图相对 L₂ 差 ≤ 2.61×10⁻¹¹",
+                "EDRIXS 同参 d⁸，未跑原生 Quanty",
+            ],
+            [
+                "LiF 带 RIXS",
+                "20 个入射能，强度差约 10⁻¹⁵",
+                "BRIXS 共享 BSE 输入，未独立求屏蔽",
+            ],
+            [
+                "E1 跃迁",
+                "20 线能量最大相对差 0.124%",
+                "FAC 受限组态，A 系数最大差 3.785%",
+            ],
+            [
+                "光电离截面",
+                "Ne、Ar 原生 HF 低 8.19%–20.38%",
+                "若共用 FAC 场与阈值，最大差 0.0182%",
+            ],
+            [
+                "荧光宽度",
+                "六元素 K 宽度比 0.985–1.001",
+                "同场 FAC，含 L 壳的比值最低 0.270",
+            ],
+            [
+                "Auger 速率",
+                "Ne⁺、Ar⁺ 总差 2.50%、1.42%",
+                "共用动能，单通道差可达 48.39%",
+            ],
+            [
+                "双电子复合",
+                "类 Ne 的 Fe、Pb 各 237 共振",
+                "四温总速率比 FAC 约 0.985–0.997",
+            ],
+            [
+                "Ne XFEL 电荷",
+                "平均电荷 4.829，对照为 5.932",
+                "XATOM，缺匹配脉冲的实验分布",
+            ],
+            [
+                "库仑尾传播",
+                "复合截面改变小于 2.66×10⁻¹⁰",
+                "Stobbe、Milne 与 sfac 数值检验",
+            ],
+        ],
+        25,
+        9.2,
+        (0, 1, 2),
+    )
+    sub(464, "需要补齐的实验条件")
+    table(
+        480,
+        [143, 372],
+        ["方向", "现状与下一项独立检验"],
+        [
+            [
+                "Kβ、L 发射及 VtC",
+                "有卫星与选择定则检查。需要同仪器的线形、卫星比和价带发射。",
+            ],
+            [
+                "XMCD、XNLD、EMCD",
+                "轨道求和通过，自旋求和未过。还需同磁化方向及衍射几何。",
+            ],
+            [
+                "手性光谱与奇阶晶场",
+                "有合成镜像与局域氢两规范检验。需已知绝对构型的偏振实测谱。",
+            ],
+            [
+                "tr-XAS、tr-RIXS",
+                "有 Floquet 与长脉冲极限。缺同样品有泵和关泵时间序列。",
+            ],
+            ["XEOL 与分子价激发", "未建立 XEOL 端到端对照。QUEST 分子组未排名。"],
+            [
+                "碰撞辐射与合成谱",
+                "有布居和速率回归。缺同等离子体、同仪器条件的外部检验。",
+            ],
+        ],
+        25,
+        9.4,
+        (0, 1),
+    )
+    takeaway(
+        690,
+        "如何读外码差距",
+        "共享轨道、阈值或 BSE 输入可以检验某一步计算。只有独立求解并与同一实验条件对照，才支持整条预测链的判断。",
+    )
+    finish(
+        10,
+        SOURCE,
+        ("EDRIXS", "https://arxiv.org/abs/1812.05735"),
+        ("XFEL 七档通量", ARCHIVE + "non_xas/xfel.md"),
+        ("强场、手性和连续谱", ARCHIVE + "branch_physics/README.md"),
+    )
+
+    begin(
+        11,
+        "耗时与重放",
+        "幽灵场提速，气相与宿主用时增加",
+        "本轮实测。每轮重建气相基态、GW、晶体与幽灵场、外氧、投影和实验评分。四次独立进程，编译缓存已热。",
+    )
+    sub(164, "六个逻辑核上的交替测量", "AMD Ryzen 9 9950X3D   /   BLAS 每核单线程")
+    clock = ce("crossover")
+    rows = []
+    for label, key in [
+        ("端到端墙钟", "wall_s"),
+        ("外氧四中心 J、K", "exterior.direct_s"),
+        ("幽灵场 SCF", "ground.ghost.scf_s"),
+        ("幽灵场含审计", "ground.ghost.total_s"),
+        ("晶体宿主 SCF", "ground.host.scf_s"),
+        ("气相含基态", "ion.timing.wall_s"),
+        ("进程树 CPU 时间", "cpu_s"),
+    ]:
+        a, b = s["seconds"][key]
+        rows.append(
+            [label, f"{a:.3f}", f"{b:.3f}", (f"{a / b:.2f}×", TEAL if a > b else RUST)]
+        )
+    table(
+        181,
+        [190, 111, 111, 103],
+        ["各两轮平均", "旧快速版 / s", "本轮 / s", "旧 / 新"],
+        rows,
+        24,
+        em=(3,),
+    )
+    times = [r["wall_s"] for r in clock["runs"]]
+    lines(
+        400,
+        "按 A、B、B、A 次序实测 "
+        + "、".join(f"{t:.2f}" for t in times)
+        + " 秒。两组速度比为 1.047 与 1.070，均未达到十倍。",
+        "阶段有重叠，不能求和。外氧工作线程从 3 增至 5，CPU 总时间增加。最慢的气相链占去多数墙钟。",
+        "保留全部外氧轨道对，按交换与库仑分块。幽灵场按对称子空间迭代，回到全原子轨道独立检查。",
+    )
+    sub(481, "额外物理计算的实际成本", "复用了气相径向结果   /   不参与上述速度比")
+    table(
+        497,
+        [148, 104, 263],
+        ["任务", "墙钟 / s", "覆盖范围"],
+        [
+            ["结构、取向与反位", "407.50", "七次计算合计，另计重放评分 0.066 s"],
+            ["CeO₁₆ 联合变分", "269.67", "两个样品、两种外氧空间，含冻结和释放"],
+            ["主膜光学顶角", "43.94 + 80.01", "基态与响应帧，另从读帧至热布居评分"],
+            ["增广膜光学顶角", "61.58 + 71.75", "同一响应流程，保留全部 14 个跃迁频率"],
+        ],
+        23,
+        9.3,
+        (0, 2),
+    )
+    lines(
+        639,
+        "历史计时另列。硅 4³ 静态链对逐频参考为 12.16 倍，对已有快速实现为 1.36 倍。N₂ 从读表到评分",
+        "3.097 → 1.305 ms，未含电子基态。所有速度比仅适用于标注的硬件、模型和起止点。",
+    )
+    takeaway(
+        690,
+        "重放与来源",
+        "页脚链接指向原始论文、数据库及仓库证据。归档固定在 72cb5c2b，新算例附输入哈希。全部结果属于回顾性验证。",
+    )
+    finish(
+        11,
+        CE,
+        ("实测 ABBA", NOW + "branch_physics/ce_crossover.json"),
+        ("报告生成", NOW + "spectra_atlas/report.py"),
+        ("计算图表输入", NOW + "spectra_atlas/evidence.json"),
+        ("选样协议", ARCHIVE + "spectra_atlas/protocol.md"),
+    )
+
+
+def main(path):
+    global c
+    d = load()
+    for k, file in [
+        ("DV", "dejavu/DejaVuSans.ttf"),
+        ("DB", "dejavu/DejaVuSans-Bold.ttf"),
+        ("CN", "droid/DroidSansFallbackFull.ttf"),
+    ]:
+        pdfmetrics.registerFont(TTFont(k, "/usr/share/fonts/truetype/" + file))
+    os.environ.setdefault("SOURCE_DATE_EPOCH", "1798761600")
+    c = Canvas(str(path), pagesize=(W, H), invariant=1, pageCompression=1)
+    c.setCreator("atomx · docs/spectra_atlas/report.py")
+    c.setTitle("atomx | 谱学计算与实验的距离")
+    c.setAuthor("atomx")
+    c.setSubject("Ce:YAG · XAS · EXAFS · XPS · RIXS · EELS · GW–BSE")
+    s = ce("samples")
+    overview(d, s)
+    cerium(d, s)
+    condensed(d)
+    atomic()
+    limits(s)
+    c.save()
+
+
+if __name__ == "__main__":
+    main(Path(sys.argv[1]))

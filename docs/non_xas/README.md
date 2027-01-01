@@ -2,6 +2,8 @@
 
 [看逐点曲线](../spectra_atlas/index.html#non-xas) · [全部谱种](../spectra_atlas/README.md) · [实验谱库](../experimental_spectra/README.md) · [机器可读对照](comparison.json)
 
+[跨谱重评](../spectra_atlas/atomx_spectra_zh.pdf)保留本页的 37 条关联记录。实验库新增七个重元素后，[重放程序](compare.py)按原始 XES 元素身份取样。扩展数据见[12 元素磁相互作用检验](../nist_causal/magnetic.md)。下文为当时的实验分组与结果。
+
 2026-12-31，从 `57312b69` 开始复验六个方向。**取得了几项局部改进，六项均没有证明全面超过领域前沿。** 最接近同窗外码的是硅光学。分子 XPS 对原论文三列的优势未推广到另一组更准的文献。能量、强度、相关系数、角分布和运行时间各有不同含义，不合并成总分。
 
 ## 后续复算
