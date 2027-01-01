@@ -25,3 +25,43 @@ def test_atlas_inputs_and_score_grids():
     assert json.loads(json.dumps(r["edges"])) == old["data"]["edges"]
     pdf = (evidence.HERE / "atomx_spectra_zh.pdf").read_bytes()
     assert pdf.startswith(b"%PDF-") and pdf.rstrip().endswith(b"%%EOF")
+
+
+def test_joint_report_uses_both_timing_scopes_and_native_observations():
+    links = evidence.inputs()
+    for name in (
+        "thermal",
+        "temperature",
+        "transmit",
+        "defect_relax",
+        "joint_light_film",
+        "live",
+        "dispatch6",
+        "dispatch12",
+        "limits",
+        "hot_dipole",
+    ):
+        assert f"docs/branch_physics/ce_{name}.json" in links
+    fresh = evidence.read("branch_physics/ce_live.json")
+    gas = evidence.read("branch_physics/ce_crossover.json")["runs"][0]["ion"]
+    assert fresh["optics"]["ion"]["reference"] == gas["reference"]
+    for key, control in gas["lines"].items():
+        new = fresh["optics"]["ion"]["lines"][key]
+        assert new["measured_nm"] == control["measured_nm"]
+        assert abs(new["theory_cm1"] - control["theory_cm1"]) < 1e-6
+    profiles = evidence.read("branch_physics/ce_transmit.json")["results"]["16"]
+    measured = np.array(evidence.read("spectra_atlas/evidence.json")["data"]["film"])
+    np.testing.assert_array_equal(profiles["nm"], measured[0])
+    assert fresh["film"]["scan_id"] == profiles["scan_id"]
+    for label in ("condon_295", "bare_slope_295", "external_first_295"):
+        for a, b in zip(
+            profiles["scenarios"][label]["films"],
+            fresh["film"]["scenarios"][label]["films"],
+            strict=True,
+        ):
+            np.testing.assert_allclose(
+                a["substrate_blank"]["values"],
+                b["substrate_blank"]["values"],
+                atol=1e-10,
+                rtol=1e-8,
+            )

@@ -1,0 +1,38 @@
+{
+  "citation": "本越伸二, Ce:YAGセラミックスの蛍光温度依存性, Laser Cross 269 (Aug 2010)",
+  "url": "https://dl.ndl.go.jp/view/prepareDownload?contentNo=1&itemId=info%3Andljp%2Fpid%2F8308933",
+  "locator": "p.1 Fig. 1, blue 340 and red 460 nm markers, PDF object 132",
+  "scan_id": "yag-motokoshi-2010-fig1",
+  "pdf_sha256": "83e035032c59b220c3befffc2137159087f35961885ebfab9a823db8e71fba89",
+  "access": "local",
+  "license": "unverified",
+  "temperature_K": [
+    123,
+    173,
+    223,
+    298,
+    323,
+    373,
+    423,
+    473
+  ],
+  "wavelengths_nm": [
+    340,
+    460
+  ],
+  "approximate_hot_over_cold_from_text": [
+    1.5,
+    0.6
+  ],
+  "data_sha256": {
+    "yag-motokoshi-2010-fig1-123k": "c370f8e495db9f7633b43724ecb52b3a449eeb9c132122e202207eb5c3d2ca5d",
+    "yag-motokoshi-2010-fig1-173k": "244904b021edaaef85c992ab1080f60254ee17f6b11fb3f2a7043d22a49e5e51",
+    "yag-motokoshi-2010-fig1-223k": "b75ac27d42c9135b536292f6669e39bcfde4318cf39345c0d7166e58c98ad725",
+    "yag-motokoshi-2010-fig1-298k": "b635ab2b3e14d03f72298ddad4a49c32b61645b4bb50974198b2887fa96b4779",
+    "yag-motokoshi-2010-fig1-323k": "def04057419f1cdc1a7b721a3de88d52f99b01c3536aaaf350cebc0ef2d31fe0",
+    "yag-motokoshi-2010-fig1-373k": "c247ac28d83619efcbc0b6be4b905b47c810d41dd52bfd521e91a465cff131ce",
+    "yag-motokoshi-2010-fig1-423k": "963c0a61075707632faaca9230dbc3a8247e713e27f24b6e093cb47d5a5094fd",
+    "yag-motokoshi-2010-fig1-473k": "b6c2a8263099e4988d3df1446b9f8d7a1cb23b731793d5cd916d1fe608e55a52"
+  },
+  "metadata_sha256": "1540271541f1cf9e9841aa978eb2c7b37f3225436bc427df339b04c32fcce2bf"
+}

@@ -151,6 +151,21 @@ def inputs():
         "gw_feedback/radial.json",
         "branch_physics/ce_ionpanel.json",
         "branch_physics/ce_crossover.json",
+        "branch_physics/ce_temperature.json",
+        "branch_physics/ce_defect_relax.json",
+        "branch_physics/ce_limits.json",
+        "branch_physics/ce_joint_light_film.json",
+        "branch_physics/ce_joint_light_film_aug.json",
+        "branch_physics/ce_joint_light_paterek.json",
+        "branch_physics/ce_transmit_modes.json",
+        "branch_physics/ce_transmit.json",
+        "branch_physics/ce_transmit_yag.json",
+        "branch_physics/ce_transmit_phonons.json",
+        "branch_physics/ce_thermal.json",
+        "branch_physics/ce_hot_dipole.json",
+        "branch_physics/ce_live.json",
+        "branch_physics/ce_dispatch6.json",
+        "branch_physics/ce_dispatch12.json",
     ]
     return {
         f"docs/{f}": hashlib.sha256((DOC / f).read_bytes()).hexdigest() for f in files
