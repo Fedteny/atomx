@@ -112,7 +112,7 @@ def _rank(job, cache, eps, occupied, poles, weights):
     )
 
 
-def _queue(occupied, virtual, orbitals, eps, maximum, cap):
+def _queue(occupied, virtual, orbitals, eps, maximum, cap, *, dimension=2500):
     intermediate = occupied + tuple(virtual)
     lengths = dict.fromkeys(ce.KEYS, 0)
     jobs = []
@@ -137,7 +137,7 @@ def _queue(occupied, virtual, orbitals, eps, maximum, cap):
             if c is not None:
                 external.append((a, c, lengths[a]))
                 lengths[a] += len(gaps) * len(c.partners)
-        if len(gaps) > 2500 or sum(lengths.values()) > cap:
+        if len(gaps) > dimension or sum(lengths.values()) > cap:
             raise MemoryError("Ce benchmark budget exceeded")
         jobs.append((k, holes, gap, external))
     return sorted(jobs, key=lambda row: -len(row[2])), dims, lengths
@@ -220,8 +220,12 @@ def _parallel(core, snapshot, workers):
     gw._check_ph_metric(orbitals, data, core.Z, occupied, virtual)
     prepared = perf_counter()
     maximum = lmax + max(sh.l for sh in core.subshells)
-    cap = 45_000_000 if data["ns"] >= 120 else 30_000_000
-    jobs, dims, lengths = _queue(occupied, virtual, orbitals, eps, maximum, cap)
+    # The 132 grid is a separate measured panel. Do not relax the original
+    # guards for previous grids or silently drop a rank or high-energy pole.
+    cap, dimension = budget(data["ns"])
+    jobs, dims, lengths = _queue(
+        occupied, virtual, orbitals, eps, maximum, cap, dimension=dimension
+    )
     poles, weights = _share(lengths), _share(lengths)
     queued = perf_counter()
     if workers == 1:
@@ -256,6 +260,13 @@ def _parallel(core, snapshot, workers):
     return {a: orbitals[a] for a in ce.KEYS}, states, stats, done
 
 
+def budget(ns):
+    """Maximum total pole slots and dimension of each individual RPA block."""
+    if ns == 132:
+        return 50_000_000, 2700
+    return (45_000_000 if ns >= 120 else 30_000_000), 2500
+
+
 def solve(ns=120, workers=3):
     """Return the four bound attachment spinors, grid, diagonal and audit.
 
@@ -265,7 +276,7 @@ def solve(ns=120, workers=3):
     rank_wall_s for the elapsed multipole stage, and timing for the whole run.
     The highest-water RSS values for this process and one child are separate.
     """
-    if type(ns) is not int or ns not in (*ce_joint.RADIAL, 120, 126):
+    if type(ns) is not int or ns not in (*ce_joint.RADIAL, 120, 126, 128, 132):
         raise ValueError("unregistered radial space")
     if type(workers) is not int or not 1 <= workers <= 6:
         raise ValueError("require one to six multipole workers")

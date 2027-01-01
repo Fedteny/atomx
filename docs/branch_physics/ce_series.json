@@ -1,0 +1,30 @@
+{
+  "source": "H. Nakamura et al., RSC Advances 10 (2020) 12535–12546",
+  "doi": "10.1039/D0RA01381A",
+  "article": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9051217/",
+  "locator": "Table 1, Section 2.2 and text accompanying Figure 9. Series-wide approximate absorption positions inferred from diffuse reflectance, not the excitation bands in Figure 8.",
+  "rights": "Bibliography, measured structural and band position facts only. No curves redistributed.",
+  "specimen": "Powder (Y1-xCex)3Al5O12, pre-annealed series, x = 0.006 to 0.21",
+  "instrument": "Hitachi U-4000, Al2O3 reflectance standard",
+  "acquisition_group": "yag-nakamura-2020-fig9",
+  "positions_nm": [
+    ["5d1", "4f to 5d1", 460],
+    ["5d2", "4f to 5d2", 355]
+  ],
+  "columns": ["Ce fraction on 24c", "cubic cell in Angstrom", "96h fractional coordinates"],
+  "structures": [
+    [0.006, 12.0168, [0.10133, 0.20070, 0.28146]],
+    [0.17, 12.0893, [0.10236, 0.20124, 0.28206]],
+    [0.21, 12.1034, [0.10228, 0.20173, 0.28225]]
+  ],
+  "transfer_structure": {
+    "source": "N. C. George et al., Chemistry of Materials 25 (2013) 3979–3995. Table 1, joint X-ray/neutron refinements at 295 K",
+    "doi": "10.1021/cm401598n",
+    "columns": ["nominal x in Y3-xCexAl5O12", "cubic cell in Angstrom", "96h fractional coordinates"],
+    "structures": [
+      [0.0, 12.008476, [0.280598, 0.10092, 0.199330]],
+      [0.06, 12.013001, [0.28058, 0.10099, 0.19946]]
+    ],
+    "scope": "Independent composition interpolation only. Not measured lattice data from the optical specimens."
+  }
+}

@@ -61,6 +61,12 @@ v1 共有 353 条记录，指向 86 个不同的数据或附件链接。其中 2
 - [Xu 等图 1](https://doi.org/10.1016/j.optmat.2006.11.043) 约 460、340 nm，另以 [Assylbayev 等图 1 与 §3.1](https://doi.org/10.3390/cryst15080683) 约 2.7、3.65 eV 作独立样品复核。均为辐照前的单晶。后者为室温、0.5 at.% Ce，保留[转录件](../branch_physics/yag_transfer.json)及原单位。两组散列分别针对库中转录文件，不能当成出版物散列。没有逐点曲线或误差条。相近的名义峰位不能验证 1% 实验精度。
 - N₂ 的 [Kjellsson 等图 3 右板](https://doi.org/10.1103/PhysRevA.103.022812) 含 6 条各 144 点的气相无泵曲线，按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 取实验标记，逐条扣除负能损背景。保留 PDF 与[数字化 CSV](../branch_physics/rixs_n2.csv) 各自的散列。完整数字化步骤及评分窗口见[振电说明](../branch_physics/rixs.md)。6 条曲线不构成跨论文盲测。
 
+### Ce 粉末吸收与同系列衍射
+
+[Nakamura 等](https://pmc.ncbi.nlm.nih.gov/articles/PMC9051217/)图 9 正文从漫反射报告约 460、355 nm 的吸收位置。两条记录共享一个扫描标识。表 1 提供 x = 0.006、0.17、0.21 的三个结构，未给出三个独立的精确峰对。[转录](../branch_physics/ce_series.json)还记录了 [George 等](https://doi.org/10.1021/cm401598n)表 1 的结构迁移输入。这些晶格信息不计为光谱点，图 8 的激发极大值不计为吸收。
+
+在新路径运行 `python -m scripts.experimental_sources.ce_series series.sqlite` 和 `python -m scripts.experimental_spectra --db series.sqlite verify`。[可选导入器](../../scripts/experimental_sources/ce_series.py)含 Mg、EFG、薄膜及本系列，合计 362 条、336 条有数值、121,725 点。保留 v1 默认构建与所有旧子集的指纹。[逐样品验收](../branch_physics/ce_outer.md)区分平均衍射、局域结构和约值观测。
+
 ## 从仓库离线建库
 
 从仓库根目录执行。命令使用已有环境，无隐式下载。建库及页面生成要求新文件名，保护已存在的本机补充数据。打开生成的 HTML 可按材料、元素、谱种、文章 DOI 或数据库记录检索，查看原始单位、点值、来源，下载 CSV 与 JSON。页面为生成时的快照。
