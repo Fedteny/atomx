@@ -445,7 +445,40 @@ def dress_rixs_1mode(
     return dE_n, c @ D
 
 
-def morse_bound_states(r_angstrom, reduced_mass_u, r_e, omega_e, omega_ex_e, vmax):
+def _morse_recurrence(log_y, beta, d, v):
+    """Normalized Morse states via orthogonal polynomials in z = 1/y.
+
+    After factoring out the ground state, z**n L_n^(d-2n-1)(1/z) is
+    degree n with positive leading coefficient and weight y**(d-2) exp(-y)
+    in dy. The subleading/leading ratio is -n/(d-2n). Its first difference
+    and successive monic norm ratios give the Jacobi coefficients below.
+    """
+    if not (np.isfinite(d) and np.isfinite(beta) and beta > 0):
+        raise FloatingPointError("nonfinite Morse scale")
+    with np.errstate(over="raise", invalid="raise", divide="raise"):
+        log_ground = 0.5 * (
+            np.log(beta) - gammaln(d - 1) + (d - 1) * log_y - np.exp(log_y)
+        )
+        if np.any(log_ground < np.log(np.finfo(float).tiny)):
+            # Once the seed underflows, higher bound states may be lost even
+            # where they are sizable. Use direct evaluation on those grids.
+            raise FloatingPointError("Morse recurrence seed underflows, use laguerre")
+        psi = np.empty((v.size, log_y.size))
+        psi[0] = np.exp(log_ground)
+        q = d - 2 * v
+        diagonal = d / (q[:-1] * q[1:])
+        side = np.sqrt(v * (d - v) / ((q - 1) * (q + 1))) / q
+        z = np.exp(-log_y)
+        previous = 0.0
+        for n, a in enumerate(diagonal):
+            psi[n + 1] = ((z - a) * psi[n] - side[n] * previous) / side[n + 1]
+            previous = psi[n]
+    return psi
+
+
+def morse_bound_states(
+    r_angstrom, reduced_mass_u, r_e, omega_e, omega_ex_e, vmax, *, method="laguerre"
+):
     """Diatomic Morse bound-state energies (eV) and real wave functions.
 
     Inputs are R grid and equilibrium radius in angstrom, reduced mass in
@@ -454,6 +487,9 @@ def morse_bound_states(r_angstrom, reduced_mass_u, r_e, omega_e, omega_ex_e, vma
     relative to v=0 and wave functions of shape (vmax+1, len(R)) in
     angstrom**(-1/2). The analytic normalization is on the full Morse line.
     No grid-dependent renormalization or extension to unbound v.
+    The default "laguerre" evaluates each state directly. "recurrence"
+    generates all orders in linear work per node and raises FloatingPointError
+    if the ground state falls below the normal float64 range on the grid.
     """
     from scipy.constants import atomic_mass, electron_volt, hbar
 
@@ -478,9 +514,14 @@ def morse_bound_states(r_angstrom, reduced_mass_u, r_e, omega_e, omega_ex_e, vma
     n = v[:, None]
     p = 2 * depth - 2 * n - 1
     log_y = np.log(2 * depth) - beta * (r - r_e)
-    y = np.exp(log_y)
-    log_norm = 0.5 * (np.log(beta * p) + gammaln(n + 1) - gammaln(2 * depth - n))
-    psi = np.exp(log_norm + 0.5 * (p * log_y - y)) * eval_genlaguerre(n, p, y)
+    if method == "laguerre":
+        y = np.exp(log_y)
+        log_norm = 0.5 * (np.log(beta * p) + gammaln(n + 1) - gammaln(2 * depth - n))
+        psi = np.exp(log_norm + 0.5 * (p * log_y - y)) * eval_genlaguerre(n, p, y)
+    elif method == "recurrence":
+        psi = _morse_recurrence(log_y, beta, 2 * depth, v)
+    else:
+        raise ValueError("method must be 'laguerre' or 'recurrence'")
     if not np.all(np.isfinite(psi)):
         raise FloatingPointError("nonfinite Morse wave function")
     return v * (omega_e - omega_ex_e * (v + 1)), psi

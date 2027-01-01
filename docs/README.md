@@ -12,7 +12,7 @@ bind claims to their original source and inputs.
 - [Atomic states and optimization](ATOMIC_STATE_DESIGN.md): current selectors, common-orbital objectives, explicit basis tracking and remaining proposals.
 - [XFEL design and evidence](XFEL_GAP_ANALYSIS.md): rate/coherent workflows, model boundaries and dated measurements.
 - [XFEL core modalities, SOTA, challenges and agent path](XFEL_CORE_MODALITIES_SOTA_AND_AGENT_PATH.md): 核心模态 / SOTA 代码全景 / 前沿挑战分级 / agentic-science 工作流与实验一致化路线.
-- [奇数阶晶场、手性光谱、连续谱库仑尾与强场振电 RIXS](branch_physics/README.md)汇总 Ce IV、Ce:YAG 与六条 N₂ 实验扫描的对照、失败目标和端到端耗时。
+- [奇数阶晶场、手性光谱、连续谱库仑尾与强场振电 RIXS](branch_physics/README.md)汇总 [Ce IV 闭芯 GW](branch_physics/ce_ion.md)、[Ce:YAG 两组单晶](branch_physics/transfer.md)与六条 N₂ 扫描的误差及端到端耗时。
 - [类氦屏蔽 QED、径向收敛与硅动态响应](gw_feedback/README.md)汇总独立线位、振子强度、谱权重与含基态计时。保留[静态 BSE 与激发态修正基线](gw_p0/README.md)。
 - [矩阵 Dyson、光学顶角与周期有限动量屏蔽](gw_dyson/README.md)对照类氦线位、氦实验强度与硅损失谱。
 - [相对论 GW–BSE 与 P0 实验复核](nist_causal/README.md)覆盖类氦、Ne、多壳磁关联、Ca、强场两电子自能与 La 薄膜。

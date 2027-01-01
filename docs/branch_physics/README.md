@@ -1,7 +1,26 @@
-# 从分支到实验谱的核验
+# Ce IV、Ce:YAG 和气相 N₂ 的实验验收
 
-基线为 `c4dfc66a`。本轮在同一 Python 3.10 环境中比较了三个问题。
-**N₂ 无泵谱形有改善，峰位和 Ce 绝对能标仍未通过。** 手性、强场和库仑尾各有独立数值对照。
+**Ce IV 三条绝对线位达到 1% 目标。Ce:YAG 双带和 N₂ 逐扫描谱形仍有偏差。**
+本轮从 `c259c316` 出发，保留原实验归属、两组峰位规则与全部失败结果。
+未按实验选择能量平移、展宽、光程或响应强度。
+
+| 物理问题 | 实验对照 | 实际墙钟 |
+|---|---|---|
+| [Ce IV 闭芯动态屏蔽](ce_ion.md) | NIST ASD 三条波数 MAE 从 6479.65 降至 362.13 cm⁻¹。扩大空间后为 125.41 cm⁻¹。4f 和 5d 劈裂仍偏大 | 单核从闭芯 SCF 到三线评分，默认 5.780 s，最大空间单次 24.283 s |
+| [Ce:YAG 周期场和极化](ce_yag.md) | 分态 DF 第一、二带偏差从 +53.05%、+26.61% 到 −3.30%、−5.63%。[第二个样品与同轨道迁移](transfer.md)显示气相和晶体仍不能同时达到目标 | 单核从四态 SCF 起，原 O₈ 4.470 s，含周期场、极化和各项对照 4.865 s |
+| [N₂ 振电 RIXS](rixs.md#弹性零点与出射自吸收) | 半无限厚、自身弹性峰定零后，21 窗峰位 MAE 从 31.07 降至 25.15 meV。六条全窗平均 r 从 0.90714 降至 0.88514。保留为诊断 | 同一名义轴相干模型从读表到评分 3.097 → 1.305 ms，2.37 倍。另计完整响应对照 93.810 ms |
+
+![Ce IV 实测线位、第二个 Ce:YAG 样品的两带误差及两个入射能量下的 N₂ 实验谱形](comparison.png)
+
+[作图脚本](comparison.py)左上给出相对于实测波数的有符号误差。GW (50) 和 GW (100) 对应默认与最大计算空间。
+右上用[独立 Ce:YAG 单晶](https://doi.org/10.3390/cryst15080683)的两个近似带中心。
+下方为 [Kjellsson 等图 3](https://doi.org/10.1103/PhysRevA.103.022812)的实验标记以及两套相干模型，
+各条曲线按窗内峰高归一仅供显示。两篇图表数据按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 标注来源和变换。
+左下 401.35 eV 有所改善，右下 401.75 eV 退化。全部六条及两步法对照见下文。
+
+## 原分支集成的基线和适用范围
+
+下列各行是以 `c4dfc66a` 为起点的历史记录。该组计时与上面的新计时分开。
 
 | 计算 | 实验或独立参照 | 实际墙钟范围 |
 |---|---|---|
@@ -30,10 +49,10 @@
 - 已在主线历史或现行实现中的组态、壳层容量、CI 求解器和谱学改动保留主线实现。
   本地未跟踪的 `driven.py` 和 `vibronic.py` 纳入审查并修正相位、坐标变换、截断和出射能边界。
   联合接口限单色泵浦和流形内共享振动基。未发布本地其他脉冲、电离和 Volkov 草稿。
-- [回归](../../tests/test_branch_validation.py)将两个 Ce 目标、逐条 N₂ 无退化和峰位目标分别列为严格预期失败。
-  数据读取、数值一致性和收敛检查在这些断言之外运行。任何目标意外通过都要求复核。
-  [实验谱库](../experimental_spectra/README.md) v1 的计数未变，本轮增量单独冻结为
-  [Ce 观测](ce_lines.json)与 [N₂ 六条曲线](rixs_n2.csv)，避免把图中点值当作实验原始计数。
+- [回归](../../tests/test_branch_validation.py)实时计算 Ce IV 线位。Ce:YAG 两种电子参考各对两个样品单列严格预期失败。
+  N₂ 原始名义轴仍保留逐条和峰位两项严格预期失败。不同传播和能标的[补充检验](../../tests/test_n2_rixs.py)不改变主评分。
+  [实验谱库](../experimental_spectra/README.md#入库与验收)纳入三条 Ce IV 线、四个 Ce:YAG 带位和六条 N₂ 曲线。
+  同一观测重新入库不增加独立实验数。
 
 ## 离线复现
 
@@ -43,13 +62,15 @@
 export PYTHONPATH=src:. OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMBA_NUM_THREADS=1
 .venv/bin/python -m pytest -q tests/test_crystal_field.py tests/test_point_charge_matrix.py \
   tests/test_chiroptical.py tests/test_branch_validation.py tests/test_branch_rixs.py \
+  tests/test_ce_ion.py tests/test_ce_yag.py tests/test_ce_transfer.py tests/test_n2_rixs.py \
   tests/test_floquet_cluster.py tests/test_coulomb_tail_transport.py
 MPLBACKEND=Agg .venv/bin/python docs/branch_physics/plot.py
+MPLBACKEND=Agg .venv/bin/python -m docs.branch_physics.comparison
 ```
 
 ## 后续优先级
 
-1. 固定气相 4f、5d 匹配，引入共同正交空间的芯价关联和相容跃迁流，分离自由离子重心、两规差及局域晶场贡献。
-2. 用实测掺杂几何、晶格嵌入和配体杂化复算 Ce:YAG，另用具可靠绝对构型的单一手性材料测 CD/CPL。
-3. 逐条检查 N₂ 高失谐时额外强度和峰位，区分仪器与模型误差。用有泵及关泵配对数据验收侧带。
+1. 检查气相 4f、5d 劈裂的交换顶角和 Breit 增量，沿用同一闭芯和配套跃迁流。
+2. 用实测掺杂几何、显式氧电子密度和配体杂化复算 Ce:YAG，另用具可靠绝对构型的单一手性材料测 CD/CPL。
+3. 取得 N₂ 有效气室光程、绝对吸收和仪器响应，区分传播、弹性零点和分子模型误差。用有泵及关泵配对数据验收侧带。
 4. Fe 先量化精确外向函数的开销和误差上界，保留高精度回退与相移约束。

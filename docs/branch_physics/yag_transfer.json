@@ -1,0 +1,9 @@
+{
+  "citation": "R. Assylbayev et al., Crystals 15, 683 (2025)",
+  "url": "https://doi.org/10.3390/cryst15080683",
+  "locator": "Sections 2 and 3.1, Fig. 1, pristine curve 0 and Ce-related absorption (curve 4)",
+  "sample": "Czochralski YAG:Ce single crystal, 0.5 at.% Ce, before irradiation, room temperature, 0.5 mm thick",
+  "instrument": "Jasco 660 dual-beam spectrophotometer",
+  "observable": "Approximate centers of the first two Ce(III) absorption bands, ordered by increasing photon energy. No intensity or uncertainty transcribed.",
+  "first_two_eV": [2.7, 3.65]
+}

@@ -2,6 +2,9 @@
 
 [复算程序](ce.py) · [观测及来源](ce_lines.json) · [逐次计算与计时](ce.json) · [跃迁约定](chiroptical.md) · [实验回归](../../tests/test_branch_validation.py)
 
+本文保留分态 DF 与 O₈ 的原始结果。当前逐线验收见 [Ce IV 闭芯动态屏蔽](ce_ion.md)，
+晶体对照见[周期场与局域响应](ce_yag.md)及[跨样品检验](transfer.md)。
+
 ## 哪些误差由径向积分产生
 
 固定 [PR #105](https://github.com/zezhong-zhang/atomx/pull/105) 的七个合成点电荷和
@@ -29,7 +32,7 @@ ns=50 时两规都在 243 nm 达峰。长度规和速度规的峰处 g 分别为
 需要进一步拆分非局域交换、各态独立芯弛豫和价态截断的作用。
 七个合成电荷不代表已测的手性配合物，不能从镜像反号推断绝对 CPL 精度。
 
-## 气相三条线均未达到 1%
+## 原分态 DF 气相三条线均未达到 1%
 
 [NIST ASD 实测线](https://physics.nist.gov/PhysRefData/ASD/lines_form.html)取 Ce IV、
 真空 nm 和 obs_wl_vac，来源 L7359。导出中没有上下态 ID、f 或逐条不确定度。

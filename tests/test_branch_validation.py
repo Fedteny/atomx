@@ -6,7 +6,9 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from docs.branch_physics import ce, rixs_n2
+from atomx.reference_data import spectra
+from docs.branch_physics import ce, rixs_n2, transfer
+from scripts import experimental_spectra
 
 EVIDENCE = Path(__file__).resolve().parents[1] / "docs" / "branch_physics"
 
@@ -41,22 +43,61 @@ def test_ce_lines_and_crystal_controls(ion):
     )
 
 
+@pytest.fixture(scope="module")
+def combined(tmp_path_factory):
+    db = tmp_path_factory.mktemp("ce") / "published.sqlite"
+    spectra.create(db, experimental_spectra.records())
+    return {route: transfer.evaluate(db, route, 50)[0] for route in ("df", "gw")}
+
+
+def test_ce_iv_absolute_lines(ion, combined):
+    # Keep the original DF control. Compare each new pole difference to the
+    # same observed vacuum wavelength, independently read from the public DB.
+    old, new = combined["df"]["lines"], combined["gw"]["lines"]
+    assert old.keys() == new.keys() == ion["lines"].keys()
+    for key, line in new.items():
+        assert line["observed_cm1"] == 1e7 / ion["lines"][key]["measured_nm"]
+        assert old[key]["theory_cm1"] == pytest.approx(
+            ion["lines"][key]["theory_cm1"], abs=1e-8, rel=0
+        )
+        assert abs(line["relative"]) < 0.01
+        assert abs(line["relative"]) < abs(old[key]["relative"])
+
+
+def test_yag_response_on_both_specimens(ion, combined):
+    np.testing.assert_allclose(
+        combined["df"]["yag"]["o8"]["bands_cm1"],
+        ion["yag"]["with_monopole"]["bands_cm1"],
+        rtol=0,
+        atol=1e-8,
+    )
+    for run in combined.values():
+        host = run["yag"]
+        f = np.array(host["induced"]["oscillator_strength"])
+        assert f.shape == (5,) and np.isfinite(f).all() and np.min(f) >= 0
+        assert np.min(f[:2]) > 0
+        for sample in (transfer.PRIMARY, transfer.SECOND):
+            updated = host["induced"][sample]
+            for name in ("o8", "static"):
+                previous = host[name][sample]
+                assert np.all(
+                    np.abs(updated["relative"]) < np.abs(previous["relative"])
+                )
+                assert abs(updated["spacing_error_cm1"]) < abs(
+                    previous["spacing_error_cm1"]
+                )
+
+
+@pytest.mark.parametrize("route", ["df", "gw"])
+@pytest.mark.parametrize("sample", [transfer.PRIMARY, transfer.SECOND])
 @pytest.mark.xfail(
     strict=True,
     raises=AssertionError,
-    reason="Independent Ce IV lines miss the 1% target",
+    reason="Periodic polarized Ce:YAG still misses the two 1% absorption targets",
 )
-def test_ce_iv_absolute_lines(ion):
-    assert ion["all_lines_within_one_percent"]
-
-
-@pytest.mark.xfail(
-    strict=True,
-    raises=AssertionError,
-    reason="O8 cluster misses both Ce:YAG absorption bands",
-)
-def test_yag_lowest_two_bands(ion):
-    assert max(abs(np.array(ion["yag"]["with_monopole"]["relative_first_two"]))) < 0.01
+def test_yag_lowest_two_bands(combined, route, sample):
+    pair = combined[route]["yag"]["induced"][sample]
+    assert np.max(np.abs(pair["relative"])) < 0.01
 
 
 @pytest.fixture(scope="module")

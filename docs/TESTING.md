@@ -300,6 +300,7 @@ exist; removed campaigns do not leave skipped or failing test placeholders.
 | Projection between radial representations | `test_shooting_seed.py` |
 | Checkpoints and correction replay | `test_shooting_result_persistence.py`, `test_scfresult_save_load.py`, `test_correction_application_contract.py` |
 | NIST matching and uncertainty semantics | `test_nist_comparison_workflow.py`, `test_shooting_ionization_comparison.py` |
+| [Ce and molecular RIXS](branch_physics/README.md) | `tests/test_branch_validation.py`, `tests/test_ce_ion.py`, `tests/test_ce_yag.py`, `tests/test_ce_transfer.py`, `tests/test_n2_rixs.py` cover the direct RPA pole model, observed lines, two host samples, signed overlaps and both loss windows. Keep known failures separate per sample and reference. |
 | [Experimental spectra](experimental_spectra/README.md) | `tests/test_experimental_*.py`, `tests/test_spectra_atlas.py` cover numeric and source identity, selected columns, access boundaries and database replay. Set `ATOMX_XAS_ROOT` for the 22 local L-edge measurements |
 | Source parsers | `test_nist_bibliography.py`, `test_nist_spectrum_notes.py`, `test_nist_reference_annotations.py` |
 

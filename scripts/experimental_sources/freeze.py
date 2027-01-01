@@ -10,6 +10,7 @@ import numpy as np
 from atomx.reference_data.spectra import describe
 from scripts.experimental_sources import (
     atomic,
+    ce_n2,
     emission,
     non_xas,
     other,
@@ -29,6 +30,7 @@ def collect(root, eels, rixs):
     yield from non_xas.iter_xes()
     yield from non_xas.iter_optics()
     yield from atomic.iter_records()
+    yield from ce_n2.iter_records()
 
 
 def freeze(rows, out):
@@ -43,6 +45,7 @@ def freeze(rows, out):
             non_xas.iter_xps(),
             non_xas.iter_xes(),
             atomic.iter_records(),
+            ce_n2.positions(),
         )
     }
     for meta, x, y in rows:

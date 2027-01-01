@@ -10,7 +10,7 @@ import pytest
 
 from atomx.reference_data import spectra
 from scripts import experimental_spectra as cli
-from scripts.experimental_sources import atomic, freeze, non_xas
+from scripts.experimental_sources import atomic, ce_n2, freeze, non_xas
 
 
 @pytest.fixture(scope="module")
@@ -24,13 +24,13 @@ def test_public_release(public):
     with spectra.connect(public) as con:
         spectra.verify(con, catalog=cli.catalog())
         entries = list(spectra.find(con))
-        assert (len(entries), sum(r["available"] for r in entries)) == (340, 314)
-        assert sum(r["n"] for r in entries) == 134173
-        assert con.execute("select count(*) from points").fetchone()[0] == 120845
-        assert Counter(r["kind"] for r in entries) == dict(line=77, curve=255, proxy=8)
-        assert len({r["data_sha256"] for r in entries}) == 340
-        assert len({r["scan_id"] for r in entries}) == 302
-        assert len({r["url"] for r in entries}) == 83
+        assert (len(entries), sum(r["available"] for r in entries)) == (353, 327)
+        assert sum(r["n"] for r in entries) == 135044
+        assert con.execute("select count(*) from points").fetchone()[0] == 121716
+        assert Counter(r["kind"] for r in entries) == dict(line=84, curve=261, proxy=8)
+        assert len({r["data_sha256"] for r in entries}) == 353
+        assert len({r["scan_id"] for r in entries}) == 313
+        assert len({r["url"] for r in entries}) == 86
         assert all(r["available"] == (r["access"] == "bundled") for r in entries)
         assert all(
             r["license"] in ("CC-BY-4.0", "CC0-1.0")
@@ -156,8 +156,16 @@ def test_original_release_keeps_metadata_and_numerical_digests():
         for n in ("sr", "pd", "cd", "xe", "ba", "yb", "hg")
         for line in ("kl2", "kl3")
     }
+    ce_and_n2 = {m["id"] for m, _, _ in ce_n2.iter_records()}
+    original = [r for r in cli.catalog() if r["id"] not in ce_and_n2]
+    previous = json.dumps(
+        dict(version=1, records=original), indent=2, ensure_ascii=False, sort_keys=True
+    )
+    assert hashlib.sha256((previous + "\n").encode()).hexdigest() == (
+        "d10af6dd1715795fc9790bf807c8c4681b7ddc340a600821f29c4c3ed00fcb27"
+    )
     new = {m["id"] for m, _, _ in atomic.iter_records()}
-    before_asd = [r for r in cli.catalog() if r["id"] not in new]
+    before_asd = [r for r in original if r["id"] not in new]
     previous = json.dumps(
         dict(version=1, records=before_asd),
         indent=2,
@@ -357,7 +365,7 @@ def test_real_curves_and_discrete_lines(public):
     with spectra.connect(public) as con:
         meta, x, y = spectra.read(con, "core65-carbon-monoxide-o-1s")
         assert y is None and meta["x_unit"] == "eV" and x.size == 1
-        assert len(list(spectra.find(con, technique="RIXS"))) == 4
+        assert len(list(spectra.find(con, technique="RIXS"))) == 10
         assert len(list(spectra.find(con, technique="XANES", element="P"))) == 22
         assert len(list(spectra.find(con, technique="XPS", kind="curve"))) == 109
         for m in spectra.find(con, material="Li-doped MoS2"):
@@ -526,3 +534,57 @@ def test_atomic_positions_only(public, tmp_path, monkeypatch):
     monkeypatch.setattr(atomic, "FACTS", p)
     with pytest.raises(ValueError, match="changed ASD"):
         list(atomic.iter_records())
+
+
+def test_ce_n2_public_observations(public):
+    obs = json.loads((ce_n2.ROOT / "ce_lines.json").read_text())
+    csv = np.loadtxt(ce_n2.ROOT / "rixs_n2.csv", delimiter=",", skiprows=1)
+    with spectra.connect(public) as con:
+        for m, x, y in ce_n2.iter_records():
+            saved, axis, values = spectra.read(con, m["id"])
+            assert saved == spectra.describe(m, x, y)[0]
+            np.testing.assert_array_equal(axis, x)
+            if y is None:
+                assert values is None and m["signal"] == "position"
+            else:
+                np.testing.assert_array_equal(values, y)
+        for i, j, nm in obs["pairs_nm"]:
+            m, x, _ = spectra.read(con, f"asd-ce-3-{i}-{j}")
+            assert m["conditions"]["assignment"] == "inferred"
+            assert x[0] == nm and m["sha256"] == obs["line_sha256"]
+        for source, unit, pair in (
+            ("yag-xu-2007", "nm", [460, 340]),
+            ("yag-assylbayev-2025", "eV", [2.7, 3.65]),
+        ):
+            bands = list(spectra.find(con, scan_id=source))
+            assert [b["x_min"] for b in bands] == pair
+            assert all(
+                b["x_unit"] == unit and b["conditions"]["approximate"] for b in bands
+            )
+        energies = [401.75, 401.35, 401.10, 401.00, 400.90, 400.75]
+        scans = list(spectra.find(con, technique="RIXS", material="N2"))
+        for i, m in enumerate(reversed(scans), 1):
+            assert m["conditions"]["incident_eV"] == energies[i - 1]
+            assert m["conditions"]["digitized"] and m["n"] == 144
+            _, x, y = spectra.read(con, m["id"])
+            np.testing.assert_array_equal(x, csv[:, 0])
+            np.testing.assert_array_equal(y, csv[:, i])
+            assert min(y) < 0
+        assert len(scans) == len(energies)
+
+
+def test_ce_n2_provenance_limits(tmp_path, monkeypatch):
+    # An inferred line assignment cannot be silently upgraded to a NIST ID.
+    m, x, _ = next(ce_n2.positions())
+    m["conditions"]["assignment"] = "reported"
+    with pytest.raises(ValueError, match="unreviewed"):
+        freeze.freeze([(m, x, None)], tmp_path / "bad")
+    for filename in ("ce_lines.json", "yag_transfer.json", "rixs_n2.csv"):
+        (tmp_path / filename).write_bytes((ce_n2.ROOT / filename).read_bytes())
+    monkeypatch.setattr(ce_n2, "ROOT", tmp_path)
+    for path in tmp_path.iterdir():
+        original = path.read_bytes()
+        path.write_bytes(original + b" ")
+        with pytest.raises(ValueError, match="changed observation"):
+            list(ce_n2.iter_records())
+        path.write_bytes(original)

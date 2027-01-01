@@ -2,14 +2,11 @@
 
 **Measurement outranks speculation. Reference source outranks secondhand
 accounts. Check conventions before diagnosing a bug.**
-Seek physical self-consistency, reuse shared machinery, and measure performance.
-Prefer small discriminating experiments, replayable evidence and clear handoffs.
-
-This file holds lasting principles and cross-task obligations. Keep detailed
-contracts and results in `docs/`. Query the [project index](PROJECT_INDEX.md)
-by symbol or module. Consult the [reference index](docs/AGENT_REFERENCE.md)
-and [insights](docs/AGENT_INSIGHTS.md) by task. Historical results apply to
-their recorded source, inputs, and models.
+Seek physical self-consistency, reuse shared machinery and measure performance.
+Prefer small discriminating experiments. Keep contracts and
+evidence in `docs/`. Query the [index](PROJECT_INDEX.md) by symbol and consult
+[references](docs/AGENT_REFERENCE.md) and [insights](docs/AGENT_INSIGHTS.md).
+Historical results apply only to their recorded inputs, models and source.
 
 ## 1. Work within the task
 
@@ -78,13 +75,17 @@ their recorded source, inputs, and models.
 - Compare lower and upper states in the same space with the same operators.
   Report individual energy changes, transition shifts and splitting separately.
   Never splice old and new states or assume space increments are additive errors.
-- Distinguish numerical residuals, model bounds, radial/correlation/continuum
-  convergence, physical resonances and experimental validation. Label independent
-  references, snapshots and repeats. Bind experimental claims to source, scan,
-  channel and processing. Separate development data from held-out observations.
-- Freeze matching and acceptance rules before evaluating. Preserve failures,
-  negative results and unresolved causes. Keep measured strict expected failures
-  for unfinished scientific targets. Version justified protocol changes separately.
+- Separate residuals, model bounds, basis and continuum convergence, physical
+  resonances, snapshots, independent references and experimental validation.
+- Freeze matching and acceptance before scoring. Preserve failures and unknowns,
+  strict expected failures for unmet targets and versioned protocol changes.
+- Follow the [experimental database rules](docs/experimental_spectra/README.md#入库与验收).
+  Record source, locator, rights, sample, scan, channel, axes, units and processing.
+  Hash source bytes and numeric data separately. Keep restricted data local.
+- Distinguish measurements, digitizations, proxies and predictions. Split by
+  acquisition and source before fitting. Never count derived views as new data.
+  Preserve signed samples. Never fit or choose models on held-out observations.
+  Verify database replay, independent spectral errors and end-to-end wall time.
 
 ## 4. Measure performance without changing the problem
 
@@ -108,9 +109,8 @@ their recorded source, inputs, and models.
 
 ## 5. Verify and deliver
 
-- Use the existing `.venv` and [testing guide](docs/TESTING.md). Run affected
-  tests, exercise changed public entry points and add a failure case. Include
-  consumers of changed contracts. Expand coverage when concerns remain.
+- Use `.venv` and the [testing guide](docs/TESTING.md). Test affected consumers,
+  public entry points and failure cases. Expand coverage when concerns remain.
 - Physics changes require relevant live gates and refreshed measurements.
   Documentation requires factual, link and diff checks. Report only checks
   performed. Collection alone cannot establish numerical correctness.
