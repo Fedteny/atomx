@@ -379,12 +379,14 @@ def _view(mf):
     return view
 
 
-def solve(*, reference=False):
-    """Return gas, cluster, whitened bath and audit for the B_dir SVP/JKfit host.
+def solve(*, reference=False, oxygen_basis=_BASIS, frame_type=_Frame):
+    """Return gas, cluster, whitened bath and audit for the B_dir JKfit host.
 
     reference=True uses full real/reciprocal/ECP sums and the native AO
     DF-RHF feedback. Both routes start from the same ionic guess and solve
     directly with the final fitting basis and stationary induced dipoles.
+    The default remains SVP. Larger oxygen bases can supply a bounded
+    exchange representation with the same scalar and attachment maps.
     """
     from pyscf import lib
 
@@ -394,8 +396,8 @@ def solve(*, reference=False):
     gas = _reference(env.molecule(None))
     gas.kernel()
     report = dict(gas=ce_joint._audit(gas, _AUX))
-    mol = env.molecule(new[:8], oxygen_basis=_BASIS)
-    guess = env._ionic_guess(gas, mol, _BASIS)
+    mol = env.molecule(new[:8], oxygen_basis=oxygen_basis)
+    guess = env._ionic_guess(gas, mol, oxygen_basis)
     mf = _reference(mol)
     basis = None if reference else _basis(mol)
     t1 = perf_counter()
@@ -406,7 +408,7 @@ def solve(*, reference=False):
     bath.flags.writeable = False
     t3 = perf_counter()
     mf.with_df.build()
-    frame = None if reference else _Frame(mf, basis, bath)
+    frame = None if reference else frame_type(mf, basis, bath)
     t4 = perf_counter()
     h0 = h - lib.unpack_tril(bath.T @ u)
     mf.get_hcore = lambda *args: h0

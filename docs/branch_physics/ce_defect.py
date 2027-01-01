@@ -80,7 +80,7 @@ def lattice(data, case):
     ), info
 
 
-def solve(case):
+def solve(case, *, constrained=False, oxygen_basis="def2-svp"):
     """Periodic monopoles including replicas. Only the central defect polarizes.
 
     The static bath is the incremental response around a background with the
@@ -90,9 +90,22 @@ def solve(case):
     if case not in COORDINATIONS:
         raise ValueError("require a compensated environment")
     start = perf_counter()
-    shape, info = lattice(json.loads(FILE.read_text()), case)
+    if oxygen_basis not in ce_joint.ORBITALS:
+        raise ValueError("unsupported oxygen space")
+    if constrained:
+        from docs.branch_physics import ce_valence
+
+        source = Path(ce_valence.__file__).with_suffix(".json")
+        data = ce_valence.checked(json.loads(source.read_bytes()))
+    else:
+        data = json.loads(FILE.read_bytes())
+    shape, info = lattice(data, case)
+    info["oxygen_basis"] = oxygen_basis
+    info["constraint"] = "bond-valence sums" if constrained else "none"
+    if constrained:
+        info["max_tangent_force_eV_A"] = info.pop("max_force_eV_A")
     index = info["site_index"]
-    inner, mol, cores = defect.region(shape, index, "Mg", "def2-svp")
+    inner, mol, cores = defect.region(shape, index, "Mg", oxygen_basis)
     cell, sites, q, old, _, _ = shape
     lattice_field = ewald(
         [cell] * 3, sites, q, np.vstack((np.zeros(3), old)), *env._EWALD
@@ -111,7 +124,7 @@ def solve(case):
     nuclei = lattice_field.at(mol.atom_coords()) + point
     gas, _ = env._reference(env.molecule(None))
     dm = np.pad(
-        env._ionic_guess(gas, inner, "def2-svp"), ((0, mol.nao - inner.nao),) * 2
+        env._ionic_guess(gas, inner, oxygen_basis), ((0, mol.nao - inner.nao),) * 2
     )
     ref, _ = env._reference(mol, potential=potential, sites=nuclei, dm0=dm)
     aux = ce_joint.AUXILIARIES[1]
