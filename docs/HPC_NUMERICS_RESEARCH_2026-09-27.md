@@ -5,6 +5,11 @@
 
 ---
 
+**Measurement update.** The original speed projections below are historical.
+The frozen-CI trial test in §2.4 regressed on Fe XVII. For continuum waves see
+[the measured constant-rV continuation](branch_physics/tail.md), including the
+Fe result with two-component matching.
+
 ## 0. Executive summary
 
 The numerics stack is **kernel-saturated**: 86 % of B-spline wall time already sits inside hand-tuned numba kernels (documented 2026-09-19 review, P1), the convol family has absorbed transposed layouts (3×), fastmath policy tuning (3.4×/3.9×, kept on 4 kernels only), and RKB-bank sharing across solves (23 %, bf4de7f). Further micro-optimization of these kernels is past the point of return — including `parallel=True`, which was *measured* 9.4× slower at production basis sizes (convol.py:768-776).
@@ -96,6 +101,13 @@ Expected: removes most of the remaining 53 % `ci_solve` share during steady stre
 
 Risk controls: convergence gate must remain the *exact-CI* stationarity (as e7f4b68 established — do not regress to DHF-only convergence); final macroiteration always exact. The failed refresh-preconditioner experiment (2026-09-27) is *not* a counterexample: that mutated the Hessian model; this mutates only the CI-state cadence, and the exact CI is reasserted every K steps.
 
+**Correction after implementation (2026-09-27, PR #91).** The frozen-CI surrogate was implemented (line-search trials only, with an exact-acceptance re-verification guard) and measured on Fe XVII:
+
+- A surrogate energy evaluation costs **0.19× a CI solve** (16.4 ms vs 86.6 ms; ~0.27× once §2.2/§2.3 land). 55 % of the ground-state integral keys carry weights < 1e-4×max, but screening them saves less than the batching overheads at this size.
+- The win requires **≥ ~1.4 line-search trials/iteration**; the target workload accepts the first L-BFGS step almost always (measured **~1.03 trials/iter**), and the historical exact-trial path *reuses the accepted trial's amplitudes for the gradient*, saving one solve per iteration. End-to-end A/B: surrogate-on was a **10 % regression** (112.4 s vs 101.6 s), exactly reproduced by the cost model at T ≈ 1.03.
+
+Conclusion: the surrogate economics fail the target workload, so the code was **dropped** — it ships in no release; the implementing tip is archived at `archive/frozen-ci-surrogate-2026-09` for problems with hard line searches (frequent rejections), where the model gives ~1.4×+ per extra trial. The 2–4× projection above was wrong for this workload because it ignored the accepted-trial reuse and the near-always-accept line search. The next real lever on the `ci_solve` mass is §2.5 (screening inside the *exact* build), which helps every solve, not just trials.
+
 ### 2.5 P2: integral screening in the CI coefficient evaluation
 
 `evaluate_block`'s `np.fromiter` over 219 900 distinct radial keys (33.8 s) includes integrals whose orbital-pair densities are below any meaningful threshold — virtual shells with ~0 occupation entering CSFs with 1e-6 amplitude weight. Screen the coefficient table by `|c_r · c_s| × max|angular| × density-norm` before radial evaluation; evaluate the survivors. Physics grounding: an integral's contribution to a matrix element is bounded by the product of the CSF amplitudes and the density overlap — a Cauchy–Schwarz screen, exact and safe with a conservative threshold (start 1e-12, tighten by measurement). Expect 2–5× on the coefficient-evaluation row; synergizes with §2.4 (fewer exact CI builds × cheaper builds).
@@ -186,7 +198,7 @@ The 8σ local-window Gaussian deposition prototype measured **13.55×** (96.45 m
 | P0 | §2.2 h0-carry memo | −16 % variational MCDHF | none (bit-identical shown) | **yes, this session** |
 | P0 | §2.3 metric-check cadence | −20 % more | none (bit-identical shown) | **yes, this session** |
 | P0 | §5.1 production thread pinning | measurement validity | none | mechanism exists (conftest) |
-| P1 | §2.4 frozen-CI microiterations | 2–4× optimizer-dominated cases | medium — exact-CI refresh cadence; keep e7f4b68 gate semantics | no |
+| Withdrawn | §2.4 frozen-CI trial surrogate | 112.4 s vs 101.6 s on Fe XVII | Accepted-trial reuse removes the expected advantage | no |
 | P1 | §3.2 Coulomb-tail continuation | 2–10× large-box continuum | low-medium — physics-exact; r_c auto-check | no |
 | P1 | §4.1 threshold-aware spectrum grids | 20–100× continuum share of renders | medium — interpolation vs Wigner cusps | no |
 | P1 | §4.4 local-window deposition | 13.5× rendering | low | prototype measured |

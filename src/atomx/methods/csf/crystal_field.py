@@ -8,11 +8,12 @@ is a ONE-body operator.  In the m-scheme spinor basis its element
         = sum_{k,q} B_kq * <n kappa_a| r^k |n' kappa_b>
           * (-1)^{j_a - m_a} (j_a k j_b; -m_a q m_b) <kappa_a||C^k||kappa_b>
 
-connects (kappa, m) -> (kappa, m - q): q != 0 terms MIX different m of
-the same kappa — this is why the assembler needs the separate m-mixing
-one-body channel (``one_body_m_delta`` in sparse_ci) rather than a
-widening of the (kappa, m) partner classes (the base one-body value is
-m-blind and would be wrongly re-emitted for every m pair).
+connects a bra (kappa_a, m) to a ket (kappa_b, m - q). Odd ranks
+connect opposite parities. Nonzero q mixes magnetic substates. The
+separate one-body channel (``one_body_m_delta`` in sparse_ci) prevents
+repeating the spherical base value for every magnetic substate pair.
+For point charges with radial penetration, use :func:`point_charge_matrix`
+in place of the interior r^k expansion above.
 
 CONVENTION: ``bkq`` values are Wybourne-style crystal-field parameters
 A^q_k expressed in cm^-1 (conversion via ``atomx.constants.HARTREE_CM1``);
@@ -44,7 +45,13 @@ from atomx.angular.recoupling import l_of_kappa
 from atomx.angular.wigner import wigner_3j
 from atomx.constants import HARTREE_CM1
 
-__all__ = ["build_cf_operator", "point_charge_bkq", "rpow_grid"]
+__all__ = [
+    "build_cf_operator",
+    "crystal_field_matrix",
+    "point_charge_bkq",
+    "point_charge_matrix",
+    "rpow_grid",
+]
 
 CM_PER_HARTREE = HARTREE_CM1
 HARTREE_PER_CM = 1.0 / CM_PER_HARTREE
@@ -77,9 +84,31 @@ def rpow_grid(orbitals_dict, bsp_data):
     def rpow(a_key, b_key, k):
         Pa, Qa = grid_of(a_key)
         Pb, Qb = grid_of(b_key)
-        return float(np.sum(w * (Pa * Pb + Qa * Qb) * r ** k))
+        return np.sum(w * (Pa.conj() * Pb + Qa.conj() * Qb) * r ** k).item()
 
     return rpow
+
+
+def _angular(kappa_a, m2a, kappa_b, m2b, k):
+    """<kappa_a m_a| C^k_q |kappa_b m_b>, q fixed by m_a - m_b = q."""
+    q2 = m2a - m2b
+    if q2 % 2:
+        return 0.0
+    # Parity requires l_a + k + l_b even.
+    if (l_of_kappa(kappa_a) + l_of_kappa(kappa_b) + k) % 2:
+        return 0.0
+    # GRASP/FAC reduced element (reduced_cl_j2): the reduced_C_jj
+    # phase differs by (-1)^{j_a+j_b+k} — harmless in the CI's
+    # two-vertex products, WRONG for a one-body operator (G4 gate)
+    red = reduced_cl_j2(twoj(kappa_a), 2 * k, twoj(kappa_b))
+    if red == 0.0:
+        return 0.0
+    tja, tjb = twoj(kappa_a), twoj(kappa_b)
+    t3 = wigner_3j(tja, 2 * k, tjb, -m2a, q2, m2b)
+    if t3 == 0.0:
+        return 0.0
+    phase = -1.0 if ((tja - m2a) // 2) % 2 else 1.0
+    return phase * t3 * red
 
 
 def build_cf_operator(orbitals_dict, bsp_data, Z, ns, bkq, radial=None,
@@ -89,7 +118,7 @@ def build_cf_operator(orbitals_dict, bsp_data, Z, ns, bkq, radial=None,
     Parameters
     ----------
     bkq : dict {(k, q): B_kq in cm^-1}
-        k = 2, 4, 6 for f electrons; q spans -k..k as supplied.  Values
+        Even k = 2, 4, 6 for f-f, odd k = 1, 3, 5 for f-d. Values
         may be complex; Hermiticity requires B_{k,-q} = (-1)^q B_{kq}*.
         UNIT HAZARD: these are RADIAL-FREE A_kq.  Literature Wybourne
         B_kq usually INCLUDE <r^k> (B = A <r^k>) — divide it out before
@@ -107,14 +136,17 @@ def build_cf_operator(orbitals_dict, bsp_data, Z, ns, bkq, radial=None,
     any B is complex) between spinor indices of the shared m-scheme
     spinor layout ((n, kappa, 2m) tuples); consumers adapt it to their
     own index tables via labels.  CI wiring additionally needs a REAL
-    set (float() of complex raises) — complex sites wait on the tesseral
-    conversion follow-up.
+    set. The dense one-electron path supports complex sites directly.
     """
     import warnings
 
     import numpy as np
 
-    for (k, q) in bkq:
+    if hermiticity not in ("off", "warn", "strict"):
+        raise ValueError("hermiticity must be off, warn or strict")
+    for (k, q), value in bkq.items():
+        if not np.isscalar(value) or not np.isfinite(value):
+            raise ValueError("expected finite scalar crystal-field coefficients")
         if abs(q) > k:
             raise ValueError(f"B entry ({k},{q}): |q| > k is invalid")
     if hermiticity != "off":
@@ -151,29 +183,12 @@ def build_cf_operator(orbitals_dict, bsp_data, Z, ns, bkq, radial=None,
     def radial_of(a_key, b_key, k):
         """Symmetrically renormalised <a| r^k |b>."""
         n2a, n2b = norm_of(a_key), norm_of(b_key)
-        return rpow(a_key, b_key, k) / np.sqrt(n2a * n2b)
+        if (not np.isfinite([n2a, n2b]).all() or np.imag(n2a) or np.imag(n2b)
+                or np.real(n2a) <= 0 or np.real(n2b) <= 0):
+            raise ValueError("expected positive finite orbital norms")
+        return rpow(a_key, b_key, k) / np.sqrt(np.real(n2a) * np.real(n2b))
 
-    @lru_cache(maxsize=None)
-    def angular(kappa_a, m2a, kappa_b, m2b, k):
-        """<kappa_a m_a| C^k_q |kappa_b m_b>, q fixed by m_a - m_b = q."""
-        q2 = m2a - m2b
-        if q2 % 2:
-            return 0.0
-        # parity: l_a + k + l_b must be even (same-l for CF in practice)
-        if (l_of_kappa(kappa_a) + l_of_kappa(kappa_b) + k) % 2:
-            return 0.0
-        # GRASP/FAC reduced element (reduced_cl_j2): the reduced_C_jj
-        # phase differs by (-1)^{j_a+j_b+k} — harmless in the CI's
-        # two-vertex products, WRONG for a one-body operator (G4 gate)
-        red = reduced_cl_j2(twoj(kappa_a), 2 * k, twoj(kappa_b))
-        if red == 0.0:
-            return 0.0
-        tja, tjb = twoj(kappa_a), twoj(kappa_b)
-        t3 = wigner_3j(tja, 2 * k, tjb, -m2a, q2, m2b)
-        if t3 == 0.0:
-            return 0.0
-        phase = -1.0 if ((tja - m2a) // 2) % 2 else 1.0
-        return phase * t3 * red
+    angular = lru_cache(maxsize=None)(_angular)
 
     def cf(ia, ib):
         a, b = spinors[ia], spinors[ib]
@@ -201,28 +216,63 @@ def build_cf_operator(orbitals_dict, bsp_data, Z, ns, bkq, radial=None,
 
 def _Y_kq(k, q, theta, phi):
     """Complex spherical harmonic Y_kq (Condon-Shortley), module-level
-    for direct test access.  P_k^q via the power-basis q-th derivative
-    of P_k; the q<0 branch is Y_{k,-q} = (-1)^q conj(Y_{k,q}) — NO
+    for direct test access.  P_k^q via scipy.special.lpmv; the q<0 branch is Y_{k,-q} = (-1)^q conj(Y_{k,q}) — NO
     factorial ratio (the normalisation carries it; keeping both was the
     accidental-cancellation bug the review caught)."""
-    import cmath
     from math import factorial, pi, sqrt
 
     import numpy as np
+    from scipy.special import lpmv
 
     if q < 0:
         return ((-1) ** (-q)) * np.conj(_Y_kq(k, -q, theta, phi))
-    x = np.cos(theta)
-    pk = np.polynomial.legendre.leg2poly(
-        np.polynomial.legendre.Legendre.basis(k).coef)
-    dp = np.polynomial.Polynomial(pk).deriv(q)
-    pkq = ((-1.0) ** q) * (1.0 - x * x) ** (q / 2.0) * float(dp(x))
+    pkq = lpmv(q, k, np.cos(theta))
     norm = sqrt((2 * k + 1) / (4 * pi)
                 * factorial(k - q) / factorial(k + q))
-    return norm * pkq * cmath.exp(1j * q * phi)
+    return norm * pkq * np.exp(1j * q * phi)
 
 
-def point_charge_bkq(charges_coords, r_site, kmax=6, r_inside=None):
+def crystal_field_matrix(cf, spinors):
+    """Assemble the complex Hermitian one-body CF matrix on ``spinors``.
+
+    Parameters
+    ----------
+    cf : callable
+        Operator returned by :func:`build_cf_operator`.
+    spinors : sequence of (n, kappa, m2)
+        Ordered spinor basis labels (twice-m convention). Every requested
+        spinor must exist in ``cf.index``; missing spinors raise ``KeyError``
+        rather than silently returning zero.
+
+    Returns
+    -------
+    ndarray of complex128, shape (len(spinors), len(spinors))
+        One-body crystal-field matrix in Hartree.
+    """
+    import numpy as np
+
+    indices = [cf.index[s] for s in spinors]
+    n = len(indices)
+    if not n or len(set(indices)) != n:
+        raise ValueError("expected nonempty, distinct spinors")
+    mat = np.zeros((n, n), dtype=np.complex128)
+    for i, ia in enumerate(indices):
+        for j, ib in enumerate(indices):
+            mat[i, j] = cf(ia, ib)
+    return _checked_matrix(mat)
+
+
+def _checked_matrix(mat):
+    import numpy as np
+
+    if not np.isfinite(mat).all() or not np.allclose(
+            mat, mat.conj().T, atol=1e-14, rtol=1e-11):
+        raise ValueError("expected a finite Hermitian crystal field")
+    return mat
+
+
+def point_charge_bkq(charges_coords, r_site, kmax=6, r_inside=None, *,
+                     include_odd=False):
     """A^q_k of a point-charge lattice at a site (validation input).
 
     ELECTRON Hamiltonian convention: the crystal-field operator acting
@@ -235,16 +285,23 @@ def point_charge_bkq(charges_coords, r_site, kmax=6, r_inside=None):
 
     charges_coords : list of (q_charge, (x, y, z)) in atomic units;
     r_site : the impurity site position;
+    kmax : int
+        Maximum multipole rank (default 6).
     r_inside : REQUIRED bound on the CF shell radius (bohr).  The
         r^k/R^{k+1} expansion converges only for r < R_min — a charge
         inside the shell silently produces divergent/garbage B, so this
         guard refuses to run without an explicit shell estimate.
+    include_odd : bool, optional
+        When False (default), return only even ranks ``k = 2, 4, ...``
+        (intra-shell crystal field). When True, include odd ranks
+        ``k = 1, 3, 5, ...`` needed for opposite-parity mixing (e.g.
+        ``4f <-> 5d`` in non-centrosymmetric / chiral complexes).
 
     Returns {(k, q): B_kq} with complex values in cm^-1 (the B
     convention of :func:`build_cf_operator`; Hermiticity holds by
     construction for real charges).  Closed-form check (gated in the
     test suite): one axial charge q at distance R gives exactly
-    A_k^0 = -q/R^{k+1} for every even k (because
+    A_k^0 = -q/R^{k+1} for every included k (because
     sqrt(4pi/(2k+1)) Y_k0 = P_k and P_k(1) = 1).
     """
     from math import pi, sqrt
@@ -257,24 +314,139 @@ def point_charge_bkq(charges_coords, r_site, kmax=6, r_inside=None):
             "e.g. ~1 for 4f) is required: the multipole expansion "
             "diverges for charges inside the shell")
 
-    ykq = _Y_kq
+    if not np.isfinite(r_inside) or r_inside < 0:
+        raise ValueError("r_inside must be finite and nonnegative")
+    k_values = range(1, kmax + 1) if include_odd else range(2, kmax + 1, 2)
 
     bkq: Dict[Tuple[int, int], complex] = {}
-    for (qc, (x, y, z)) in charges_coords:
-        dx, dy, dz = x - r_site[0], y - r_site[1], z - r_site[2]
-        R = np.sqrt(dx * dx + dy * dy + dz * dz)
-        if R < 1e-8:
-            continue
+    for qc, (dx, dy, dz) in _ligands(charges_coords, r_site):
+        R = np.hypot(np.hypot(dx, dy), dz)
         if r_inside >= R:
             raise ValueError(
                 f"charge at R={R:.3f} bohr <= r_inside={r_inside}: "
                 "multipole expansion invalid (charge inside the shell)")
         theta = np.arccos(dz / R)
         phi = np.arctan2(dy, dx)
-        for k in range(2, kmax + 1, 2):
+        for k in k_values:
             for q in range(-k, k + 1):
-                val = -(qc * np.conj(ykq(k, q, theta, phi))
+                val = -(qc * np.conj(_Y_kq(k, q, theta, phi))
                         / R ** (k + 1))
                 val = val * sqrt(4 * pi / (2 * k + 1))
                 bkq[(k, q)] = bkq.get((k, q), 0.0) + val
     return {kk: v * CM_PER_HARTREE for kk, v in bkq.items()}
+
+
+def point_charge_matrix(orbitals_dict, bsp_data, spinors, charges_coords,
+                        r_site, *, kmax=6, include_odd=False, order=16,
+                        include_monopole=False):
+    """Electron crystal field (Ha) with both sides of each ligand included.
+
+    Coordinates are in bohr, charges in units of +e. Unlike the *interior*
+    expansion in :func:`point_charge_bkq`, each multipole uses
+    min(r,R)^k / max(r,R)^(k+1). The quadrature splits at native knots and
+    all ligand radii. Real charges only. The default excludes k=0.
+    Set include_monopole to include -sum_i Q_i/max(r,R_i) when not already
+    included in the central field. This term is not a constant across
+    orbitals that extend beyond a ligand. On-site charges are always
+    excluded. No empirical screening.
+
+    The basis consists of distinct (n, kappa, 2m) labels in the given order.
+    Both components of each orbital are normalized together on the same
+    split grid. As for the angular operator, an orthogonal basis is assumed.
+    Include odd ranks for opposite-parity mixing. Increase the Gauss order
+    to check convergence for a given radial box and knot sequence.
+    """
+    import numpy as np
+
+    from atomx.numerics.bspline.evaluate import eval_P, eval_Q
+
+    if not isinstance(order, (int, np.integer)) or order < 2:
+        raise ValueError("Gauss order must be an integer >= 2")
+    if not isinstance(kmax, (int, np.integer)) or kmax < 0 or isinstance(kmax, bool):
+        raise ValueError("kmax must be a nonnegative integer")
+    labels = [tuple(s) for s in spinors]
+    if not labels or len(set(labels)) != len(labels):
+        raise ValueError("expected nonempty, distinct spinors")
+    for n, ka, m in labels:
+        if (not all(isinstance(i, (int, np.integer)) and not isinstance(i, bool)
+                    for i in (n, ka, m))
+                or not ka or n <= l_of_kappa(ka) or m not in _m2_values(twoj(ka))):
+            raise ValueError(f"invalid spinor {(n, ka, m)}")
+    keys = list(dict.fromkeys(s[:2] for s in labels))
+    index = {key: i for i, key in enumerate(keys)}
+    rows = np.array([index[s[:2]] for s in labels])
+    charges, offsets = [], []
+    for charge, offset in _ligands(charges_coords, r_site):
+        charges.append(charge)
+        offsets.append(offset)
+    mat = np.zeros((len(labels), len(labels)), dtype=complex)
+    for key in keys:
+        if key not in orbitals_dict:
+            raise KeyError(key)
+    if not offsets:
+        return mat
+    dx, dy, dz = np.array(offsets).T
+    radii = np.hypot(np.hypot(dx, dy), dz)
+    theta = np.arccos(np.clip(dz / radii, -1., 1.))
+    phi = np.arctan2(dy, dx)
+    t = bsp_data["t"]
+    knots = np.unique(np.r_[t, bsp_data.get("tp", t), radii[radii < t[-1]]])
+    x, w = np.polynomial.legendre.leggauss(order)
+    step = np.diff(knots) / 2
+    r = (knots[:-1, None] + (x + 1) * step[:, None]).ravel()
+    weights = np.outer(step, w).ravel()
+    values = []
+    ns = bsp_data["ns"]
+    for key in keys:
+        p, q = (np.asarray(c) for c in orbitals_dict[key])
+        for c, size in ((p, "nsp"), (q, "nsq")):
+            if (c.ndim != 1 or c.size not in (ns, bsp_data.get(size, ns))
+                    or not np.isfinite(c).all()):
+                raise ValueError(f"invalid B-spline coefficients for {key}")
+        values.append([eval_P(p, bsp_data, r), eval_Q(q, bsp_data, r)])
+    psi = np.asarray(values)
+    norm2 = np.sum(abs(psi)**2 * weights, axis=(1, 2))
+    if not np.isfinite(norm2).all() or np.any(norm2 <= 0):
+        raise ValueError("invalid orbital norm on the split grid")
+    psi = psi / np.sqrt(norm2[:, None, None])
+    density = np.einsum("acr,bcr->abr", psi.conj(), psi) * weights
+    m2 = np.array([s[2] for s in labels])
+    qs = (m2[:, None] - m2) // 2
+    max_rank = min(kmax, max(twoj(ka) for _, ka in keys))
+    for k in range(0 if include_monopole else 1, max_rank + 1):
+        if k % 2 and not include_odd:
+            continue
+        # Accumulate ligand blocks in the smaller orbital-pair space.
+        coeff = np.zeros((len(keys), len(keys), 2*k + 1), dtype=complex)
+        for start in range(0, len(radii), 64):
+            block = slice(start, start + 64)
+            radius = radii[block]
+            large = np.maximum(r[:, None], radius)
+            kernel = (np.minimum(r[:, None], radius) / large)**k / large
+            c_star = np.array([_Y_kq(k, q, theta[block], phi[block]).conj()
+                               for q in range(-k, k + 1)]).T
+            field = -np.sqrt(4*np.pi/(2*k + 1)) * np.array(charges[block])[:, None] * c_star
+            coeff += (density @ kernel) @ field
+        i, j = np.nonzero(abs(qs) <= k)
+        angular = np.fromiter(
+            (_angular(*labels[a][1:], *labels[b][1:], k) for a, b in zip(i, j, strict=True)),
+            dtype=float, count=len(i))
+        mat[i, j] += angular * coeff[rows[i], rows[j], k + qs[i, j]]
+    return _checked_matrix(mat)
+
+
+def _ligands(charges_coords, r_site):
+    """Non-central point charges and displacements in bohr."""
+    import numpy as np
+
+    site = np.asarray(r_site)
+    if site.shape != (3,) or not np.isrealobj(site) or not np.isfinite(site).all():
+        raise ValueError("expected a finite real site vector")
+    for charge, xyz in charges_coords:
+        vec = np.asarray(xyz)
+        if (vec.shape != (3,) or not np.isrealobj(vec) or not np.isfinite(vec).all()
+                or not np.isscalar(charge) or not np.isrealobj(charge)
+                or not np.isfinite(charge)):
+            raise ValueError("expected finite real charges and coordinates")
+        if np.any(vec != site) and charge != 0:
+            yield float(charge), vec.astype(float) - site

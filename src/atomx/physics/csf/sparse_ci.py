@@ -148,6 +148,13 @@ def enumerate_determinants(patterns, orbitals_dict, m2_total: int | None = 0):
     return masks, spinors
 
 
+def _real_m_element(value):
+    """Reject loss of phase before conversion to real CSR or Numba tables."""
+    if not np.isscalar(value) or not np.isfinite(value) or np.imag(value) != 0:
+        raise ValueError("one_body_m_delta requires finite real matrix elements")
+    return float(np.real(value))
+
+
 def assemble_sparse_hamiltonian(
     masks,
     spinors,
@@ -312,13 +319,13 @@ def _assemble_reference(
                 row = index.get(nmask)
                 if row is not None:
                     emit(row, col, sign * h)
-        # one-body m-resolved channel (crystal field): same kappa, any m
+        # one-body m-resolved channel (crystal field): any kappa, any m
         # — m-diagonal elements (q=0) are m-dependent, so neither the
         # m-blind base value nor one_body_delta can carry them
         if one_body_m_delta is not None:
             for c in occ:
                 for a in range(len(spinors)):
-                    h = one_body_m_delta(a, c)
+                    h = _real_m_element(one_body_m_delta(a, c))
                     if h == 0.0:
                         continue
                     if a == c:
@@ -972,7 +979,7 @@ def _assemble_numba(
         for members in k_groups.values():
             for c in members:
                 for a in members:
-                    v = one_body_m_delta(a, c)
+                    v = _real_m_element(one_body_m_delta(a, c))
                     if v != 0.0:
                         h1m[a * nspin + c] = v
     h1m_keys = np.array(sorted(h1m), dtype=np.int64)

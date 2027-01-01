@@ -240,6 +240,72 @@ def doutw(e, eps, ak, nr, iotp_in, isum,
 
 
 @nb.njit(cache=True, nogil=True)
+def _doutw_coulomb_tail(e, eps, ak, r, start, rv, pt, qt):
+    """Continue a positive-energy spinor across one constant-rV interval.
+
+    The seed is a *regularly propagated* knot outside DIR0's origin region.
+    Advance by converged DIR0 series, independent of the requested mesh.
+    Only the continuum (no node counting or norm integral) uses this path.
+    """
+    r0 = r[start]
+    if e <= 0. or r0 <= 1.e-10:
+        raise ValueError("Coulomb continuation requires positive energy and a non-origin seed")
+    if start == len(r)-1:
+        return
+    p0, q0 = pt[start], qt[start]
+    ca, cb = np.empty(60), np.empty(60)
+    j = start+1
+    h = r[j]-r0
+    control = -2
+    # Termination follows written output, never a *proposed* terminal step.
+    # In particular a rejected step to r[-1] must not leave a stale exit flag.
+    while j < len(r):
+        end = r0+h
+        if r[-1]-end < .1*h:
+            end = r[-1]
+        if end <= r0:
+            raise FloatingPointError("Coulomb continuation cannot advance at machine precision")
+        h = end-r0
+        p1, q1, _, _, terms = _dir0_into(
+            e, ak, eps, p0, q0, r0, end, rv, 0., 0., 0., ca, cb)
+        if terms >= 60:
+            h *= .5
+            # Half an ulp can round back to the same rejected endpoint.
+            # Reconstructing h there would otherwise retry forever.
+            if r0+h >= end:
+                raise FloatingPointError("Coulomb continuation cannot reduce the rejected step")
+            control = -4
+            continue
+
+        # DIR0 coefficients use the actual, rounded interval width. Dense
+        # Horner evaluation is valid here because both Frobenius powers vanish.
+        while j < len(r) and r[j] < end:
+            x = (r[j]-r0)/h
+            p, q = ca[terms-1], cb[terms-1]
+            for order in range(terms-2, -1, -1):
+                p, q = p*x+ca[order], q*x+cb[order]
+            pt[j], qt[j] = p, q
+            j += 1
+        if j < len(r) and r[j] == end:
+            pt[j], qt[j] = p1, q1
+            j += 1
+
+        # Renormalize the entire prefix, including the core, as in DOUTW.
+        if abs(p1) > 1.e2:
+            scale = 1./abs(p1)
+            for i in range(j):
+                pt[i] *= scale
+                qt[i] *= scale
+            p1 *= scale
+            q1 *= scale
+        r0, p0, q0 = end, p1, q1
+        control += 1
+        if terms <= 15 and control >= 0:
+            h *= 2.
+            control = 0
+
+
+@nb.njit(cache=True, nogil=True)
 def dinw(e, eps, ak, iotp, isum,
          r, ind, nrt, va, vb, vc, vd,
          pt, qt):

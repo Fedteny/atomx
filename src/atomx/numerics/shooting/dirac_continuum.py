@@ -15,7 +15,8 @@ Approach
    :func:`atomx.numerics.shooting.spline.vint`.
 3. Integrate the radial Dirac equation outward from r → 0 (using
    the existing ``dir0`` short-distance power series for the seed
-   and ``dir_integrate`` per interval) all the way to ``r_max``.
+   and ``dir_integrate`` per spline interval). On VINT's constant-rV
+   interval each accepted DIR0 series can fill multiple output radii.
    Salvat's power-series integrator adapts its substeps to series
    convergence. This initial-value solve requires no eigenvalue search.
 4. Match the integrated (P,Q) pair to regular/irregular Dirac–Coulomb
@@ -51,7 +52,7 @@ import numpy as np
 
 from atomx.constants import C_SQ as _C_SQ  # CODATA-2022 c² (M12)
 from atomx.numerics.shooting.dirac_coulomb import dirac_coulomb_outgoing
-from atomx.numerics.shooting.dirac_integrator import doutw
+from atomx.numerics.shooting.dirac_integrator import _doutw_coulomb_tail, doutw
 from atomx.numerics.shooting.dirac_sampling import (
     sample_dirac_solution,
     validate_output_grid,
@@ -112,24 +113,32 @@ def _prepare_potential(V_func, r_max: float, n_grid: int, Z_residual: float):
 
 
 def _solve_prepared(prep, E_au: float, kappa: int, eps_tol: float,
-                    *, match_phase: bool = True):
+                    *, match_phase: bool = True, wide_tail: bool = True):
     """One partial-wave solve against a prepared potential (thread-safe)."""
     r, n_out, va, vb, vc, vd, ind, rv = prep
+    # The monotone knot map comes from _prepare_potential. Only the final
+    # constant spline interval is eligible, irrespective of Z_residual.
+    tail = int(np.searchsorted(ind, len(va)-1))
+    if tail == n_out or vb[-1] != 0. or vc[-1] != 0. or vd[-1] != 0.:
+        raise RuntimeError('continuum grid does not reach its Coulomb tail')
+    eps_rel = E_au / _C_SQ
+    momentum = math.sqrt(E_au*(2.0+eps_rel))
+    # Cost guard only. Coarse, rapidly oscillating grids already require
+    # adaptive substeps, with few opportunities to share a series.
+    dense = momentum*(r[-1]-r[tail]) < n_out-1-tail
+    core_size = tail+1 if wide_tail and dense and r[tail] > 1.e-10 else n_out
     P = np.zeros(n_out)
     Q = np.zeros(n_out)
     doutw(
-        E_au, eps_tol, float(kappa), 100, n_out, 0,
+        E_au, eps_tol, float(kappa), 100, core_size, 0,
         r, ind, n_out, va, vb, vc, vd, P, Q,
     )
+    if core_size < n_out:
+        _doutw_coulomb_tail(E_au, eps_tol, float(kappa), r, tail, va[-1], P, Q)
 
-    eps_rel = E_au / _C_SQ
-    momentum = math.sqrt(E_au*(2.0+eps_rel))
     small_ratio = math.sqrt(E_au/(E_au+2.0*_C_SQ))
     charge = -float(va[-1])
-    tail = np.flatnonzero(ind == len(va)-1)
-    if not len(tail):
-        raise RuntimeError('continuum grid does not reach its Coulomb tail')
-    checks = sorted({max(int(tail[0]), n_out-max(2, n_out//10)), n_out-1})
+    checks = sorted({max(tail, n_out-max(2, n_out//10)), n_out-1})
     coefficients = []
     for index in checks:
         reference = dirac_coulomb_outgoing(E_au, kappa, charge, float(r[index]))
@@ -162,6 +171,7 @@ def solve_dirac_continuum_shooting(
     Z_residual: float = 0.0,
     match_phase: bool = True,
     interp_grid=None,
+    wide_tail: bool = True,
 ) -> Tuple[np.ndarray, np.ndarray, np.ndarray, float]:
     """Adaptive power-series Dirac continuum at exact energy ``E_au``.
 
@@ -184,6 +194,9 @@ def solve_dirac_continuum_shooting(
     :func:`solve_dirac_continuum_many` for the thread-parallel batch API.
     ``interp_grid`` requests dense power-series output at those radii,
     within the solved interval; the returned grid is then that output grid.
+    ``wide_tail`` permits sharing one converged series across output points
+    on VINT's constant-rV interval if its mean free phase increment is
+    below one radian. False restores interval-wise DOUTW everywhere.
     """
     if not math.isfinite(E_au) or E_au <= 0:
         raise ValueError("solve_dirac_continuum_shooting: E_au must be finite and > 0")
@@ -196,7 +209,7 @@ def solve_dirac_continuum_shooting(
     prep = _prepare_potential(V_func, r_max, n_grid, Z_residual)
     target = None if interp_grid is None else validate_output_grid(interp_grid, prep[0])
     r, P, Q, delta = _solve_prepared(
-        prep, E_au, int(kappa), eps_tol, match_phase=match_phase)
+        prep, E_au, int(kappa), eps_tol, match_phase=match_phase, wide_tail=wide_tail)
     if target is not None:
         _, _, va, vb, vc, vd, ind, _ = prep
         P, Q = sample_dirac_solution(target, r, P, Q, ind, va, vb, vc, vd,
@@ -214,11 +227,11 @@ class DiracContinuumBatch:
     """
 
     def __init__(self, V_func, *, r_max=50., n_grid=1000, eps_tol=1e-10,
-                 Z_residual=0., workers=None, interp_grid=None):
+                 Z_residual=0., workers=None, interp_grid=None, wide_tail=True):
         self._potential = V_func
         self._controls = dict(r_max=r_max, n_grid=n_grid, eps_tol=eps_tol,
                               Z_residual=Z_residual, workers=workers,
-                              interp_grid=interp_grid)
+                              interp_grid=interp_grid, wide_tail=wide_tail)
         self._executor = None
         self._workers = None
         self._closed = False
@@ -266,6 +279,7 @@ def solve_dirac_continuum_many(
     Z_residual: float = 0.0,
     workers: int | None = None,
     interp_grid=None,
+    wide_tail: bool = True,
     _batch=None,
 ):
     """Batch of partial-wave solves ``requests = [(kappa, E_au), ...]``.
@@ -277,6 +291,7 @@ def solve_dirac_continuum_many(
     ``interp_grid`` is given, the waves are evaluated there using the same
     Dirac power series as the propagator (nogil). The returned grid matches
     the wave arrays. Extrapolation outside the solved box is rejected.
+    ``wide_tail`` has the same meaning as in the scalar solver.
     A failed wave raises with its energy/kappa and original exception;
     failure is not represented by a missing or zero partial-wave amplitude.
     """
@@ -304,7 +319,7 @@ def solve_dirac_continuum_many(
         kappa, E = req
         try:
             _r, P, Q, _d = _solve_prepared(
-                prep, E, kappa, eps_tol, match_phase=False)
+                prep, E, kappa, eps_tol, match_phase=False, wide_tail=wide_tail)
             if target is not None:
                 _, _, va, vb, vc, vd, ind, _ = prep
                 return req, sample_dirac_solution(target, r, P, Q, ind, va, vb, vc, vd,

@@ -1,6 +1,27 @@
 # Crystal-Field Track Spec (opened 2026-10-01)
 
-## Status
+## Current one-body interface
+
+For opposite-parity mixing, request `include_odd=True` (4f–5d ranks 1, 3 and 5).
+The default retains the earlier even ranks. With B-spline orbitals extending
+across ligand radii use `point_charge_matrix(orbs, bsp, spinors, charges, site,
+include_odd=True)`. This directly integrates both sides of each charge in
+bohr and returns a complex Hermitian matrix in Hartree in the requested
+spinor order. The spherical term is excluded by default. Set
+`include_monopole=True` only if the same spherical potential is absent
+from the central model. A charge on the site is excluded in either case.
+The radial-free interior expansion below requires the full orbital support
+inside the nearest ligand. Its rank coefficients cannot encode penetration.
+
+For supplied Wybourne coefficients, `crystal_field_matrix(cf, spinors)`
+looks up each distinct label in the operator. The real sparse CI channel
+supports cross-kappa elements and rejects imaginary values before casting.
+Retain both parities and all coupled magnetic substates when constructing
+the space. Use the dense complex matrix for [single-electron chiroptics](branch_physics/chiroptical.md).
+See [analytic radial and CI checks](../tests/test_point_charge_matrix.py) and
+[Ce observables and experimental limits](branch_physics/ce.md).
+
+## Historical initial gates
 
 First gated increment GREEN (20/20 `tests/test_crystal_field.py`):
 operator module complete, assembler m-resolved channel wired
@@ -30,8 +51,8 @@ V_CF = Σ_{k,q} B^q_k · r^k · C^q_k(r̂),  C^q_k = √(4π/(2k+1)) Y_{kq}
 The CF q≠0 terms MIX m within a kappa; q=0 terms are m-diagonal but
 m-DEPENDENT.  Neither the base one-body value (m-blind, keyed
 (n,κ)) nor `one_body_delta` (m-blind dict) can carry them.  The new
-channel: callable (ia, ic) over spinor indices, same-kappa partner
-groups INCLUDING a == c (diagonal additions), emitted as a separate
+channel: callable (ia, ic) over spinor indices, all spinor partners
+INCLUDING a == c (diagonal additions), emitted as a separate
 pass in `_assemble_reference` and as phase-1a' tables + a second
 one-body walk in both numba kernels.  Empty tables → zero cost when
 unused.
