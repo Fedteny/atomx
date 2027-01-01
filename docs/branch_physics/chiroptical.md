@@ -2,9 +2,22 @@
 
 [手性跃迁模块](../../src/atomx/properties/transitions/chiroptical.py) 处理单活性电子在复数 jj 基中的各磁子态。输入为同一径向工作区的实正交归一轨道、按 `(n, κ, 2m)` 排列的基、Hartree 能量和按列排列的正交归一本征矢。调用方负责保证轨道的正交归一、基序、相位和 Hamiltonian 身份一致。不同的芯层优化、截断价空间和实验样品不能视作同一物理体系。
 
+## 原始贡献与后续修正
+
+[Ryan Zhao（@Fedteny）](https://github.com/Fedteny) 在
+[PR #105](https://github.com/zezhong-zhang/atomx/pull/105) 的
+[原始提交 7c021c44](https://github.com/zezhong-zhang/atomx/commit/7c021c44c6a8979ae6ef3680991bca575ec9b3b4)
+中实现了奇数阶点电荷晶场、复数晶场矩阵和相对论 E1/M1 手性跃迁，
+包括旋光强度、辐射寿命、CD/CPL 合成，以及 G8–G10 和 C1–C6 物理检验。
+
+[后续集成 b881ab3c](https://github.com/zezhong-zhang/atomx/commit/b881ab3cca839a75355df43419047298cf6ffe51)
+在这套实现上补充配体内外分段积分、逐线有符号频率、与筛线独立的布居和绝对谱权重，
+并扩展到 C7–C12。复用原分支算例时，速度规改用下面的逐线接口，发射显式指定初态。
+[Ce 实验对照与尚未通过的目标](ce.md)记录了集成后模型的适用范围。
+
 ## 从晶场到有符号振幅
 
-[点电荷算符](../../src/atomx/methods/csf/crystal_field.py) 的 `point_charge_matrix(..., include_odd=True)` 允许相反宇称混合。它对每个配体的内外区域分别积分，排除球对称项。仅在整个电子分布都位于电荷半径以内时，才能直接外推内部展开。晶场和跃迁共同使用 FAC 符号约定的 `reduced_cl_j2`。对所有径向节点之外的单位正电荷，一级势满足
+[点电荷算符](../../src/atomx/methods/csf/crystal_field.py) 的 `point_charge_matrix(..., include_odd=True)` 允许相反宇称混合。它对每个配体的内外区域分别积分，默认排除球对称项。仅在整个电子分布都位于电荷半径以内时，才能直接外推内部展开。晶场和跃迁共同使用 FAC 符号约定的 `reduced_cl_j2`。对所有径向节点之外的单位正电荷，一级势满足
 \(R^2 V_1=\hat{\mathbf R}\cdot\boldsymbol{\mu}\)，其中电子的 \(\boldsymbol{\mu}=-\mathbf r\)。倾斜电荷同时检测三个笛卡尔分量及虚部的符号。
 
 - 长波极限用 `dipole_matrices_jj(orbitals, bsp, spinors)` 生成厄米 E1、M1 矩阵，交给 `compute_chiroptical_transitions`。M1 已含小分量造成的抑制，其单位与 E1 同为 \(e a_0\)。
