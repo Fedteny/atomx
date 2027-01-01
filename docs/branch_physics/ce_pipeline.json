@@ -1,0 +1,707 @@
+{
+  "source": {
+    "sha256": {
+      "docs/branch_physics/ce.py": "49a2457af90fc8406fbc63255c448a998abc6612dab17440c72d4e7c95ad60e5",
+      "docs/branch_physics/ce_lines.json": "e481c40679d659e95112864f4008bac4c4bc4f1b61088e690fab115e6c09f8df",
+      "src/atomx/constants.py": "85e55d5b2f87ac120faf68c66a9e5f945548f35629f8b235a99fc1ae2015ac9d",
+      "src/atomx/methods/dirac_fock.py": "7f8ae129a4367913e94a4fe7001376797395aa927ec5d5a82d06f45e1f222c75",
+      "src/atomx/numerics/bspline/evaluate.py": "233d9a2fd7bb466cf4ca4bd589ed3b90e828451f90500bd562d14f16c6b9c059",
+      "src/atomx/methods/csf/crystal_field.py": "f9788a613a0a8abf2968acedbefc12704419fc0cf960d37b7dd5cfe8a726df13",
+      "src/atomx/properties/transitions/chiroptical.py": "dff5e057a30435f9c44b5c56010472307041274ca0a25865310a30eca31d29bd",
+      "src/atomx/properties/transitions/multipole.py": "261c16fd6f607c1dbfe6047a5950a32f45e8b7ab9aff5b98a41c0eefd4059609",
+      "docs/branch_physics/ce_ion.py": "0bd1e6ff627a2c277405898f4f6e83fa6802053e0c60ce450cf2f219adf0ffc4",
+      "src/atomx/methods/closed_core_gw.py": "61a6431a18c08788236b58253126e00a8a69de49700c0620b488b6dc5f791c07",
+      "src/atomx/methods/mbpt.py": "1bfd2e9a9c5ef20edb6b9b96047de498af52e39e631363cb801edcd142be040c",
+      "src/atomx/methods/mbpt_transitions.py": "e01dd4bcada85838fb1efbf77c44e8a77b212c768f9c2e78f97ca18daf898845",
+      "src/atomx/methods/rpa.py": "4a4c3bbfba32b995018aaec2df6922d14d095655c43202bfa80884a43b418c05",
+      "src/atomx/numerics/bspline/convol.py": "ea4a2eb6d8c8422d8e88ddb1b06a9573b18a1da1384c4522f8af6bb7fed050d6",
+      "src/atomx/angular/coefficients.py": "0299bc96e53ddf7f529dae4aeab8caaaaf48687abd02dd9a7ee01e997ee57710",
+      "docs/branch_physics/ce_yag.py": "8f77bf3492dfdb784ae71ef8a80474aacadc9fbc69c9a3a5f99b90407393473f",
+      "src/atomx/properties/transitions/la_radial.py": "221989df0b8045402357866ea39e13f5c3ea6f5ffa73fd98628723e6322494e0",
+      "docs/branch_physics/transfer.py": "afe7a230e4d4ae4cfd48298f16acf143f3e29231e44189f46526b1ba85bc3ad7",
+      "docs/branch_physics/penetration.py": "6d3c927bf9443d7a7b1f069d0ed8c009b05668cb7a1f0f6d359d125623f68f91",
+      "scripts/experimental_sources/ce_n2.py": "5de5e40a2d6529ca98af83fb96b763496a5f3a39ea0d4ad119cd7e7574d1d02e",
+      "src/atomx/reference_data/spectra.py": "d5c72f7d742d671769ea3540aaf5c1965129e5e6517c05c068b1883ba9c9b509",
+      "docs/branch_physics/yag_transfer.json": "5fd201cc979fe0bb73a1586ae8d269f54a6491bebf0a2f9cb752b29253742971",
+      "data/experimental_spectra/catalog.json": "7d76226e318f561cff3a87c6830752fdd4bf023b092f40dc50e828db6fa94b60",
+      "data/experimental_spectra/points.npz": "c74ba1027916529d4b422fb115f3c0c4005995b222bcb9198e614bb36dfe4eaa",
+      "docs/branch_physics/ce_environment.py": "a441c7e3e02efe1a6b4dd04ef0c393811099a98efdfa0acaf371097b4b9f2e3c",
+      "docs/branch_physics/ce_project.py": "39a59555c29d1d2e140bb074607503ac8fffc8a3d56ad93c1c7e75228c532fff",
+      "docs/branch_physics/ce_host.py": "6d55f8ab648b0a5ef0e10f89def2479eeeabb1bc3184da7ca7a329b1af5bf875",
+      "docs/branch_physics/ce_bath.py": "2dc993afb7796bdfd30a0ce7fc0d61e80db278f0bb8450a39f2d4afb503bbac0",
+      "docs/branch_physics/ce_response.py": "148a6d6b82fe0fe90304d5c0423639b0f03b41ab9c3b2998b0929834d82120e1",
+      "docs/branch_physics/ce_dynamic.py": "be0e34af13fbb678ebc8b133f7b081519db30083d9f500454aec3000c5878113",
+      "docs/branch_physics/ce_pipeline.py": "f7f7038d8e5243fc4bf76405ba9b5701c798af1df1d30cdade554a8af51439d6"
+    },
+    "baseline": "cf0f7d9eac95de199f700047cbd4d49eb8373c3e",
+    "cpu": "AMD Ryzen 9 9950X3D 16-Core Processor",
+    "python": "3.10.21",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "affinity": [
+      18,
+      19
+    ],
+    "threads": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMBA_NUM_THREADS": "1"
+    },
+    "geometry": {
+      "doi": "10.1021/cm401598n",
+      "table": 2,
+      "temperature_K": 295,
+      "specimen": "Y2.91Ce0.09Al5O12",
+      "shells_A": [
+        [
+          "O",
+          4,
+          2.4
+        ],
+        [
+          "O",
+          4,
+          2.5
+        ],
+        [
+          "Al",
+          2,
+          3.05
+        ],
+        [
+          "Al",
+          4,
+          3.41
+        ],
+        [
+          "Al",
+          4,
+          3.71
+        ],
+        [
+          "Y",
+          4,
+          3.71
+        ]
+      ]
+    },
+    "boundary_sha256": "e56b25dc9bb83433f374f5b3f1924e4998ec769754f8e03a669210dcbd63403d",
+    "reference_sha256": "c7a345faacee0cc0dd106bf89c30b3d6df820e65744843ce3d5a18ca609f1142"
+  },
+  "timings": [
+    {
+      "key": "svp",
+      "serial_match": true,
+      "historical_match": true,
+      "max_band_delta_from_series_cm1": 0.0,
+      "method": "S",
+      "wall_s": 16.513600336038508,
+      "cpu_s": 16.51,
+      "load": [
+        1.6337890625,
+        2.0537109375
+      ],
+      "rss_before_MB": 173.019136,
+      "rss_after_MB": 774.602752,
+      "parent_peak_KiB": 1040880,
+      "children_peak_KiB": 157992
+    },
+    {
+      "key": "svp",
+      "serial_match": true,
+      "historical_match": true,
+      "max_band_delta_from_series_cm1": 0.0,
+      "method": "P",
+      "wall_s": 10.793088926933706,
+      "cpu_s": 16.979999999999997,
+      "load": [
+        2.0537109375,
+        2.119140625
+      ],
+      "rss_before_MB": 774.606848,
+      "rss_after_MB": 775.622656,
+      "parent_peak_KiB": 1042784,
+      "children_peak_KiB": 1040880
+    },
+    {
+      "key": "svp",
+      "serial_match": true,
+      "historical_match": true,
+      "max_band_delta_from_series_cm1": 0.0,
+      "method": "P",
+      "wall_s": 10.463428549002856,
+      "cpu_s": 16.589999999999996,
+      "load": [
+        2.119140625,
+        2.32861328125
+      ],
+      "rss_before_MB": 775.622656,
+      "rss_after_MB": 775.876608,
+      "parent_peak_KiB": 1042964,
+      "children_peak_KiB": 1042784
+    },
+    {
+      "key": "svp",
+      "serial_match": true,
+      "historical_match": true,
+      "max_band_delta_from_series_cm1": 0.0,
+      "method": "S",
+      "wall_s": 15.329181617009453,
+      "cpu_s": 15.330000000000013,
+      "load": [
+        2.32861328125,
+        2.302734375
+      ],
+      "rss_before_MB": 775.876608,
+      "rss_after_MB": 776.065024,
+      "parent_peak_KiB": 1043136,
+      "children_peak_KiB": 1042784
+    },
+    {
+      "key": "svp",
+      "serial_match": true,
+      "historical_match": true,
+      "max_band_delta_from_series_cm1": 0.0,
+      "method": "S",
+      "wall_s": 15.075788597110659,
+      "cpu_s": 15.070000000000007,
+      "load": [
+        2.302734375,
+        2.3837890625
+      ],
+      "rss_before_MB": 776.065024,
+      "rss_after_MB": 776.118272,
+      "parent_peak_KiB": 1043192,
+      "children_peak_KiB": 1042784
+    },
+    {
+      "key": "svp",
+      "serial_match": true,
+      "historical_match": true,
+      "max_band_delta_from_series_cm1": 0.0,
+      "method": "P",
+      "wall_s": 10.26374775392469,
+      "cpu_s": 16.279999999999973,
+      "load": [
+        2.3837890625,
+        2.55908203125
+      ],
+      "rss_before_MB": 776.118272,
+      "rss_after_MB": 776.134656,
+      "parent_peak_KiB": 1043216,
+      "children_peak_KiB": 1043192
+    },
+    {
+      "key": "fine_ion",
+      "serial_match": true,
+      "historical_match": false,
+      "max_band_delta_from_series_cm1": 1.6952981241047382e-08,
+      "method": "S",
+      "wall_s": 33.64196280401666,
+      "cpu_s": 33.63000000000001,
+      "load": [
+        2.55908203125,
+        2.39111328125
+      ],
+      "rss_before_MB": 776.134656,
+      "rss_after_MB": 776.388608,
+      "parent_peak_KiB": 1043216,
+      "children_peak_KiB": 2727420
+    },
+    {
+      "key": "fine_ion",
+      "serial_match": true,
+      "historical_match": false,
+      "max_band_delta_from_series_cm1": 1.6952981241047382e-08,
+      "method": "P",
+      "wall_s": 24.700394638930447,
+      "cpu_s": 33.94999999999999,
+      "load": [
+        2.39111328125,
+        2.7109375
+      ],
+      "rss_before_MB": 776.388608,
+      "rss_after_MB": 776.462336,
+      "parent_peak_KiB": 1043216,
+      "children_peak_KiB": 2727548
+    }
+  ],
+  "isolated_controls": {
+    "fine_ion": {
+      "projection": {
+        "gas_4f_Ha": -1.2080235987427042,
+        "gas_5d_Ha": -1.069693545062963,
+        "min_retained_norm2": 0.6462488188231206,
+        "metric_residual": 2.7373500364077674e-14,
+        "partition_residual_Ha": 4.440892098500626e-16,
+        "overlaps": [
+          0.9997885082165138,
+          -0.9997165788870409,
+          0.9931111784406161,
+          -0.9935947534086358
+        ]
+      },
+      "hybridization": {
+        "invariant_residual_Ha": 1.9727117759418952e-08,
+        "virtual_indices": [
+          5,
+          6,
+          2,
+          3,
+          4,
+          1,
+          0,
+          11,
+          9,
+          7,
+          12,
+          10
+        ],
+        "weights": [
+          0.9930696319311916,
+          0.9906450597669452,
+          0.9884218757396028,
+          0.9880707452964866,
+          0.98413348728501,
+          0.9840542369242291,
+          0.981261695473469,
+          0.9732060764760789,
+          0.9625093331072714,
+          0.9605464195420943,
+          0.9362575722353099,
+          0.7686391463023023
+        ],
+        "largest_discarded_weight": 0.21289882466194865,
+        "min_overlap2": 0.7678171147628563
+      },
+      "response": {
+        "gas": {
+          "dyson_scaled_residual": 1.8369611876776953e-16,
+          "model": "static direct RPA on DF-RHF, all retained particle-hole pairs",
+          "n_occ": 13,
+          "n_vir": 48,
+          "n_aux": 200,
+          "n_bath": 0,
+          "n_active": 12,
+          "gap_min_Ha": 1.2393347311489555
+        },
+        "cluster": {
+          "schur_min": 0.9308651307601321,
+          "dyson_scaled_residual": 4.781590264396422e-16,
+          "model": "static direct RPA on DF-RHF, all retained particle-hole pairs",
+          "n_occ": 53,
+          "n_vir": 120,
+          "n_aux": 592,
+          "n_bath": 480,
+          "n_active": 12,
+          "gap_min_Ha": 0.5724557780445199
+        }
+      },
+      "increments_cm1": {
+        "electrostatic": {
+          "f": 299097.3811063757,
+          "d": 268246.37988460175,
+          "difference": -30851.00122177397,
+          "mixing": 424.7271360089779
+        },
+        "exchange": {
+          "f": -4402.488775028147,
+          "d": -34710.25518033431,
+          "difference": -30307.76640530616,
+          "mixing": 8088.978967088709
+        },
+        "pauli": {
+          "f": 3510.928554149878,
+          "d": 56464.85793404758,
+          "difference": 52953.9293798977,
+          "mixing": 13206.203605512192
+        },
+        "hybridization": {
+          "f": -994.8903295200946,
+          "d": -4773.620907287445,
+          "difference": -3778.730577767351,
+          "mixing": 1184.9599518349198
+        },
+        "coh": {
+          "f": -25375.195211143753,
+          "d": -25879.231000799038,
+          "difference": -504.03578965528504,
+          "mixing": 2465.5732313197273
+        },
+        "delta_sex": {
+          "f": 664.4190855965761,
+          "d": 8916.975816882034,
+          "difference": 8252.556731285458,
+          "mixing": 2840.903854329792
+        },
+        "restricted_coh": {
+          "f": -22688.115485967097,
+          "d": -13372.113753533025,
+          "difference": 9316.001732434072,
+          "mixing": 1425.3770260433607
+        },
+        "outer": {
+          "f": -8333.678268606294,
+          "d": -9853.695243601323,
+          "difference": -1520.0169749950292,
+          "mixing": 367.8710029986133
+        }
+      },
+      "sensitivity_only": {},
+      "routes": {
+        "projected": {
+          "bands_cm1": [
+            27108.243058109412,
+            32364.160245285595,
+            50345.89336749302,
+            51950.10141004068,
+            55489.56793396987
+          ],
+          "min_d_weight": 0.9926782882592511,
+          "oscillator_strength": [
+            0.015487264080255903,
+            0.0035026412170639084,
+            0.003800860476660683,
+            0.013847094430855404,
+            0.014805092386588021
+          ],
+          "yag-xu-2007": {
+            "observed_cm1": [
+              21739.130434782608,
+              29411.764705882353
+            ],
+            "relative": [
+              0.24697918067303304,
+              0.1003814483397103
+            ],
+            "error_cm1": [
+              5369.112623326804,
+              2952.395539403242
+            ],
+            "spacing_error_cm1": -2416.7170839235623
+          },
+          "yag-assylbayev-2025": {
+            "observed_cm1": [
+              21776.96863084287,
+              29439.23537132462
+            ],
+            "relative": [
+              0.2448125135155781,
+              0.09935464821243323
+            ],
+            "error_cm1": [
+              5331.27442726654,
+              2924.9248739609757
+            ],
+            "spacing_error_cm1": -2406.3495533055648
+          }
+        },
+        "mean_field": {
+          "bands_cm1": [
+            22597.086385651783,
+            28254.731381452657,
+            46210.00212471345,
+            50055.36022277278,
+            52791.57059983264
+          ],
+          "min_d_weight": 0.9867309496010699,
+          "oscillator_strength": [
+            0.025948320555377852,
+            0.004622819542884709,
+            0.0034679679199159934,
+            0.012170827962329978,
+            0.015603929275273641
+          ],
+          "yag-xu-2007": {
+            "observed_cm1": [
+              21739.130434782608,
+              29411.764705882353
+            ],
+            "relative": [
+              0.03946597373998206,
+              -0.03933913303060965
+            ],
+            "error_cm1": [
+              857.9559508691746,
+              -1157.0333244296962
+            ],
+            "spacing_error_cm1": -2014.9892752988708
+          },
+          "yag-assylbayev-2025": {
+            "observed_cm1": [
+              21776.96863084287,
+              29439.23537132462
+            ],
+            "relative": [
+              0.03765986757437734,
+              -0.040235555541151435
+            ],
+            "error_cm1": [
+              820.1177548089108,
+              -1184.5039898719624
+            ],
+            "spacing_error_cm1": -2004.6217446808732
+          }
+        },
+        "restricted": {
+          "bands_cm1": [
+            31183.434586944517,
+            36793.80081154794,
+            57407.092032245404,
+            58496.896775251305,
+            61132.8821169338
+          ],
+          "min_d_weight": 0.9918301392819792,
+          "oscillator_strength": [
+            0.025281886991470714,
+            0.013278115888640156,
+            0.006200666096193633,
+            0.019720759059237956,
+            0.012628457198441903
+          ],
+          "yag-xu-2007": {
+            "observed_cm1": [
+              21739.130434782608,
+              29411.764705882353
+            ],
+            "relative": [
+              0.4344379909994478,
+              0.25098922759263
+            ],
+            "error_cm1": [
+              9444.304152161909,
+              7382.036105665586
+            ],
+            "spacing_error_cm1": -2062.268046496323
+          },
+          "yag-assylbayev-2025": {
+            "observed_cm1": [
+              21776.96863084287,
+              29439.23537132462
+            ],
+            "relative": [
+              0.4319456080209072,
+              0.2498218906659191
+            ],
+            "error_cm1": [
+              9406.465956101645,
+              7354.5654402233195
+            ],
+            "spacing_error_cm1": -2051.9005158783257
+          }
+        },
+        "cohsex": {
+          "bands_cm1": [
+            29828.491836857767,
+            35697.70413563445,
+            54568.4318273808,
+            57734.23177006548,
+            60763.15226318923
+          ],
+          "min_d_weight": 0.9891830916187748,
+          "oscillator_strength": [
+            0.03264376478168054,
+            0.006749917678158815,
+            0.005123976594836505,
+            0.015187658727269385,
+            0.01573771051358808
+          ],
+          "yag-xu-2007": {
+            "observed_cm1": [
+              21739.130434782608,
+              29411.764705882353
+            ],
+            "relative": [
+              0.3721106244954573,
+              0.21372194061157135
+            ],
+            "error_cm1": [
+              8089.361402075159,
+              6285.939429752096
+            ],
+            "spacing_error_cm1": -1803.4219723230635
+          },
+          "yag-assylbayev-2025": {
+            "observed_cm1": [
+              21776.96863084287,
+              29439.23537132462
+            ],
+            "relative": [
+              0.36972653735706196,
+              0.21258937894854135
+            ],
+            "error_cm1": [
+              8051.523206014896,
+              6258.46876430983
+            ],
+            "spacing_error_cm1": -1793.054441705066
+          }
+        },
+        "outer": {
+          "bands_cm1": [
+            21097.613207401795,
+            26862.698375817923,
+            43363.20412968723,
+            49307.72898341827,
+            51902.54709641592
+          ],
+          "min_d_weight": 0.9846860045167278,
+          "oscillator_strength": [
+            0.025173659065255344,
+            0.003869050690491664,
+            0.0024128449257040585,
+            0.012618173124888554,
+            0.015315586759456816
+          ],
+          "yag-xu-2007": {
+            "observed_cm1": [
+              21739.130434782608,
+              29411.764705882353
+            ],
+            "relative": [
+              -0.029509792459517348,
+              -0.08666825522219057
+            ],
+            "error_cm1": [
+              -641.517227380813,
+              -2549.06633006443
+            ],
+            "spacing_error_cm1": -1907.549102683617
+          },
+          "yag-assylbayev-2025": {
+            "observed_cm1": [
+              21776.96863084287,
+              29439.23537132462
+            ],
+            "relative": [
+              -0.031196050972810863,
+              -0.08752051345791334
+            ],
+            "error_cm1": [
+              -679.3554234410767,
+              -2576.5369955066963
+            ],
+            "spacing_error_cm1": -1897.1815720656195
+          }
+        }
+      },
+      "ion_parameters": [
+        100,
+        20,
+        3200.0
+      ],
+      "gas_reference": "CeV:Xe:point:DC:ns=100:ks=9:50e89bbe6407745ab3d814c2e6bcefc637444ba65619876a2023f7b4ed15456d",
+      "lines": {
+        "0-2": {
+          "measured_nm": 201.059,
+          "theory_cm1": 49603.2570329162,
+          "error_cm1": -133.3874346281591,
+          "relative": -0.0026818744218902735
+        },
+        "0-3": {
+          "measured_nm": 191.475,
+          "theory_cm1": 52171.581556488905,
+          "error_cm1": -54.55762617201981,
+          "relative": -0.0010446421471287382
+        },
+        "1-3": {
+          "measured_nm": 200.107,
+          "theory_cm1": 49784.965051469575,
+          "error_cm1": -188.299252128003,
+          "relative": -0.003767999844557779
+        }
+      },
+      "environment": {
+        "pyscf": "2.14.0",
+        "Ce_basis_ecp": "stuttgart rsc",
+        "O_basis": "def2-svp",
+        "JK_aux": "weigend",
+        "ewald_settings": [
+          0.255,
+          35.0,
+          5.5
+        ],
+        "real_sites": 2477,
+        "reciprocal_pairs": 2192,
+        "site_potential_Ha": [
+          2.380967039213546,
+          2.3495270293477493,
+          2.3495270293477497,
+          2.34952702934775,
+          2.3495270293477493,
+          2.349705059912789,
+          2.349705059912788,
+          2.3497050599127887,
+          2.34970505991279
+        ],
+        "boundary": true,
+        "site_correction": true,
+        "boundary_sha256": "891fc828d2d797315651c758795d06955fd010b85e92aab86b2d739b90ef1de3",
+        "gas": {
+          "nao": 61,
+          "naux": 200,
+          "basis_sha256": "635e3a3f1a5fcb3ab5320cb10f8087b155174efac98c548ac3badd96285239d9",
+          "electrons": 26,
+          "cycles": 7,
+          "energy_Ha": -470.83049571862216,
+          "gradient_Ha": 8.569973815328044e-09,
+          "gap_Ha": 1.2393347311489555,
+          "mulliken_charges": [
+            3.9999999999999822
+          ]
+        },
+        "cluster": {
+          "nao": 173,
+          "naux": 592,
+          "basis_sha256": "d7088c6f28fd164ca647f7e379ddb9d7dfb813a452918f2841a816cb9a26cc59",
+          "electrons": 106,
+          "cycles": 14,
+          "energy_Ha": -1087.3933487520662,
+          "gradient_Ha": 2.6348847477123112e-08,
+          "gap_Ha": 0.5725532272318892,
+          "mulliken_charges": [
+            1.932283181026417,
+            -1.6831434546378876,
+            -1.6831434546377206,
+            -1.6831434546382198,
+            -1.6831434546381558,
+            -1.799927340619126,
+            -1.7999273406185967,
+            -1.7999273406178258,
+            -1.7999273406188774
+          ]
+        },
+        "outer_cores": {
+          "Al": "stuttgart rlc",
+          "Y": "crenbs"
+        },
+        "structure": "EXAFS",
+        "bath": {
+          "radius_cell": 0.75,
+          "oxygen_count": 160,
+          "alpha_bohr3": 12.550537024283882,
+          "max_dipole_au": 0.15809497491638977,
+          "cycles": 10,
+          "energy_Ha": -1087.4279336287914,
+          "polarization_Ha": -0.034665495873001106,
+          "gradient_Ha": 3.388137294960417e-08,
+          "dipole_residual": 3.1606057503390745e-17,
+          "energy_check_Ha": 1.5916157281026244e-12,
+          "mulliken_charges": [
+            1.9263391979670281,
+            -1.680102348272701,
+            -1.6801023482725803,
+            -1.6801023482730937,
+            -1.6801023482731026,
+            -1.8014824512191865,
+            -1.8014824512190533,
+            -1.8014824512183036,
+            -1.8014824512190089
+          ]
+        }
+      }
+    }
+  },
+  "load_ok": true
+}
