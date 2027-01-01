@@ -47,6 +47,12 @@ v1 共有 353 条记录，指向 86 个不同的数据或附件链接。其中 2
 
 [导入器](../../scripts/experimental_sources/ce_efg.py)在新路径执行 `python -m scripts.experimental_sources.ce_efg efg.sqlite`，再用 `python -m scripts.experimental_spectra --db efg.sqlite verify` 核对。冻结 v1 加上上述 Mg 系列三条和 EFG 两条，共 358 条目录、332 条有数值、121,721 点。默认 v1 构建保持不变。参见[逐样品复核](../branch_physics/ce_mg.md)。
 
+### Ce 单掺液相外延膜补充
+
+[Gorbenko 等 2023 年论文](https://www.mdpi.com/1996-1944/16/5/1869)表 1 的样品 1 为 YAG 衬底上的液相外延单晶膜。4.1 节图 3 曲线 1 的两个室温吸收极大值是 458.5 和 340 nm。[转录](../branch_physics/ce_film.json)保留同一试样标识、成分、出处和许可。两条位置合计一组外部回顾性迁移检查。未录入 Mg/Si 共掺曲线的紫外宽峰，未推定其起始点。
+
+[导入器](../../scripts/experimental_sources/ce_film.py)在新路径执行 `python -m scripts.experimental_sources.ce_film film.sqlite`，再以 `python -m scripts.experimental_spectra --db film.sqlite verify` 复核。冻结 v1 加上 Mg、EFG 和薄膜三组补充共 360 条，334 条有数值，121,723 点。默认构建未变。[逐样品检验](../branch_physics/ce_screen.md)保留共用结构假设及各样品误差。
+
 ### Ce IV、Ce:YAG 和 N₂
 
 [来源导入器](../../scripts/experimental_sources/ce_n2.py) 增加 13 条、871 个点或位置。旧 340 条目录与数值指纹保持原样。

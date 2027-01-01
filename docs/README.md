@@ -12,6 +12,7 @@ bind claims to their original source and inputs.
 - [Atomic states and optimization](ATOMIC_STATE_DESIGN.md): current selectors, common-orbital objectives, explicit basis tracking and remaining proposals.
 - [XFEL design and evidence](XFEL_GAP_ANALYSIS.md): rate/coherent workflows, model boundaries and dated measurements.
 - [XFEL core modalities, SOTA, challenges and agent path](XFEL_CORE_MODALITIES_SOTA_AND_AGENT_PATH.md): 核心模态 / SOTA 代码全景 / 前沿挑战分级 / agentic-science 工作流与实验一致化路线.
+- [Ce 的氧极化、动态交换与并行验收](branch_physics/ce_screen.md)对照单晶和外延膜，区分电荷转移驻点、吸收起始与含基态十倍加速的适用模型。
 - [Ce 的活动轨道、价态约束与多径向收敛](branch_physics/ce_variational.md)核对三条气相线、三组单晶双带、共掺起始及高精度全程计时。
 - [Ce:YAG 周期 Mg 缺陷、多轨道对与基态交换复用](branch_physics/ce_mg.md)给出气相三线、三份单晶双带、共掺吸收起始及含基态的三路计时。
 - [奇数阶晶场、手性光谱、连续谱库仑尾与强场振电 RIXS](branch_physics/README.md)汇总 [Ce IV 闭芯 GW](branch_physics/ce_ion.md)、[Ce:YAG 两组单晶](branch_physics/transfer.md)、[显式配体、非局域响应](branch_physics/ce_host.md)、[氧配位方向与动态交换顶角](branch_physics/ce_vertex.md)、[Mg 补偿下的亮态、交换积分更正与三态加速](branch_physics/ce_ct.md)及六条 N₂ 扫描的误差及端到端耗时。

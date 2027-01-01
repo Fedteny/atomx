@@ -1,0 +1,13 @@
+{
+  "source": "V. Gorbenko et al., Materials 16 (2023) 1869",
+  "doi": "10.3390/ma16051869",
+  "article": "https://www.mdpi.com/1996-1944/16/5/1869",
+  "locator": "Table 1, sample 1 and section 4.1, Fig. 3, curve 1 (E1 and E2)",
+  "rights": "CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ . Transcribed peak positions and sample metadata only.",
+  "specimen": "Y2.95Ce0.05Al5O12, single crystalline film on YAG, PbO-B2O3 flux",
+  "acquisition_group": "yag-gorbenko-2023-fig3-1",
+  "positions_nm": [
+    ["5d1", "4f to 5d1", 458.5],
+    ["5d2", "4f to 5d2", 340]
+  ]
+}

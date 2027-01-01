@@ -68,12 +68,17 @@ def calculate(method, db):
         or len(list(Path("/proc/self/task").iterdir())) != 1
     ):
         raise RuntimeError("require two CPUs and single-threaded libraries")
+    return measure(method, db, source, identity, ground, relax, ce_gwfast.solve, (NS,))
+
+
+def measure(method, db, source, fingerprint, ground, relax, gas_solver, gas_args):
+    """Shared stopwatch boundary for freshly prepared gas and host arms."""
     start, cpu = perf_counter(), os.times()
     load = [os.getloadavg()[0]]
     with ProcessPoolExecutor(
         max_workers=1, mp_context=multiprocessing.get_context("fork")
     ) as pool:
-        worker = pool.submit(ce_gwfast.solve, NS)
+        worker = pool.submit(gas_solver, *gas_args)
         gas, host, bath, gs = ground(reference=method == "serial", oxygen_basis=BASIS)
         host_s = perf_counter() - start
         print(method, "ground", host_s, flush=True)
@@ -89,7 +94,7 @@ def calculate(method, db):
     elapsed = perf_counter() - start
     used = sum(os.times()[:4]) - sum(cpu[:4])
     load.append(os.getloadavg()[0])
-    if source != identity(method):
+    if source != fingerprint(method):
         raise RuntimeError("source changed during measurement")
     print(method, "end", elapsed, energies, flush=True)
     row = dict(
