@@ -53,6 +53,12 @@ v1 共有 353 条记录，指向 86 个不同的数据或附件链接。其中 2
 
 [导入器](../../scripts/experimental_sources/ce_film.py)在新路径执行 `python -m scripts.experimental_sources.ce_film film.sqlite`，再以 `python -m scripts.experimental_spectra --db film.sqlite verify` 复核。冻结 v1 加上 Mg、EFG 和薄膜三组补充共 360 条，334 条有数值，121,723 点。默认构建未变。[逐样品检验](../branch_physics/ce_screen.md)保留共用结构假设及各样品误差。
 
+#### 同一薄膜的吸收曲线
+
+[参考膜图 3 的原图](https://mdpi-res.com/materials/materials-16-01869/article_deploy/html/images/materials-16-01869-g003.png)署名 V. Gorbenko 等，Materials 16 (2023) 1869，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。[提取器](../../scripts/experimental_sources/ce_absorbance.py)对橙色虚线的每一段取像素质心，按横轴线性和纵轴对数标尺转回 nm 与相对吸光度。[数据表](../branch_physics/ce_absorbance.csv)保留像素坐标和 56 个换算点。图像和表格各有独立 SHA-256。点间距不等，不作原始仪器采样或逐像素不确定度解释。数据库内不减背景、不平滑。曲线与上述峰位共享 `yag-gorbenko-2023-fig3-1`，任何训练与验证划分应整组移动。
+
+新路径执行 `python -m scripts.experimental_sources.ce_absorbance observations.sqlite` 和 `python -m scripts.experimental_spectra --db observations.sqlite verify`，含粉末系列共 363 条，337 条有数值，121,781 点。若持有原图，可运行 `python -m scripts.experimental_sources.ce_absorbance verify-png path/to/g003.png` 核验像素提取。默认库保持冻结。[验收报告](../branch_physics/ce_lowdin.md)列出波数轴积分窗与背景敏感性。
+
 ### Ce IV、Ce:YAG 和 N₂
 
 [来源导入器](../../scripts/experimental_sources/ce_n2.py) 增加 13 条、871 个点或位置。旧 340 条目录与数值指纹保持原样。
