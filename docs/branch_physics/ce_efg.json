@@ -1,0 +1,16 @@
+{
+  "source": "J. Páterek, M. Pokorný, S. Sýkorová, A. Stehlík, J. Polák, J. Houžvička and M. Nikl, Journal of Luminescence 213 (2019) 469-473",
+  "doi": "10.1016/j.jlumin.2019.05.056",
+  "article": "https://www.sciencedirect.com/science/article/pii/S0022231318323597",
+  "locator": "Section 2 and Results and discussion, text for Fig. 2, non-codoped reference in the Ho series (x = 0)",
+  "rights": "No open license verified. Only two reported position facts and bibliographic and specimen metadata are bundled.",
+  "specimen": "Y2.994Ce0.006Al5O12, Crytur EFG single crystal, polished disc",
+  "Ho_x": 0,
+  "instrument": "Shimadzu 3101 PC",
+  "thickness_note": "The series used 0.7 or 1.0 mm discs. No thickness assigned to the reference.",
+  "acquisition_group": "yag-paterek-2019-fig2-x0",
+  "positions_nm": [
+    ["5d1", "4f to 5d1", 450],
+    ["5d2", "4f to 5d2", 340]
+  ]
+}

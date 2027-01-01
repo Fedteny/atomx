@@ -94,7 +94,7 @@ def _exchange(i, j, scale, sign, index, labels, grams):
     return out
 
 
-def _kernels(frame, aux, labels, coords):
+def _kernels(frame, aux, labels, coords, *, constructor=None):
     i, j, g = coords
     t, aux_labels, err = _rotation(aux)
     if len(t) != len(frame.df):
@@ -128,6 +128,19 @@ def _kernels(frame, aux, labels, coords):
     weight = np.where(i == j, 1.0, np.sqrt(2.0))
     kernels = []
     for k, region in enumerate(groups):
+        if constructor is not None:
+            kernels.append(
+                constructor(
+                    i[region],
+                    j[region],
+                    weight[region],
+                    1 if k == 0 else -1,
+                    index,
+                    labels,
+                    tuple(grams),
+                )
+            )
+            continue
         h = -_exchange(
             i[region],
             j[region],

@@ -41,6 +41,12 @@ v1 共有 353 条记录，指向 86 个不同的数据或附件链接。其中 2
 
 [增量导入器](../../scripts/experimental_sources/ce_mg.py)以冻结 v1 为底，在新路径执行 `python -m scripts.experimental_sources.ce_mg yag.sqlite`，然后 `python -m scripts.experimental_spectra --db yag.sqlite verify`。公开数据合计 356 条目录、330 条有数值、121,719 点，v1 包与普通 build 输出不变。详见[电荷扇区和对照条件](../branch_physics/ce_ct.md)。
 
+### 无共掺 EFG 单晶补充
+
+[Páterek 等 2019 年论文](https://www.sciencedirect.com/science/article/pii/S0022231318323597)第 2 节及图 2 附近的正文给出未共掺对照的样品信息与两条带位。[本地转录](../branch_physics/ce_efg.json)只含位置事实、来源和样品元数据。450、340 nm 来自同一块 Ho 系列 x=0 的 Ce:YAG 晶体，按一组外部回顾性观测处理，未收录曲线或推定其不确定度。
+
+[导入器](../../scripts/experimental_sources/ce_efg.py)在新路径执行 `python -m scripts.experimental_sources.ce_efg efg.sqlite`，再用 `python -m scripts.experimental_spectra --db efg.sqlite verify` 核对。冻结 v1 加上上述 Mg 系列三条和 EFG 两条，共 358 条目录、332 条有数值、121,721 点。默认 v1 构建保持不变。参见[逐样品复核](../branch_physics/ce_mg.md)。
+
 ### Ce IV、Ce:YAG 和 N₂
 
 [来源导入器](../../scripts/experimental_sources/ce_n2.py) 增加 13 条、871 个点或位置。旧 340 条目录与数值指纹保持原样。
